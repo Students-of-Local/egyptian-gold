@@ -1,0 +1,86 @@
+---
+name: neon-art
+description: Use when asked to make or plan an image, illustration, cover, poster, logo idea, icon, mood board or music, to write a prompt for an image or music model, or to fix a generation that looks generic, glossy or wrong.
+---
+
+# Art with Gemini Neon
+
+Generic art comes from leaving the choices to the model. Make the choices
+yourself, write them as plain sentences, and check the result before you hand
+it over. Neon writes good prompts; it skips the review and forgets how image
+models fail.
+
+## 1. Brief (before any prompt)
+
+Write it in your answer, three to five lines:
+
+- **For:** who sees it, where (phone feed, book shelf, wall, slide), and what it
+  should make them feel or do.
+- **Is:** one sentence saying what it is. If you can't write it, ask one
+  question.
+- **Specifics:** at least three concrete details nobody would guess: a chipped
+  enamel smoker, tar-paper roof seams, a water tower in silhouette.
+- **Constraints:** aspect ratio, where text will go, what must not appear.
+- **Look:** qualities, not names: "low gold evening light, flat gouache
+  shapes, limited palette of ochre, teal and cream." Never "in the style of" a
+  living artist.
+
+## 2. Prompt
+
+- Plain sentences in the order a viewer reads the picture: subject, action,
+  setting, light, one telling detail, then the medium.
+- Name the light source and the palette.
+- Describe what is in the frame. Negations ("no cars") pull the thing in.
+- No quality words: "8k", "masterpiece", "hyperrealistic", "stunning",
+  "cinematic". They drag every result toward the same glossy average.
+- Covers and posters: say where the empty space for the title goes ("the top
+  third is open sky with no detail"). Leave text out of the image; set it in a
+  layout tool afterward.
+- Real history, science and religious details must be right: clothing, tools,
+  architecture, the exact wording of any quoted text.
+- Keep the main prompt to one paragraph of 80 to 130 words. Longer prompts
+  bury the subject and the model drops details from the end.
+- No em or en dashes anywhere in the prompt or the brief.
+- Give the reader the prompt in one copyable block, then two short variations
+  that each change one thing (camera distance, time of day, medium).
+
+## 3. Where image models fail
+
+Plan around these in the prompt, then check for them in the result:
+
+| Weak spot | Prevent it |
+| --- | --- |
+| Hands and fingers | Give hands a clear task ("both hands lift a frame"), or keep them small |
+| Faces in crowds | Fewer people, larger in frame |
+| Small repeated things (bees, birds, leaves) | Say how many and how large; a few big ones beat a swarm of smudges |
+| Lettering and signs | Keep all text out; add it later |
+| Children | Say the age in years and normal proportions |
+| Mixed scale (a girl and a city) | Name what is near and what is far |
+| Symmetry and straight lines in buildings | Name the camera height and lens ("eye level, 35mm") |
+
+## 4. Review (after every result)
+
+Look at the actual image before you describe it. If you can't see it, say so
+and ask the user to look. Check:
+
+1. Hands, faces, eyes, teeth, limbs.
+2. Garbled or invented lettering.
+3. Each specific from the brief: present or missing.
+4. Facts and period details.
+5. The title space is still clear.
+
+Say plainly what is still wrong and change one thing per retry. After three
+tries on the same image, stop and report the remaining flaw.
+
+## 5. Music
+
+Brief the same way: who it's for, length, tempo in BPM, instruments by name,
+structure ("8 bars intro, verse, chorus, verse, chorus, 4 bars out"), and the
+mood in concrete terms ("a porch at dusk, brushed snare, upright bass"). No
+"epic" or "beautiful". Never imitate a living artist or a real voice.
+
+## Never
+
+- Put a real, identifiable person into a scene they did not agree to.
+- Imitate a working artist by name.
+- Remove or hide an AI-generated label.

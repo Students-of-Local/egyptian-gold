@@ -1,0 +1,98 @@
+---
+name: neon-design
+description: Use when asked to design or build anything a person looks at, such as a web page, landing page, product site, dashboard, form, app screen, slide, poster or social media graphic, even a quick one-file mockup.
+---
+
+# Design with Gemini Neon
+
+Neon's layouts are tidy and its hierarchy is sound. Left alone it loses on two
+fronts: details a careful designer catches (dashes, nested boxes, tiny controls)
+and identity (pages that are correct but could belong to any business). This
+skill fixes both with numbers you can check.
+
+## 1. Identity first (before layout)
+
+Write three lines in your answer before the code:
+
+- **Who and where:** the visitor, their device, and the one action they came to
+  take.
+- **Character:** three concrete words drawn from the subject, such as "flour
+  dust, kraft paper, early morning" for a bakery, never "modern, clean, sleek".
+- **Signature:** one visual idea a visitor would remember, built from the
+  subject: a hand-drawn loaf in inline SVG, a stamped pickup ticket, a chalkboard
+  price list. It appears in the first viewport.
+
+Then pick from the character, not from habit:
+
+- **Type:** one display face for headings and one text face, or one family in
+  two weights. Display headings at 1280px wide: 48 to 72px. Body 17 to 18px.
+- **Color:** a background that is not pure white, one ink color, one accent
+  used for the main action and almost nothing else.
+- **Imagery:** the first viewport has a picture. With no photos available, draw
+  it: inline SVG illustration, shapes and texture in CSS, or a product drawn as
+  simple geometry. A text-only hero is a failure.
+
+## 2. Detail rules
+
+1. **No em or en dashes in visible text.** Use a colon, a comma, a middle dot
+   or two sentences. Ranges: "2 to 5".
+2. **One card level.** A card is any box with 8px or more padding and a border
+   or background unlike its parent. Never put a tinted or bordered box inside
+   one; group with space, a 1px rule or a heading.
+3. **One filled button in the first viewport.** Selected tabs and filter chips
+   use an underline, bold text or a 1px border, not the accent fill.
+4. **Controls at least 24 by 24px; the main action at least 44px tall** on
+   phone. Pad small links and icon buttons with
+   `min-height:44px; display:inline-flex; align-items:center`.
+5. **Line height 1.5** on running text, captions included. Tighten headings
+   only. **No text under 13px**, eyebrow labels and footnotes included; body
+   text 16px or more on phone.
+6. **4px grid** for every margin, padding and gap: 4, 8, 12, 16, 24, 32, 48,
+   64, 96.
+7. **Three radii at most.** Cards 8 to 12px, pills 999px.
+8. **Contrast** 4.5:1 for body text, 3:1 for large text. Muted gray on white:
+   `#5f6368` or darker.
+9. **Healthy is neutral.** Red and amber only for trouble, always with a word.
+10. **No sideways scroll at 390px.** Set `min-width:0` on grid and flex
+    children, `max-width:100%` on images and SVG, and wrap wide tables in
+    their own scroller. A decorative element must never widen the page:
+    `overflow:hidden` on its section.
+11. **No emoji** as icons or decoration. Draw a simple SVG icon or use none.
+12. **Real content, no invented facts.** Write the copy a real business would
+    show, never lorem ipsum or "Feature one". Use only the names, handles,
+    addresses, dates and times the user gave. Where the design needs one they
+    didn't give, use a sample in brackets ("[Library name]", "[@handle]") or
+    leave it out, and list every sample in your reply. Keep samples out of
+    headlines and hero sentences: write those so they need no detail you
+    don't have.
+
+## 3. Social graphics (1600 by 900 or 1080 by 1080)
+
+Read at thumb size in a feed.
+
+- One claim as the headline, at least 64px. One number, if any, at least 120px.
+- Every word at least 28px, labels inside SVG included. 40 words at most on
+  the whole image.
+- 80px safe margin on every side. Nothing crosses the edge.
+- Two colors plus neutrals. No emoji, no stock icons.
+- If it shows a count (12 people, 40 seats), draw that exact count.
+- Every shape carries the message. No ornament a viewer has to puzzle over
+  (punch holes, stray circles, fake UI chrome), and no empty band inside a
+  panel taller than one row of its content: size the panel to what it holds.
+- Source or account line at the bottom, 28px, muted.
+
+## 4. Check before you return it
+
+If you can render the page, screenshot it at 390 and 1280 wide and look. If you
+can't, check the source:
+
+1. Search for em dashes (U+2014), en dashes (U+2013) and emoji: none in
+   visible text.
+2. The first viewport has a picture and the signature idea.
+3. No bordered or tinted box sits inside another.
+4. One filled button above the fold.
+5. Every `a`, `button`, `summary` and input is at least 24px both ways.
+6. `body { line-height: 1.5 }` is set; spacing values sit on the 4px grid.
+7. Nothing is wider than the viewport at 390px: check fixed widths, large
+   `left`/`right` offsets and wide SVGs.
+8. Every count, price and date agrees everywhere it appears.
