@@ -129,20 +129,29 @@ function measureInPage(): FrameMetrics {
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
     if (!rect.width) continue;
-    // Walk from the text's own element up to <html>. Only hidden and clip cut text off; auto and
-    // scroll leave it reachable. Each axis is checked only where that box hides it.
+    // Walk from the text's own element up to <html>. Hidden and clip cut text off on the axis they
+    // hide. A box that scrolls on an axis keeps its text reachable there, so boxes above it stop
+    // judging that axis. A box 1px or smaller, or a clip rect, hides text on purpose (sr-only).
+    let liveX = true;
+    let liveY = true;
     for (let parent: Element | null = el; parent; parent = parent.parentElement) {
       const style = window.getComputedStyle(parent);
-      const hidesX = style.overflowX === "hidden" || style.overflowX === "clip";
-      const hidesY = style.overflowY === "hidden" || style.overflowY === "clip";
-      if (!hidesX && !hidesY) continue;
-      const box = parent.getBoundingClientRect();
-      const outX = rect.right > box.right + 1 || rect.left < box.left - 1;
-      const outY = rect.bottom > box.bottom + 1 || rect.top < box.top - 1;
-      if ((hidesX && outX) || (hidesY && outY)) {
-        clippedText++;
-        break;
+      if (style.clip !== "auto" && style.clip !== "") break;
+      const hidesX = liveX && (style.overflowX === "hidden" || style.overflowX === "clip");
+      const hidesY = liveY && (style.overflowY === "hidden" || style.overflowY === "clip");
+      if (hidesX || hidesY) {
+        const box = parent.getBoundingClientRect();
+        if (box.width <= 1 || box.height <= 1) break;
+        const outX = rect.right > box.right + 1 || rect.left < box.left - 1;
+        const outY = rect.bottom > box.bottom + 1 || rect.top < box.top - 1;
+        if ((hidesX && outX) || (hidesY && outY)) {
+          clippedText++;
+          break;
+        }
       }
+      if (style.overflowX === "auto" || style.overflowX === "scroll") liveX = false;
+      if (style.overflowY === "auto" || style.overflowY === "scroll") liveY = false;
+      if (!liveX && !liveY) break;
     }
   }
 

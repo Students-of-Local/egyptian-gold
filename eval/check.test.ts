@@ -8,12 +8,15 @@ import path from "node:path";
 const fixtures = new URL("./fixtures/clip/", import.meta.url);
 const check = new URL("./check.ts", import.meta.url);
 
-// Clipped text per width: [390px, 1280px]. Scrollable boxes don't clip; hidden ones do, on either axis.
+// Clipped text per width: [390px, 1280px]. Hidden boxes clip on either axis; text inside a scroller
+// stays reachable even when the body hides overflow; screen-reader-only text is hidden on purpose.
 const expected: Record<string, [number, number]> = {
   sideways: [1, 1],
   vertical: [1, 1],
   scroller: [0, 0],
   bodyhidden: [1, 0],
+  bodyscroller: [0, 0],
+  sronly: [0, 0],
   clean: [0, 0],
 };
 
