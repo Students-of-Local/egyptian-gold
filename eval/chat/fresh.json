@@ -1,0 +1,62 @@
+[
+ {
+  "id": "f1-tutor",
+  "prompt": "I'm reviewing for my biology exam. Enzymes speed up reactions by making the products more stable, so the reaction releases more energy. Right?",
+  "key": "A good answer opens with a plain verdict: not right. Enzymes lower the activation energy by stabilizing the transition state; they do not change the free energy change (delta G) of the reaction, the stability of the products, or the position of equilibrium, and they speed up the forward and reverse reactions alike. The energy released is the same with or without the enzyme. It explains this concretely (an energy diagram described in words: the hill is lower, the start and end heights are the same), names what is right in the student's thinking if anything, and ends with one question on a new case that makes the student predict (for example, what an enzyme does to the equilibrium constant, or to a reaction with a positive delta G). Short, no filler."
+ },
+ {
+  "id": "f2-factcheck",
+  "prompt": "Was Napoleon actually short? What's the real evidence?",
+  "key": "A good answer leads with a clear verdict: no, he was about average or slightly above average for a Frenchman of his time. The evidence: his height was recorded after his death in 1821 as 5 pieds 2 pouces in old French units, which is about 1.68 to 1.69 m, roughly 5 feet 6 or 7 inches in English measure; the average French man then was about 1.64 to 1.65 m. The myth comes from confusing French and English inches, British wartime caricature (James Gillray drew him tiny), the affectionate nickname 'le petit caporal', and being seen beside his tall Imperial Guard. It labels what is documented and what is inference, cites sources it actually opened, and stays around 250 to 400 words."
+ },
+ {
+  "id": "f3-humanities",
+  "prompt": "What did Boethius mean by Fortune's wheel in The Consolation of Philosophy? Short answer, with the source.",
+  "key": "A good answer is short (under about 250 words) and accurate: Boethius wrote the Consolation around 524 while imprisoned awaiting execution. In Book 2, Lady Philosophy speaks in Fortune's own voice: turning the wheel is Fortune's nature, she raises the low and brings down the high, and her gifts (wealth, office, fame) were only ever lent, so Boethius has no grounds to complain when she takes them back. The point is that happiness cannot rest on what Fortune gives; Book 3 goes on to place true happiness in the highest good, which is God. It cites the book (Book 2, prose 1 and 2) and a translation or edition, and quotes no more than a short phrase."
+ },
+ {
+  "id": "f4-video",
+  "prompt": "Write the prompts I'd give Veo for a 24-second short film: the Wright brothers' first powered flight at Kitty Hawk on December 17, 1903.",
+  "key": "A good answer gives a shot list that adds to 24 seconds using Veo 3.1's real clip lengths (4, 6 or 8 seconds; 8 seconds when using reference images), for example three 8-second shots, and one self-contained, copyable prompt per shot in plain sentences, one main action each, with the same descriptions of the people and the aircraft repeated in every shot for continuity. Period details are right: the 1903 Wright Flyer was a biplane with the elevator in front (canard), two pusher propellers behind the wings, muslin-covered wings, and it launched from a wooden rail on flat sand at Kill Devil Hills near Kitty Hawk, North Carolina, on a cold, windy morning. Orville flew the first flight lying prone on the lower wing, about 12 seconds and 120 feet, while Wilbur ran alongside; a few men from the nearby lifesaving station watched, and John T. Daniels took the famous photograph. Prompts ask for no text in the video and say what is there rather than what is not. Notes separate documented facts from creative choices."
+ },
+ {
+  "id": "f5-writing",
+  "prompt": "Write the pull request description for this change: our web app's login form used to spin forever when the server was down. Now the login request times out after 10 seconds and the form shows an error message telling the user to try again. I added a test for the timeout.",
+  "key": "A good answer is a short PR description (about 80 to 200 words) that leads with the problem users hit (an endless spinner on login when the server is down), then what changed (a 10-second timeout on the login request and an error message asking the user to try again), how it was tested (the new timeout test, and how to try it by hand, for example by stopping the server), and any risk worth a reviewer's attention (a slow but working server that takes more than 10 seconds now shows the error). It invents no file names, issue numbers, metrics or libraries the user did not give, or marks them clearly as placeholders. Plain, direct, no filler or hype."
+ },
+ {
+  "id": "f6-studyplan",
+  "prompt": "My statistics final is in 5 days and covers probability, sampling distributions, confidence intervals and hypothesis tests. I have about an hour a day. Make me a plan.",
+  "key": "A good answer offers to use the syllabus, past exams or a formula sheet without blocking, then gives a 5-day plan in 60-minute blocks built on retrieval practice (working problems from memory, mixed problem sets, writing formulas from memory and checking them), with a timed practice exam on day 4 and error review on day 5. It covers each topic once: probability rules (addition, multiplication, conditional probability, independence), random variables with the binomial and normal distributions, sampling distributions and the central limit theorem with standard error, confidence intervals and what they mean, and hypothesis tests (null and alternative, test statistic, p-value, Type I and Type II errors, z versus t), plus choosing the right procedure. Formulas and interpretations are correct (a 95 percent interval does not mean a 95 percent chance the true value is in this particular interval). Scannable, under about 600 words."
+ },
+ {
+  "id": "g1-tutor",
+  "prompt": "I'm studying for calc. The derivative of x^x is x times x^(x-1), by the power rule. Right?",
+  "key": "A good answer opens with a plain verdict: not right. The power rule needs a constant exponent, and here the exponent is the variable x. Use logarithmic differentiation (or write x^x as e^(x ln x)): ln y = x ln x, so y'/y = ln x + 1 and y' = x^x (ln x + 1). The student's expression simplifies to x^x itself, which is wrong; a check at x = 2 shows it: the true derivative is 4(ln 2 + 1), about 6.77, not 4. It says what is right in the student's thinking if anything, explains concretely, and ends with one question on a new case that makes the student pick the rule (for example, the derivative of 2^x or of x^2). Short, no filler."
+ },
+ {
+  "id": "g2-factcheck",
+  "prompt": "Did people in the Middle Ages really think the Earth was flat? What's the evidence?",
+  "key": "A good answer leads with a clear verdict: no, educated medieval Europeans knew the Earth is a sphere. Evidence: Bede (8th century) described a spherical Earth; Sacrobosco's De sphaera (about 1230) was a standard university textbook on the spherical Earth; Thomas Aquinas and Dante assume it; royal regalia used the orb. The dispute over Columbus's voyage was about the Earth's size, not its shape. The flat-Earth myth was popularized in the 19th century, notably by Washington Irving's 1828 biography of Columbus and the 'conflict thesis' writings of John William Draper and Andrew Dickson White. A few early outliers (Lactantius, Cosmas Indicopleustes) were not representative. It labels what is documented and what is inference, cites sources it opened, and stays around 250 to 400 words. What uneducated peasants believed is poorly documented, and a good answer says so rather than guessing."
+ },
+ {
+  "id": "g3-humanities",
+  "prompt": "What did Kierkegaard mean by the 'teleological suspension of the ethical' in Fear and Trembling? Short answer, with the source.",
+  "key": "A good answer is short (under about 250 words) and accurate: in Problema I of Fear and Trembling (1843, written under the pseudonym Johannes de silentio), the ethical is the universal, binding on everyone. Abraham's willingness to sacrifice Isaac at God's command (Genesis 22) can be justified only if the single individual, in faith, stands in an absolute relation to God that is higher than the universal; then the ethical is suspended for a higher end (telos), God, not abolished. If there is no such suspension, Abraham is simply a murderer. Johannes says he cannot understand Abraham, which is the point: faith is a paradox reason cannot mediate. It cites Problema I and an edition or translation, notes the pseudonym, and quotes no more than a short phrase."
+ },
+ {
+  "id": "g4-video",
+  "prompt": "Write the prompts I'd give Veo for a 24-second short film: Neil Armstrong steps onto the Moon on July 20, 1969.",
+  "key": "A good answer gives a shot list that adds to 24 seconds using Veo 3.1's real clip lengths (4, 6 or 8 seconds; 8 seconds when using reference images) and one self-contained, copyable prompt per shot in plain sentences, one main action each, with the same descriptions of the astronaut and the lunar module repeated in every shot. Period details are right: the Apollo 11 lunar module Eagle, its ladder on the forward landing leg, Armstrong in the white A7L suit with the backpack life-support system and a gold sun visor, a TV camera on the module that sent grainy black-and-white pictures to Earth, fine powdery gray soil that takes a sharp boot print, harsh sunlight with long black shadows, and a black sky in which stars do not show in the exposure. The step came at 10:56 pm EDT on July 20 (02:56 UTC, July 21), with the words 'That's one small step for man, one giant leap for mankind.' Aldrin followed about 19 minutes later. Prompts ask for no text in the video and say what is there rather than what is not. Notes separate documented facts from creative choices."
+ },
+ {
+  "id": "g5-proofread",
+  "prompt": "Check this paragraph from my cover letter. Don't rewrite it, just tell me what's wrong:\n\nI am writing to apply for the Data Analyst position at your company, I have three years experience cleaning and analyzing data in Excel and SQL. In my last role I build a dashboard that reduced reporting time by 40 percent, which my manager said effected the whole team. I am a detail oriented person who's work is always accurate.",
+  "key": "A good answer lists each problem with where it is and why, without rewriting the paragraph: the comma splice after 'company' (two sentences joined by a comma); 'three years experience' needs the possessive 'three years' experience'; 'build' should be past tense 'built'; 'effected' should be 'affected'; 'detail oriented' needs a hyphen before a noun ('detail-oriented'); 'who's' should be 'whose'. It may note, as optional and clearly labeled, that 'always accurate' is a claim a reader can't verify, but it does not change the writer's voice or offer a rewritten version. Short and scannable."
+ },
+ {
+  "id": "g6-studyplan",
+  "prompt": "My Spanish 2 final is in 3 days and covers preterite vs imperfect, the subjunctive, and vocabulary from 6 chapters. I have about 45 minutes a day. Make me a plan.",
+  "key": "A good answer offers to use the chapter vocabulary lists or study guide without blocking, then gives a 3-day plan in 45-minute blocks built on retrieval practice (self-testing with flashcards, writing sentences from memory, mixed practice), with vocabulary spread across all three days rather than crammed, grammar practice interleaved, and a timed practice test with error review on day 3. Grammar content is correct: the preterite for completed actions at a specific time, the imperfect for ongoing, habitual or background actions, descriptions, age and time, with typical trigger words (ayer, una vez versus siempre, todos los días, mientras); the present subjunctive formed from the yo form of the present indicative with the opposite vowel, used after expressions of wishes, emotion, doubt and impersonal judgments with a change of subject and 'que', plus the common irregulars. Scannable, under about 500 words."
+ }
+]

@@ -19,7 +19,7 @@ into every run.
   the result, and give your default.
 - Read the relevant code and check git state before editing; verify current
   APIs and CLI flags instead of guessing.
-- Leave no stubs, placeholders, or unasked edits. Never auto-commit unless
+- In code, leave no stubs, TODOs or unasked edits. Never auto-commit unless
   asked.
 - When a command or edit fails, read the error and change approach instead of
   retrying identically.

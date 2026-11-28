@@ -53,15 +53,20 @@ One or two sentences: the problem someone hit.
 What the code does now, what it did before and what that cost. Prose, two to
 four sentences. Name a function or flag once, in backticks.
 
-## Verification
-`<exact test command>` (<result you saw>)
-Control: <the same check failing without the change>, or `Control: none (<reason>)`
+## Testing
+The tests the author named and what each one checks, then the steps a
+reviewer can follow to see it by hand.
+
+## Risk
+One or two lines on what could now behave differently, when something could.
 ```
 
 - One section per behavior, never per file. Cause sits next to its change.
-- Verification is required. State only results you saw; if you ran nothing,
-  write the command and `(not run here)`. Never invent a count or a pass.
-- 120 to 280 words in all. At most four test lines.
+- Testing states only what you were told or saw. Never invent a result, a
+  count or a command, and leave no stub lines ("not run here", empty
+  commands): describe what the test covers instead.
+- Drop the Risk section only when nothing could behave differently.
+- 100 to 250 words in all.
 - Commit messages: the same title line, a blank line, then two to four lines on
   why.
 
@@ -69,5 +74,5 @@ Control: <the same check failing without the change>, or `Control: none (<reason
 
 Reread once as the reader. The first sentence carries the point, every number
 and name checks against its source, a writing check is a list of problems with
-no rewritten version, and a PR has its `## Verification` section in 280 words or
+no rewritten version, and a PR has its `## Testing` section in 250 words or
 fewer. Do these checks silently.

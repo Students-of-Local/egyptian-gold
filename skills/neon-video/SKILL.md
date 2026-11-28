@@ -111,13 +111,13 @@ second summary of the same shots.
    taken) is on screen in at least one shot.
 2. For a historical, scientific or technical subject, add an accuracy table
    before the prompts: detail, choice, why (with the dated fact behind it, such
-   as the edict, the year a symbol came into use, the period's armor). Every
+   as a law in force, the year a symbol came into use, the period's armor). Every
    choice in the table then appears in the prompts. Call something an
    anachronism only when you can name the date that makes it one, and give a
    year only when a source you opened states it; otherwise describe the
-   period ("by about 300") without a precise year. Keep what a primary
-   source says apart from how historians read it ("the Chronicle's date,
-   usually read as"), and credit a claim only to a source you opened that
+   period ("by about 1500") without a precise year. Keep what a primary
+   source says apart from how historians read it ("the letter is dated 1520;
+   most historians read it as"), and credit a claim only to a source you opened that
    makes it. Keep the table to details
    that appear on screen, four to six rows, and make no claims about other
    periods, places or people.
@@ -127,13 +127,13 @@ second summary of the same shots.
    sentence and start the action in the next one ("A gray-haired man in a
    brown canvas jacket, left hand bandaged. He kneels by the door."), so the
    prompt still reads as plain English. Counts stay the same in every shot
-   (one ship, six men). If the tool takes
+   (one cart, three riders). If the tool takes
    reference images (Veo's Ingredients to Video), say to make one image of
    each recurring person and place first and attach it to every shot.
 4. Vary shot size between cuts (wide, medium, close). One action per shot.
 5. Describe what is in frame in plain sentences; no quality words ("cinematic",
    "8k", "epic"). Name the light source and the palette. Say what is there,
-   not what isn't ("rounded iron caps", not "no horned helmets"); the one
+   not what isn't ("a dirt road and wooden carts", not "no cars"); the one
    exception is a "no text or lettering" line. Keep each prompt to 60 to 110
    words.
 6. No text inside generated video. Add titles in an edit.

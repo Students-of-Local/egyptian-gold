@@ -64,10 +64,11 @@ Then pick from the character, not from habit:
 12. **Real content, no invented facts.** Write the copy a real business would
     show, never lorem ipsum or "Feature one". Use only the names, handles,
     addresses, dates and times the user gave. Where the design needs one they
-    didn't give, use a sample in brackets ("[Library name]", "[@handle]") or
-    leave it out, and list every sample in your reply. Keep samples out of
-    headlines and hero sentences: write those so they need no detail you
-    don't have.
+    didn't give, leave it out and write the section so it reads finished
+    without it; then list, after the code, what the owner should add. A page
+    never shows a bracketed placeholder. Put the facts they did give to work:
+    hours become a today's-hours line or an open-now badge, a price becomes a
+    plan card, a rule becomes a step.
 
 ## 3. Social graphics (1600 by 900 or 1080 by 1080)
 

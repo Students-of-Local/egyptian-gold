@@ -3,41 +3,42 @@
 [![CI](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml/badge.svg)](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml)
 
 Skills and rules that make Gemini 4 Neon's design, video, art, writing and
-research beat Claude Opus 5.5 in blind tests, with every result published,
-losses included.
+research match or beat Claude Opus 5.5 in blind tests, with every result
+published, losses included.
 
 ## The scoreboard
 
-Neon with these skills against Opus 5.5 on the same prompts. Two blind judges
-(Opus and Grok), each run in both answer orders: 4 verdicts per comparison.
-"Held out" prompts were written after the skills were frozen, so the skills
-were never tuned on them. Full method and every verdict: [EVIDENCE.md](EVIDENCE.md).
+Neon with these skills against Opus 5.5 on 18 prompts written after the
+skills were frozen. Two blind judges (Opus and Grok), each run in both answer
+orders: 4 verdicts per comparison, 8 for chat prompts (two samples). Full
+method, each judge's own count and every verdict:
+[EVIDENCE.md](EVIDENCE.md).
 
-| Task | Prompt | Neon | Opus | Tie |
+| Task | Prompts | Neon | Opus | Tie |
 | --- | --- | --- | --- | --- |
-| Landing page, phone and desktop (2 samples) | tuned | **8** | 0 | 0 |
-| Social graphic | tuned | **4** | 0 | 0 |
-| 20 second explainer video | tuned | **3** | 1 | 0 |
-| Book cover art prompt | tuned | **4** | 0 | 0 |
-| Pricing page, phone and desktop | held out | **3** | 1 | 0 |
-| 20 second explainer video | held out | **3** | 1 | 0 |
-| Concert poster art prompt | held out | **2** | 1 | 1 |
-| Chat: 12 prompts (tutoring, fact-checks, theology, Veo plans, proofreading, README, study plans), 2 samples each | 6 tuned, 6 held out | **60** | 30 | 6 |
+| Chat: tutoring, fact-checks, humanities, Veo plans, proofreading, a PR description, study plans | 12 | **58** | 36 | 2 |
+| Web pages, phone and desktop | 2 | **5** | 3 | 0 |
+| 20 second code videos | 2 | 4 | 4 | 0 |
+| Image prompts for posters and covers | 2 | 4 | 4 | 0 |
+| **Total** | 18 | **71** | 47 | 2 |
 
-The skills make the difference: on the same chat prompts, Neon with a skill
-beat plain Neon 35 to 10 with 3 ties ([EVIDENCE.md](EVIDENCE.md), section 4).
+Grok preferred Neon 39 to 19 with 2 ties; Opus as judge preferred Neon 32 to
+28. Opus wins on some prompts: a vaccine video, a picture book cover and a
+fact-check about the flat-Earth myth. On the prompts used to build the
+skills, Neon won 60 to 30 on chat and 27 to 4 on design, video and art.
 
 ### See for yourself
 
 Each image puts Neon with the skills on the left or top and Opus 5.5 on the
-right or bottom, rendered from the code each model returned.
+right or bottom, rendered from the code each model returned. These come from
+the prompts used to build the skills.
 
 **Explainer video** (six frames). Neon's smallest text is 23px with at most
 20 words on screen; Opus's drops to 10px with up to 53 words.
 
 ![How a bill becomes law, Neon against Opus](assets/video-bill.jpg)
 
-**Held-out explainer video**: how a pin tumbler lock opens. Neon's smallest
+**Explainer video**: how a pin tumbler lock opens. Neon's smallest
 text is 34px and the video can be checked frame by frame; Opus's can't be
 seeked, so its text couldn't be measured, and it has an em dash on screen.
 
@@ -47,16 +48,17 @@ seeked, so its text couldn't be measured, and it has an em dash on screen.
 
 ![Coding club graphic, Neon against Opus](assets/social-graphic.jpg)
 
-**Held-out pricing page** at 1280px and 390px. Neon turns each comparison
+**Pricing page** at 1280px and 390px. Neon turns each comparison
 table into stacked cards on a phone, with no text cut off. Opus's smallest
 text is 8px, with 5 dashes and 5 tap targets too small for a thumb.
 
 ![Pricing page, Neon against Opus](assets/pricing-page.jpg)
 
-**Landing page** at 1280px and 390px. The bracketed "[Price]" fields are on
-purpose: the skill fills in only facts the user gave and marks the rest as
-samples instead of inventing prices and addresses. Opus's page scrolls
-sideways at both widths, and its floating cart bar covers a heading.
+**Landing page** at 1280px and 390px. This earlier Neon page shows bracketed
+fields such as "[Price]" for facts the prompt didn't give; the design skill
+now leaves those off the page and lists them for the owner instead. Opus's
+page scrolls sideways at both widths, and its floating cart bar covers a
+heading.
 
 ![Bakery landing page, Neon against Opus](assets/landing-page.jpg)
 
@@ -152,14 +154,17 @@ Rerun the judge on your own prompts before you rely on a number here.
    lets the request win.
 3. Reran Neon with the skill. A rule stayed only if the numbers improved and
    the blind judges agreed.
-4. Froze the skills and tested them on held-out prompts they were never tuned
-   on.
+4. Froze the skills and tested them on nine new prompts written after the
+   freeze. That test found three failures; after fixing them, a second set of
+   nine new prompts tested the fixed skills.
 
 ## Who made this
 
 An AI agent, Claude Opus 5.5, wrote these skills and ran the tests, and Opus
-was one of the two judges. Grok is the second judge for that reason, and each
-judge's verdicts are listed separately in [EVIDENCE.md](EVIDENCE.md).
+was one of the two judges. Grok is the second judge for that reason. Each
+judge's count is listed separately in [EVIDENCE.md](EVIDENCE.md), and every
+verdict on the new prompts, with the judge's reason, is in
+[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json).
 
 ## License
 
