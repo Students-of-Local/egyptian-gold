@@ -1,28 +1,92 @@
-# gemini-neon
+# Egyptian Gold
 
-Skills, Saved Info and rules that bring Gemini 4 Neon's design, video, art,
-writing and research up to Claude Opus 5.5 or past it, with the measurements
-that show where each rule came from.
+[![CI](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml/badge.svg)](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml)
 
-Neon is strong at layout and code. Left alone it ships video text too small to
-read, landing pages with no visual identity, padded answers with callout boxes,
-and long quotes that trip Gemini's recitation filter. Each skill here targets
-failures we measured, with numbers Neon can check itself against.
+Skills and rules that make Gemini 4 Neon's design, video, art, writing and
+research match or beat Claude Opus 5.5 in blind tests, with every result
+published, losses included.
+
+## The scoreboard
+
+Neon with these skills against Opus 5.5 with no instructions, on 18 prompts
+written after the skills were frozen. Two blind judges (Opus and Grok), each run in both answer
+orders: 4 verdicts per comparison, 8 for chat prompts (two samples). Full
+method, each judge's own count and every verdict:
+[EVIDENCE.md](EVIDENCE.md).
+
+| Task | Prompts | Neon | Opus | Tie |
+| --- | --- | --- | --- | --- |
+| Chat: tutoring, fact-checks, humanities, Veo plans, proofreading, a PR description, study plans | 12 | **63** | 29 | 4 |
+| Web pages, phone and desktop | 2 | **5** | 3 | 0 |
+| 20 second code videos | 2 | 4 | 4 | 0 |
+| Image prompts for posters and covers | 2 | 4 | 4 | 0 |
+| **Total** | 18 | **76** | 40 | 4 |
+
+Grok preferred Neon 37 to 19 with 4 ties; Opus as judge preferred Neon 39 to
+21. The second set of nine, run on the skills as shipped, alone: 35 to 23
+with 2 ties. Opus won six prompts: a pull request description, a page, a
+flat-Earth fact-check, a 3-day study plan, a vaccine video and a picture book
+cover. On the prompts used to build the skills,
+Neon won 60 to 30 on chat and 27 to 4 on design, video and art.
+
+### See for yourself
+
+Each image puts Neon with the skills on the left or top and Opus 5.5 on the
+right or bottom, rendered from the code each model returned. These come from
+the prompts used to build the skills.
+
+**Explainer video** (six frames). Neon's smallest text is 23px with at most
+20 words on screen; Opus's drops to 10px with up to 53 words.
+
+![How a bill becomes law, Neon against Opus](assets/video-bill.jpg)
+
+**Explainer video**: how a pin tumbler lock opens. Neon's smallest
+text is 34px and the video can be checked frame by frame; Opus's can't be
+seeked, so its text couldn't be measured, and it has an em dash on screen.
+
+![Pin tumbler lock video, Neon against Opus](assets/video-lock.jpg)
+
+**Social graphic.** One claim a scroller feels, the exact count drawn.
+
+![Coding club graphic, Neon against Opus](assets/social-graphic.jpg)
+
+**Pricing page** at 1280px and 390px. Neon turns each comparison
+table into stacked cards on a phone, with no text cut off. Opus's smallest
+text is 8px, with 5 dashes and 5 tap targets too small for a thumb.
+
+![Pricing page, Neon against Opus](assets/pricing-page.jpg)
+
+**Landing page** at 1280px and 390px. This earlier Neon page shows bracketed
+fields such as "[Price]" for facts the prompt didn't give; the design skill
+now leaves those off the page and lists them for the owner instead. Opus's
+page scrolls sideways at both widths, and its floating cart bar covers a
+heading.
+
+![Bakery landing page, Neon against Opus](assets/landing-page.jpg)
+
+## Why this exists
+
+Anthropic limits Claude on some AI research work, developers report worse ML
+results from Opus 5.5, and Neon leads it on several benchmarks. If your work
+depends on one model, you want a second one at the same level. Sources and the
+claims that remain unverified: [WHY.md](WHY.md).
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| [`skills/neon-design`](skills/neon-design/SKILL.md) | Web pages, landing pages, dashboards, social graphics: identity first, then detail rules with numbers |
-| [`skills/neon-video`](skills/neon-video/SKILL.md) | Code video (HTML, Canvas, Remotion, FFmpeg) with legibility and motion rules, plus Veo shot lists |
+| [`skills/neon-design`](skills/neon-design/SKILL.md) | Web pages, landing pages, dashboards, social graphics: identity first, then rules with numbers |
+| [`skills/neon-video`](skills/neon-video/SKILL.md) | Code video (HTML, Canvas, Remotion, FFmpeg) and Veo shot lists |
 | [`skills/neon-art`](skills/neon-art/SKILL.md) | Image and music prompts: brief, prompt, where image models fail, review |
-| [`skills/neon-writing`](skills/neon-writing/SKILL.md) | Prose, pull requests and commits; checking someone's writing without rewriting it |
-| [`skills/neon-research`](skills/neon-research/SKILL.md) | Research, fact-checks, news, tutoring and study plans; quoting without getting blocked |
+| [`skills/neon-writing`](skills/neon-writing/SKILL.md) | Prose, READMEs, pull requests; checking someone's writing without rewriting it |
+| [`skills/neon-research`](skills/neon-research/SKILL.md) | Research, fact-checks, tutoring and study plans; quoting without getting blocked |
+| [`skills/neon-engineering`](skills/neon-engineering/SKILL.md) | Coding, debugging and code review habits. New, and not yet measured in EVIDENCE.md |
 | [`saved-info.md`](saved-info.md) | Nine Saved Info entries for the Gemini web app |
 | [`GEMINI.md`](GEMINI.md) | Global rules for the Antigravity CLI and Gemini CLI |
-| [`QUIRKS.md`](QUIRKS.md) | Neon's quirks in the web app and CLI, with workarounds |
-| [`EVIDENCE.md`](EVIDENCE.md) | Before and after scores, Neon against Opus |
-| [`eval/`](eval) | The prompts and the render-and-measure script, so you can rerun it |
+| [`QUIRKS.md`](QUIRKS.md) | Neon's quirks and the fix for each |
+| [`EVIDENCE.md`](EVIDENCE.md) | Method and every result |
+| [`WHY.md`](WHY.md) | Documented Claude limits, developer reports, benchmarks |
+| [`eval/`](eval) | Prompts, the render-and-measure checker, the text linter and the blind judge, in TypeScript with tests |
 
 ## Set up in 60 seconds
 
@@ -39,14 +103,16 @@ failures we measured, with numbers Neon can check itself against.
 ### Antigravity CLI (`agy`) or Gemini CLI
 
 ```sh
-git clone https://github.com/Students-of-Local/gemini-neon
+git clone https://github.com/Students-of-Local/egyptian-gold
 mkdir -p ~/.gemini/config/skills
-cp -R gemini-neon/skills/* ~/.gemini/config/skills/
-cp gemini-neon/GEMINI.md ~/.gemini/GEMINI.md    # or merge it into yours
-agy --model gemini-4-neon-high
+cp -R egyptian-gold/skills/* ~/.gemini/config/skills/
+cp egyptian-gold/GEMINI.md ~/.gemini/GEMINI.md    # or merge it into yours
+agy --model gemini-4-neon-xhigh    # research, tutoring and writing
+agy --model gemini-4-neon-high     # design, video and art
 ```
 
-`agy` loads every skill in `~/.gemini/config/skills/` and both
+The results above used `xhigh` thinking for chat and `high` for design, video
+and art. `agy` loads every skill in `~/.gemini/config/skills/` and both
 `~/.gemini/GEMINI.md` and `~/.gemini/AGENTS.md` on every run, so remove stale
 ones there. See [QUIRKS.md](QUIRKS.md) for headless flags.
 
@@ -58,32 +124,49 @@ don't appear there, link that folder to `~/.gemini/config/skills`.
 
 ### Other agents
 
-Any agent that reads skill folders (Claude Code, Codex, T3 Code, Local Studio)
-can load `skills/` as written. The rules are model-neutral; the measured
-failures are Neon's.
+Any agent that reads skill folders (Claude Code, Codex, Local Studio) can load
+`skills/` as written. The rules are model-neutral; the measured failures are
+Neon's.
 
-## Check Neon's output yourself
+## Check the results yourself
+
+The tools are TypeScript and run on Node 22.18 or newer with no build step.
 
 ```sh
-npm i -g playwright && npx playwright install chromium
-node eval/check.mjs page    page.html   out/page          # 390 and 1280 screenshots + metrics
-node eval/check.mjs graphic social.html out/social 1600 900
-node eval/check.mjs video   video.html  out/video 20      # frames + smallest text + words on screen
+npm ci && npm i -g playwright && npx playwright install chromium
+node eval/check.ts page    page.html   out/page          # 390 and 1280 screenshots + metrics
+node eval/check.ts graphic social.html out/social 1600 900
+node eval/check.ts video   video.html  out/video 20      # frames + smallest text + words on screen
+node eval/lint.ts answer.md --max-words 450               # dashes, redirect links, placeholders, padding
+node eval/judge.ts opus_answers/ neon_answers/            # blind A/B on eval/chat/heldout.json
+npm run typecheck && npm test && npm run lint:docs        # what CI runs on every push
 ```
 
-The metrics match the skills' checklists: smallest rendered text, words on
-screen, dashes, emoji, sideways overflow and small tap targets.
+`check.ts` measures the smallest rendered text, words on screen, text cut
+off by its container, dashes, emoji, sideways scroll and small tap targets.
+Rerun the judge on your own prompts before you rely on a number here.
 
 ## How the skills were made
 
-1. Ran the same prompts on Neon and on Claude Opus 5.5, rendered every result,
-   and measured it.
-2. Wrote a rule only for a failure that showed up, with the number that
-   separates good from bad.
-3. Reran Neon with the skill and measured again. A rule stays only if the
-   numbers improved and a blind judge agreed.
+1. Ran the same prompts on Neon and on Opus 5.5, rendered every result, and
+   measured it.
+2. Wrote a rule only for a failure that showed up, as a short judgment cue with
+   the number that separates good from bad. Google's own guidance says strict
+   rule lists make Neon follow an old rule over your request, so every skill
+   lets the request win.
+3. Reran Neon with the skill. A rule stayed only if the numbers improved and
+   the blind judges agreed.
+4. Froze the skills and tested them on nine new prompts written after the
+   freeze. That test found three failures; after fixing them, a second set of
+   nine new prompts tested the fixed skills.
 
-Details and scores are in [EVIDENCE.md](EVIDENCE.md).
+## Who made this
+
+An AI agent, Claude Opus 5.5, wrote these skills and ran the tests, and Opus
+was one of the two judges. Grok is the second judge for that reason. Each
+judge's count is listed separately in [EVIDENCE.md](EVIDENCE.md), and every
+verdict on the new prompts, with the judge's reason, is in
+[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json).
 
 ## License
 

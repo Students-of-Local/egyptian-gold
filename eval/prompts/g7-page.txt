@@ -1,0 +1,1 @@
+Build a page for a family-run lawn care business called Green Acre Mowing. They mow, edge and rake leaves for homes in town, and customers can request a free quote. It should work on phones. Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.

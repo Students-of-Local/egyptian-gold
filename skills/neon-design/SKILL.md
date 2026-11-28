@@ -53,33 +53,46 @@ Then pick from the character, not from habit:
 8. **Contrast** 4.5:1 for body text, 3:1 for large text. Muted gray on white:
    `#5f6368` or darker.
 9. **Healthy is neutral.** Red and amber only for trouble, always with a word.
-10. **No sideways scroll at 390px.** Set `min-width:0` on grid and flex
-    children, `max-width:100%` on images and SVG, and wrap wide tables in
-    their own scroller. A decorative element must never widen the page:
-    `overflow:hidden` on its section.
+10. **Everything fits at 390px, with nothing cut off.** Set `min-width:0` on
+    grid and flex children and `max-width:100%` on images and SVG. A table the
+    visitor must read never hides behind a sideways scroller on a phone: below
+    640px, turn a comparison table into one stacked card per plan (each card
+    lists every row), and a before-and-after table into one card per row. Tabs
+    wrap onto a second line rather than scroll. A decorative element must
+    never widen the page: `overflow:hidden` on its section.
 11. **No emoji** as icons or decoration. Draw a simple SVG icon or use none.
 12. **Real content, no invented facts.** Write the copy a real business would
     show, never lorem ipsum or "Feature one". Use only the names, handles,
     addresses, dates and times the user gave. Where the design needs one they
-    didn't give, use a sample in brackets ("[Library name]", "[@handle]") or
-    leave it out, and list every sample in your reply. Keep samples out of
-    headlines and hero sentences: write those so they need no detail you
-    don't have.
+    didn't give, leave it out and write the section so it reads finished
+    without it; then list, after the code, what the owner should add. A page
+    never shows a bracketed placeholder. Put the facts they did give to work:
+    hours become a today's-hours line or an open-now badge, a price becomes a
+    plan card, a rule becomes a step.
 
 ## 3. Social graphics (1600 by 900 or 1080 by 1080)
 
 Read at thumb size in a feed.
 
-- One claim as the headline, at least 64px. One number, if any, at least 120px.
+- One claim as the headline, at least 64px, saying what the news means in
+  words a scroller feels ("more than tripled"), not a label ("Our club grew").
+  One number, if any, at least 120px.
+- Match the energy to the news. A celebration needs one bold move a thumb
+  stops for: a saturated color field, a big jump in scale, strong contrast.
+  Calm and quiet suits a page, not a feed.
 - Every word at least 28px, labels inside SVG included. 40 words at most on
   the whole image.
 - 80px safe margin on every side. Nothing crosses the edge.
 - Two colors plus neutrals. No emoji, no stock icons.
-- If it shows a count (12 people, 40 seats), draw that exact count.
+- If it shows a count (12 people, 40 seats), draw that exact count, and label
+  it with what the request names (students, not laptops). Add no fact the
+  request did not give.
 - Every shape carries the message. No ornament a viewer has to puzzle over
   (punch holes, stray circles, fake UI chrome), and no empty band inside a
   panel taller than one row of its content: size the panel to what it holds.
-- Source or account line at the bottom, 28px, muted.
+- Source or account line at the bottom, 28px, muted, only when you know it.
+  A finished image never shows a bracket placeholder ("[Library name]"): write
+  a line that needs no unknown detail, or leave it out.
 
 ## 4. Check before you return it
 
@@ -96,3 +109,7 @@ can't, check the source:
 7. Nothing is wider than the viewport at 390px: check fixed widths, large
    `left`/`right` offsets and wide SVGs.
 8. Every count, price and date agrees everywhere it appears.
+9. At 390px no text is cut off inside a scroller or a clipped box, and every
+   plan or column of a table can be read without scrolling sideways.
+10. No text under 13px at either width, table headers and fine print
+    included.
