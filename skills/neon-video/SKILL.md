@@ -11,7 +11,9 @@ Every rule below serves that reader.
 
 ## 1. Plan before code
 
-Write the plan first and show it in your answer:
+When the person asks for something different (a length, a format, a tool), the
+request wins over every default here. For a video built in code, write the plan
+first and show it in your answer:
 
 1. **One sentence:** what the viewer knows or feels at the end.
 2. **Beats:** one idea per beat, each at least 3 seconds (a 20-second video
@@ -19,6 +21,12 @@ Write the plan first and show it in your answer:
    beat. Group steps only when there are more than fit.
 3. **Per beat:** time range, the one headline, at most one supporting line, the
    visual that carries the idea, and how it enters.
+4. **Real facts, not a poster.** Each beat teaches one specific, true thing:
+   the name of the step, the count, the deadline (a bill goes in the hopper; a
+   committee marks it up; the President has 10 days; an override takes two
+   thirds of each chamber). Check each number against its definition before
+   you put it on screen: a majority is more than half, so 218 of 435 House
+   seats and 51 of 100 senators.
 
 ## 2. Legibility rules (1920 by 1080)
 
@@ -91,26 +99,51 @@ q ? render(+q) : requestAnimationFrame(frame);
 
 ## 5. Generated video (Veo and other models)
 
+Open with the shot list itself; a generated-video plan needs no goal statement
+or plan section. Write each shot once: the prompt block carries it, with no
+second summary of the same shots.
+
 1. A numbered shot list first: length, shot size and camera, one action,
-   light, sound. Use only clip lengths the model offers, and make the shots
-   add up to the length asked for.
+   light, sound. Use only clip lengths the model offers and name them (Veo
+   3.1 makes 4, 6 or 8 second clips; a shot that uses reference images,
+   extension, 1080p or 4k must be 8 seconds), and make the shots add up to
+   the length asked for. The story's central object (the thing hidden, sought or
+   taken) is on screen in at least one shot.
 2. For a historical, scientific or technical subject, add an accuracy table
    before the prompts: detail, choice, why (with the dated fact behind it, such
    as the edict, the year a symbol came into use, the period's armor). Every
-   choice in the table then appears in the prompts.
+   choice in the table then appears in the prompts. Call something an
+   anachronism only when you can name the date that makes it one, and give a
+   year only when a source you opened states it; otherwise describe the
+   period ("by about 300") without a precise year. Keep what a primary
+   source says apart from how historians read it ("the Chronicle's date,
+   usually read as"), and credit a claim only to a source you opened that
+   makes it. Keep the table to details
+   that appear on screen, four to six rows, and make no claims about other
+   periods, places or people.
 3. A continuity line for each recurring person, place and light ("a gray-haired
    man in a brown canvas jacket, left hand bandaged"), pasted word for word into
-   every shot that shows them.
+   every shot that shows them, never "same as above". Paste it as its own
+   sentence and start the action in the next one ("A gray-haired man in a
+   brown canvas jacket, left hand bandaged. He kneels by the door."), so the
+   prompt still reads as plain English. Counts stay the same in every shot
+   (one ship, six men). If the tool takes
+   reference images (Veo's Ingredients to Video), say to make one image of
+   each recurring person and place first and attach it to every shot.
 4. Vary shot size between cuts (wide, medium, close). One action per shot.
 5. Describe what is in frame in plain sentences; no quality words ("cinematic",
-   "8k", "epic"). Name the light source and the palette.
+   "8k", "epic"). Name the light source and the palette. Say what is there,
+   not what isn't ("rounded iron caps", not "no horned helmets"); the one
+   exception is a "no text or lettering" line. Keep each prompt to 60 to 110
+   words.
 6. No text inside generated video. Add titles in an edit.
 7. Put each shot's prompt in its own code block so it copies cleanly. The
    prompts carry the detail; keep table cells under 15 words and the whole
    answer under 1,400 words.
 8. End with what to check in each take (hands, faces, continuity,
    anachronisms, stray lettering), and say plainly that you have not seen the
-   results until the user shares them.
+   results until the user shares them. Check the length and table rules
+   yourself; the answer does not mention them.
 
 ## 6. Check before you return it
 
@@ -124,6 +157,9 @@ for these:
 4. No em dash (U+2014), en dash (U+2013) or emoji in visible text.
 5. The video plays from `t = 0` to the end with no console errors and ends on a
    held frame.
-6. Every fact on screen is right (dates, counts, names, the order of steps).
+6. Every fact on screen is right (dates, counts, names, the order of steps),
+   and every symbol renders as written: "2/3" shows as 2/3, not as a percent
+   sign or a box.
 
-Say in your answer which checks you ran and which you could only read for.
+For a video in code, say in your answer which checks you ran and which you
+could only read for.

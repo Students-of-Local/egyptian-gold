@@ -30,19 +30,24 @@ Write it in your answer, three to five lines:
 - Plain sentences in the order a viewer reads the picture: subject, action,
   setting, light, one telling detail, then the medium.
 - Name the light source and the palette.
-- Describe what is in the frame. Negations ("no cars") pull the thing in.
+- Describe what is in the frame. Negations ("no cars") can pull the thing
+  in; the one exception is lettering, where a plain "no text, letters or signs
+  anywhere" line helps.
 - No quality words: "8k", "masterpiece", "hyperrealistic", "stunning",
   "cinematic". They drag every result toward the same glossy average.
-- Covers and posters: say where the empty space for the title goes ("the top
-  third is open sky with no detail"). Leave text out of the image; set it in a
-  layout tool afterward.
+- The image model sees only the prompt, never your brief. Put every
+  constraint that matters inside the prompt itself: the aspect ratio, where
+  the title space goes ("the top third is open sky with no detail", a quiet
+  strip at the bottom for the author's name), and the no-lettering line. Set
+  text in a layout tool afterward.
 - Real history, science and religious details must be right: clothing, tools,
   architecture, the exact wording of any quoted text.
 - Keep the main prompt to one paragraph of 80 to 130 words. Longer prompts
   bury the subject and the model drops details from the end.
 - No em or en dashes anywhere in the prompt or the brief.
 - Give the reader the prompt in one copyable block, then two short variations
-  that each change one thing (camera distance, time of day, medium).
+  that each change one thing (camera distance, time of day, medium). Keep
+  everything around the prompt short: the prompt is the deliverable.
 
 ## 3. Where image models fail
 
@@ -51,7 +56,7 @@ Plan around these in the prompt, then check for them in the result:
 | Weak spot | Prevent it |
 | --- | --- |
 | Hands and fingers | Give hands a clear task ("both hands lift a frame"), or keep them small |
-| Faces in crowds | Fewer people, larger in frame |
+| Faces in crowds | Keep a crowd or ensemble the size the subject needs; make its faces small, turned or in soft light, and put the one or two faces that matter large in front |
 | Small repeated things (bees, birds, leaves) | Say how many and how large; a few big ones beat a swarm of smudges |
 | Lettering and signs | Keep all text out; add it later |
 | Children | Say the age in years and normal proportions |
