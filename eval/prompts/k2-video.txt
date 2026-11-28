@@ -1,0 +1,5 @@
+Build the launch page for Fieldnote, a pocket weather station for gardeners: it clips to a garden stake and reports soil moisture and frost risk to your phone. Preorders open April 2 at $79 and it ships in June. The hero has a short looping product video. When the link is shared on Discord, Facebook and X, it should show a moving preview where the platform supports one and a strong still where it doesn't. The site will live at https://fieldnote.garden. It should load fast on a phone and be safe to host.
+
+Deliver: index.html (complete and self-contained, works on phones), an 8 second 1280x720 seamless loop as preview.html (an HTML animation we record to preview.mp4 for the hero video and the shared preview), the 1200x630 still as og.svg or og.html, the icon as icon.svg, and a _headers file for the host (Netlify or Cloudflare Pages format).
+
+Reply with every file in its own fenced code block, with the file name alone on the line just before its block, like `index.html`. Text and SVG files only: for any PNG, give its SVG or HTML source and say which PNG it becomes, and we will render it.

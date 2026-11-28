@@ -55,6 +55,27 @@ Opus won six of the 18: a pull request description, a page, a flat-Earth
 fact-check, a 3-day study plan, a vaccine code video and a picture book
 cover prompt. Each loss and its cause is in [EVIDENCE.md](EVIDENCE.md).
 
+### Sites, link previews and logos: 3 new prompts
+
+Tested the updated `neon-design` and `neon-art` skills on three held-out prompts
+(Set K) frozen before any run. Every site and logo folder was rendered and
+checked with `eval/site.ts`, then judged blind by Claude Opus 5.5 and Gemini 4
+Neon in both orders with recorded seeds (random tiebreak on disagreement; 0
+needed). Every delivered file, judged contact sheet and verdict is in
+[`eval/answers/site/`](eval/answers/site) and
+[`eval/results/site-verdicts.json`](eval/results/site-verdicts.json).
+
+| Prompt | Neon | Opus | Tie | Opus judge | Neon judge | Checker fails (Neon / Opus) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Second Story Books site (`k1-site`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 10 |
+| Fieldnote launch page + preview video (`k2-video`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 9 |
+| Keystone Land Surveying logo set (`k3-logo`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 1 |
+| **Total** | **12** | 0 | 0 | **6 to 0** | **6 to 0** | **0 / 20** |
+
+Caveat: Gemini 4 Neon judged its own outputs as one of the two judges, so
+Opus-only verdicts (6 to 0) are reported separately and Neon-only or
+tiebreak-Neon wins are not treated as decisive on their own.
+
 ### Logo design and craft refresh: 7 new briefs
 
 A November 28, 2026 evaluation added [`skills/neon-logo`](skills/neon-logo/SKILL.md)
@@ -204,6 +225,9 @@ node eval/check.ts page    page.html   out/page          # 390 and 1280 screensh
 node eval/check.ts graphic social.html out/social 1600 900
 node eval/check.ts video   video.html  out/video 20      # frames + smallest text + words on screen
 node eval/logo.ts          logo.html   out/logo          # SVG craft, 16-64px SSIM, contrast, mono
+node eval/site.ts site     site/       out/site          # link preview, card, icon, speed, CSP: metrics.json + sheet.png
+node eval/site.ts logo     logo/       out/logo          # logo.svg, mark.svg, logo-mono.svg at every size + sheet.png
+node eval/site.ts sheet    out/s.png 3 a=a.png b=b.png   # labeled contact sheet of any renders
 node eval/lint.ts answer.md --max-words 450               # dashes, redirect links, placeholders, padding
 node eval/judge.ts opus_answers/ neon_answers/            # blind A/B on eval/chat/heldout.json
 npm run typecheck && npm test && npm run lint:docs        # what CI runs on every push
@@ -211,6 +235,10 @@ npm run typecheck && npm test && npm run lint:docs        # what CI runs on ever
 
 `check.ts` measures the smallest rendered text, words on screen, text cut
 off by its container, dashes, emoji, sideways scroll and small tap targets.
+`site.ts site` serves a site folder with its `_headers` applied and checks the
+link preview tags, the 1200x630 card, the tab icon, load speed on a throttled
+phone, the CSP and invented contact details; `site.ts logo` checks a logo set.
+`metrics.json` lists each failed rule in `fails`; `sheet.png` shows every render.
 Rerun the judge on your own prompts before you rely on a number here.
 
 ## How the skills were made

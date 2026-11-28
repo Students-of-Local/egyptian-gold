@@ -16,8 +16,9 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { evaluateLogoFile } from "./logo.ts";
+import { fileURLToPath } from "node:url";
 
-interface FrameMetrics {
+export interface FrameMetrics {
   minFontPx: number | null;
   visibleWords: number;
   dashes: number;
@@ -60,18 +61,18 @@ interface PlaywrightModule {
   };
 }
 
-function loadPlaywright(): PlaywrightModule {
+export function loadPlaywright<M = PlaywrightModule>(): M {
   const require = createRequire(import.meta.url);
   try {
-    return require("playwright") as PlaywrightModule;
+    return require("playwright") as M;
   } catch {
     const globalRoot = execSync("npm root -g", { encoding: "utf8" }).trim();
-    return require(path.join(globalRoot, "playwright")) as PlaywrightModule;
+    return require(path.join(globalRoot, "playwright")) as M;
   }
 }
 
 // Executed inside the browser page context via page.evaluate.
-function measureInPage(): FrameMetrics {
+export function measureInPage(): FrameMetrics {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const isVisible = (el: Element): boolean => {
@@ -325,4 +326,7 @@ async function run(): Promise<void> {
   }
 }
 
-await run();
+// Run only as a CLI, so site.ts can import the helpers above.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await run();
+}

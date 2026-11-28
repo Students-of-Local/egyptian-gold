@@ -109,8 +109,41 @@ Section 1 lists every prompt.
   capture recorded each video's opening frame six times. That judging was
   thrown out and the videos were judged again on frames taken at 1, 4, 7, 10,
   13 and 19 seconds. Only the second judging is counted.
+- **Site, link preview and logo judging (Set K).** The three held-out Set K
+  prompts in [`eval/results/site-verdicts.json`](eval/results/site-verdicts.json)
+  used Gemini 4 Neon and Claude Opus 5.5 as blind judges (both orders, shuffled
+  with recorded seeds, and a random Opus-or-Neon tiebreak on disagreement; 0
+  tiebreaks were needed). Because Neon judged its own outputs as one of two
+  judges, Opus-only verdicts are reported separately and Neon-only or
+  tiebreak-Neon wins are never treated as decisive on their own.
+- **Unknown-domain head note after Set K.** After Set K ran on the frozen
+  skills, one review edit to `skills/neon-design/SKILL.md` added an explicit
+  fallback when a prompt gives no domain (omit domain-bound URLs and list the
+  domain for the owner instead of shipping `example.com`). Both Set K site
+  prompts named their domains explicitly, so that edit did not affect Set K.
 
 ## 1. New prompts, written after the skills were frozen
+
+### Sites, link previews and logos: 3 new prompts (Set K)
+
+Three held-out prompts written and frozen before any run tested the link
+preview, tab icon, speed, security header, contact-sheet climb and vector logo
+additions to `neon-design` and `neon-art`. Both arms ran once and were measured
+with `eval/site.ts` before blind judging on the rendered contact sheets. Every
+delivered file and judged sheet is hash-locked in
+[`eval/answers/site/`](eval/answers/site) and every verdict with its PRNG seed
+is in [`eval/results/site-verdicts.json`](eval/results/site-verdicts.json).
+
+| Prompt | Neon | Opus | Tie | Opus judge | Neon judge | Checker fails (Neon / Opus) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Second Story Books site (`k1-site`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 10 |
+| Fieldnote launch page + preview video (`k2-video`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 9 |
+| Keystone Land Surveying logo set (`k3-logo`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 1 |
+| **Total** | **12** | 0 | 0 | **6 to 0** | **6 to 0** | **0 / 20** |
+
+Caveat: Gemini 4 Neon judged its own outputs as one of the two judges, so
+Opus-only verdicts (6 to 0) are reported separately and Neon-only or
+tiebreak-Neon wins are not treated as decisive on their own.
 
 "Opus judge" and "Grok judge" give each judge's own count as Neon to Opus,
 with ties last when there were any.
