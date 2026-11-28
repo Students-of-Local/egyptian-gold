@@ -11,7 +11,7 @@ const verdicts: { prompt: string; kind: string }[] = JSON.parse(
 );
 
 // Rendered pages and videos are published in follow-up PRs, each removing its ids from this set.
-const renderedPending = new Set(["f7-page", "g7-page", "f8-video", "g8-video"]);
+const renderedPending = new Set(["f8-video", "g8-video"]);
 
 // The files a verdict was judged on, relative to eval/answers.
 function judgedFiles(v: { prompt: string; kind: string }): string[] {
