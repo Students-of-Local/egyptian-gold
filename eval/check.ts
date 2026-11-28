@@ -129,7 +129,8 @@ function measureInPage(): FrameMetrics {
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
     if (!rect.width) continue;
-    for (let parent = el.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+    // Start at the text's own element: a box that hides its own overflow clips its own text.
+    for (let parent: HTMLElement | null = el; parent && parent !== document.body; parent = parent.parentElement) {
       if (window.getComputedStyle(parent).overflowX === "visible") continue;
       const box = parent.getBoundingClientRect();
       if (rect.right > box.right + 1 || rect.left < box.left - 1) {
