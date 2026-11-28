@@ -8,8 +8,8 @@ published, losses included.
 
 ## The scoreboard
 
-Neon with these skills against Opus 5.5 with no instructions, on 18 prompts written after the
-skills were frozen. Two blind judges (Opus and Grok), each run in both answer
+Neon with these skills against Opus 5.5 with no instructions, on 18 prompts
+written after the skills were frozen. Two blind judges (Opus and Grok), each run in both answer
 orders: 4 verdicts per comparison, 8 for chat prompts (two samples). Full
 method, each judge's own count and every verdict:
 [EVIDENCE.md](EVIDENCE.md).
@@ -26,8 +26,8 @@ Grok preferred Neon 37 to 19 with 4 ties; Opus as judge preferred Neon 39 to
 21. The second set of nine, run on the skills as shipped, alone: 35 to 23
 with 2 ties. Opus won six prompts: a pull request description, a page, a
 flat-Earth fact-check, a 3-day study plan, a vaccine video and a picture book
-cover. On the prompts used to build the
-skills, Neon won 60 to 30 on chat and 27 to 4 on design, video and art.
+cover. On the prompts used to build the skills,
+Neon won 60 to 30 on chat and 27 to 4 on design, video and art.
 
 ### See for yourself
 

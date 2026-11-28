@@ -130,8 +130,6 @@ with ties last when there were any.
   points in the key (the royal orb, Dante, the Columbus dispute being about
   size, not shape). Grok gave all four verdicts to Opus; Opus as judge gave
   three of four to Neon.
-- The tutor: both answers were correct. Opus's covered more of the key (the
-  student's expression simplifies to x^x, and what the student got right).
 - The page: Neon's smallest text was 13px with 0 dashes and 0 small tap
   targets; Opus's was 11px with 2 dashes and 11 tap targets too small for a
   thumb.
