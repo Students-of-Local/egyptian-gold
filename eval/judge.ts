@@ -9,6 +9,7 @@
  * cancels out. Set judges via JUDGES separated by ';;'.
  */
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -130,6 +131,58 @@ export function mapSwappedVerdict(raw: RawVerdict, order: "xy" | "yx"): MappedVe
     before: raw[beforeKey],
     winner,
     why: raw.why ?? "",
+  };
+}
+
+export interface TieBreakRecord {
+  seed: string;
+  key: string;
+  coinFlipJudge: string;
+  winner: "after" | "before" | "tie";
+}
+
+/** Deterministic seeded presentation order ("xy" or "yx") for blind judging. */
+export function seededOrder(seed: string, key: string): "xy" | "yx" {
+  const digest = createHash("sha256").update(`${seed}:order:${key}`).digest();
+  return (digest[0] & 1) === 0 ? "xy" : "yx";
+}
+
+/** Deterministic seeded coin-flip selecting which judge breaks a split or tie. */
+export function seededTieBreak(
+  seed: string,
+  key: string,
+  judges: readonly string[],
+): string {
+  if (judges.length === 0) throw new Error("seededTieBreak requires at least one judge");
+  const digest = createHash("sha256").update(`${seed}:tiebreak:${key}`).digest();
+  const idx = digest.readUInt32BE(0) % judges.length;
+  return judges[idx];
+}
+
+/**
+ * Resolve a pair of blind verdicts (e.g. one from Neon, one from Opus).
+ * When both judges agree, returns that winner. When they split or tie, breaks the tie
+ * using a recorded seeded coin-flip between the judges.
+ */
+export function resolvePairWithCoinFlip(
+  seed: string,
+  key: string,
+  verdicts: Readonly<Record<string, "after" | "before" | "tie">>,
+): { winner: "after" | "before" | "tie"; tieBreak?: TieBreakRecord } {
+  const names = Object.keys(verdicts).sort();
+  let afterVotes = 0;
+  let beforeVotes = 0;
+  for (const name of names) {
+    if (verdicts[name] === "after") afterVotes++;
+    else if (verdicts[name] === "before") beforeVotes++;
+  }
+  if (afterVotes > beforeVotes) return { winner: "after" };
+  if (beforeVotes > afterVotes) return { winner: "before" };
+  const coinFlipJudge = seededTieBreak(seed, key, names);
+  const winner = verdicts[coinFlipJudge] ?? "tie";
+  return {
+    winner,
+    tieBreak: { seed, key, coinFlipJudge, winner },
   };
 }
 

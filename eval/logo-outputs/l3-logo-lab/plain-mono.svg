@@ -1,0 +1,7 @@
+<svg id="logo-mono" viewBox="0 0 64 64" width="144" height="144" role="img" aria-label="Meridian Atmospheric Lab single-color monochrome mark" xmlns="http://www.w3.org/2000/svg">
+            <title>Meridian Atmospheric Lab Monochrome Mark</title>
+            <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+            <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+            <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+            <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+          </svg>

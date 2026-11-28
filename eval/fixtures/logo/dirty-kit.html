@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dirty Logo Fixture</title></head>
+<body>
+  <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="g"><stop offset="0%" stop-color="#eeeeee"/><stop offset="100%" stop-color="#dddddd"/></linearGradient>
+    </defs>
+    <rect x="10" y="10" width="80" height="80" fill="url(#g)" filter="url(#glow)" stroke="#cccccc" stroke-width="1" stroke-linecap="round"/>
+    <line x1="20" y1="20" x2="80" y2="80" stroke="#dddddd" stroke-width="2" stroke-linecap="butt"/>
+    <image href="https://example.com/icon.png" width="20" height="20"/>
+    <text x="50" y="55" font-size="14">BAD</text>
+  </svg>
+  <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <circle cx="40" cy="50" r="20" fill="#111111"/>
+    <circle cx="60" cy="50" r="20" fill="#d94e32"/>
+  </svg>
+  <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="g"><stop offset="0%" stop-color="#eeeeee"/><stop offset="100%" stop-color="#dddddd"/></linearGradient>
+    </defs>
+    <rect x="10" y="10" width="80" height="80" fill="url(#g)" filter="url(#glow)" stroke="#cccccc" stroke-width="1" stroke-linecap="round"/>
+    <line x1="20" y1="20" x2="80" y2="80" stroke="#dddddd" stroke-width="2" stroke-linecap="butt"/>
+    <image href="https://example.com/icon.png" width="20" height="20"/>
+    <text x="50" y="55" font-size="14">BAD</text>
+  </svg>
+</body>
+</html>

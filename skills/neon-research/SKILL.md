@@ -74,6 +74,14 @@ copyrighted passages, which replaces the whole answer with an error.
    and site with no link.
 11. **End with a Sources list** of links. No "explore further" prompts, no
    embedded video unless asked.
+12. **Broad multi-angle research.** For a single-fact lookup, answer directly.
+   For a broad survey or multi-angle comparison, decompose into 3 to 5
+   non-overlapping sub-questions (cap at 2 to 3 on high-thinking models),
+   investigate each track in parallel when subagent tools exist (bounded to 8
+   to 12 searches per track), verify every key number against primary sources
+   rather than search snippets, drop stalled tracks instead of looping, and
+   close with a brief **Unresolved** section whenever sources conflict or data
+   is missing.
 
 ## 2. Quoting without getting blocked
 
@@ -156,3 +164,7 @@ content."
 
 Run these checks silently. The answer has no line about your process: not
 what you checked, not "this session", not this skill.
+
+*Note: Multi-angle research decomposition and unresolved-gap reporting adapt
+ideas from [google-gemini/demolab](https://github.com/google-gemini/demolab)
+(`deep-research`, Apache License 2.0).*

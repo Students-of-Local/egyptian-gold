@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dial 90 Logo System Specification</title>
+  <style>
+    :root {
+      --page-bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dark: #111111;
+      --ink: #161a20;
+      --muted: #4b5563;
+      --border: #d8dee6;
+      --brand-blue: #3c76b0;
+      --brand-vermilion: #d65628;
+      --apple-bg: #141b24;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 40px 24px 64px;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 72ch;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+    }
+    p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .ref-item {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      background: #fafbfc;
+    }
+    .ref-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .traits-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 13px;
+    }
+    .traits-table th,
+    .traits-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .traits-table th {
+      background: #f1f4f8;
+      width: 22%;
+      font-weight: 700;
+    }
+    .borrow-list {
+      margin: 0 0 22px;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .borrow-list li {
+      margin-bottom: 6px;
+    }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+    .dir-card {
+      border: 1px solid var(--border);
+      padding: 14px;
+      background: #ffffff;
+    }
+    .dir-card.selected {
+      border: 2px solid var(--brand-blue);
+      background: #f5f9fd;
+    }
+    .dir-thumb {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 10px;
+      color: #111111;
+    }
+    .dir-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .dir-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .decision-box {
+      border-left: 4px solid var(--brand-vermilion);
+      background: #faf6f4;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .deliverable-card {
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+    .mark-stage {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #e5e9ef;
+      margin-bottom: 14px;
+      color: #111111;
+    }
+    .mark-stage svg {
+      display: block;
+    }
+    .mark-stage.standard svg {
+      width: 140px;
+      height: 140px;
+    }
+    .mark-stage.favicon-stage svg {
+      width: 96px;
+      height: 96px;
+    }
+    .mark-stage.apple-stage {
+      background: #eef1f5;
+    }
+    .mark-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+    .code-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #eef2f6;
+      padding: 2px 6px;
+      color: var(--ink);
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 12px;
+      background: #fafbfc;
+    }
+    .swatch-chip {
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+    .strip-panel {
+      padding: 24px;
+      border: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .strip-light {
+      background: #ffffff;
+      color: #111111;
+    }
+    .strip-dark {
+      background: #111111;
+      color: #ffffff;
+      border-color: #2b2b2b;
+    }
+    .strip-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 18px;
+      opacity: 0.85;
+    }
+    .strip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 28px;
+    }
+    .strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .strip-item svg {
+      display: block;
+    }
+    .strip-caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+    .mono-row {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(128, 128, 128, 0.28);
+    }
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .geo-cell {
+      border: 1px solid var(--border);
+      padding: 12px;
+      background: #fafbfc;
+    }
+    .geo-cell strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Vector Identity Specification</p>
+      <h1>Dial 90 Logo System</h1>
+      <p class="lead">Open software reliability benchmark identity built around an exact 324 degree (90 percent) calibrated dial arc, decile index ticks, and a precision tapered pointer needle engineered for light and dark scoreboards, monochrome documentation badges, and 16px favicons.</p>
+    </header>
+
+    <section aria-labelledby="sec-references">
+      <h2 id="sec-references">1. References and Direction Exploration</h2>
+      <p>Eight established marks and technical design traditions ground the structure before sketching:</p>
+      <div class="ref-grid">
+        <div class="ref-item">
+          <h3>Braun Instrument Dials (Dieter Rams)</h3>
+          <p>Matte circular faces, crisp radial index ticks, and stark vermilion pointers stripped of decorative chrome.</p>
+        </div>
+        <div class="ref-item">
+          <h3>Swiss Federal Railways (SBB) Clock</h3>
+          <p>Hans Hilfiker (1944): disciplined baton hierarchy and an unmistakable high-contrast indicator arm.</p>
+        </div>
+        <div class="ref-item">
+          <h3>ISO 7000 Equipment Symbols</h3>
+          <p>Rotary gauge and limit pictograms built on strict stroke-weight grids with wide counters for small bezels.</p>
+        </div>
+        <div class="ref-item">
+          <h3>DIN Industrial Metrology Scales</h3>
+          <p>Precision pressure and micrometer dials with unambiguous zero datums and equal angular tick cadence.</p>
+        </div>
+        <div class="ref-item">
+          <h3>Bell System (Saul Bass, 1969)</h3>
+          <p>Bold circular enclosure and disciplined figure-ground weight that holds together as a tiny single-ink stamp.</p>
+        </div>
+        <div class="ref-item">
+          <h3>Chase Bank (Tom Geismar, 1961)</h3>
+          <p>Rotational precision around a deliberate central void showing negative space can anchor a technical mark.</p>
+        </div>
+        <div class="ref-item">
+          <h3>Westinghouse (Paul Rand, 1960)</h3>
+          <p>Circular containment paired with crisp geometric internals and generous breathing room between strokes.</p>
+        </div>
+        <div class="ref-item">
+          <h3>British Rail Double Arrow (1965)</h3>
+          <p>Gerry Barney: crisp flat terminals and rigid geometric construction that reproduces identically at any scale.</p>
+        </div>
+      </div>
+
+      <h3>Reference Contact Sheet Summary</h3>
+      <table class="traits-table">
+        <tbody>
+          <tr>
+            <th>Silhouette shape</th>
+            <td>Compact circular or purposefully broken-ring silhouette that anchors cleanly inside square icons, badges, and scoreboard headers.</td>
+          </tr>
+          <tr>
+            <th>Positive/negative balance</th>
+            <td>Roughly 45 to 55 percent inked mass with a wide open central cavity and crisp break gap so negative space never seals shut.</td>
+          </tr>
+          <tr>
+            <th>Stroke weight and caps</th>
+            <td>Heavy primary structural ring (13 to 16 percent of viewBox), crisp secondary tick weight, and flat butt/miter radial cuts for instrument authority.</td>
+          </tr>
+          <tr>
+            <th>Geometry</th>
+            <td>Exact angular math (36 degree tenths and 324 degree nine-tenths sweep) with an unambiguous directional pointer aimed at the 90 percent stop.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Three Lines on What to Borrow</h3>
+      <ol class="borrow-list">
+        <li>Borrow the Braun and Swiss SBB dial hierarchy (bold calibrated ring, equal radial decile ticks, tapered vermilion needle) so the 324 degree sweep reads immediately as a precision benchmark gauge.</li>
+        <li>Borrow Chermayeff &amp; Geismar negative-space discipline: keep the 36 degree un-swept wedge and every internal gap wider than 2x the secondary tick stroke so the silhouette stays crisp at 16px.</li>
+        <li>Avoid the cliche of a half-circle speedometer, thin wireframe progress spinner, power-button icon, or gradient dashboard widget that blurs into a gray smudge on small tabs.</li>
+      </ol>
+
+      <h3>Eight Monochrome Geometric Directions</h3>
+      <div class="dir-grid">
+        <article class="dir-card selected">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 1">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg></div>
+          <h3>D1. Calibrated 324 deg Ring &amp; Needle (Selected)</h3>
+          <p>Continuous 9/10 ring, 8 decile ticks, tapered needle aimed at 90% stop.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 2">
+  <path d="M 52.15 9.06 A 41 41 0 0 1 72.33 15.61 L 64.71 27.36 A 27 27 0 0 0 51.41 23.04 Z" fill="currentColor"/>
+  <path d="M 75.8 18.14 A 41 41 0 0 1 88.28 35.31 L 75.21 40.32 A 27 27 0 0 0 66.99 29.02 Z" fill="currentColor"/>
+  <path d="M 89.6 39.39 A 41 41 0 0 1 89.6 60.61 L 76.08 56.99 A 27 27 0 0 0 76.08 43.01 Z" fill="currentColor"/>
+  <path d="M 88.28 64.69 A 41 41 0 0 1 75.8 81.86 L 66.99 70.98 A 27 27 0 0 0 75.21 59.68 Z" fill="currentColor"/>
+  <path d="M 72.33 84.39 A 41 41 0 0 1 52.15 90.94 L 51.41 76.96 A 27 27 0 0 0 64.71 72.64 Z" fill="currentColor"/>
+  <path d="M 47.85 90.94 A 41 41 0 0 1 27.67 84.39 L 35.29 72.64 A 27 27 0 0 0 48.59 76.96 Z" fill="currentColor"/>
+  <path d="M 24.2 81.86 A 41 41 0 0 1 11.72 64.69 L 24.79 59.68 A 27 27 0 0 0 33.01 70.98 Z" fill="currentColor"/>
+  <path d="M 10.4 60.61 A 41 41 0 0 1 10.4 39.39 L 23.92 43.01 A 27 27 0 0 0 23.92 56.99 Z" fill="currentColor"/>
+  <path d="M 11.72 35.31 A 41 41 0 0 1 24.2 18.14 L 33.01 29.02 A 27 27 0 0 0 24.79 40.32 Z" fill="currentColor"/>
+  <circle cx="50" cy="50" r="7" fill="currentColor"/>
+</svg></div>
+          <h3>D2. Segmented 9-of-10 Blocks</h3>
+          <p>Nine discrete 36 deg slots filled, tenth empty. Narrow gaps tighten at 16px.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 3">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 32.95 26.54 A 29 29 0 1 0 50 21 Z" fill="currentColor"/>
+  <path d="M 44.8 36.47 L 35.4 23.53 L 29.33 27.93 L 38.74 40.88 Z" fill="currentColor"/>
+  <path d="M 68 50 A 18 18 0 1 1 32 50 A 18 18 0 1 1 68 50 Z M 59 50 A 9 9 0 1 0 41 50 A 9 9 0 1 0 59 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg></div>
+          <h3>D3. Monogram 90 Gauge</h3>
+          <p>Outer 324 deg arc tied to a bold central zero ring. Reads typographic before instrument.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 4">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.72 28.97 A 26 26 0 1 0 50 24 Z" fill="currentColor"/>
+  <path d="M 46.75 40 L 33.82 22.2 L 28.56 26.02 L 41.49 43.82 Z" fill="currentColor"/>
+  <path d="M 52.5 31 L 52.5 24 L 47.5 24 L 47.5 31 Z" fill="currentColor"/>
+</svg></div>
+          <h3>D4. Heavy Bezel &amp; Radial Stop</h3>
+          <p>Solid wall at 90% tied to bezel. Heavy silhouette but loses needle dynamism.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 5">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 31.19 24.11 A 32 32 0 1 0 50 18 Z" fill="currentColor"/>
+  <path d="M 50 25 A 25 25 0 1 1 35.31 29.77 L 38.83 34.63 A 19 19 0 1 0 50 31 Z" fill="currentColor"/>
+  <path d="M 49.78 43.5 L 41.86 36.75 L 39.92 38.17 L 43.89 47.78 A 6.5 6.5 0 1 0 49.78 43.5 Z" fill="currentColor"/>
+</svg></div>
+          <h3>D5. Concentric Split-Track</h3>
+          <p>Dual parallel 324 deg tracks with small center pointer. Dual bands blur at 16px.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 6">
+  <path d="M 22 10 L 78 10 L 90 22 L 90 78 L 78 90 L 22 90 L 10 78 L 10 22 Z M 26 17 L 17 26 L 17 74 L 26 83 L 74 83 L 83 74 L 83 26 L 74 17 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 50 23 A 27 27 0 1 1 34.13 28.16 L 40.01 36.25 A 17 17 0 1 0 50 33 Z" fill="currentColor"/>
+  <path d="M 49.81 44.5 L 42.87 38.49 L 41.26 39.67 L 44.83 48.12 A 5.5 5.5 0 1 0 49.81 44.5 Z" fill="currentColor"/>
+</svg></div>
+          <h3>D6. Chamfered Metrology Plate</h3>
+          <p>Octagonal housing around a 324 deg dial. Outer frame competes with icon masks.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 7">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 42.36 39.48 A 13 13 0 1 0 50 37 Z" fill="currentColor"/>
+</svg></div>
+          <h3>D7. Filled 9/10 Sector Disc</h3>
+          <p>Solid pie ring with 36 deg notch cut to center bore. Too close to generic pie chart.</p>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Direction 8">
+  <path d="M 50 9.5 A 40.5 40.5 0 0 1 74.03 17.4 L 70.18 22.63 A 34 34 0 0 0 50 16 Z" fill="currentColor"/>
+  <path d="M 73.81 17.23 A 40.5 40.5 0 0 1 88.6 37.75 L 81.4 40.04 A 32.94 32.94 0 0 0 69.36 23.35 Z" fill="currentColor"/>
+  <path d="M 88.52 37.48 A 40.5 40.5 0 0 1 88.43 62.78 L 80.25 60.06 A 31.88 31.88 0 0 0 80.31 40.15 Z" fill="currentColor"/>
+  <path d="M 88.52 62.52 A 40.5 40.5 0 0 1 73.58 82.93 L 67.94 75.05 A 30.81 30.81 0 0 0 79.3 59.52 Z" fill="currentColor"/>
+  <path d="M 73.81 82.77 A 40.5 40.5 0 0 1 49.72 90.5 L 49.79 79.75 A 29.75 29.75 0 0 0 67.49 74.07 Z" fill="currentColor"/>
+  <path d="M 50 90.5 A 40.5 40.5 0 0 1 25.97 82.6 L 32.98 73.09 A 28.69 28.69 0 0 0 50 78.69 Z" fill="currentColor"/>
+  <path d="M 26.19 82.77 A 40.5 40.5 0 0 1 11.4 62.25 L 23.67 58.35 A 27.62 27.62 0 0 0 33.76 72.35 Z" fill="currentColor"/>
+  <path d="M 11.48 62.52 A 40.5 40.5 0 0 1 11.57 37.22 L 24.8 41.62 A 26.56 26.56 0 0 0 24.74 58.21 Z" fill="currentColor"/>
+  <path d="M 11.48 37.48 A 40.5 40.5 0 0 1 26.42 17.07 L 35.16 29.27 A 25.5 25.5 0 0 0 25.75 42.12 Z" fill="currentColor"/>
+  <circle cx="38.24" cy="33.82" r="5.5" fill="currentColor"/>
+</svg></div>
+          <h3>D8. Progressive Weight Sweep</h3>
+          <p>Ring thickens from 0% to 90% with a threshold pip. Thin start degrades at 16px.</p>
+        </article>
+      </div>
+
+      <div class="decision-box">
+        <strong>Selected direction: D1 (Calibrated 324 deg Ring &amp; Tapered Needle).</strong>
+        It wins on <strong>silhouette clarity</strong> (one unmistakable 9/10 broken ring with a sharp 36 degree open wedge at upper-left), <strong>originality</strong> (combining exact 324 degree sweep math, eight base-10 decile ticks marking nine equal intervals, and a Braun-inspired tapered pointer with counterweight tail), and <strong>16px legibility</strong> (the optical-size favicon drops the eight inner ticks and thickens the ring to 15.5 percent while preserving the exact same silhouette and 36 degree gap).
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-deliverables">
+      <h2 id="sec-deliverables">2. Core Vector Deliverables</h2>
+      <p>All four marks use flat inline SVG paths only, zero gradients, zero filters, and zero embedded text tags. Coordinates are calculated on exact 36 degree decile rays from 0 percent (12 o'clock, -90 deg) clockwise through 324 degrees to 90 percent (234 deg).</p>
+
+      <div class="deliverables-grid">
+        <div class="deliverable-card">
+          <div>
+            <div class="mark-stage standard">
+<svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Dial 90 primary mark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="#3c76b0"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="#3c76b0"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="#3c76b0"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="#3c76b0"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="#3c76b0"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="#3c76b0"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="#3c76b0"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="#3c76b0"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="#3c76b0"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="#d65628" fill-rule="evenodd"/>
+</svg>
+            </div>
+            <h3>Primary Mark</h3>
+            <span class="code-id">#logo-primary</span>
+            <p class="mark-meta">10 crisp paths, viewBox 0 0 100 100, 82% keyline fill, 13% ring weight, 2.6% tick weight.</p>
+          </div>
+        </div>
+
+        <div class="deliverable-card">
+          <div>
+            <div class="mark-stage standard">
+<svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Dial 90 monochrome mark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+            </div>
+            <h3>Monochrome Mark</h3>
+            <span class="code-id">#logo-mono</span>
+            <p class="mark-meta">Single-ink currentColor geometry with zero overlapping layers; renders #111111 on light and #ffffff on dark.</p>
+          </div>
+        </div>
+
+        <div class="deliverable-card">
+          <div>
+            <div class="mark-stage favicon-stage">
+<svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Dial 90 optical-size favicon">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="#3c76b0"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="#d65628"/>
+</svg>
+            </div>
+            <h3>Optical-Size Favicon</h3>
+            <span class="code-id">#logo-favicon</span>
+            <p class="mark-meta">2 bold paths tuned for 16px and 32px: 15.5% ring weight, solid hub, wider 5.3-unit clearance, inner ticks omitted.</p>
+          </div>
+        </div>
+
+        <div class="deliverable-card">
+          <div>
+            <div class="mark-stage apple-stage">
+<svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Dial 90 Apple touch icon" width="180" height="180">
+  <rect x="0" y="0" width="180" height="180" fill="#141b24"/>
+  <path d="M 90 28.5 A 61.5 61.5 0 1 1 53.85 40.25 L 65.31 56.02 A 42 42 0 1 0 90 48 Z" fill="#f2f5f8"/>
+  <path d="M 107.8 68.82 L 111.5 63.72 L 108.35 61.43 L 104.65 66.52 Z" fill="#f2f5f8"/>
+  <path d="M 116.85 83.33 L 122.84 81.38 L 121.64 77.67 L 115.65 79.62 Z" fill="#f2f5f8"/>
+  <path d="M 115.65 100.38 L 121.64 102.33 L 122.84 98.62 L 116.85 96.67 Z" fill="#f2f5f8"/>
+  <path d="M 104.65 113.48 L 108.35 118.57 L 111.5 116.28 L 107.8 111.18 Z" fill="#f2f5f8"/>
+  <path d="M 88.05 117.6 L 88.05 123.9 L 91.95 123.9 L 91.95 117.6 Z" fill="#f2f5f8"/>
+  <path d="M 72.2 111.18 L 68.5 116.28 L 71.65 118.57 L 75.35 113.48 Z" fill="#f2f5f8"/>
+  <path d="M 63.15 96.67 L 57.16 98.62 L 58.36 102.33 L 64.35 100.38 Z" fill="#f2f5f8"/>
+  <path d="M 64.35 79.62 L 58.36 77.67 L 57.16 81.38 L 63.15 83.33 Z" fill="#f2f5f8"/>
+  <path d="M 89.55 76.81 L 71.17 61.78 L 68.98 63.37 L 77.59 85.5 A 13.2 13.2 0 0 0 94.7 102.34 L 99.03 107.54 L 103.89 104.01 L 100.28 98.28 A 13.2 13.2 0 0 0 89.55 76.81 Z M 95.7 90 A 5.7 5.7 0 1 0 84.3 90 A 5.7 5.7 0 1 0 95.7 90 Z" fill="#ea6233" fill-rule="evenodd"/>
+</svg>
+            </div>
+            <h3>Apple Touch Icon</h3>
+            <span class="code-id">#logo-apple-touch</span>
+            <p class="mark-meta">180 by 180 full-bleed square canvas, solid #141b24 matte ground, mark centered in a 68.3% safe zone with zero baked corners.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatch-row">
+        <div class="swatch">
+          <span class="swatch-chip" style="background:#3c76b0"></span>
+          <div><strong>Instrument Steel Blue</strong><br>#3c76b0 (4.76:1 on #fff, 3.97:1 on #111)</div>
+        </div>
+        <div class="swatch">
+          <span class="swatch-chip" style="background:#d65628"></span>
+          <div><strong>Signal Vermilion</strong><br>#d65628 (4.02:1 on #fff, 4.69:1 on #111)</div>
+        </div>
+        <div class="swatch">
+          <span class="swatch-chip" style="background:#141b24"></span>
+          <div><strong>Bezel Ground (Touch Icon)</strong><br>#141b24 with #f2f5f8 (15.83:1) and #ea6233 (5.19:1)</div>
+        </div>
+      </div>
+
+      <div class="geo-grid">
+        <div class="geo-cell">
+          <strong>Exact 90% Sweep Geometry</strong>
+          0% datum at -90 deg (50, 9). Clockwise 324 deg sweep ends at 234 deg (25.9, 16.83 outer; 33.54, 27.35 inner). Missing 10% wedge is an exact 36 deg opening.
+        </div>
+        <div class="geo-cell">
+          <strong>Minimum Gap Audit</strong>
+          Secondary tick width is 2.6 units. Every gap (tick-to-ring 5.4, needle-to-ring 5.4, tail-to-tick 5.4, center bore 7.6, inner 36 deg chord 17.3) exceeds 2x stroke width (5.2).
+        </div>
+        <div class="geo-cell">
+          <strong>Consistent Construction</strong>
+          Two stroke weights (13.0 ring, 2.6 ticks) with flat radial butt/miter geometry throughout. Zero filters, gradients, opacity tricks, or text elements.
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-sizes">
+      <h2 id="sec-sizes">3. Size and Dual-Ground Verification Strip</h2>
+      <p>Optical-size favicon at 16px and 32px, primary and monochrome marks at 48px and 64px, and full-bleed Apple touch icon at 180px on both pure light (#ffffff) and dark (#111111) grounds.</p>
+
+      <div class="strip-panel strip-light">
+        <p class="strip-label">Light Surface (#ffffff)</p>
+        <div class="strip-row">
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" role="img" aria-label="Favicon 16px light">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="#3c76b0"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="#d65628"/>
+</svg>
+            <span class="strip-caption">16px favicon</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" role="img" aria-label="Favicon 32px light">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="#3c76b0"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="#d65628"/>
+</svg>
+            <span class="strip-caption">32px favicon</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="Primary 48px light">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="#3c76b0"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="#3c76b0"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="#3c76b0"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="#3c76b0"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="#3c76b0"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="#3c76b0"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="#3c76b0"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="#3c76b0"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="#3c76b0"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="#d65628" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">48px primary</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="Primary 64px light">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="#3c76b0"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="#3c76b0"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="#3c76b0"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="#3c76b0"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="#3c76b0"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="#3c76b0"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="#3c76b0"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="#3c76b0"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="#3c76b0"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="#d65628" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">64px primary</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Apple touch 180px light">
+  <rect x="0" y="0" width="180" height="180" fill="#141b24"/>
+  <path d="M 90 28.5 A 61.5 61.5 0 1 1 53.85 40.25 L 65.31 56.02 A 42 42 0 1 0 90 48 Z" fill="#f2f5f8"/>
+  <path d="M 107.8 68.82 L 111.5 63.72 L 108.35 61.43 L 104.65 66.52 Z" fill="#f2f5f8"/>
+  <path d="M 116.85 83.33 L 122.84 81.38 L 121.64 77.67 L 115.65 79.62 Z" fill="#f2f5f8"/>
+  <path d="M 115.65 100.38 L 121.64 102.33 L 122.84 98.62 L 116.85 96.67 Z" fill="#f2f5f8"/>
+  <path d="M 104.65 113.48 L 108.35 118.57 L 111.5 116.28 L 107.8 111.18 Z" fill="#f2f5f8"/>
+  <path d="M 88.05 117.6 L 88.05 123.9 L 91.95 123.9 L 91.95 117.6 Z" fill="#f2f5f8"/>
+  <path d="M 72.2 111.18 L 68.5 116.28 L 71.65 118.57 L 75.35 113.48 Z" fill="#f2f5f8"/>
+  <path d="M 63.15 96.67 L 57.16 98.62 L 58.36 102.33 L 64.35 100.38 Z" fill="#f2f5f8"/>
+  <path d="M 64.35 79.62 L 58.36 77.67 L 57.16 81.38 L 63.15 83.33 Z" fill="#f2f5f8"/>
+  <path d="M 89.55 76.81 L 71.17 61.78 L 68.98 63.37 L 77.59 85.5 A 13.2 13.2 0 0 0 94.7 102.34 L 99.03 107.54 L 103.89 104.01 L 100.28 98.28 A 13.2 13.2 0 0 0 89.55 76.81 Z M 95.7 90 A 5.7 5.7 0 1 0 84.3 90 A 5.7 5.7 0 1 0 95.7 90 Z" fill="#ea6233" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">180px apple-touch</span>
+          </div>
+        </div>
+        <div class="strip-row mono-row">
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" role="img" aria-label="Mono favicon 16px light">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="currentColor"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="currentColor"/>
+</svg>
+            <span class="strip-caption">16px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" role="img" aria-label="Mono favicon 32px light">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="currentColor"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="currentColor"/>
+</svg>
+            <span class="strip-caption">32px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="Mono 48px light">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">48px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="Mono 64px light">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">64px mono</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-panel strip-dark">
+        <p class="strip-label">Dark Surface (#111111)</p>
+        <div class="strip-row">
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" role="img" aria-label="Favicon 16px dark">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="#3c76b0"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="#d65628"/>
+</svg>
+            <span class="strip-caption">16px favicon</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" role="img" aria-label="Favicon 32px dark">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="#3c76b0"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="#d65628"/>
+</svg>
+            <span class="strip-caption">32px favicon</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="Primary 48px dark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="#3c76b0"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="#3c76b0"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="#3c76b0"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="#3c76b0"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="#3c76b0"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="#3c76b0"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="#3c76b0"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="#3c76b0"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="#3c76b0"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="#d65628" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">48px primary</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="Primary 64px dark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="#3c76b0"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="#3c76b0"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="#3c76b0"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="#3c76b0"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="#3c76b0"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="#3c76b0"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="#3c76b0"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="#3c76b0"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="#3c76b0"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="#d65628" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">64px primary</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Apple touch 180px dark">
+  <rect x="0" y="0" width="180" height="180" fill="#141b24"/>
+  <path d="M 90 28.5 A 61.5 61.5 0 1 1 53.85 40.25 L 65.31 56.02 A 42 42 0 1 0 90 48 Z" fill="#f2f5f8"/>
+  <path d="M 107.8 68.82 L 111.5 63.72 L 108.35 61.43 L 104.65 66.52 Z" fill="#f2f5f8"/>
+  <path d="M 116.85 83.33 L 122.84 81.38 L 121.64 77.67 L 115.65 79.62 Z" fill="#f2f5f8"/>
+  <path d="M 115.65 100.38 L 121.64 102.33 L 122.84 98.62 L 116.85 96.67 Z" fill="#f2f5f8"/>
+  <path d="M 104.65 113.48 L 108.35 118.57 L 111.5 116.28 L 107.8 111.18 Z" fill="#f2f5f8"/>
+  <path d="M 88.05 117.6 L 88.05 123.9 L 91.95 123.9 L 91.95 117.6 Z" fill="#f2f5f8"/>
+  <path d="M 72.2 111.18 L 68.5 116.28 L 71.65 118.57 L 75.35 113.48 Z" fill="#f2f5f8"/>
+  <path d="M 63.15 96.67 L 57.16 98.62 L 58.36 102.33 L 64.35 100.38 Z" fill="#f2f5f8"/>
+  <path d="M 64.35 79.62 L 58.36 77.67 L 57.16 81.38 L 63.15 83.33 Z" fill="#f2f5f8"/>
+  <path d="M 89.55 76.81 L 71.17 61.78 L 68.98 63.37 L 77.59 85.5 A 13.2 13.2 0 0 0 94.7 102.34 L 99.03 107.54 L 103.89 104.01 L 100.28 98.28 A 13.2 13.2 0 0 0 89.55 76.81 Z M 95.7 90 A 5.7 5.7 0 1 0 84.3 90 A 5.7 5.7 0 1 0 95.7 90 Z" fill="#ea6233" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">180px apple-touch</span>
+          </div>
+        </div>
+        <div class="strip-row mono-row">
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" role="img" aria-label="Mono favicon 16px dark">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="currentColor"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="currentColor"/>
+</svg>
+            <span class="strip-caption">16px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" role="img" aria-label="Mono favicon 32px dark">
+  <path d="M 50 8 A 42 42 0 1 1 25.31 16.02 L 34.42 28.56 A 26.5 26.5 0 1 0 50 23.5 Z" fill="currentColor"/>
+  <path d="M 50.12 42 L 38.75 31.97 L 36.33 33.73 L 42.35 47.64 A 8 8 0 1 0 50.12 42 Z" fill="currentColor"/>
+</svg>
+            <span class="strip-caption">32px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="Mono 48px dark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">48px mono</span>
+          </div>
+          <div class="strip-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="Mono 64px dark">
+  <path d="M 50 9 A 41 41 0 1 1 25.9 16.83 L 33.54 27.35 A 28 28 0 1 0 50 22 Z" fill="currentColor"/>
+  <path d="M 61.87 35.88 L 64.34 32.48 L 62.23 30.95 L 59.76 34.35 Z" fill="currentColor"/>
+  <path d="M 67.9 45.55 L 71.9 44.25 L 71.09 41.78 L 67.1 43.08 Z" fill="currentColor"/>
+  <path d="M 67.1 56.92 L 71.09 58.22 L 71.9 55.75 L 67.9 54.45 Z" fill="currentColor"/>
+  <path d="M 59.76 65.65 L 62.23 69.05 L 64.34 67.52 L 61.87 64.12 Z" fill="currentColor"/>
+  <path d="M 48.7 68.4 L 48.7 72.6 L 51.3 72.6 L 51.3 68.4 Z" fill="currentColor"/>
+  <path d="M 38.13 64.12 L 35.66 67.52 L 37.77 69.05 L 40.24 65.65 Z" fill="currentColor"/>
+  <path d="M 32.1 54.45 L 28.1 55.75 L 28.91 58.22 L 32.9 56.92 Z" fill="currentColor"/>
+  <path d="M 32.9 43.08 L 28.91 41.78 L 28.1 44.25 L 32.1 45.55 Z" fill="currentColor"/>
+  <path d="M 49.7 41.21 L 37.44 31.19 L 35.99 32.25 L 41.73 47 A 8.8 8.8 0 0 0 53.13 58.22 L 56.02 61.69 L 59.26 59.34 L 56.85 55.52 A 8.8 8.8 0 0 0 49.7 41.21 Z M 53.8 50 A 3.8 3.8 0 1 0 46.2 50 A 3.8 3.8 0 1 0 53.8 50 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+            <span class="strip-caption">64px mono</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

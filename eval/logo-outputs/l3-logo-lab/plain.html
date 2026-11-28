@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Atmospheric Lab - Logo System</title>
+<style>
+  :root {
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --surface-subtle: #eef2f6;
+    --ink: #111111;
+    --ink-muted: #52606d;
+    --border: #d8e0e8;
+    --blue: #2276cc;
+    --slate: #576e82;
+    --amber: #e06d1b;
+    --dark: #111111;
+    --anodized: #141a22;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 28px 72px;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 6px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .lead {
+    margin: 8px 0 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+    max-width: 60ch;
+  }
+
+  .meta-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .meta-list span strong {
+    color: var(--ink);
+    display: block;
+    font-size: 12px;
+  }
+
+  section {
+    margin-bottom: 48px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .section-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Core four marks grid */
+  .marks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mark-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mark-stage {
+    height: 224px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mark-stage.checker {
+    background-color: #f8fafc;
+    background-image:
+      linear-gradient(45deg, #edf2f7 25%, transparent 25%),
+      linear-gradient(-45deg, #edf2f7 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #edf2f7 75%),
+      linear-gradient(-45deg, transparent 75%, #edf2f7 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+
+  .mark-stage.mono-surface {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .favicon-stage-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .favicon-pixel-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .pixel-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .pixel-frame {
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mark-info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mark-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .mark-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mark-desc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 2px 0 0;
+  }
+
+  /* Size strip */
+  .strip-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .strip-panel {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+  }
+
+  .strip-panel.light {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .strip-panel.dark {
+    background: #111111;
+    color: #ffffff;
+    border-color: #262b31;
+  }
+
+  .strip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: rgba(128, 140, 152, 0.28);
+  }
+
+  .strip-header h3 {
+    margin: 0;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .strip-header span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0.72;
+  }
+
+  .strip-row-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .strip-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .strip-row-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0.78;
+  }
+
+  .strip-row-label strong {
+    display: block;
+    font-size: 12px;
+    opacity: 1;
+  }
+
+  .strip-items {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .size-item svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .size-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.72;
+    white-space: nowrap;
+  }
+
+  .touch-frame-outline {
+    outline: 1px solid rgba(128, 140, 152, 0.35);
+    outline-offset: 0;
+  }
+
+  /* Construction & Color spec */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 18px;
+  }
+
+  .spec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .spec-card h3 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .blueprint-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .blueprint-notes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 210px;
+  }
+
+  .blueprint-notes strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .swatch {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .swatch-chip {
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .swatch-meta {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .swatch-meta strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .swatch-meta span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Application specimens */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .app-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-preview {
+    min-height: 230px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-caption {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .app-caption strong {
+    color: var(--ink);
+  }
+
+  /* 1. Anodized aluminum housing */
+  .housing-bg {
+    background: linear-gradient(155deg, #272d34 0%, #1b2026 52%, #13171c 100%);
+  }
+
+  .housing-plate {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #3c4550;
+    border-radius: 8px;
+    padding: 22px 24px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ), linear-gradient(180deg, #2d343d 0%, #20262d 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.35);
+    color: #d1dae3;
+    position: relative;
+  }
+
+  .screw {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #4d5866;
+    background: radial-gradient(circle at 35% 35%, #4a5460, #1b2026);
+    position: absolute;
+  }
+
+  .screw.tl { top: 10px; left: 10px; }
+  .screw.tr { top: 10px; right: 10px; }
+  .screw.bl { bottom: 10px; left: 10px; }
+  .screw.br { bottom: 10px; right: 10px; }
+
+  .housing-etch {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 12px;
+  }
+
+  .housing-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .housing-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #dbe3ec;
+  }
+
+  .housing-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #a9b6c4;
+  }
+
+  .housing-rule {
+    height: 1px;
+    background: rgba(219, 227, 236, 0.28);
+    margin: 12px 12px 6px;
+  }
+
+  .housing-ports {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: #9ba8b7;
+  }
+
+  /* 2. Technical report cover */
+  .report-bg {
+    background: #e9eef3;
+  }
+
+  .report-sheet {
+    width: 100%;
+    max-width: 340px;
+    background: #ffffff;
+    border: 1px solid #cfd8e3;
+    box-shadow: 0 10px 24px rgba(17, 24, 39, 0.09);
+    padding: 22px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .report-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #111111;
+  }
+
+  .report-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .report-lockup span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .report-type {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .report-body h4 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: #111111;
+  }
+
+  .report-body p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .report-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    align-items: end;
+    height: 28px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .report-bars i {
+    display: block;
+    background: var(--blue);
+    border-radius: 1px;
+  }
+
+  /* 3. Dark instrument dashboard */
+  .dash-bg {
+    background: #0c0f13;
+  }
+
+  .dash-window {
+    width: 100%;
+    max-width: 440px;
+    background: #111111;
+    border: 1px solid #262d36;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #e6edf3;
+  }
+
+  .dash-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #232a32;
+    background: #151a20;
+  }
+
+  .dash-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .dash-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #9fb0c2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .dash-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .dash-content {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .dash-tile {
+    background: #171c22;
+    border: 1px solid #252c35;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .dash-tile-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #8b9bad;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  /* 4. Browser tab & iOS icon mask preview */
+  .digital-bg {
+    background: #eef2f6;
+  }
+
+  .digital-stack {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .browser-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px 8px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid #cbd5e1;
+    border-bottom: none;
+  }
+
+  .browser-tab.light-tab {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .browser-tab.dark-tab {
+    background: #111111;
+    color: #f1f5f9;
+    border-color: #2b333d;
+  }
+
+  .browser-tab span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ios-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .ios-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .ios-squircle {
+    width: 64px;
+    height: 64px;
+    border-radius: 22.5%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+  }
+
+  @media (max-width: 960px) {
+    .marks-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spec-grid,
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .marks-grid {
+      grid-template-columns: 1fr;
+    }
+    .strip-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="header">
+    <div class="header-brand">
+      <svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="Meridian Atmospheric Lab emblem" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+        <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+        <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+        <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+      </svg>
+      <div>
+        <p class="kicker">Logo System Specification</p>
+        <h1>Meridian Atmospheric Lab</h1>
+        <p class="lead">Independent research lab building field sensors and publishing open air-quality and weather measurements.</p>
+      </div>
+    </div>
+    <div class="meta-list">
+      <span><strong>Grid</strong>64 x 64 unit circle</span>
+      <span><strong>Optical Favicon</strong>16 x 16 pixel grid</span>
+      <span><strong>Touch Icon</strong>180 x 180 full bleed</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1: CANONICAL FOUR MARKS -->
+  <section aria-labelledby="sec-marks">
+    <div class="section-head">
+      <h2 id="sec-marks">Core Mark Suite</h2>
+      <span class="section-note">4 standalone inline SVG deliverables</span>
+    </div>
+
+    <div class="marks-grid">
+      <!-- 1. Primary Full-Color Mark -->
+      <article class="mark-card">
+        <div class="mark-stage">
+          <svg id="logo-primary" viewBox="0 0 64 64" width="144" height="144" role="img" aria-label="Meridian Atmospheric Lab primary full-color mark" xmlns="http://www.w3.org/2000/svg">
+            <title>Meridian Atmospheric Lab Primary Mark</title>
+            <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+            <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+            <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+            <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <span class="mark-id">#logo-primary</span>
+          <span class="mark-title">Full-Color Primary Mark</span>
+          <p class="mark-desc">Dual-surface palette engineered for contrast on both #ffffff print covers and #111111 dark dashboards.</p>
+        </div>
+      </article>
+
+      <!-- 2. Monochrome Mark -->
+      <article class="mark-card">
+        <div class="mark-stage mono-surface">
+          <svg id="logo-mono" viewBox="0 0 64 64" width="144" height="144" role="img" aria-label="Meridian Atmospheric Lab single-color monochrome mark" xmlns="http://www.w3.org/2000/svg">
+            <title>Meridian Atmospheric Lab Monochrome Mark</title>
+            <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+            <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+            <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+            <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <span class="mark-id">#logo-mono</span>
+          <span class="mark-title">Single-Color Monochrome Mark</span>
+          <p class="mark-desc">Pure filled geometry with wide negative-space channels for laser etching onto anodized aluminum housings.</p>
+        </div>
+      </article>
+
+      <!-- 3. Optical-Size Favicon Mark -->
+      <article class="mark-card">
+        <div class="mark-stage checker">
+          <div class="favicon-stage-pair">
+            <div class="favicon-pixel-row">
+              <div class="pixel-box">
+                <div class="pixel-frame">
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                    <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                    <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                    <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                  </svg>
+                </div>
+                <span>16 px</span>
+              </div>
+              <div class="pixel-box">
+                <div class="pixel-frame">
+                  <svg id="logo-favicon" viewBox="0 0 16 16" width="32" height="32" role="img" aria-label="Meridian Atmospheric Lab optical-size favicon mark" xmlns="http://www.w3.org/2000/svg">
+                    <title>Meridian Atmospheric Lab Optical Favicon</title>
+                    <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                    <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                    <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                    <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                  </svg>
+                </div>
+                <span>32 px</span>
+              </div>
+              <div class="pixel-box">
+                <div class="pixel-frame">
+                  <svg viewBox="0 0 16 16" width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                    <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                    <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                    <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                  </svg>
+                </div>
+                <span>4x zoom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mark-info">
+          <span class="mark-id">#logo-favicon</span>
+          <span class="mark-title">Optical-Size Favicon (16 / 32 px)</span>
+          <p class="mark-desc">Redrawn on a 16 x 16 grid with a pixel-snapped 2 px meridian bar, 1 px channels, and widened canopy arcs.</p>
+        </div>
+      </article>
+
+      <!-- 4. Apple Touch Icon 180x180 -->
+      <article class="mark-card">
+        <div class="mark-stage checker">
+          <svg id="logo-apple-touch" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Meridian Atmospheric Lab 180 by 180 full-bleed Apple touch icon" xmlns="http://www.w3.org/2000/svg">
+            <title>Meridian Atmospheric Lab Apple Touch Icon</title>
+            <defs>
+              <linearGradient id="mal-anodized-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1A222C"/>
+                <stop offset="100%" stop-color="#11161D"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="180" height="180" fill="url(#mal-anodized-bg)"/>
+            <circle cx="90" cy="90" r="70" fill="none" stroke="#2D3A4B" stroke-width="1.25"/>
+            <g transform="translate(26 26) scale(2)">
+              <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#3B93EE"/>
+              <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#3B93EE"/>
+              <rect x="29" y="4" width="6" height="16.5" fill="#F27E26"/>
+              <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#C2D0DE"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <span class="mark-id">#logo-apple-touch</span>
+          <span class="mark-title">Apple Touch Icon (180 x 180)</span>
+          <p class="mark-desc">Full-bleed square anodized background with luminous dark-surface palette centered inside the iOS safe zone.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SIZE STRIP (16, 32, 48, 64, 180 px on #ffffff and #111111) -->
+  <section aria-labelledby="sec-sizes">
+    <div class="section-head">
+      <h2 id="sec-sizes">Optical &amp; Scale Size Strip</h2>
+      <span class="section-note">Rendered at exact 16, 32, 48, 64, and 180 px on #ffffff and #111111</span>
+    </div>
+
+    <div class="strip-stack">
+      <!-- LIGHT BACKGROUND (#ffffff) -->
+      <div class="strip-panel light">
+        <div class="strip-header">
+          <h3>Light Surface</h3>
+          <span>#ffffff</span>
+        </div>
+        <div class="strip-row-group">
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Color Marks</strong>
+              Favicon (16, 32)<br>Primary (48, 64, 180)<br>Touch Icon (180)
+            </div>
+            <div class="strip-items">
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-label="16px color favicon on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">16 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="32" height="32" aria-label="32px color favicon on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">32 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="48" height="48" aria-label="48px primary mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">48 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="64" height="64" aria-label="64px primary mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">64 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="180" height="180" aria-label="180px primary mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">180 px (primary)</span>
+              </div>
+              <div class="size-item">
+                <svg class="touch-frame-outline" viewBox="0 0 180 180" width="180" height="180" aria-label="180px Apple touch icon on white" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mal-touch-light" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A222C"/>
+                      <stop offset="100%" stop-color="#11161D"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="180" height="180" fill="url(#mal-touch-light)"/>
+                  <circle cx="90" cy="90" r="70" fill="none" stroke="#2D3A4B" stroke-width="1.25"/>
+                  <g transform="translate(26 26) scale(2)">
+                    <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#3B93EE"/>
+                    <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#3B93EE"/>
+                    <rect x="29" y="4" width="6" height="16.5" fill="#F27E26"/>
+                    <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#C2D0DE"/>
+                  </g>
+                </svg>
+                <span class="size-tag">180 px (touch icon)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Monochrome</strong>
+              Single-color ink<br>#111111 on #ffffff
+            </div>
+            <div class="strip-items">
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-label="16px monochrome mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="currentColor"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="currentColor"/>
+                  <rect x="7" y="1" width="2" height="4" fill="currentColor"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">16 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="32" height="32" aria-label="32px monochrome mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="currentColor"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="currentColor"/>
+                  <rect x="7" y="1" width="2" height="4" fill="currentColor"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">32 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="48" height="48" aria-label="48px monochrome mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">48 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="64" height="64" aria-label="64px monochrome mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">64 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="180" height="180" aria-label="180px monochrome mark on white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">180 px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DARK BACKGROUND (#111111) -->
+      <div class="strip-panel dark">
+        <div class="strip-header">
+          <h3>Dark Surface</h3>
+          <span>#111111</span>
+        </div>
+        <div class="strip-row-group">
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Color Marks</strong>
+              Favicon (16, 32)<br>Primary (48, 64, 180)<br>Touch Icon (180)
+            </div>
+            <div class="strip-items">
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-label="16px color favicon on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">16 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="32" height="32" aria-label="32px color favicon on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">32 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="48" height="48" aria-label="48px primary mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">48 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="64" height="64" aria-label="64px primary mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">64 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="180" height="180" aria-label="180px primary mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span class="size-tag">180 px (primary)</span>
+              </div>
+              <div class="size-item">
+                <svg class="touch-frame-outline" viewBox="0 0 180 180" width="180" height="180" aria-label="180px Apple touch icon on dark" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mal-touch-dark" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A222C"/>
+                      <stop offset="100%" stop-color="#11161D"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="180" height="180" fill="url(#mal-touch-dark)"/>
+                  <circle cx="90" cy="90" r="70" fill="none" stroke="#2D3A4B" stroke-width="1.25"/>
+                  <g transform="translate(26 26) scale(2)">
+                    <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#3B93EE"/>
+                    <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#3B93EE"/>
+                    <rect x="29" y="4" width="6" height="16.5" fill="#F27E26"/>
+                    <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#C2D0DE"/>
+                  </g>
+                </svg>
+                <span class="size-tag">180 px (touch icon)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Monochrome</strong>
+              Single-color reverse<br>#ffffff on #111111
+            </div>
+            <div class="strip-items">
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-label="16px monochrome mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="currentColor"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="currentColor"/>
+                  <rect x="7" y="1" width="2" height="4" fill="currentColor"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">16 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 16 16" width="32" height="32" aria-label="32px monochrome mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="currentColor"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="currentColor"/>
+                  <rect x="7" y="1" width="2" height="4" fill="currentColor"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">32 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="48" height="48" aria-label="48px monochrome mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">48 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="64" height="64" aria-label="64px monochrome mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">64 px</span>
+              </div>
+              <div class="size-item">
+                <svg viewBox="0 0 64 64" width="180" height="180" aria-label="180px monochrome mark on dark" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+                </svg>
+                <span class="size-tag">180 px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CONSTRUCTION GEOMETRY & PALETTE -->
+  <section aria-labelledby="sec-spec">
+    <div class="section-head">
+      <h2 id="sec-spec">Construction Geometry &amp; Color Specification</h2>
+      <span class="section-note">Concentric circle R = 28, modular 6-unit strokes</span>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <h3>Geometric Blueprint (64 x 64 Unit Grid)</h3>
+        <div class="blueprint-wrap">
+          <svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Geometric construction grid for the Meridian Atmospheric Lab mark" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="64" height="64" fill="#f8fafc" stroke="#d8e0e8" stroke-width="0.5"/>
+            <!-- Subtle 8-unit grid -->
+            <path d="M 8 0 V 64 M 16 0 V 64 M 24 0 V 64 M 32 0 V 64 M 40 0 V 64 M 48 0 V 64 M 56 0 V 64 M 0 8 H 64 M 0 16 H 64 M 0 24 H 64 M 0 32 H 64 M 0 40 H 64 M 0 48 H 64 M 0 56 H 64" stroke="#e2e8f0" stroke-width="0.35"/>
+            <!-- Concentric guide circles -->
+            <circle cx="32" cy="32" r="28" fill="none" stroke="#94a3b8" stroke-width="0.45" stroke-dasharray="1.5 1"/>
+            <circle cx="32" cy="32" r="21.5" fill="none" stroke="#94a3b8" stroke-width="0.4" stroke-dasharray="1.5 1"/>
+            <!-- Axis & datum guides -->
+            <line x1="32" y1="0" x2="32" y2="64" stroke="#e06d1b" stroke-width="0.45" stroke-dasharray="2 1"/>
+            <line x1="0" y1="22" x2="64" y2="22" stroke="#2276cc" stroke-width="0.4" stroke-dasharray="1.5 1"/>
+            <line x1="0" y1="26" x2="64" y2="26" stroke="#576e82" stroke-width="0.4" stroke-dasharray="1.5 1"/>
+            <line x1="0" y1="53" x2="64" y2="53" stroke="#576e82" stroke-width="0.4" stroke-dasharray="1.5 1"/>
+            <!-- Mark overlay -->
+            <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC" fill-opacity="0.88"/>
+            <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC" fill-opacity="0.88"/>
+            <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B" fill-opacity="0.9"/>
+            <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82" fill-opacity="0.88"/>
+          </svg>
+          <ul class="blueprint-notes">
+            <li><strong>Outer Envelope (R = 28)</strong>Both the upper atmospheric canopy and the outer walls of the M lie on a single circle centered at (32, 32).</li>
+            <li><strong>Prime Meridian Axis (x = 32)</strong>The north calibration bar and the M center vertex lock onto the vertical centerline with 3.5-unit channels.</li>
+            <li><strong>Uniform Baseline (y = 53)</strong>Left pillar tip, center vertex, and right pillar tip terminate on a single horizontal datum.</li>
+            <li><strong>Etch-Safe Geometry</strong>Closed filled paths only, minimum stroke 6.0 units, minimum channel 3.5 units, zero hairlines or gradients in core marks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h3>Dual-Background Palette</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#2276CC;color:#ffffff;">#2276CC</div>
+            <div class="swatch-meta">
+              <strong>Atmospheric Blue</strong>
+              <span>4.63:1 on #fff / 4.07:1 on #111</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#576E82;color:#ffffff;">#576E82</div>
+            <div class="swatch-meta">
+              <strong>Anodized Slate</strong>
+              <span>5.31:1 on #fff / 3.56:1 on #111</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#E06D1B;color:#ffffff;">#E06D1B</div>
+            <div class="swatch-meta">
+              <strong>Meridian Amber</strong>
+              <span>3.30:1 on #fff / 5.73:1 on #111</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#141A22;color:#C2D0DE;">#141A22</div>
+            <div class="swatch-meta">
+              <strong>Touch Icon Field</strong>
+              <span>With #3B93EE, #C2D0DE, #F27E26</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TARGET APPLICATIONS FROM THE BRIEF -->
+  <section aria-labelledby="sec-apps">
+    <div class="section-head">
+      <h2 id="sec-apps">Production Contexts</h2>
+      <span class="section-note">Hardware etching, print reports, dark dashboards, and web icons</span>
+    </div>
+
+    <div class="apps-grid">
+      <!-- 1. Anodized Aluminum Sensor Housing -->
+      <article class="app-card">
+        <div class="app-preview housing-bg">
+          <div class="housing-plate">
+            <span class="screw tl" aria-hidden="true"></span>
+            <span class="screw tr" aria-hidden="true"></span>
+            <span class="screw bl" aria-hidden="true"></span>
+            <span class="screw br" aria-hidden="true"></span>
+            <div class="housing-etch">
+              <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="currentColor"/>
+                <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="currentColor"/>
+                <rect x="29" y="4" width="6" height="16.5" fill="currentColor"/>
+                <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="currentColor"/>
+              </svg>
+              <div class="housing-text">
+                <span class="housing-name">Meridian Atmospheric Lab</span>
+                <span class="housing-sub">Field Sensor Housing</span>
+              </div>
+            </div>
+            <div class="housing-rule"></div>
+            <div class="housing-ports">
+              <span>AIR QUALITY</span>
+              <span>WEATHER</span>
+              <span>OPEN DATA</span>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Anodized Aluminum Sensor Housing</strong>
+          <span>Single-color #logo-mono etch</span>
+        </div>
+      </article>
+
+      <!-- 2. Technical Report Cover -->
+      <article class="app-card">
+        <div class="app-preview report-bg">
+          <div class="report-sheet">
+            <div class="report-top">
+              <div class="report-lockup">
+                <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span>Meridian<br>Atmospheric Lab</span>
+              </div>
+              <span class="report-type">Technical Report</span>
+            </div>
+            <div class="report-body">
+              <h4>Open Air-Quality and Weather Measurements</h4>
+              <p>Field sensor calibration and continuous atmospheric observations.</p>
+            </div>
+            <div class="report-bars" aria-hidden="true">
+              <i style="height:36%;background:#576E82;"></i>
+              <i style="height:54%;background:#576E82;"></i>
+              <i style="height:48%;background:#576E82;"></i>
+              <i style="height:72%;background:#2276CC;"></i>
+              <i style="height:86%;background:#2276CC;"></i>
+              <i style="height:64%;background:#2276CC;"></i>
+              <i style="height:95%;background:#E06D1B;"></i>
+              <i style="height:78%;background:#2276CC;"></i>
+              <i style="height:62%;background:#2276CC;"></i>
+              <i style="height:50%;background:#576E82;"></i>
+              <i style="height:68%;background:#576E82;"></i>
+              <i style="height:44%;background:#576E82;"></i>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Technical Report Cover</strong>
+          <span>Print #logo-primary on #ffffff</span>
+        </div>
+      </article>
+
+      <!-- 3. Dark Instrument Dashboard -->
+      <article class="app-card">
+        <div class="app-preview dash-bg">
+          <div class="dash-window">
+            <div class="dash-bar">
+              <div class="dash-brand">
+                <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#2276CC"/>
+                  <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#2276CC"/>
+                  <rect x="29" y="4" width="6" height="16.5" fill="#E06D1B"/>
+                  <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#576E82"/>
+                </svg>
+                <span>Meridian Atmospheric Lab</span>
+              </div>
+              <div class="dash-status">
+                <span class="dash-dot" aria-hidden="true"></span>
+                <span>Sensors Online</span>
+              </div>
+            </div>
+            <div class="dash-content">
+              <div class="dash-tile">
+                <div class="dash-tile-label">Air Quality Stream</div>
+                <svg viewBox="0 0 160 44" width="100%" height="44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="0" y1="36" x2="160" y2="36" stroke="#252e38" stroke-width="1"/>
+                  <polyline points="0,30 22,26 44,28 66,18 88,22 110,14 132,19 160,12" fill="none" stroke="#2276CC" stroke-width="2"/>
+                  <circle cx="160" cy="12" r="3" fill="#E06D1B"/>
+                </svg>
+              </div>
+              <div class="dash-tile">
+                <div class="dash-tile-label">Weather Stream</div>
+                <svg viewBox="0 0 160 44" width="100%" height="44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="0" y1="36" x2="160" y2="36" stroke="#252e38" stroke-width="1"/>
+                  <polyline points="0,24 22,20 44,23 66,27 88,21 110,25 132,17 160,20" fill="none" stroke="#576E82" stroke-width="2"/>
+                  <circle cx="160" cy="20" r="3" fill="#2276CC"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Dark Instrument Dashboard</strong>
+          <span>UI #logo-primary on #111111</span>
+        </div>
+      </article>
+
+      <!-- 4. Favicon & Apple Touch Preview -->
+      <article class="app-card">
+        <div class="app-preview digital-bg">
+          <div class="digital-stack">
+            <div class="tab-row">
+              <div class="browser-tab light-tab">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span>Meridian Atmospheric Lab</span>
+              </div>
+              <div class="browser-tab dark-tab">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 1.4 5 A 7 7 0 0 1 6 1.2 L 6 3.3 A 4.8 4.8 0 0 0 3.6 5 Z" fill="#2276CC"/>
+                  <path d="M 10 1.2 A 7 7 0 0 1 14.6 5 L 12.4 5 A 4.8 4.8 0 0 0 10 3.3 Z" fill="#2276CC"/>
+                  <rect x="7" y="1" width="2" height="4" fill="#E06D1B"/>
+                  <path d="M 1 6 L 3.8 6 L 8 10.2 L 12.2 6 L 15 6 A 7 7 0 0 1 13 14.4 L 13 9 L 8 14 L 3 9 L 3 14.4 A 7 7 0 0 1 1 6 Z" fill="#576E82"/>
+                </svg>
+                <span>Meridian Atmospheric Lab</span>
+              </div>
+            </div>
+            <div class="ios-row">
+              <div class="ios-item">
+                <svg class="touch-frame-outline" viewBox="0 0 180 180" width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mal-prev-sq" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A222C"/>
+                      <stop offset="100%" stop-color="#11161D"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="180" height="180" fill="url(#mal-prev-sq)"/>
+                  <circle cx="90" cy="90" r="70" fill="none" stroke="#2D3A4B" stroke-width="1.25"/>
+                  <g transform="translate(26 26) scale(2)">
+                    <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#3B93EE"/>
+                    <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#3B93EE"/>
+                    <rect x="29" y="4" width="6" height="16.5" fill="#F27E26"/>
+                    <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#C2D0DE"/>
+                  </g>
+                </svg>
+                <span>Full-bleed source</span>
+              </div>
+              <div class="ios-item">
+                <div class="ios-squircle">
+                  <svg viewBox="0 0 180 180" width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="mal-prev-ios" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1A222C"/>
+                        <stop offset="100%" stop-color="#11161D"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="180" height="180" fill="url(#mal-prev-ios)"/>
+                    <circle cx="90" cy="90" r="70" fill="none" stroke="#2D3A4B" stroke-width="1.25"/>
+                    <g transform="translate(26 26) scale(2)">
+                      <path d="M 5.85 22.00 A 28 28 0 0 1 25.50 4.76 L 25.50 11.51 A 21.5 21.5 0 0 0 12.97 22.00 Z" fill="#3B93EE"/>
+                      <path d="M 38.50 4.76 A 28 28 0 0 1 58.15 22.00 L 51.03 22.00 A 21.5 21.5 0 0 0 38.50 11.51 Z" fill="#3B93EE"/>
+                      <rect x="29" y="4" width="6" height="16.5" fill="#F27E26"/>
+                      <path d="M 4.65 26.00 L 14.50 26.00 L 32.00 43.50 L 49.50 26.00 L 59.35 26.00 A 28 28 0 0 1 50.50 53.02 L 50.50 34.50 L 32.00 53.00 L 13.50 34.50 L 13.50 53.02 A 28 28 0 0 1 4.65 26.00 Z" fill="#C2D0DE"/>
+                    </g>
+                  </svg>
+                </div>
+                <span>Masked preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Browser Tabs &amp; Home Screen</strong>
+          <span>16 px #logo-favicon &amp; 180 px #logo-apple-touch</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearth &amp; Rye: Logo &amp; Identity System</title>
+<style>
+  :root {
+    --bg: #F6F1E8;
+    --surface: #FDFBF7;
+    --surface-warm: #EFE7DA;
+    --ink: #201814;
+    --ink-muted: #655950;
+    --rule: #DFD5C5;
+    --terracotta: #C6532D;
+    --char: #231A15;
+    --rye: #EBB34C;
+    --cream: #FAF3E4;
+    --kraft: #C7A57B;
+    --kraft-dark: #B69062;
+    --wood: #B78753;
+    --wood-dark: #9B6C3C;
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+
+  /* Header */
+  .sheet-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 44px;
+  }
+
+  .sheet-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+
+  .sheet-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4.5vw, 46px);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .sheet-brief {
+    max-width: 440px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* Section chrome */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .section-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Core 4 Marks Grid */
+  .marks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .mark-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mark-stage {
+    height: 236px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mark-stage.subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(32, 24, 20, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(32, 24, 20, 0.035) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .favicon-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .favicon-native-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+  }
+
+  .favicon-sample {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .favicon-sample span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .favicon-zoom-note {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .mark-info {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .mark-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--terracotta);
+    background: rgba(198, 83, 45, 0.09);
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .mark-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .mark-desc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* Size Strip Section */
+  .strip-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .strip-panel {
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    padding: 24px 28px 28px;
+  }
+
+  .strip-panel.light {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .strip-panel.dark {
+    background: #111111;
+    color: #ffffff;
+    border-color: #2A2A2A;
+  }
+
+  .strip-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.24);
+  }
+
+  .strip-panel-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  .strip-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.72;
+  }
+
+  .strip-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .strip-row {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.22);
+  }
+
+  .strip-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .strip-row-label {
+    padding-bottom: 24px;
+  }
+
+  .strip-row-label strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .strip-row-label span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.65;
+  }
+
+  .size-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 44px;
+  }
+
+  .size-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .size-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .size-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.68;
+  }
+
+  /* Applications Grid */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .app-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .app-caption {
+    padding: 14px 18px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+  }
+
+  .app-caption strong {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .app-caption span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Application 1: Website Header + Browser Tab */
+  .web-mock {
+    background: #EDE8DF;
+    padding: 24px 28px 28px;
+  }
+
+  .browser-chrome {
+    background: #FFFFFF;
+    border: 1px solid #D8CFC2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(32, 24, 20, 0.06);
+  }
+
+  .browser-tabs {
+    background: #EAE4DA;
+    padding: 10px 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #DBD3C7;
+  }
+
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .browser-dots i {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #CFC5B7;
+  }
+
+  .browser-tab {
+    background: #FFFFFF;
+    border: 1px solid #DBD3C7;
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    padding: 7px 14px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink);
+    min-width: 170px;
+    position: relative;
+    top: 1px;
+  }
+
+  .site-header {
+    padding: 18px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    background: #FDFBF7;
+    border-bottom: 1px solid #ECE4D8;
+  }
+
+  .site-lockup {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .site-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .site-wordmark-main {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--char);
+  }
+
+  .site-wordmark-sub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-top: 3px;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .site-nav-cta {
+    color: #FDFBF7;
+    background: var(--char);
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .site-banner {
+    padding: 20px 28px;
+    background: #FAF6EE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .site-banner strong {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  /* Application 2: Kraft Paper Bag Ink Stamp */
+  .kraft-stage {
+    flex: 1;
+    min-height: 316px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background:
+      repeating-linear-gradient(
+        -12deg,
+        rgba(80, 52, 24, 0.03) 0px,
+        rgba(80, 52, 24, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      repeating-linear-gradient(
+        78deg,
+        rgba(255, 245, 225, 0.06) 0px,
+        rgba(255, 245, 225, 0.06) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      linear-gradient(155deg, #CFAF84 0%, #C39E70 55%, #B89162 100%);
+    position: relative;
+  }
+
+  .kraft-bag {
+    width: 244px;
+    padding: 28px 22px 26px;
+    background:
+      linear-gradient(180deg, rgba(255, 248, 236, 0.14) 0%, rgba(70, 44, 18, 0.05) 100%);
+    border: 1px solid rgba(70, 44, 18, 0.16);
+    box-shadow:
+      0 14px 30px rgba(56, 36, 16, 0.18),
+      inset 0 1px 0 rgba(255, 248, 232, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #2B1F18;
+    position: relative;
+  }
+
+  .kraft-fold {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    border-bottom: 1px dashed rgba(43, 31, 24, 0.24);
+    background: rgba(65, 42, 20, 0.06);
+  }
+
+  .stamp-ink {
+    opacity: 0.88;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .stamp-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1.5px solid rgba(43, 31, 24, 0.72);
+    width: 184px;
+  }
+
+  .stamp-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  /* Application 3: Wooden Bread Board Pyrography Brand */
+  .wood-stage {
+    flex: 1;
+    min-height: 316px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: #EFE9DE;
+  }
+
+  .bread-board {
+    width: 340px;
+    height: 204px;
+    border-radius: 18px 88px 88px 18px / 18px 96px 96px 18px;
+    background:
+      repeating-linear-gradient(
+        3deg,
+        rgba(68, 36, 12, 0.065) 0px,
+        rgba(68, 36, 12, 0.065) 2px,
+        transparent 2px,
+        transparent 9px
+      ),
+      repeating-linear-gradient(
+        -2deg,
+        rgba(255, 224, 180, 0.08) 0px,
+        rgba(255, 224, 180, 0.08) 1px,
+        transparent 1px,
+        transparent 13px
+      ),
+      linear-gradient(135deg, #C99B66 0%, #B78550 52%, #A2703E 100%);
+    box-shadow:
+      0 14px 26px rgba(48, 28, 12, 0.24),
+      inset 0 2px 3px rgba(255, 232, 198, 0.35),
+      inset 0 -5px 8px rgba(56, 30, 10, 0.28);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 30px;
+  }
+
+  .board-hole {
+    position: absolute;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #EFE9DE;
+    box-shadow:
+      inset 0 2px 4px rgba(48, 28, 12, 0.42),
+      0 1px 0 rgba(255, 230, 195, 0.35);
+  }
+
+  .board-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #2B1609;
+    filter: drop-shadow(0 1px 0 rgba(255, 225, 185, 0.26));
+  }
+
+  .board-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .board-brand-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+
+  .board-brand-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  /* Palette & Guidelines Footer */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+  }
+
+  .spec-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+
+  .spec-card h3 {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .swatch-chip {
+    height: 54px;
+    border-radius: 6px;
+    border: 1px solid rgba(32, 24, 20, 0.12);
+  }
+
+  .swatch strong {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .swatch span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+  }
+
+  .rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .rules-list li {
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .rules-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta);
+  }
+
+  .rules-list strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 980px) {
+    .marks-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .apps-grid,
+    .spec-grid {
+      grid-template-columns: 1fr;
+    }
+    .strip-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .strip-row-label {
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .marks-grid {
+      grid-template-columns: 1fr;
+    }
+    .swatches {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="sheet-header">
+    <div>
+      <div class="sheet-kicker">Brand Identity &amp; Mark System</div>
+      <h1 class="sheet-title">Hearth &amp; Rye</h1>
+    </div>
+    <p class="sheet-brief">
+      A modular emblem system for a neighborhood bakery crafting wood-fired sourdough, rye loaves, and seasonal pastries for weekend morning pickup. Built to stamp cleanly on kraft paper, brand onto wood in one color, anchor a web header, and hold crisp at 16 px.
+    </p>
+  </header>
+
+  <!-- 1. THE FOUR CANONICAL MARKS -->
+  <section class="section" aria-labelledby="sec-marks">
+    <div class="section-head">
+      <h2 class="section-title" id="sec-marks">Core Mark Suite</h2>
+      <span class="section-meta">4 Inline Vector Marks</span>
+    </div>
+
+    <div class="marks-grid">
+
+      <!-- 1. Primary Full-Color Mark -->
+      <article class="mark-card">
+        <div class="mark-stage subtle-grid">
+          <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="164" height="164" role="img" aria-labelledby="title-primary">
+            <title id="title-primary">Hearth and Rye primary full-color mark</title>
+            <g id="sym-primary">
+              <!-- Hearth firebox cavity (tucked 1px under arch to prevent seams) -->
+              <path fill="#231A15" d="M 53,152 L 53,92 A 47,47 0 0 1 147,92 L 147,152 Z"/>
+              <!-- Masonry hearth arch -->
+              <path fill="#C6532D" d="M 32,152 L 32,92 A 68,68 0 0 1 168,92 L 168,152 L 146,152 L 146,92 A 46,46 0 0 0 54,92 L 54,152 Z"/>
+              <!-- Hearthstone sill -->
+              <rect fill="#C6532D" x="22" y="159.5" width="156" height="16.5" rx="3.5"/>
+              <!-- Sculpted rye ear / hearth flame -->
+              <g fill="#EBB34C">
+                <!-- Central tapered stem -->
+                <path d="M 96.8,152 L 98.4,91 Q 100,87.5 101.6,91 L 103.2,152 Z"/>
+                <!-- Crown kernel -->
+                <path d="M 100,54 C 106,62.5 108,71 105.5,78.5 C 104,82.5 102,84.5 100,85.5 C 98,84.5 96,82.5 94.5,78.5 C 92,71 94,62.5 100,54 Z"/>
+                <!-- Upper rye pair -->
+                <path d="M 105,95 C 105,82 111,72 121,66 C 122,78 116,90 105,95 Z"/>
+                <path d="M 95,95 C 95,82 89,72 79,66 C 78,78 84,90 95,95 Z"/>
+                <!-- Middle rye pair -->
+                <path d="M 105.5,118 C 105.5,103 114,92 127,87 C 126,101 118,113 105.5,118 Z"/>
+                <path d="M 94.5,118 C 94.5,103 86,92 73,87 C 74,101 82,113 94.5,118 Z"/>
+                <!-- Lower rye pair -->
+                <path d="M 106,141 C 106,127 114,116 126,111 C 125,125 117,136 106,141 Z"/>
+                <path d="M 94,141 C 94,127 86,116 74,111 C 75,125 83,136 94,141 Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <code class="mark-id">id="logo-primary"</code>
+          <h3 class="mark-name">Primary Mark</h3>
+          <p class="mark-desc">Full-color masonry hearth arch framing a golden rye ear. Balanced for high contrast on both light and dark surfaces.</p>
+        </div>
+      </article>
+
+      <!-- 2. Single-Color Monochrome Mark -->
+      <article class="mark-card">
+        <div class="mark-stage subtle-grid" style="color: #201814;">
+          <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="164" height="164" role="img" aria-labelledby="title-mono">
+            <title id="title-mono">Hearth and Rye single-color monochrome mark</title>
+            <g id="sym-mono" fill="currentColor">
+              <!-- Open masonry hearth arch -->
+              <path d="M 32,152 L 32,92 A 68,68 0 0 1 168,92 L 168,152 L 146,152 L 146,92 A 46,46 0 0 0 54,92 L 54,152 Z"/>
+              <!-- Hearthstone sill -->
+              <rect x="22" y="159.5" width="156" height="16.5" rx="3.5"/>
+              <!-- Central tapered stem -->
+              <path d="M 96.8,152 L 98.4,91 Q 100,87.5 101.6,91 L 103.2,152 Z"/>
+              <!-- Crown kernel -->
+              <path d="M 100,54 C 106,62.5 108,71 105.5,78.5 C 104,82.5 102,84.5 100,85.5 C 98,84.5 96,82.5 94.5,78.5 C 92,71 94,62.5 100,54 Z"/>
+              <!-- Upper rye pair -->
+              <path d="M 105,95 C 105,82 111,72 121,66 C 122,78 116,90 105,95 Z"/>
+              <path d="M 95,95 C 95,82 89,72 79,66 C 78,78 84,90 95,95 Z"/>
+              <!-- Middle rye pair -->
+              <path d="M 105.5,118 C 105.5,103 114,92 127,87 C 126,101 118,113 105.5,118 Z"/>
+              <path d="M 94.5,118 C 94.5,103 86,92 73,87 C 74,101 82,113 94.5,118 Z"/>
+              <!-- Lower rye pair -->
+              <path d="M 106,141 C 106,127 114,116 126,111 C 125,125 117,136 106,141 Z"/>
+              <path d="M 94,141 C 94,127 86,116 74,111 C 75,125 83,136 94,141 Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <code class="mark-id">id="logo-mono"</code>
+          <h3 class="mark-name">Monochrome Mark</h3>
+          <p class="mark-desc">True single-color vector with open negative space. Built for kraft paper ink stamps and wood-burning branding irons.</p>
+        </div>
+      </article>
+
+      <!-- 3. Optical-Size Favicon Mark -->
+      <article class="mark-card">
+        <div class="mark-stage subtle-grid">
+          <div class="favicon-cluster">
+            <div class="favicon-native-row">
+              <div class="favicon-sample">
+                <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                  <use href="#sym-favicon"/>
+                </svg>
+                <span>16 px</span>
+              </div>
+              <div class="favicon-sample">
+                <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title-favicon">
+                  <title id="title-favicon">Hearth and Rye optical-size favicon mark</title>
+                  <g id="sym-favicon">
+                    <!-- Firebox cavity aligned to 16px/32px pixel grid -->
+                    <path fill="#231A15" d="M 7.5,24 L 7.5,14 A 8.5,8.5 0 0 1 24.5,14 L 24.5,24 Z"/>
+                    <!-- Thickened pixel-aligned arch matching primary proportions -->
+                    <path fill="#C6532D" d="M 4,24 L 4,14 A 12,12 0 0 1 28,14 L 28,24 L 24,24 L 24,14 A 8,8 0 0 0 8,14 L 8,24 Z"/>
+                    <!-- Crisp 2px-tall hearthstone sill -->
+                    <rect fill="#C6532D" x="2" y="26" width="28" height="4" rx="1"/>
+                    <!-- Simplified high-contrast optical rye ear -->
+                    <g fill="#EBB34C">
+                      <path d="M 14.4,24 L 15,13.6 Q 16,12.6 17,13.6 L 17.6,24 Z"/>
+                      <path d="M 16,7.4 C 17.9,9.1 18.2,11.1 16,12.9 C 13.8,11.1 14.1,9.1 16,7.4 Z"/>
+                      <path d="M 17.4,16.4 C 17.7,13.7 19.3,11.6 22.2,10.7 C 21.8,13.7 20,15.8 17.4,16.4 Z"/>
+                      <path d="M 14.6,16.4 C 14.3,13.7 12.7,11.6 9.8,10.7 C 10.2,13.7 12,15.8 14.6,16.4 Z"/>
+                      <path d="M 17.5,22.2 C 17.9,19.4 19.6,17.3 22.6,16.4 C 22,19.5 20.1,21.6 17.5,22.2 Z"/>
+                      <path d="M 14.5,22.2 C 14.1,19.4 12.4,17.3 9.4,16.4 C 10,19.5 11.9,21.6 14.5,22.2 Z"/>
+                    </g>
+                  </g>
+                </svg>
+                <span>32 px</span>
+              </div>
+            </div>
+            <div class="favicon-sample">
+              <svg viewBox="0 0 32 32" width="96" height="96" aria-hidden="true">
+                <use href="#sym-favicon"/>
+              </svg>
+              <span class="favicon-zoom-note">3x optical detail</span>
+            </div>
+          </div>
+        </div>
+        <div class="mark-info">
+          <code class="mark-id">id="logo-favicon"</code>
+          <h3 class="mark-name">Optical Favicon</h3>
+          <p class="mark-desc">Redrawn on a 32-unit pixel grid with heavier arch walls and two simplified rye pairs so 16 px and 32 px tabs stay crisp.</p>
+        </div>
+      </article>
+
+      <!-- 4. Apple Touch Icon 180x180 -->
+      <article class="mark-card">
+        <div class="mark-stage subtle-grid">
+          <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="title-apple-touch">
+            <title id="title-apple-touch">Hearth and Rye 180 by 180 full-bleed Apple touch icon</title>
+            <defs>
+              <radialGradient id="kiln-glow" cx="50%" cy="44%" r="68%">
+                <stop offset="0%" stop-color="#D15D36"/>
+                <stop offset="65%" stop-color="#C14E29"/>
+                <stop offset="100%" stop-color="#A73E1D"/>
+              </radialGradient>
+            </defs>
+            <g id="sym-apple-touch">
+              <!-- Full-bleed square canvas (no baked corner radius) -->
+              <rect x="0" y="0" width="180" height="180" fill="url(#kiln-glow)"/>
+              <!-- Centered Hearth & Rye mark inside iOS safe zone -->
+              <g transform="translate(15 15) scale(0.75)">
+                <path fill="#231A15" d="M 53,152 L 53,92 A 47,47 0 0 1 147,92 L 147,152 Z"/>
+                <path fill="#FAF3E4" d="M 32,152 L 32,92 A 68,68 0 0 1 168,92 L 168,152 L 146,152 L 146,92 A 46,46 0 0 0 54,92 L 54,152 Z"/>
+                <rect fill="#FAF3E4" x="22" y="159.5" width="156" height="16.5" rx="3.5"/>
+                <g fill="#EBB34C">
+                  <path d="M 96.8,152 L 98.4,91 Q 100,87.5 101.6,91 L 103.2,152 Z"/>
+                  <path d="M 100,54 C 106,62.5 108,71 105.5,78.5 C 104,82.5 102,84.5 100,85.5 C 98,84.5 96,82.5 94.5,78.5 C 92,71 94,62.5 100,54 Z"/>
+                  <path d="M 105,95 C 105,82 111,72 121,66 C 122,78 116,90 105,95 Z"/>
+                  <path d="M 95,95 C 95,82 89,72 79,66 C 78,78 84,90 95,95 Z"/>
+                  <path d="M 105.5,118 C 105.5,103 114,92 127,87 C 126,101 118,113 105.5,118 Z"/>
+                  <path d="M 94.5,118 C 94.5,103 86,92 73,87 C 74,101 82,113 94.5,118 Z"/>
+                  <path d="M 106,141 C 106,127 114,116 126,111 C 125,125 117,136 106,141 Z"/>
+                  <path d="M 94,141 C 94,127 86,116 74,111 C 75,125 83,136 94,141 Z"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="mark-info">
+          <code class="mark-id">id="logo-apple-touch"</code>
+          <h3 class="mark-name">Apple Touch Icon</h3>
+          <p class="mark-desc">Full-bleed 180 by 180 square kiln-terracotta tile with flour-cream arch and golden rye centered inside the iOS mask zone.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 2. SIZE STRIP: 16, 32, 48, 64, 180 PX ON #FFFFFF AND #111111 -->
+  <section class="section" aria-labelledby="sec-sizes">
+    <div class="section-head">
+      <h2 class="section-title" id="sec-sizes">Optical Scale &amp; Contrast Size Strip</h2>
+      <span class="section-meta">16 / 32 / 48 / 64 / 180 px &middot; #ffffff &amp; #111111</span>
+    </div>
+
+    <div class="strip-stack">
+
+      <!-- Light Background Strip (#ffffff) -->
+      <div class="strip-panel light">
+        <div class="strip-panel-head">
+          <h3 class="strip-panel-title">Light Background</h3>
+          <span class="strip-hex">#ffffff</span>
+        </div>
+
+        <div class="strip-rows">
+          <!-- Primary on #ffffff -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Primary Mark</strong>
+              <span>#logo-primary</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="16" height="16"><use href="#sym-primary"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="32" height="32"><use href="#sym-primary"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="48" height="48"><use href="#sym-primary"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="64" height="64"><use href="#sym-primary"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="180" height="180"><use href="#sym-primary"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Mono on #ffffff -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Monochrome Mark</strong>
+              <span>#logo-mono</span>
+            </div>
+            <div class="size-line" style="color: #111111;">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="16" height="16"><use href="#sym-mono"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="32" height="32"><use href="#sym-mono"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="48" height="48"><use href="#sym-mono"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="64" height="64"><use href="#sym-mono"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="180" height="180"><use href="#sym-mono"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Favicon on #ffffff -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Optical Favicon</strong>
+              <span>#logo-favicon</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="16" height="16"><use href="#sym-favicon"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="32" height="32"><use href="#sym-favicon"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="48" height="48"><use href="#sym-favicon"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="64" height="64"><use href="#sym-favicon"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="180" height="180"><use href="#sym-favicon"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Apple Touch on #ffffff -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Apple Touch Icon</strong>
+              <span>#logo-apple-touch</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="16" height="16"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="32" height="32"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="48" height="48"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="64" height="64"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="180" height="180"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Background Strip (#111111) -->
+      <div class="strip-panel dark">
+        <div class="strip-panel-head">
+          <h3 class="strip-panel-title">Dark Background</h3>
+          <span class="strip-hex">#111111</span>
+        </div>
+
+        <div class="strip-rows">
+          <!-- Primary on #111111 -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Primary Mark</strong>
+              <span>#logo-primary</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="16" height="16"><use href="#sym-primary"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="32" height="32"><use href="#sym-primary"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="48" height="48"><use href="#sym-primary"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="64" height="64"><use href="#sym-primary"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="180" height="180"><use href="#sym-primary"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Mono on #111111 -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Monochrome Mark</strong>
+              <span>#logo-mono</span>
+            </div>
+            <div class="size-line" style="color: #ffffff;">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="16" height="16"><use href="#sym-mono"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="32" height="32"><use href="#sym-mono"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="48" height="48"><use href="#sym-mono"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="64" height="64"><use href="#sym-mono"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 200 200" width="180" height="180"><use href="#sym-mono"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Favicon on #111111 -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Optical Favicon</strong>
+              <span>#logo-favicon</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="16" height="16"><use href="#sym-favicon"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="32" height="32"><use href="#sym-favicon"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="48" height="48"><use href="#sym-favicon"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="64" height="64"><use href="#sym-favicon"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 32 32" width="180" height="180"><use href="#sym-favicon"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+
+          <!-- Apple Touch on #111111 -->
+          <div class="strip-row">
+            <div class="strip-row-label">
+              <strong>Apple Touch Icon</strong>
+              <span>#logo-apple-touch</span>
+            </div>
+            <div class="size-line">
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="16" height="16"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">16 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="32" height="32"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">32 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="48" height="48"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">48 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="64" height="64"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">64 px</span></div>
+              <div class="size-cell"><div class="size-box"><svg viewBox="0 0 180 180" width="180" height="180"><use href="#sym-apple-touch"/></svg></div><span class="size-tag">180 px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. REAL-WORLD APPLICATIONS -->
+  <section class="section" aria-labelledby="sec-apps">
+    <div class="section-head">
+      <h2 class="section-title" id="sec-apps">Production Applications</h2>
+      <span class="section-meta">Web Header &middot; Kraft Stamp &middot; Branded Wood</span>
+    </div>
+
+    <div class="apps-grid">
+
+      <!-- Website Header + 16px Browser Favicon -->
+      <article class="app-card wide">
+        <div class="web-mock">
+          <div class="browser-chrome">
+            <div class="browser-tabs">
+              <div class="browser-dots"><i></i><i></i><i></i></div>
+              <div class="browser-tab">
+                <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><use href="#sym-favicon"/></svg>
+                <span>Hearth &amp; Rye</span>
+              </div>
+            </div>
+            <div class="site-header">
+              <div class="site-lockup">
+                <svg viewBox="0 0 200 200" width="46" height="46" aria-hidden="true"><use href="#sym-primary"/></svg>
+                <div class="site-wordmark">
+                  <span class="site-wordmark-main">HEARTH &amp; RYE</span>
+                  <span class="site-wordmark-sub">Wood-Fired Bakery</span>
+                </div>
+              </div>
+              <nav class="site-nav" aria-label="Example site navigation">
+                <span>Sourdough &amp; Rye</span>
+                <span>Seasonal Pastries</span>
+                <span class="site-nav-cta">Weekend Pickup</span>
+              </nav>
+            </div>
+            <div class="site-banner">
+              <strong>Wood-fired sourdough, rye loaves, and seasonal pastries.</strong>
+              <span>Baked for weekend morning pickup</span>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Website Header &amp; Browser Tab</strong>
+          <span>46 px Primary Lockup &middot; 16 px Optical Favicon</span>
+        </div>
+      </article>
+
+      <!-- Kraft Paper Bag Ink Stamp -->
+      <article class="app-card">
+        <div class="kraft-stage">
+          <div class="kraft-bag">
+            <div class="kraft-fold"></div>
+            <div class="stamp-ink">
+              <svg viewBox="0 0 200 200" width="112" height="112" aria-hidden="true"><use href="#sym-mono"/></svg>
+              <div class="stamp-title">Hearth &amp; Rye</div>
+              <div class="stamp-sub">Wood-Fired Sourdough &amp; Rye</div>
+              <div class="stamp-sub">Weekend Morning Pickup</div>
+            </div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Kraft Paper Bag Ink Stamp</strong>
+          <span>Single-color espresso ink &middot; #logo-mono</span>
+        </div>
+      </article>
+
+      <!-- Wooden Bread Board Pyrography Brand -->
+      <article class="app-card">
+        <div class="wood-stage">
+          <div class="bread-board">
+            <div class="board-brand">
+              <svg viewBox="0 0 200 200" width="84" height="84" aria-hidden="true"><use href="#sym-mono"/></svg>
+              <div class="board-brand-text">
+                <span class="board-brand-name">Hearth &amp; Rye</span>
+                <span class="board-brand-tag">Wood-Fired Bakery</span>
+              </div>
+            </div>
+            <div class="board-hole" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="app-caption">
+          <strong>Branded Wooden Bread Board</strong>
+          <span>One-color pyrography iron &middot; #logo-mono</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4. PALETTE & PRODUCTION NOTES -->
+  <section class="section" aria-labelledby="sec-specs">
+    <div class="section-head">
+      <h2 class="section-title" id="sec-specs">Palette &amp; Production Rules</h2>
+      <span class="section-meta">Color &amp; Craft Standards</span>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <h3>Core Palette</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #C6532D;"></div>
+            <strong>Kiln Terracotta</strong>
+            <span>#C6532D</span>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #231A15;"></div>
+            <strong>Hearth Char</strong>
+            <span>#231A15</span>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #EBB34C;"></div>
+            <strong>Golden Rye</strong>
+            <span>#EBB34C</span>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #FAF3E4;"></div>
+            <strong>Flour Cream</strong>
+            <span>#FAF3E4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h3>Craft &amp; Usage Rules</h3>
+        <ul class="rules-list">
+          <li><strong>Ink stamping &amp; wood branding:</strong> Always use <code>#logo-mono</code> so open negative space keeps channels crisp under ink spread or iron scorch.</li>
+          <li><strong>Small digital sizes:</strong> Switch from <code>#logo-primary</code> to <code>#logo-favicon</code> at 32 px and below.</li>
+          <li><strong>Apple Touch Icon:</strong> Export <code>#logo-apple-touch</code> as a full-bleed 180 by 180 square without pre-rounded corners.</li>
+          <li><strong>Clearspace:</strong> Keep a minimum margin equal to the hearthstone sill height around all four sides of the mark.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

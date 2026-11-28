@@ -76,6 +76,32 @@ Caveat: Gemini 4 Neon judged its own outputs as one of the two judges, so
 Opus-only verdicts (6 to 0) are reported separately and Neon-only or
 tiebreak-Neon wins are not treated as decisive on their own.
 
+### Logo design and craft refresh: 7 new briefs
+
+A November 28, 2026 evaluation added [`skills/neon-logo`](skills/neon-logo/SKILL.md)
+and [`eval/logo.ts`](eval/logo.ts), plus updates adapted from
+[google-gemini/demolab](https://github.com/google-gemini/demolab) (Apache-2.0)
+for web design and research. Tested across four generic logo briefs and three
+fresh craft briefs (`n = 1` per arm), measured with objective checkers first
+and then judged blind by Gemini 4 Neon and Opus 5.5 in seeded shuffled order:
+
+| Task | Objective checks | Neon judge | Opus judge (self-judging caveat) | Combined |
+| --- | --- | --- | --- | --- |
+| Logos vs Opus 5.5, 4 briefs (`l1` to `l4`) | **56/56** vs 52/56 | **4 to 0** | **4 to 0** | **4 to 0** |
+| Logos vs plain Neon, 4 briefs (`l1` to `l4`) | **56/56** vs 55/56 | 2 to 2 | 0 to 4 | 1 to 3 (2 coin-flips) |
+| Web page vs Opus 5.5 (`h7-page-civic`) | 0 vs 5 small targets | 0 to 1 | 0 to 1 | 0 to 1 |
+| 20 s code video vs Opus 5.5 (`h8-video-tide`) | **34px / 19 words** vs 14px / 91 | **1 to 0** | **1 to 0** | **1 to 0** |
+| Image prompt vs Opus 5.5 (`h9-art-poster`) | 0 vs 0 lint findings | **1 to 0** | **1 to 0** | **1 to 0** |
+
+Neon with skills won **6 of 7** fresh briefs against Opus 5.5 unanimously
+(including 4 to 0 on logos and flipping both code video and image prompts).
+Against plain Neon on logos, `neon-logo` leads on objective craft (56/56 vs
+55/56, tighter 2 to 5 path favicons, flat Apple touch icons) while plain Neon
+edged blind visual preference on `l2` and `l4`. A Move-37 divergence ablation
+did not improve overall scores and was left out; full numbers and every SVG
+output are in [EVIDENCE.md](EVIDENCE.md#7-logo-design-and-craft-refresh-november-28-2026)
+and [`eval/logo-outputs/`](eval/logo-outputs/).
+
 ### See for yourself
 
 Each image puts Neon with the skills on the left or top and Opus 5.5 on the
@@ -111,6 +137,19 @@ heading.
 
 ![Bakery landing page, Neon against Opus](assets/landing-page.jpg)
 
+**Vector logo systems** (`16, 32, 64, 256 px` on light and dark, mono light/dark,
+and Apple touch). Plain Neon on the left, Neon with `neon-logo` in the middle
+(14/14 checks on all four briefs), Opus 5.5 with no skills on the right.
+
+![Cedar Bench Tool Library logo contact sheet](assets/l1-logo-tools.jpg)
+
+![Dial 90 Benchmark logo contact sheet](assets/l4-logo-dial90.jpg)
+
+**Canal lock explainer video** (six frames). Neon's smallest text is 34px with
+at most 19 words on screen; Opus's drops to 14px with up to 91 words.
+
+![Canal lock explainer video, Neon against Opus](assets/video-lock-canal.jpg)
+
 ## Why this exists
 
 Anthropic limits Claude on some AI research work, developers report worse ML
@@ -123,6 +162,7 @@ claims that remain unverified: [WHY.md](WHY.md).
 | Path | What it is |
 | --- | --- |
 | [`skills/neon-design`](skills/neon-design/SKILL.md) | Web pages, landing pages, dashboards, social graphics: identity first, then rules with numbers |
+| [`skills/neon-logo`](skills/neon-logo/SKILL.md) | Vector logos, monograms, favicons and app icons: reference-first exploration, flat inline SVG craft, optical-size 16px marks |
 | [`skills/neon-video`](skills/neon-video/SKILL.md) | Code video (HTML, Canvas, Remotion, FFmpeg) and Veo shot lists |
 | [`skills/neon-art`](skills/neon-art/SKILL.md) | Image and music prompts: brief, prompt, where image models fail, review |
 | [`skills/neon-writing`](skills/neon-writing/SKILL.md) | Prose, READMEs, pull requests; checking someone's writing without rewriting it |
@@ -155,10 +195,10 @@ mkdir -p ~/.gemini/config/skills
 cp -R egyptian-gold/skills/* ~/.gemini/config/skills/
 cp egyptian-gold/GEMINI.md ~/.gemini/GEMINI.md    # or merge it into yours
 agy --model gemini-4-neon-xhigh    # research, tutoring and writing
-agy --model gemini-4-neon-high     # design, video and art
+agy --model gemini-4-neon-high     # design, logos, video and art
 ```
 
-The results above used `xhigh` thinking for chat and `high` for design, video
+The results above used `xhigh` thinking for chat and `high` for design, logos, video
 and art. `agy` loads every skill in `~/.gemini/config/skills/` and both
 `~/.gemini/GEMINI.md` and `~/.gemini/AGENTS.md` on every run, so remove stale
 ones there. See [QUIRKS.md](QUIRKS.md) for headless flags.
@@ -184,6 +224,7 @@ npm ci && npm i -g playwright && npx playwright install chromium
 node eval/check.ts page    page.html   out/page          # 390 and 1280 screenshots + metrics
 node eval/check.ts graphic social.html out/social 1600 900
 node eval/check.ts video   video.html  out/video 20      # frames + smallest text + words on screen
+node eval/logo.ts          logo.html   out/logo          # SVG craft, 16-64px SSIM, contrast, mono
 node eval/site.ts site     site/       out/site          # link preview, card, icon, speed, CSP: metrics.json + sheet.png
 node eval/site.ts logo     logo/       out/logo          # logo.svg, mark.svg, logo-mono.svg at every size + sheet.png
 node eval/site.ts sheet    out/s.png 3 a=a.png b=b.png   # labeled contact sheet of any renders
@@ -227,3 +268,13 @@ both sides of every verdict.
 ## License
 
 MIT. Use, change and share these freely.
+
+Third-party attributions:
+- Opening-format, typography-scale, anti-clutter, motion, and multi-angle
+  research patterns in `skills/neon-design` and `skills/neon-research` adapt
+  ideas from [google-gemini/demolab](https://github.com/google-gemini/demolab)
+  (Apache License 2.0).
+- The Move-37 divergence ablation documented in [EVIDENCE.md](EVIDENCE.md)
+  tested ideas from
+  [DannyMac180/skills `move-37`](https://github.com/DannyMac180/skills/tree/main/move-37)
+  (MIT License, Copyright (c) 2026 Dan McAteer).

@@ -1,0 +1,12 @@
+<svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Cedar Bench Tool Library 180 by 180 Apple touch icon">
+              <title>Cedar Bench Tool Library: Apple Touch Icon</title>
+              <rect width="180" height="180" fill="#ECE2D0"/>
+              <g transform="translate(26 26) scale(2)">
+                <g fill="#2E7B56">
+                  <path d="M32 4 L43 12.5 H21 Z"/>
+                  <path d="M23 15.5 H41 L49 21.5 H15 Z"/>
+                  <path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                </g>
+                <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+              </g>
+            </svg>

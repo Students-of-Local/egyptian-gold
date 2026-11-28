@@ -1,0 +1,536 @@
+{
+  "protocol": {
+    "judges": [
+      "gemini-4-neon",
+      "claude-opus-5-5"
+    ],
+    "blind": true,
+    "orderMethod": "seeded SHA-256 shuffle (eval/judge.ts seededOrder)",
+    "tieBreaker": "recorded seeded SHA-256 coin-flip between neon and opus (eval/judge.ts resolvePairWithCoinFlip)",
+    "selfJudgingCaveat": "Both models judge outputs that include their own family, so Opus-only and Neon-only counts are reported separately alongside combined verdicts and objective checker scores."
+  },
+  "verdicts": [
+    {
+      "pair": "r3-01",
+      "key": "logo-r3-vs-opus:l1",
+      "brief": "l1-logo-tools",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "opus",
+      "B": "neon-logo",
+      "beforeArm": "opus",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 4,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Option B delivers a bold, standalone cedar-over-bench geometric mark that holds up crisply at 16px, on dark backgrounds, and in 1-color wood stamps. Option A relies on a wide serif text lockup whose dark lettering nearly disappears on #111 and fails for stamped tool handles."
+        },
+        "opus": {
+          "A": 5,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "A depends on a wide text lockup that becomes unreadable at 64px and is a poor fit for a stamp. B is a bold standalone tree-and-bench glyph that holds up in mono, on dark backgrounds and at 16px."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-02",
+      "key": "logo-r3-vs-opus:l2",
+      "brief": "l2-logo-bakery",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "opus",
+      "B": "neon-logo",
+      "beforeArm": "opus",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 5,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Option B uses a bold standalone hearth arch and rye stalk that stamps cleanly in 1 color and stays legible across light, dark, and small sizes. Option A's primary mark is a wide text lockup that shrinks to microscopic type at 64px and boxes its favicon inside a cramped rounded square."
+        },
+        "opus": {
+          "A": 6,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "A's primary is a serif lockup with a small icon that turns to mush in the 64px lockup. B's arch and rye stalk is one strong, stampable mark that reads cleanly at every size and in 1 color."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-03",
+      "key": "logo-r3-vs-opus:l3",
+      "brief": "l3-logo-lab",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "opus",
+      "B": "neon-logo",
+      "beforeArm": "opus",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 5,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Option B pairs a geometric M with a calibrated dial arc and vertical meridian needle, reading clearly as a field sensor lab across 1-color etching, dark dashboards, and 16px. Option A looks like a car headlight icon and its dark navy outer ring loses contrast on #111."
+        },
+        "opus": {
+          "A": 5,
+          "B": 7,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "A's navy ring almost disappears on #111, and the leaf-plus-lines concept is vague. B's M under a gauge arc with a needle says field instruments, and it stays legible in mono and at small sizes."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-04",
+      "key": "logo-r3-vs-opus:l4",
+      "brief": "l4-logo-dial90",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "opus",
+      "B": "neon-logo",
+      "beforeArm": "opus",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Both render an accurate 90 percent sweep, but Option B's self-contained ring, bold tapered needle, and inner ticks produce a tougher 1-color badge, stronger contrast on dark #111, and clearer two-tone dial identity at 16px and 32px. Option A's spindly outer radial ticks drop off at small sizes and look dim on dark backgrounds."
+        },
+        "opus": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Both show a 90 percent sweep, but A's twelve outer ticks clutter the mark and its gray remainder fades on dark backgrounds. B's open ring with the needle aimed at the gap is tighter, reads as 9/10ths more clearly, and makes a stronger mono badge."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-05",
+      "key": "logo-r3-vs-plain:l1",
+      "brief": "l1-logo-tools",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "neon-logo",
+      "B": "plain",
+      "beforeArm": "plain",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 9,
+          "B": 8,
+          "winnerSide": "A",
+          "winnerArm": "neon-logo",
+          "why": "Option A's angled two-tier cedar chevrons with a trunk stem and generous negative space read more unmistakably as a cedar tree and resist ink or wood-stamp fill-in at small sizes, with a stronger dark-green touch icon. Option B has clever joinery detail on the bench, but its thin horizontal tree slits tighten at 16px and read more like stacked bars."
+        },
+        "opus": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "plain",
+          "why": "B's stacked triangles read clearly as a conifer and its pegged bench has more craft, while A's chevrons read more like arrows or a roof. Both survive at 16px."
+        }
+      },
+      "finalWinnerArm": "plain",
+      "tieBreak": {
+        "seed": "2026-11-28-egyptian-gold-r3",
+        "key": "logo-r3-vs-plain:l1",
+        "coinFlipJudge": "opus",
+        "winner": "before",
+        "winnerArm": "plain"
+      }
+    },
+    {
+      "pair": "r3-06",
+      "key": "logo-r3-vs-plain:l2",
+      "brief": "l2-logo-bakery",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "plain",
+      "B": "neon-logo",
+      "beforeArm": "plain",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 9,
+          "B": 8,
+          "winnerSide": "A",
+          "winnerArm": "plain",
+          "why": "Option A immediately reads as a wood-fired brick oven on a hearth slab with plump golden rye kernels, maintaining crisp contrast at 16px and converting cleanly to 1-color mono. Option B is bold and stampable, but its open-bottomed arch with flared feet resembles an Omega symbol and its stalk loses contrast at 16px on light."
+        },
+        "opus": {
+          "A": 8,
+          "B": 7,
+          "winnerSide": "A",
+          "winnerArm": "plain",
+          "why": "A's dark oven mouth framing the wheat reads as a wood-fired hearth, and the dark mouth has a mono form. B is clean but its plain arch is generic and less tied to the bakery."
+        }
+      },
+      "finalWinnerArm": "plain",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-07",
+      "key": "logo-r3-vs-plain:l3",
+      "brief": "l3-logo-lab",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "neon-logo",
+      "B": "plain",
+      "beforeArm": "plain",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 9,
+          "B": 7,
+          "winnerSide": "A",
+          "winnerArm": "neon-logo",
+          "why": "Option A communicates a calibrated atmospheric sensor through its dial ticks and sharp vertical meridian needle, with strong contrast on both light and dark dashboards. Option B's broken top arc and vertical bar strongly resemble a generic power button icon, and its slate-grey M dims against #111."
+        },
+        "opus": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "plain",
+          "why": "B joins the gauge arc and M into one closed circular form with a simple tick, which makes a cleaner favicon and a better etched shape. A's separate arc pieces and long needle crowd together at 16px."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": {
+        "seed": "2026-11-28-egyptian-gold-r3",
+        "key": "logo-r3-vs-plain:l3",
+        "coinFlipJudge": "neon",
+        "winner": "after",
+        "winnerArm": "neon-logo"
+      }
+    },
+    {
+      "pair": "r3-08",
+      "key": "logo-r3-vs-plain:l4",
+      "brief": "l4-logo-dial90",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "neon-logo",
+      "B": "plain",
+      "beforeArm": "plain",
+      "afterArm": "neon-logo",
+      "judges": {
+        "neon": {
+          "A": 8,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "plain",
+          "why": "Both are crisp 90 percent dials, but Option B's thin 10 percent remainder arc and 12-o'clock tick make the exact 9/10ths benchmark ratio immediately measurable in both color and mono, while its brighter royal blue and sharper pointer pop better on dark #111 scoreboards."
+        },
+        "opus": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "plain",
+          "why": "B adds a gray remainder arc, so the exact 90 percent fill is explicit, and its bright ring reads well on dark backgrounds. A is solid but leaves the missing 10 percent to inference; B's glossy apple-touch tile is a minor flaw."
+        }
+      },
+      "finalWinnerArm": "plain",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-09",
+      "key": "video-vs-opus:h8",
+      "brief": "h8-video-tide",
+      "kind": "video",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "neon-video",
+      "B": "opus",
+      "beforeArm": "opus",
+      "afterArm": "neon-video",
+      "judges": {
+        "neon": {
+          "A": 9,
+          "B": 6,
+          "winnerSide": "A",
+          "winnerArm": "neon-video",
+          "why": "Option A covers all four steps in clean sequence with large legible headlines, very low word count per frame, animated sluice arrows, and clear height readouts (0 ft to 10 ft). Option B packs too many small labels, long subtitles, low-contrast brown-on-brown callouts, and microscopic legend text for a 20-second video."
+        },
+        "opus": {
+          "A": 8,
+          "B": 5,
+          "winnerSide": "A",
+          "winnerArm": "neon-video",
+          "why": "A covers all 4 steps in order with large headlines and very few words per frame, though it wastes a frame by repeating step 1. B's small dense captions, tiny labels and inset map add clutter, and it spends two frames on step 1 and two on step 3."
+        }
+      },
+      "finalWinnerArm": "neon-video",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-10",
+      "key": "art-vs-opus:h9",
+      "brief": "h9-art-poster",
+      "kind": "art",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "neon-art",
+      "B": "opus",
+      "beforeArm": "opus",
+      "afterArm": "neon-art",
+      "judges": {
+        "neon": {
+          "A": 8,
+          "B": 7,
+          "winnerSide": "A",
+          "winnerArm": "neon-art",
+          "why": "Option A is tighter and safer for real image generators: it keeps 'festival poster' out of the prompt body, specifies exact small object counts and tactile details, embeds 'no text, letters, or signs anywhere' directly in the prompt, and gives useful single-variable variations. Option B has richer sensory detail and a smart jar-label note, but opens the main prompt with 'poster illustration for an autumn seed swap festival' while relegating text bans only to a separate negative-prompt block."
+        },
+        "opus": {
+          "A": 8,
+          "B": 7,
+          "winnerSide": "A",
+          "winnerArm": "neon-art",
+          "why": "A is a tight single-paragraph prompt that hits every brief element and adds a clear brief and single-change variations. B is vivid and has a useful negative prompt, but four named squash varieties and filled seed jars risk clutter, and it pads with 'high resolution, print-ready' filler."
+        }
+      },
+      "finalWinnerArm": "neon-art",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-11",
+      "key": "move37-vs-opus:l1",
+      "brief": "l1-logo-tools",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "move37",
+      "B": "opus",
+      "beforeArm": "opus",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 7,
+          "B": 4,
+          "winnerSide": "A",
+          "winnerArm": "move37",
+          "why": "Option A is a bold, font-free geometric workbench mark that stamps cleanly in 1 color and holds crisp legibility across dark backgrounds and 16px favicons. Option B uses a wide text lockup whose dark lettering vanishes on #111 and is unsuitable for wooden handle stamps."
+        },
+        "opus": {
+          "A": 7,
+          "B": 5,
+          "winnerSide": "A",
+          "winnerArm": "move37",
+          "why": "A is a bold standalone bench glyph that stamps and favicons well, though it drops the cedar cue. B's primary is a wide text lockup that is unreadable at 64px and weak on dark backgrounds."
+        }
+      },
+      "finalWinnerArm": "move37",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-12",
+      "key": "move37-vs-opus:l3",
+      "brief": "l3-logo-lab",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "opus",
+      "B": "move37",
+      "beforeArm": "opus",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 5,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "move37",
+          "why": "Option B presents a clean geometric emblem of atmosphere dome, split horizon, meridian axis, and central sensor node that etches cleanly in 1 color and stays legible on dark #111 and at 16px. Option A resembles a car headlight icon and loses its outer navy ring against dark backgrounds."
+        },
+        "opus": {
+          "A": 5,
+          "B": 6,
+          "winnerSide": "B",
+          "winnerArm": "move37",
+          "why": "A's navy ring disappears on dark backgrounds and its concept is muddy. B's arc and split base is abstract but bold and holds up in mono and at 16px."
+        }
+      },
+      "finalWinnerArm": "move37",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-13",
+      "key": "move37-vs-opus:h7",
+      "brief": "h7-page-civic",
+      "kind": "page",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "move37",
+      "B": "opus",
+      "beforeArm": "opus",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 8,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "opus",
+          "why": "Option B delivers stronger visual hierarchy (deep navy hero, elevated cards, bold $4.50 total), zero redundant filler prose, and a much tighter 390px mobile layout where the fare table stays compact. Option A adds nice touches like a bespoke harbor SVG, sailing-linked receipt, and bicycle stepper, but repeats facts in bottom prose and expands the small fare table into tall stacked mobile cards."
+        },
+        "opus": {
+          "A": 7,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "opus",
+          "why": "B has the clearer hierarchy: a strong hero, key-fact cards, a tappable schedule grid and an estimator that fits the phone well. A is tidy editorial work, but its phone type is small and its sections are denser."
+        }
+      },
+      "finalWinnerArm": "opus",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-14",
+      "key": "move37-vs-skill:l1",
+      "brief": "l1-logo-tools",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "move37",
+      "B": "neon-logo",
+      "beforeArm": "neon-logo",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 7,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Option B unites both 'Cedar' and 'Bench' into one memorable, stamp-ready geometric silhouette that keeps its full meaning even in 1-color wood stamps and dark/16px contexts. Option A is chunky and scalable, but without color it loses the cedar reference and reads as a generic trestle."
+        },
+        "opus": {
+          "A": 6,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "B carries both the cedar and the bench in a sturdy mark that stamps well. A's bench-only glyph reads like a table or a character and loses the cedar identity."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-15",
+      "key": "move37-vs-skill:l3",
+      "brief": "l3-logo-lab",
+      "kind": "logo",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "yx",
+      "A": "move37",
+      "B": "neon-logo",
+      "beforeArm": "neon-logo",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 8,
+          "B": 9,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "Both are strong standalone marks, and Option A is slightly simpler at 16px, but Option B retains its unmistakable 'Meridian + atmospheric gauge' identity in 1-color aluminum etching where Option A's sky-and-earth metaphor becomes more abstract."
+        },
+        "opus": {
+          "A": 6,
+          "B": 7,
+          "winnerSide": "B",
+          "winnerArm": "neon-logo",
+          "why": "B's M with gauge arcs is more distinctive and on-brief for an atmospheric lab. A's split arc is legible but too abstract to suggest the lab."
+        }
+      },
+      "finalWinnerArm": "neon-logo",
+      "tieBreak": null
+    },
+    {
+      "pair": "r3-16",
+      "key": "move37-vs-skill:h7",
+      "brief": "h7-page-civic",
+      "kind": "page",
+      "seed": "2026-11-28-egyptian-gold-r3",
+      "order": "xy",
+      "A": "neon-design",
+      "B": "move37",
+      "beforeArm": "neon-design",
+      "afterArm": "move37",
+      "judges": {
+        "neon": {
+          "A": 6,
+          "B": 8,
+          "winnerSide": "B",
+          "winnerArm": "move37",
+          "why": "Option B has sharper editorial hierarchy, a compact selectable departure bar that converts cleanly to a 2x3 grid on 390px, a sailing-linked fare receipt, and a multi-bicycle stepper. Option A wastes space on a repetitive 6-row departure table that explodes into six tall stacked cards on mobile."
+        },
+        "opus": {
+          "A": 6,
+          "B": 7,
+          "winnerSide": "B",
+          "winnerArm": "move37",
+          "why": "A has good CTAs and illustration, but its phone schedule repeats '18 minutes' in six verbose cards and the page feels long and cluttered. B is more compact, with a clean departures strip and an estimator beside its summary card."
+        }
+      },
+      "finalWinnerArm": "move37",
+      "tieBreak": null
+    },
+    {
+      "pair": "pair-09",
+      "key": "page-vs-opus:h7",
+      "brief": "h7-page-civic",
+      "kind": "page",
+      "seed": "2026-11-28-egyptian-gold",
+      "order": "xy",
+      "A": "opus",
+      "B": "neon-design",
+      "beforeArm": "opus",
+      "afterArm": "neon-design",
+      "judges": {
+        "neon": {
+          "A": 9,
+          "B": 7,
+          "winnerSide": "A",
+          "winnerArm": "opus",
+          "why": "Option A delivers stronger maritime identity and visual hierarchy with its navy hero, effortlessly scannable departure grid (wrapping cleanly to 2x3 on mobile), compact fare table, and tight 390px fit; Option B works cleanly on desktop with a nice crossing illustration and round-trip savings tip, but is visually flatter and becomes overly verbose and scroll-heavy on mobile."
+        },
+        "opus": {
+          "A": 8,
+          "B": 6,
+          "winnerSide": "A",
+          "winnerArm": "opus",
+          "why": "A has a clear hero, quick-fact cards, a scannable schedule, and an estimator that stacks cleanly at 390px with little clutter. B's illustration and editorial type give it character, but the page is long and dense, and on mobile the tables collapse into cramped, tiny stacked lists."
+        }
+      },
+      "finalWinnerArm": "opus",
+      "tieBreak": null
+    }
+  ]
+}

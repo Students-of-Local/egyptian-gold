@@ -158,8 +158,9 @@ for these:
 5. The video plays from `t = 0` to the end with no console errors and ends on a
    held frame.
 6. Every fact on screen is right (dates, counts, names, the order of steps),
-   and every symbol renders as written: "2/3" shows as 2/3, not as a percent
-   sign or a box.
+   every required step appears exactly once in sequence with none repeated or
+   skipped, and every symbol renders as written: "2/3" shows as 2/3, not as a
+   percent sign or a box.
 
 For a video in code, say in your answer which checks you ran and which you
 could only read for.

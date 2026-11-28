@@ -1,0 +1,9 @@
+Build a single-page site and interactive fare estimator for North Pier Ferry, a municipal foot-passenger ferry crossing between North Pier and Harbor Island.
+
+Given facts (use only these, do not invent phone numbers, email addresses, street addresses, or extra routes):
+- Crossing time: 18 minutes.
+- Daily departures from North Pier: 06:30, 08:00, 10:30, 13:00, 15:30, 18:00.
+- Fares: Adult $4.50 one way ($8.00 round trip), Youth/Senior $2.25 one way ($4.00 round trip), Bicycle +$1.50 each way.
+- Interactive fare estimator: lets a rider pick passenger count, fare type, one-way or round-trip, and optional bicycle to see the exact total.
+
+It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.

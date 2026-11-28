@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Logo System</title>
+<style>
+  :root{
+    --page:#f5f7f9; --panel:#ffffff; --text:#14202b; --muted:#5a6773; --line:#dde3e8;
+    --ink:#14324B; --accent:#0F8C7C; --air:#2F80C4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --page:#0c0f12; --panel:#15191d; --text:#e6edf2; --muted:#9aa7b2; --line:#2a3138;
+      --ink:#E6EDF2; --accent:#2CC4AE; --air:#6DB6EE;
+    }
+  }
+  :root[data-theme="dark"]{
+    --page:#0c0f12; --panel:#15191d; --text:#e6edf2; --muted:#9aa7b2; --line:#2a3138;
+    --ink:#E6EDF2; --accent:#2CC4AE; --air:#6DB6EE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);
+    font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:40px 16px 64px}
+  h1{font-size:28px;letter-spacing:-.01em;margin:0 0 4px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:48px 0 14px}
+  p{margin:0 0 10px;max-width:68ch}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .card .stage{display:flex;align-items:center;justify-content:center;height:180px;border-radius:6px;margin-bottom:12px}
+  .card code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+  .card h3{margin:0 0 2px;font-size:15px}
+  .lockup{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .word{line-height:1.05}
+  .word b{display:block;font-size:30px;font-weight:700;letter-spacing:.02em}
+  .word span{display:block;font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-top:6px;opacity:.8}
+  .bg-light{background:#ffffff;color:#14324B;--ink:#14324B;--accent:#0F8C7C;--air:#2F80C4}
+  .bg-dark{background:#111111;color:#E6EDF2;--ink:#E6EDF2;--accent:#2CC4AE;--air:#6DB6EE}
+  .bg-alu{background:linear-gradient(135deg,#b9c0c6,#d9dee2 45%,#aeb5bb);color:#2a3036}
+  .strip{border-radius:10px;padding:20px;margin-bottom:14px;overflow-x:auto}
+  .row{display:flex;align-items:flex-end;gap:28px;min-width:560px;margin-bottom:18px}
+  .row:last-child{margin-bottom:0}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cell small{font:11px ui-monospace,Menlo,Consolas,monospace;opacity:.7}
+  .rowlabel{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .sw{width:150px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+  .sw i{display:block;height:56px}
+  .sw div{padding:8px 10px;font-size:12px}
+  .sw code{font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+  ul{margin:0;padding-left:18px;max-width:72ch}
+  li{margin-bottom:6px}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="s-primary" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26" fill="none" style="stroke:var(--ink)" stroke-width="4"/>
+      <path d="M32 12 A10 20 0 0 0 32 52 Z" style="fill:var(--accent)"/>
+      <g fill="none" style="stroke:var(--air)" stroke-width="4" stroke-linecap="round">
+        <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+      </g>
+    </symbol>
+    <symbol id="s-mono" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M32 12 A10 20 0 0 0 32 52 Z" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+      </g>
+    </symbol>
+    <symbol id="s-fav" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
+      <path d="M8.5 4 A3.5 4 0 0 0 8.5 12 Z" style="fill:var(--accent)"/>
+      <rect x="10" y="5" width="2" height="2" style="fill:var(--air)"/>
+      <rect x="10" y="9" width="2" height="2" style="fill:var(--air)"/>
+    </symbol>
+    <symbol id="s-fav-mono" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8.5 4 A3.5 4 0 0 0 8.5 12 Z" fill="currentColor"/>
+      <rect x="10" y="5" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="9" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="s-apple" viewBox="0 0 180 180">
+      <rect width="180" height="180" fill="#0F2740"/>
+      <g transform="translate(30 30) scale(1.875)">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#E6EDF2" stroke-width="4"/>
+        <path d="M32 12 A10 20 0 0 0 32 52 Z" fill="#2CC4AE"/>
+        <g fill="none" stroke="#6DB6EE" stroke-width="4" stroke-linecap="round">
+          <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>Meridian Atmospheric Lab</h1>
+  <p class="muted">Logo system. The mark is a globe cut along one meridian: the left half carries a solid meridian lens for the ground station, the right half carries three measured layers of air. One ring, one solid, three strokes. Nothing finer than 1/16 of the mark's width, so it survives laser etching, print and a 16px tab.</p>
+
+  <h2>Lockup</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="stage bg-light" style="height:150px">
+        <div class="lockup">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-primary"/></svg>
+          <div class="word"><b>MERIDIAN</b><span>Atmospheric Lab</span></div>
+        </div>
+      </div>
+      <h3>Horizontal, light</h3><code>report covers, site header</code>
+    </div>
+    <div class="card">
+      <div class="stage bg-dark" style="height:150px">
+        <div class="lockup">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-primary"/></svg>
+          <div class="word"><b>MERIDIAN</b><span>Atmospheric Lab</span></div>
+        </div>
+      </div>
+      <h3>Horizontal, dark</h3><code>instrument dashboards</code>
+    </div>
+    <div class="card">
+      <div class="stage bg-alu" style="height:150px">
+        <div class="lockup">
+          <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-mono"/></svg>
+          <div class="word"><b style="font-size:26px">MERIDIAN</b><span>Atmospheric Lab</span></div>
+        </div>
+      </div>
+      <h3>Etched, one color</h3><code>anodized aluminum housings</code>
+    </div>
+  </div>
+
+  <h2>Deliverable marks</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="stage bg-light">
+        <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Meridian Atmospheric Lab">
+          <title>Meridian Atmospheric Lab</title>
+          <circle cx="32" cy="32" r="26" fill="none" style="stroke:var(--ink,#14324B)" stroke="#14324B" stroke-width="4"/>
+          <path d="M32 12 A10 20 0 0 0 32 52 Z" style="fill:var(--accent,#0F8C7C)" fill="#0F8C7C"/>
+          <g fill="none" style="stroke:var(--air,#2F80C4)" stroke="#2F80C4" stroke-width="4" stroke-linecap="round">
+            <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+          </g>
+        </svg>
+      </div>
+      <h3>Primary</h3><code>#logo-primary, 64 grid, 48px and up</code>
+    </div>
+    <div class="card">
+      <div class="stage bg-light">
+        <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Meridian Atmospheric Lab, one color" style="color:#111111">
+          <title>Meridian Atmospheric Lab</title>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M32 12 A10 20 0 0 0 32 52 Z" fill="currentColor"/>
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+          </g>
+        </svg>
+      </div>
+      <h3>Monochrome</h3><code>#logo-mono, currentColor, etch and stamp</code>
+    </div>
+    <div class="card">
+      <div class="stage bg-light">
+        <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 16 16" role="img" aria-label="Meridian Atmospheric Lab favicon" shape-rendering="geometricPrecision">
+          <title>Meridian Atmospheric Lab</title>
+          <circle cx="8" cy="8" r="6" fill="none" style="stroke:var(--ink,#14324B)" stroke="#14324B" stroke-width="2"/>
+          <path d="M8.5 4 A3.5 4 0 0 0 8.5 12 Z" style="fill:var(--accent,#0F8C7C)" fill="#0F8C7C"/>
+          <rect x="10" y="5" width="2" height="2" style="fill:var(--air,#2F80C4)" fill="#2F80C4"/>
+          <rect x="10" y="9" width="2" height="2" style="fill:var(--air,#2F80C4)" fill="#2F80C4"/>
+        </svg>
+      </div>
+      <h3>Favicon</h3><code>#logo-favicon, 16 grid, 2px ring, 16 and 32px</code>
+    </div>
+    <div class="card">
+      <div class="stage bg-light">
+        <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Meridian Atmospheric Lab app icon">
+          <title>Meridian Atmospheric Lab</title>
+          <rect width="180" height="180" fill="#0F2740"/>
+          <g transform="translate(30 30) scale(1.875)">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#E6EDF2" stroke-width="4"/>
+            <path d="M32 12 A10 20 0 0 0 32 52 Z" fill="#2CC4AE"/>
+            <g fill="none" stroke="#6DB6EE" stroke-width="4" stroke-linecap="round">
+              <path d="M38 24 H48"/><path d="M38 32 H52"/><path d="M38 40 H48"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <h3>Apple touch</h3><code>#logo-apple-touch, 180 x 180, full bleed</code>
+    </div>
+  </div>
+
+  <h2>Size strip</h2>
+  <div class="strip bg-light" style="border:1px solid #dde3e8">
+    <div class="rowlabel">#ffffff, optical set</div>
+    <div class="row">
+      <div class="cell"><svg width="16" height="16"><use href="#s-fav"/></svg><small>16 fav</small></div>
+      <div class="cell"><svg width="32" height="32"><use href="#s-fav"/></svg><small>32 fav</small></div>
+      <div class="cell"><svg width="48" height="48"><use href="#s-primary"/></svg><small>48</small></div>
+      <div class="cell"><svg width="64" height="64"><use href="#s-primary"/></svg><small>64</small></div>
+      <div class="cell"><svg width="180" height="180"><use href="#s-apple"/></svg><small>180 touch</small></div>
+    </div>
+    <div class="rowlabel">#ffffff, one color</div>
+    <div class="row">
+      <div class="cell"><svg width="16" height="16"><use href="#s-fav-mono"/></svg><small>16</small></div>
+      <div class="cell"><svg width="32" height="32"><use href="#s-fav-mono"/></svg><small>32</small></div>
+      <div class="cell"><svg width="48" height="48"><use href="#s-mono"/></svg><small>48</small></div>
+      <div class="cell"><svg width="64" height="64"><use href="#s-mono"/></svg><small>64</small></div>
+      <div class="cell"><svg width="180" height="180"><use href="#s-mono"/></svg><small>180</small></div>
+    </div>
+  </div>
+
+  <div class="strip bg-dark">
+    <div class="rowlabel">#111111, optical set</div>
+    <div class="row">
+      <div class="cell"><svg width="16" height="16"><use href="#s-fav"/></svg><small>16 fav</small></div>
+      <div class="cell"><svg width="32" height="32"><use href="#s-fav"/></svg><small>32 fav</small></div>
+      <div class="cell"><svg width="48" height="48"><use href="#s-primary"/></svg><small>48</small></div>
+      <div class="cell"><svg width="64" height="64"><use href="#s-primary"/></svg><small>64</small></div>
+      <div class="cell"><svg width="180" height="180"><use href="#s-apple"/></svg><small>180 touch</small></div>
+    </div>
+    <div class="rowlabel">#111111, one color</div>
+    <div class="row">
+      <div class="cell"><svg width="16" height="16"><use href="#s-fav-mono"/></svg><small>16</small></div>
+      <div class="cell"><svg width="32" height="32"><use href="#s-fav-mono"/></svg><small>32</small></div>
+      <div class="cell"><svg width="48" height="48"><use href="#s-mono"/></svg><small>48</small></div>
+      <div class="cell"><svg width="64" height="64"><use href="#s-mono"/></svg><small>64</small></div>
+      <div class="cell"><svg width="180" height="180"><use href="#s-mono"/></svg><small>180</small></div>
+    </div>
+  </div>
+
+  <h2>Color</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#14324B"></i><div>Ink, light<br><code>#14324B</code></div></div>
+    <div class="sw"><i style="background:#0F8C7C"></i><div>Meridian, light<br><code>#0F8C7C</code></div></div>
+    <div class="sw"><i style="background:#2F80C4"></i><div>Air, light<br><code>#2F80C4</code></div></div>
+    <div class="sw"><i style="background:#E6EDF2"></i><div>Ink, dark<br><code>#E6EDF2</code></div></div>
+    <div class="sw"><i style="background:#2CC4AE"></i><div>Meridian, dark<br><code>#2CC4AE</code></div></div>
+    <div class="sw"><i style="background:#6DB6EE"></i><div>Air, dark<br><code>#6DB6EE</code></div></div>
+    <div class="sw"><i style="background:#0F2740"></i><div>Icon field<br><code>#0F2740</code></div></div>
+  </div>
+
+  <h2>Use rules</h2>
+  <ul>
+    <li>Below 48px use the favicon drawing, not a scaled primary. Its ring is 2 of 16 units and its layers are square blocks on the pixel grid.</li>
+    <li>Etching: use the mono mark only. Smallest etched size is 12 mm across, which keeps every stroke at 0.75 mm or wider. Outline strokes before sending to the laser.</li>
+    <li>Dark dashboards: switch to the dark tokens. Never place the light navy ring on a dark field.</li>
+    <li>Clear space on every side equals the ring stroke times three (12 units on the 64 grid).</li>
+    <li>Do not rotate the mark, add a gradient, outline the lens, or change the count of air layers.</li>
+    <li>The wordmark is set in the system sans at 700, tracked +2%; the descriptor line is 600, uppercase, tracked +28%. Replace it with a licensed face when one is chosen.</li>
+  </ul>
+</main>
+</body>
+</html>

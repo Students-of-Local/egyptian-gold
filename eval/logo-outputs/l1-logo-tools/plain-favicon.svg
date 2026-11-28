@@ -1,0 +1,8 @@
+<svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" role="img" aria-label="Cedar Bench Tool Library optical-size favicon mark">
+                    <title>Cedar Bench Tool Library: Optical Favicon Mark</title>
+                    <g fill="#2E7B56">
+                      <path d="M8 1 L12.5 5 H3.5 Z"/>
+                      <path d="M4 6 H12 L14 8 H2 Z"/>
+                    </g>
+                    <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                  </svg>

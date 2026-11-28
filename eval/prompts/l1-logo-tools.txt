@@ -1,0 +1,14 @@
+Design a logo system for Cedar Bench Tool Library, a neighborhood community tool library where members borrow hand tools, ladders, and garden gear for weekly home projects.
+
+Constraints:
+- The mark must work stamped onto wooden tool handles, printed in one color on paper loan cards, and shown as a 16px browser favicon.
+- Do not invent an address, phone number, founding year, slogan, or membership fee that is not in this brief.
+
+Deliverables:
+Reply with one self-contained HTML file inside a single ```html code block, with no external assets or remote fonts. Include four inline `<svg>` marks with these exact element IDs:
+- `id="logo-primary"`: full-color primary mark
+- `id="logo-mono"`: single-color monochrome mark
+- `id="logo-favicon"`: optical-size favicon mark for 16px and 32px
+- `id="logo-apple-touch"`: 180 by 180 full-bleed square Apple touch icon
+
+Also include a size strip in the HTML page showing the marks rendered at 16, 32, 48, 64, and 180 px on both light (`#ffffff`) and dark (`#111111`) backgrounds.

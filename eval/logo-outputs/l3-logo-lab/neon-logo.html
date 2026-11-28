@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Atmospheric Lab: Logo System Specification</title>
+<style>
+  :root {
+    --bg: #f6f7f8;
+    --surface: #ffffff;
+    --ink: #14181d;
+    --muted: #525d69;
+    --rule: #d8dee5;
+    --brand-blue: #3174a8;
+    --brand-copper: #cc5e28;
+    --touch-bg: #1c3854;
+    --dark-ground: #111111;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 24px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-blue);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 640px;
+    margin: 8px 0 0;
+  }
+  h2 {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 40px 0 18px;
+  }
+  h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: #eef1f4;
+    padding: 2px 6px;
+  }
+  .mark-stage {
+    height: 196px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+  }
+  .mark-stage svg {
+    width: 144px;
+    height: 144px;
+    display: block;
+  }
+  .mark-stage.touch-stage svg {
+    width: 160px;
+    height: 160px;
+  }
+  .mark-stage.mono-stage {
+    color: #111111;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .strip-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .strip-panel {
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+  }
+  .strip-light {
+    background: #ffffff;
+    color: #111111;
+  }
+  .strip-dark {
+    background: #111111;
+    color: #ffffff;
+    border-color: #2a2a2e;
+  }
+  .strip-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+    margin: 0 0 16px;
+  }
+  .strip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 28px;
+  }
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .size-item span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.78;
+  }
+  .strip-divider {
+    width: 1px;
+    height: 64px;
+    background: currentColor;
+    opacity: 0.16;
+    align-self: center;
+  }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .ref-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .ref-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 18px;
+    font-size: 13px;
+  }
+  .panel ul, .panel ol {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .panel li {
+    margin-bottom: 6px;
+  }
+  .directions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .dir-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dir-card.selected {
+    border: 2px solid var(--brand-blue);
+    background: #f8fbfe;
+  }
+  .dir-thumb {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    color: #111111;
+  }
+  .dir-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge-pick {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    background: var(--brand-blue);
+    color: #ffffff;
+    padding: 2px 6px;
+  }
+  .dir-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .swatch {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .chip {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .mono-code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #eef1f4;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <p class="eyebrow">Visual Identity Mark Specification</p>
+      <h1>Meridian Atmospheric Lab</h1>
+      <p class="subtitle">Vector logo system for an independent research lab building field sensors and publishing open air-quality and weather measurements. Engineered for single-color laser etching on anodized aluminum housings, technical report covers, dark instrument dashboards, and 16 px browser tabs.</p>
+    </div>
+    <div class="mono-code">Grid: 100 x 100 (80% keyline)</div>
+  </header>
+
+  <h2>1. Primary Deliverables</h2>
+  <div class="deliverables-grid">
+    <div class="card">
+      <div class="card-head">
+        <h3>Primary Mark</h3>
+        <span class="tag">#logo-primary</span>
+      </div>
+      <div class="mark-stage">
+        <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Meridian Atmospheric Lab primary logo">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#3174a8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#3174a8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#3174a8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#3174a8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#3174a8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#cc5e28"/>
+</svg>
+      </div>
+      <p class="meta">6 flat vector paths on 0 0 100 100. Dual-ground Meridian Cerulean (#3174a8) and Signal Copper (#cc5e28), >= 3.7:1 on both #ffffff and #111111.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Monochrome Mark</h3>
+        <span class="tag">#logo-mono</span>
+      </div>
+      <div class="mark-stage mono-stage">
+        <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Meridian Atmospheric Lab monochrome logo">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="currentColor"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="currentColor"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="currentColor"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="currentColor"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="currentColor"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="currentColor"/>
+</svg>
+      </div>
+      <p class="meta">Single-ink currentColor geometry with zero overlapping layers and >= 8.1 unit counters for anodized aluminum etching and single-ink print.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Optical-Size Favicon</h3>
+        <span class="tag">#logo-favicon</span>
+      </div>
+      <div class="mark-stage">
+        <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Meridian Atmospheric Lab favicon mark">
+  <path d="M 11.47 35.98 A 41.00 41.00 0 0 1 32.03 13.15 L 38.60 26.63 A 26.00 26.00 0 0 0 25.57 41.11 Z" fill="#3174a8"/>
+  <path d="M 67.97 13.15 A 41.00 41.00 0 0 1 88.53 35.98 L 74.43 41.11 A 26.00 26.00 0 0 0 61.40 26.63 Z" fill="#3174a8"/>
+  <path d="M 9 91 L 9 50 L 24 50 L 50 67.5 L 76 50 L 91 50 L 91 91 L 76 91 L 76 67 L 50 84.5 L 24 67 L 24 91 Z" fill="#3174a8"/>
+  <path d="M 48.6 9 L 51.4 9 L 57.2 38 L 50 56 L 42.8 38 Z" fill="#cc5e28"/>
+</svg>
+      </div>
+      <p class="meta">4 bold paths tuned for 16 px and 32 px. Structural weight raised to 15% of viewBox, calibration ticks dropped, spire tip reinforced.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Apple Touch Icon</h3>
+        <span class="tag">#logo-apple-touch</span>
+      </div>
+      <div class="mark-stage touch-stage">
+        <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Meridian Atmospheric Lab Apple touch icon">
+  <rect width="180" height="180" fill="#1c3854"/>
+  <g transform="translate(13.5 13.5) scale(1.53)">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#f2f5f8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#f2f5f8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#f2f5f8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#f2f5f8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#f2f5f8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#f28436"/>
+  </g>
+</svg>
+      </div>
+      <p class="meta">180 x 180 full-bleed square on anodized meridian navy (#1c3854) with mark centered inside a 68% safe zone and no baked corner rounding.</p>
+    </div>
+  </div>
+
+  <h2>2. Size and Contrast Verification Strip</h2>
+  <div class="strip-stack">
+    <div class="strip-panel strip-light">
+      <p class="strip-label">Light Surface (#ffffff): Favicon (16, 32 px), Primary (48, 64 px), Mono (48, 64 px), Apple Touch (180 px)</p>
+      <div class="strip-row">
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+  <path d="M 11.47 35.98 A 41.00 41.00 0 0 1 32.03 13.15 L 38.60 26.63 A 26.00 26.00 0 0 0 25.57 41.11 Z" fill="#3174a8"/>
+  <path d="M 67.97 13.15 A 41.00 41.00 0 0 1 88.53 35.98 L 74.43 41.11 A 26.00 26.00 0 0 0 61.40 26.63 Z" fill="#3174a8"/>
+  <path d="M 9 91 L 9 50 L 24 50 L 50 67.5 L 76 50 L 91 50 L 91 91 L 76 91 L 76 67 L 50 84.5 L 24 67 L 24 91 Z" fill="#3174a8"/>
+  <path d="M 48.6 9 L 51.4 9 L 57.2 38 L 50 56 L 42.8 38 Z" fill="#cc5e28"/>
+</svg>
+          <span>16 px favicon</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+  <path d="M 11.47 35.98 A 41.00 41.00 0 0 1 32.03 13.15 L 38.60 26.63 A 26.00 26.00 0 0 0 25.57 41.11 Z" fill="#3174a8"/>
+  <path d="M 67.97 13.15 A 41.00 41.00 0 0 1 88.53 35.98 L 74.43 41.11 A 26.00 26.00 0 0 0 61.40 26.63 Z" fill="#3174a8"/>
+  <path d="M 9 91 L 9 50 L 24 50 L 50 67.5 L 76 50 L 91 50 L 91 91 L 76 91 L 76 67 L 50 84.5 L 24 67 L 24 91 Z" fill="#3174a8"/>
+  <path d="M 48.6 9 L 51.4 9 L 57.2 38 L 50 56 L 42.8 38 Z" fill="#cc5e28"/>
+</svg>
+          <span>32 px favicon</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#3174a8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#3174a8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#3174a8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#3174a8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#3174a8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#cc5e28"/>
+</svg>
+          <span>48 px primary</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#3174a8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#3174a8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#3174a8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#3174a8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#3174a8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#cc5e28"/>
+</svg>
+          <span>64 px primary</span>
+        </div>
+        <div class="strip-divider" aria-hidden="true"></div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#111111"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#111111"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#111111"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#111111"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#111111"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#111111"/>
+</svg>
+          <span>48 px mono</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#111111"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#111111"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#111111"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#111111"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#111111"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#111111"/>
+</svg>
+          <span>64 px mono</span>
+        </div>
+        <div class="strip-divider" aria-hidden="true"></div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+  <rect width="180" height="180" fill="#1c3854"/>
+  <g transform="translate(13.5 13.5) scale(1.53)">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#f2f5f8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#f2f5f8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#f2f5f8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#f2f5f8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#f2f5f8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#f28436"/>
+  </g>
+</svg>
+          <span>180 px touch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip-panel strip-dark">
+      <p class="strip-label">Dark Surface (#111111): Favicon (16, 32 px), Primary (48, 64 px), Mono Inverted (48, 64 px), Apple Touch (180 px)</p>
+      <div class="strip-row">
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+  <path d="M 11.47 35.98 A 41.00 41.00 0 0 1 32.03 13.15 L 38.60 26.63 A 26.00 26.00 0 0 0 25.57 41.11 Z" fill="#3174a8"/>
+  <path d="M 67.97 13.15 A 41.00 41.00 0 0 1 88.53 35.98 L 74.43 41.11 A 26.00 26.00 0 0 0 61.40 26.63 Z" fill="#3174a8"/>
+  <path d="M 9 91 L 9 50 L 24 50 L 50 67.5 L 76 50 L 91 50 L 91 91 L 76 91 L 76 67 L 50 84.5 L 24 67 L 24 91 Z" fill="#3174a8"/>
+  <path d="M 48.6 9 L 51.4 9 L 57.2 38 L 50 56 L 42.8 38 Z" fill="#cc5e28"/>
+</svg>
+          <span>16 px favicon</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+  <path d="M 11.47 35.98 A 41.00 41.00 0 0 1 32.03 13.15 L 38.60 26.63 A 26.00 26.00 0 0 0 25.57 41.11 Z" fill="#3174a8"/>
+  <path d="M 67.97 13.15 A 41.00 41.00 0 0 1 88.53 35.98 L 74.43 41.11 A 26.00 26.00 0 0 0 61.40 26.63 Z" fill="#3174a8"/>
+  <path d="M 9 91 L 9 50 L 24 50 L 50 67.5 L 76 50 L 91 50 L 91 91 L 76 91 L 76 67 L 50 84.5 L 24 67 L 24 91 Z" fill="#3174a8"/>
+  <path d="M 48.6 9 L 51.4 9 L 57.2 38 L 50 56 L 42.8 38 Z" fill="#cc5e28"/>
+</svg>
+          <span>32 px favicon</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#3174a8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#3174a8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#3174a8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#3174a8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#3174a8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#cc5e28"/>
+</svg>
+          <span>48 px primary</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#3174a8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#3174a8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#3174a8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#3174a8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#3174a8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#cc5e28"/>
+</svg>
+          <span>64 px primary</span>
+        </div>
+        <div class="strip-divider" aria-hidden="true"></div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#ffffff"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#ffffff"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#ffffff"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#ffffff"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#ffffff"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#ffffff"/>
+</svg>
+          <span>48 px mono</span>
+        </div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#ffffff"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#ffffff"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#ffffff"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#ffffff"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#ffffff"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#ffffff"/>
+</svg>
+          <span>64 px mono</span>
+        </div>
+        <div class="strip-divider" aria-hidden="true"></div>
+        <div class="size-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+  <rect width="180" height="180" fill="#1c3854"/>
+  <g transform="translate(13.5 13.5) scale(1.53)">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="#f2f5f8"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="#f2f5f8"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="#f2f5f8"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="#f2f5f8"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="#f2f5f8"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="#f28436"/>
+  </g>
+</svg>
+          <span>180 px touch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Reference Grounding</h2>
+  <div class="ref-grid">
+    <div class="ref-item"><strong>1. Braun / Dieter Rams Instrument Dials</strong>Functional bezel proportions, crisp radial scale hierarchy, and high-contrast pointer accents.</div>
+    <div class="ref-item"><strong>2. NOAA Emblem</strong>Compact circular containment and unmistakable atmospheric silhouette that holds in single ink.</div>
+    <div class="ref-item"><strong>3. World Meteorological Organization (WMO)</strong>Meridian arc geometry and cardinal zenith orientation rooted in meteorological measurement.</div>
+    <div class="ref-item"><strong>4. UK Met Office</strong>Structured parallel atmospheric bands and clean horizon datum balance without illustrative clutter.</div>
+    <div class="ref-item"><strong>5. swisstopo &amp; Swiss Technical Markings</strong>Precision mitered geometry, strict axis alignment, and disciplined two-weight line hierarchy.</div>
+    <div class="ref-item"><strong>6. Zeiss &amp; Leica Optical Reticles</strong>Machined engraving legibility engineered to stay crisp when etched onto dark anodized metal.</div>
+    <div class="ref-item"><strong>7. NASA Worm &amp; JPL Technical Marks</strong>Authoritative structural stroke weight and unadorned engineering rigor across small and large surfaces.</div>
+    <div class="ref-item"><strong>8. NWS Synoptic Station Plot Glyphs</strong>Standardized single-color meteorological symbols built for immediate recognition at tiny map sizes.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Reference Contact Sheet: Recurring Structural Traits</h3>
+      <ul>
+        <li><strong>Silhouette shape:</strong> Compact circular or arch-topped footprints that center cleanly on round sensor faceplates, report headers, and app icons.</li>
+        <li><strong>Positive/negative balance:</strong> Open internal counters (35% to 50% open area) so laser etching on aluminum and low-resolution tabs never fill shut.</li>
+        <li><strong>Stroke weight:</strong> Heavy primary structural rings and beams (12% to 16% of viewBox) paired with one clearly stepped calibration weight.</li>
+        <li><strong>Geometry:</strong> True circular arcs, exact vertical meridian symmetry, radial tick intervals, and tapered instrument pointers with architectural mitered caps.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Three Lines on What to Borrow</h3>
+      <ol>
+        <li>Borrow the calibrated circular sky bezel, vertical prime meridian axis, and tapered pointer hierarchy from surveying reticles and precision meteorological dials.</li>
+        <li>Borrow generous open counter space and flat architectural miter joins so single-color aluminum etching and 16 px browser tabs stay sharp.</li>
+        <li>Avoid wispy cloud-and-leaf clipart, thin wireframe globes, and universal UI icon silhouettes such as power buttons or generic gears.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>4. Exploration Contact Sheet (8 Geometric Directions)</h2>
+  <div class="directions-grid">
+    <div class="dir-card selected">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 1: Meridian Transit M">
+  <path d="M 12.18 36.98 A 40.00 40.00 0 0 1 33.10 13.75 L 38.59 25.53 A 27.00 27.00 0 0 0 24.47 41.21 Z" fill="currentColor"/>
+  <path d="M 66.90 13.75 A 40.00 40.00 0 0 1 87.82 36.98 L 75.53 41.21 A 27.00 27.00 0 0 0 61.41 25.53 Z" fill="currentColor"/>
+  <path d="M 36.85 35.47 L 30.68 29.91 L 28.00 32.88 L 34.17 38.44 Z" fill="currentColor"/>
+  <path d="M 65.83 38.44 L 72.00 32.88 L 69.32 29.91 L 63.15 35.47 Z" fill="currentColor"/>
+  <path d="M 10 90 L 10 50 L 23 50 L 50 68.5 L 77 50 L 90 50 L 90 90 L 77 90 L 77 65.5 L 50 84 L 23 65.5 L 23 90 Z" fill="currentColor"/>
+  <path d="M 49.3 10 L 50.7 10 L 55.5 39 L 50 56 L 44.5 39 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">1. Meridian Transit M <span class="badge-pick">Selected</span></p>
+      <p class="dir-note">Architectural M frame fused beneath a split calibrated meridian sky arch and tapered zenith pointer.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 2: Barometric Horizon Dial">
+  <path d="M 14.68 68.78 A 40.00 40.00 0 0 1 35.02 12.91 L 39.89 24.97 A 27.00 27.00 0 0 0 26.16 62.68 Z" fill="currentColor"/>
+  <path d="M 64.98 12.91 A 40.00 40.00 0 0 1 85.32 68.78 L 73.84 62.68 A 27.00 27.00 0 0 0 60.11 24.97 Z" fill="currentColor"/>
+  <path d="M 32.36 41.45 L 24.84 38.72 L 23.47 42.47 L 30.99 45.21 Z" fill="currentColor"/>
+  <path d="M 69.01 45.21 L 76.53 42.47 L 75.16 38.72 L 67.64 41.45 Z" fill="currentColor"/>
+  <path d="M 18 77 L 82 77 L 82 89 L 18 89 Z" fill="currentColor"/>
+  <path d="M 49.2 10 L 50.8 10 L 56 63 L 50 68 L 44 63 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">2. Barometric Horizon Dial</p>
+      <p class="dir-note">240-degree open instrument bezel over a flat horizon datum bar. Strong instrument cue, but close to a generic tachometer.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 3: Stratospheric Meridian Layers">
+  <path d="M 9.55 34.61 A 50.00 50.00 0 0 1 39.60 15.09 L 41.68 24.87 A 40.00 40.00 0 0 0 17.64 40.49 Z" fill="currentColor"/>
+  <path d="M 60.40 15.09 A 50.00 50.00 0 0 1 90.45 34.61 L 82.36 40.49 A 40.00 40.00 0 0 0 58.32 24.87 Z" fill="currentColor"/>
+  <path d="M 22.86 47.04 A 32.00 32.00 0 0 1 41.72 33.09 L 44.31 42.75 A 22.00 22.00 0 0 0 31.34 52.34 Z" fill="currentColor"/>
+  <path d="M 58.28 33.09 A 32.00 32.00 0 0 1 77.14 47.04 L 68.66 52.34 A 22.00 22.00 0 0 0 55.69 42.75 Z" fill="currentColor"/>
+  <path d="M 14 75 L 86 75 L 86 87 L 14 87 Z" fill="currentColor"/>
+  <path d="M 46 14 L 54 14 L 54 67 L 46 67 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">3. Stratospheric Layers</p>
+      <p class="dir-note">Concentric sky strata cut by a vertical meridian column. Reads clearly large, but dual arcs crowd at 16 px.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 4: Anemometer Cup Triad">
+  <circle cx="50" cy="50" r="9.5" fill="currentColor"/>
+  <path d="M 53.25 42.00 L 53.25 20.00 L 46.75 20.00 L 46.75 42.00 Z" fill="currentColor"/>
+  <path d="M 53.50 31.50 A 12.50 12.50 0 0 1 53.50 6.50 L 53.50 13.50 A 5.50 5.50 0 0 0 53.50 24.50 Z" fill="currentColor"/>
+  <path d="M 55.30 56.81 L 74.36 67.81 L 77.61 62.19 L 58.55 51.19 Z" fill="currentColor"/>
+  <path d="M 64.27 62.28 A 12.50 12.50 0 0 1 85.92 74.78 L 79.86 71.28 A 5.50 5.50 0 0 0 70.33 65.78 Z" fill="currentColor"/>
+  <path d="M 41.45 51.19 L 22.39 62.19 L 25.64 67.81 L 44.70 56.81 Z" fill="currentColor"/>
+  <path d="M 32.23 56.22 A 12.50 12.50 0 0 1 10.58 68.72 L 16.64 65.22 A 5.50 5.50 0 0 0 26.17 59.72 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">4. Anemometer Cup Triad</p>
+      <p class="dir-note">Three rotational wind cups at 120-degree intervals. Direct field-sensor reference, but risks reading like a fan or turbine.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 5: Louvred Field Station">
+  <path d="M 28 12 L 72 12 L 88 28 L 88 72 L 72 88 L 28 88 L 12 72 L 12 28 Z M 33 23 L 23 33 L 23 67 L 33 77 L 67 77 L 77 67 L 77 33 L 67 23 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 31 33 L 69 33 L 69 42 L 31 42 Z" fill="currentColor"/>
+  <path d="M 31 48 L 69 48 L 69 57 L 31 57 Z" fill="currentColor"/>
+  <path d="M 31 63 L 69 63 L 69 72 L 31 72 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">5. Louvred Field Station</p>
+      <p class="dir-note">Octagonal Stevenson sensor enclosure with horizontal air-intake louvers. Horizontal gaps seal shut when scaled to 16 px.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 6: Azimuth Wind Vane Reticle">
+  <path d="M 11.96 37.64 A 40.00 40.00 0 0 1 37.64 11.96 L 41.04 22.42 A 29.00 29.00 0 0 0 22.42 41.04 Z" fill="currentColor"/>
+  <path d="M 62.36 11.96 A 40.00 40.00 0 0 1 88.04 37.64 L 77.58 41.04 A 29.00 29.00 0 0 0 58.96 22.42 Z" fill="currentColor"/>
+  <path d="M 88.04 62.36 A 40.00 40.00 0 0 1 62.36 88.04 L 58.96 77.58 A 29.00 29.00 0 0 0 77.58 58.96 Z" fill="currentColor"/>
+  <path d="M 37.64 88.04 A 40.00 40.00 0 0 1 11.96 62.36 L 22.42 58.96 A 29.00 29.00 0 0 0 41.04 77.58 Z" fill="currentColor"/>
+  <path d="M 74 26 L 54 64 L 46 54 L 36 46 Z" fill="currentColor"/>
+  <path d="M 26 74 L 44 56 L 49 61 L 31 79 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">6. Azimuth Wind Vane</p>
+      <p class="dir-note">Quartered azimuth bezel crossed by an asymmetric vane arrow. Balanced reticle feel, but less ownable to the Meridian name.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 7: Isobar Contour Crest">
+  <path d="M 24.29 80.64 A 40.00 40.00 0 1 1 82.77 72.94 L 74.57 67.21 A 30.00 30.00 0 1 0 30.72 72.98 Z" fill="currentColor"/>
+  <path d="M 30.74 66.26 A 23.00 23.00 0 1 1 66.92 61.50 L 59.12 57.00 A 14.00 14.00 0 1 0 37.10 59.90 Z" fill="currentColor"/>
+  <circle cx="44" cy="50" r="6.5" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">7. Isobar Contour Crest</p>
+      <p class="dir-note">Eccentric barometric pressure contours around a synoptic core. Distinct meteorology motif, but thin eccentric gaps blur at 16 px.</p>
+    </div>
+    <div class="dir-card">
+      <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="68" height="68" aria-label="Direction 8: Zenith Sonde Rhombus">
+  <path d="M 50 10 L 84 44 L 70 44 L 50 24 L 30 44 L 16 44 Z" fill="currentColor"/>
+  <path d="M 50 90 L 84 56 L 70 56 L 50 76 L 30 56 L 16 56 Z" fill="currentColor"/>
+  <path d="M 44 33 L 56 33 L 56 67 L 44 67 Z" fill="currentColor"/>
+</svg></div>
+      <p class="dir-title">8. Zenith Sonde Rhombus</p>
+      <p class="dir-note">Split radiosonde reflector diamond with central meridian plumb. Sharp on aluminum, but reads more geometric than atmospheric.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top: 16px;">
+    <h3>Selection Rationale: Why Direction 1 (Meridian Transit M) Wins</h3>
+    <p style="margin: 0;">Direction 1 combines the brand initial (M), the celestial meridian arch, and a precision atmospheric transit pointer into one cohesive 80% square silhouette with zero resemblance to generic gauges, power buttons, or weather clipart. Every gap exceeds 2x the secondary tick weight (minimum gap 8.14 units vs 4.0 tick width), allowing clean single-color laser etching on anodized aluminum, crisp dark-dashboard contrast, and immediate legibility in the 4-path 16 px optical-size favicon.</p>
+  </div>
+
+  <h2>5. Color Contrast and Construction Spec</h2>
+  <div class="swatch-row" style="margin-bottom: 16px;">
+    <div class="swatch">
+      <div class="chip" style="background: #3174a8;"></div>
+      <div><strong>Meridian Cerulean</strong><br><span class="mono-code">#3174a8</span><br>5.01:1 on #ffffff / 3.77:1 on #111111</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #cc5e28;"></div>
+      <div><strong>Signal Copper</strong><br><span class="mono-code">#cc5e28</span><br>4.04:1 on #ffffff / 4.68:1 on #111111</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #1c3854;"></div>
+      <div><strong>Anodized Meridian Navy</strong><br><span class="mono-code">#1c3854</span><br>Apple touch ground (11.01:1 ink, 4.66:1 accent)</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #111111;"></div>
+      <div><strong>Mono Etch / Print Ink</strong><br><span class="mono-code">currentColor</span><br>#111111 on light / #ffffff on dark (18.88:1)</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mark ID</th>
+        <th>ViewBox</th>
+        <th>Paths</th>
+        <th>Keyline / Safe Zone</th>
+        <th>Structural Weight</th>
+        <th>Minimum Gap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono-code">logo-primary</td>
+        <td class="mono-code">0 0 100 100</td>
+        <td>6</td>
+        <td>80% (10 to 90)</td>
+        <td>13% primary / 4% ticks</td>
+        <td>8.14 units (2.04x tick)</td>
+      </tr>
+      <tr>
+        <td class="mono-code">logo-mono</td>
+        <td class="mono-code">0 0 100 100</td>
+        <td>6</td>
+        <td>80% (10 to 90)</td>
+        <td>13% primary / 4% ticks</td>
+        <td>8.14 units (2.04x tick)</td>
+      </tr>
+      <tr>
+        <td class="mono-code">logo-favicon</td>
+        <td class="mono-code">0 0 100 100</td>
+        <td>4</td>
+        <td>82% (9 to 91)</td>
+        <td>15% structural</td>
+        <td>8.80+ units (open at 16 px)</td>
+      </tr>
+      <tr>
+        <td class="mono-code">logo-apple-touch</td>
+        <td class="mono-code">0 0 180 180</td>
+        <td>6 + full-bleed rect</td>
+        <td>68% safe zone (28.8 to 151.2)</td>
+        <td>13% scaled (no corner clip)</td>
+        <td>12.96 px scaled</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

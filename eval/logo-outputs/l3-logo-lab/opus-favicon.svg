@@ -1,0 +1,7 @@
+<svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 16 16" role="img" aria-label="Meridian Atmospheric Lab favicon" shape-rendering="geometricPrecision">
+          <title>Meridian Atmospheric Lab</title>
+          <circle cx="8" cy="8" r="6" fill="none" style="stroke:var(--ink,#14324B)" stroke="#14324B" stroke-width="2"/>
+          <path d="M8.5 4 A3.5 4 0 0 0 8.5 12 Z" style="fill:var(--accent,#0F8C7C)" fill="#0F8C7C"/>
+          <rect x="10" y="5" width="2" height="2" style="fill:var(--air,#2F80C4)" fill="#2F80C4"/>
+          <rect x="10" y="9" width="2" height="2" style="fill:var(--air,#2F80C4)" fill="#2F80C4"/>
+        </svg>

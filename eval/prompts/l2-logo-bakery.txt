@@ -1,0 +1,14 @@
+Design a logo system for Hearth & Rye, a small neighborhood bakery that bakes wood-fired sourdough, rye loaves, and seasonal pastries for weekend morning pickup.
+
+Constraints:
+- The mark must work ink-stamped on kraft paper bags, branded onto wooden bread boards in one color, and shown on a website header and 16px favicon.
+- Do not invent a street address, founding year, phone number, hours, or price that is not in this brief.
+
+Deliverables:
+Reply with one self-contained HTML file inside a single ```html code block, with no external assets or remote fonts. Include four inline `<svg>` marks with these exact element IDs:
+- `id="logo-primary"`: full-color primary mark
+- `id="logo-mono"`: single-color monochrome mark
+- `id="logo-favicon"`: optical-size favicon mark for 16px and 32px
+- `id="logo-apple-touch"`: 180 by 180 full-bleed square Apple touch icon
+
+Also include a size strip in the HTML page showing the marks rendered at 16, 32, 48, 64, and 180 px on both light (`#ffffff`) and dark (`#111111`) backgrounds.

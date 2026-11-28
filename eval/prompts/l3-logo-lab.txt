@@ -1,0 +1,14 @@
+Design a logo system for Meridian Atmospheric Lab, an independent research lab that builds field sensors and publishes open air-quality and weather measurements.
+
+Constraints:
+- The mark must work etched onto anodized aluminum sensor housings in one color, printed on technical report covers, shown on dark instrument dashboards, and legible as a 16px favicon.
+- Do not invent a city, university affiliation, founding year, grant number, or tagline that is not in this brief.
+
+Deliverables:
+Reply with one self-contained HTML file inside a single ```html code block, with no external assets or remote fonts. Include four inline `<svg>` marks with these exact element IDs:
+- `id="logo-primary"`: full-color primary mark
+- `id="logo-mono"`: single-color monochrome mark
+- `id="logo-favicon"`: optical-size favicon mark for 16px and 32px
+- `id="logo-apple-touch"`: 180 by 180 full-bleed square Apple touch icon
+
+Also include a size strip in the HTML page showing the marks rendered at 16, 32, 48, 64, and 180 px on both light (`#ffffff`) and dark (`#111111`) backgrounds.
