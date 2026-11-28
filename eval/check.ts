@@ -6,6 +6,7 @@
  *   node eval/check.ts page    <file.html> <outdir>
  *   node eval/check.ts graphic <file.html> <outdir> [width] [height]
  *   node eval/check.ts video   <file.html> <outdir> [seconds]
+ *   node eval/check.ts logo    <file.html|file.svg> <outdir>
  *
  * Needs Playwright (npm i -g playwright && npx playwright install chromium).
  * Set CHROME=/path/to/chrome to use an installed Chromium/Chrome binary instead.
@@ -14,6 +15,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { evaluateLogoFile } from "./logo.ts";
 
 interface FrameMetrics {
   minFontPx: number | null;
@@ -205,9 +207,15 @@ function measureEmptyFrameInPage(): { words: number; pic: number } {
 
 async function run(): Promise<void> {
   const [mode, file, outDir, argA, argB] = process.argv.slice(2);
-  if (!mode || !file || !outDir || !["page", "graphic", "video"].includes(mode)) {
-    console.error("usage: node eval/check.ts page|graphic|video <file.html> <outdir> [...]");
+  if (!mode || !file || !outDir || !["page", "graphic", "video", "logo"].includes(mode)) {
+    console.error("usage: node eval/check.ts page|graphic|video|logo <file> <outdir> [...]");
     process.exit(2);
+  }
+
+  if (mode === "logo") {
+    const report = evaluateLogoFile(file, outDir);
+    console.log(JSON.stringify(report, null, 2));
+    return;
   }
 
   fs.mkdirSync(outDir, { recursive: true });

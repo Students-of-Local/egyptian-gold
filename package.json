@@ -11,8 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"eval/*.test.ts\"",
     "lint": "node eval/lint.ts",
-    "lint:docs": "node eval/lint.ts --docs README.md GEMINI.md QUIRKS.md EVIDENCE.md WHY.md saved-info.md skills/neon-art/SKILL.md skills/neon-design/SKILL.md skills/neon-engineering/SKILL.md skills/neon-research/SKILL.md skills/neon-video/SKILL.md skills/neon-writing/SKILL.md",
+    "lint:docs": "node eval/lint.ts --docs README.md GEMINI.md QUIRKS.md EVIDENCE.md WHY.md saved-info.md skills/neon-art/SKILL.md skills/neon-design/SKILL.md skills/neon-engineering/SKILL.md skills/neon-logo/SKILL.md skills/neon-research/SKILL.md skills/neon-video/SKILL.md skills/neon-writing/SKILL.md",
     "check": "node eval/check.ts",
+    "logo": "node eval/logo.ts",
     "judge": "node eval/judge.ts"
   },
   "devDependencies": {

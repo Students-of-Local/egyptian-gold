@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="logo-apple-touch" viewBox="0 0 180 180" role="img" aria-labelledby="t-apple">
+          <title id="t-apple">Hearth &amp; Rye app icon</title>
+          <rect width="180" height="180" fill="#9a4a22"/>
+          <g transform="translate(30 26) scale(1.875)">
+            <rect x="6" y="52" width="52" height="6" rx="1.5" fill="#3b2416"/>
+            <path d="M10 52 V28 A22 22 0 0 1 54 28 V52 Z" fill="#3b2416"/>
+            <path d="M18 52 V30 A14 14 0 0 1 46 30 V52 Z" fill="#f0b04a"/>
+            <line x1="32" y1="50" x2="32" y2="23" stroke="#3b2416" stroke-width="2" stroke-linecap="round"/>
+            <g fill="#3b2416">
+              <ellipse cx="32" cy="20.5" rx="2" ry="3.2"/>
+              <ellipse cx="28.8" cy="26" rx="1.9" ry="3.1" transform="rotate(-32 28.8 26)"/>
+              <ellipse cx="35.2" cy="26" rx="1.9" ry="3.1" transform="rotate(32 35.2 26)"/>
+              <ellipse cx="28.8" cy="32" rx="1.9" ry="3.1" transform="rotate(-32 28.8 32)"/>
+              <ellipse cx="35.2" cy="32" rx="1.9" ry="3.1" transform="rotate(32 35.2 32)"/>
+              <ellipse cx="28.8" cy="38" rx="1.9" ry="3.1" transform="rotate(-32 28.8 38)"/>
+              <ellipse cx="35.2" cy="38" rx="1.9" ry="3.1" transform="rotate(32 35.2 38)"/>
+            </g>
+          </g>
+        </svg>

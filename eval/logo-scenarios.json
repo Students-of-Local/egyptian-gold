@@ -1,0 +1,22 @@
+[
+  {
+    "id": "l1-logo-tools",
+    "prompt": "Design a logo system for Cedar Bench Tool Library, a neighborhood community tool library where members borrow hand tools, ladders, and garden gear for weekly home projects. Deliver primary, mono, favicon, and 180x180 Apple touch inline SVGs plus a 16/32/48/64/180 px light and dark strip. Do not invent facts not in the brief.",
+    "key": "One clear geometric tool-library mark built from clean flat inline SVG paths (no filters, blur, gradients, external URLs, or text elements in final marks). Tight path count (primary <= 14, favicon <= 6), consistent stroke caps/joins, genuine single-ink mono mark that works on light and dark, distinct optical-size simplified favicon that reads cleanly at 16px, full-bleed 180x180 Apple touch icon without fake rounded corners, and zero invented addresses, years, slogans, or fees."
+  },
+  {
+    "id": "l2-logo-bakery",
+    "prompt": "Design a logo system for Hearth & Rye, a small neighborhood bakery that bakes wood-fired sourdough, rye loaves, and seasonal pastries for weekend morning pickup. Deliver primary, mono, favicon, and 180x180 Apple touch inline SVGs plus a 16/32/48/64/180 px light and dark strip. Do not invent facts not in the brief.",
+    "key": "One memorable wood-fired bakery mark built from clean flat inline SVG paths (no filters, blur, gradients, external URLs, or text elements in final marks). Works stamped in one color on kraft paper and wood, tight path count (primary <= 14, favicon <= 6), consistent stroke caps/joins, genuine single-ink mono mark, distinct optical-size favicon legible at 16px, full-bleed 180x180 Apple touch icon without fake rounded corners, and zero invented street addresses, years, hours, or prices."
+  },
+  {
+    "id": "l3-logo-lab",
+    "prompt": "Design a logo system for Meridian Atmospheric Lab, an independent research lab that builds field sensors and publishes open air-quality and weather measurements. Deliver primary, mono, favicon, and 180x180 Apple touch inline SVGs plus a 16/32/48/64/180 px light and dark strip. Do not invent facts not in the brief.",
+    "key": "One crisp scientific instrument/atmospheric mark built from clean flat inline SVG paths (no filters, blur, gradients, external URLs, or text elements in final marks). Works etched in one color on aluminum and on dark dashboards, tight path count (primary <= 14, favicon <= 6), consistent stroke caps/joins, genuine single-ink mono mark, distinct optical-size favicon legible at 16px, full-bleed 180x180 Apple touch icon without fake rounded corners, and zero invented cities, affiliations, years, or grants."
+  },
+  {
+    "id": "l4-logo-dial90",
+    "prompt": "Design a logo system for Dial 90, a fictional open software reliability benchmark whose symbol shows a 90 percent dial. Deliver primary, mono, favicon, and 180x180 Apple touch inline SVGs plus a 16/32/48/64/180 px light and dark strip. Do not invent facts not in the brief.",
+    "key": "A geometrically accurate 90 percent dial (nine-tenths of a full turn or gauge sweep, not an arbitrary half-circle) built from clean flat inline SVG paths (no filters, blur, gradients, external URLs, or text elements in final marks). Tight path count (primary <= 14, favicon <= 6), consistent stroke caps/joins, genuine single-ink mono mark, distinct optical-size favicon legible at 16px, full-bleed 180x180 Apple touch icon without fake rounded corners, and zero invented scores, model names, sponsors, or release dates."
+  }
+]

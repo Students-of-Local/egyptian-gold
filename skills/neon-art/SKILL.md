@@ -36,10 +36,11 @@ Write it in your answer, three to five lines:
 - No quality words: "8k", "masterpiece", "hyperrealistic", "stunning",
   "cinematic". They drag every result toward the same glossy average.
 - The image model sees only the prompt, never your brief. Put every
-  constraint that matters inside the prompt itself: the aspect ratio, where
-  the title space goes ("the top third is open sky with no detail", a quiet
-  strip at the bottom for the author's name), and the no-lettering line. Set
-  text in a layout tool afterward.
+  constraint and requested detail inside the main prompt paragraph itself:
+  every named subject, creature, season, time of day, aspect ratio, where the
+  title space goes ("the top third is open sky with no detail", a quiet strip
+  at the bottom for the author's name), and the no-lettering line. Set text in
+  a layout tool afterward.
 - Real history, science and religious details must be right: clothing, tools,
   architecture, the exact wording of any quoted text.
 - Keep the main prompt to one paragraph of 80 to 130 words. Longer prompts

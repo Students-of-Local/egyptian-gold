@@ -1,0 +1,19 @@
+<svg id="logo-apple-touch" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dial 90 180 by 180 full-bleed Apple touch icon">
+              <defs>
+                <radialGradient id="dial90-at-bg" cx="50%" cy="42%" r="74%">
+                  <stop offset="0%" stop-color="#213557"/>
+                  <stop offset="100%" stop-color="#111E36"/>
+                </radialGradient>
+                <linearGradient id="dial90-at-arc" x1="20%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#4A8BFF"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="180" fill="url(#dial90-at-bg)"/>
+              <circle cx="90" cy="90" r="71" stroke="#294066" stroke-width="1.5"/>
+              <path d="M62.32 43.93A53.75 53.75 0 0 1 85.32 36.45" stroke="#4B648A" stroke-width="5.4" stroke-linecap="butt"/>
+              <path d="M90 26A64 64 0 1 1 52.38 38.22L64.43 54.81A43.5 43.5 0 1 0 90 46.5Z" fill="url(#dial90-at-arc)"/>
+              <line x1="90" y1="60.4" x2="90" y2="52.2" stroke="#CBD5E1" stroke-width="3.6" stroke-linecap="butt"/>
+              <path d="M108.69 64.27L112.22 59.42M120.24 80.17L125.95 78.32M120.24 99.83L125.95 101.68M108.69 115.73L112.22 120.58M90 121.8L90 127.8M71.31 115.73L67.78 120.58M59.76 99.83L54.05 101.68M59.76 80.17L54.05 78.32" stroke="#6E86AB" stroke-width="2.8" stroke-linecap="butt"/>
+              <path d="M80.99 84.41L65.31 58.74L67.9 56.86L87.47 79.71A10.6 10.6 0 1 1 80.99 84.41ZM94.1 90A4.1 4.1 0 1 0 85.9 90A4.1 4.1 0 1 0 94.1 90Z" fill="#F05A24" fill-rule="evenodd"/>
+            </svg>

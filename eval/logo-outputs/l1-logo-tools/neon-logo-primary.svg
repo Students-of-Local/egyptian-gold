@@ -1,0 +1,8 @@
+<svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Bench Tool Library primary full-color mark" width="144" height="144">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg>

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedar Bench Tool Library: Logo System</title>
+  <style>
+    :root {
+      --cedar-green: #2E7B56;
+      --cedar-red: #C24F2A;
+      --kraft: #ECE2D0;
+      --paper: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #181614;
+      --muted: #5C564F;
+      --rule: #DDD4C6;
+      --dark-bg: #111111;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cedar-red);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .lede {
+      margin: 10px 0 0;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .lockup-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+
+    .lockup-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .lockup-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .lockup-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cedar-green);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Canonical 4-mark grid */
+    .marks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .mark-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mark-stage {
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--rule);
+      padding: 20px;
+      position: relative;
+    }
+
+    .mark-stage.stage-grid {
+      background-image:
+        linear-gradient(to right, rgba(24, 22, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 22, 20, 0.045) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .mark-stage.stage-favicon {
+      gap: 28px;
+    }
+
+    .favicon-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .favicon-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .favicon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 8px;
+    }
+
+    .favicon-cap {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mark-meta {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mark-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cedar-red);
+      background: #F9EFE9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .mark-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 2px 0 0;
+    }
+
+    .mark-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Size Strip */
+    .strip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .strip-panel {
+      border-radius: 8px;
+      padding: 24px;
+      border: 1px solid var(--rule);
+    }
+
+    .strip-panel.light {
+      background: #ffffff;
+      color: #181614;
+    }
+
+    .strip-panel.dark {
+      background: #111111;
+      color: #ffffff;
+      border-color: #2A2A2A;
+    }
+
+    .strip-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid currentColor;
+      opacity: 0.9;
+    }
+
+    .strip-panel.light .strip-panel-head {
+      border-color: #E6E0D6;
+    }
+
+    .strip-panel.dark .strip-panel-head {
+      border-color: #2A2A2A;
+    }
+
+    .strip-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .strip-panel-hex {
+      font-family: var(--mono);
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .strip-group {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .strip-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .strip-row-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+      padding-bottom: 24px;
+    }
+
+    .strip-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 24px 32px;
+    }
+
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .size-render {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    .size-render svg {
+      display: block;
+    }
+
+    .size-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .size-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      opacity: 0.55;
+      display: block;
+      text-align: center;
+    }
+
+    /* Applications Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-stage {
+      min-height: 220px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--rule);
+      background: #F4EFE6;
+    }
+
+    /* Wood handle mockup */
+    .wood-handle {
+      width: 100%;
+      max-width: 290px;
+      height: 82px;
+      border-radius: 41px;
+      background:
+        repeating-linear-gradient(
+          -2deg,
+          rgba(122, 76, 36, 0.08) 0px,
+          rgba(122, 76, 36, 0.08) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(
+          180deg,
+          #DFC197 0%,
+          #D2AC79 38%,
+          #C39760 72%,
+          #A87C49 100%
+        );
+      box-shadow:
+        inset 0 2px 4px rgba(255, 245, 225, 0.55),
+        inset 0 -4px 8px rgba(72, 42, 18, 0.35),
+        0 8px 18px rgba(24, 22, 20, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+    }
+
+    .wood-brand {
+      color: #462814;
+      opacity: 0.86;
+      filter: drop-shadow(0 1px 0 rgba(255, 236, 206, 0.38));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wood-brand-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    /* Paper loan card mockup (strictly 1-color ink) */
+    .loan-card {
+      width: 100%;
+      max-width: 280px;
+      background: #F5EFE2;
+      color: #181614;
+      border: 1.5px solid #181614;
+      border-radius: 3px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 14px rgba(24, 22, 20, 0.09);
+      font-family: var(--mono);
+    }
+
+    .loan-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #181614;
+    }
+
+    .loan-card-title {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .loan-card-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .loan-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .loan-table th {
+      text-align: left;
+      padding: 4px 0;
+      border-bottom: 1px solid #181614;
+      font-weight: 700;
+    }
+
+    .loan-table td {
+      height: 20px;
+      border-bottom: 1px solid rgba(24, 22, 20, 0.35);
+    }
+
+    /* Digital favicon & iOS squircle preview */
+    .digital-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .browser-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CFC8BC;
+      border-bottom: 2px solid #2E7B56;
+      border-radius: 8px 8px 0 0;
+      padding: 7px 14px 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #181614;
+      box-shadow: 0 2px 6px rgba(24, 22, 20, 0.06);
+    }
+
+    .ios-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ios-squircle {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(24, 22, 20, 0.16);
+      border: 1px solid rgba(24, 22, 20, 0.08);
+      line-height: 0;
+    }
+
+    .ios-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .app-meta {
+      padding: 16px 18px 18px;
+    }
+
+    .app-meta h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .app-meta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Palette & Specs */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .swatch {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .swatch-chip {
+      height: 64px;
+      border-bottom: 1px solid rgba(24, 22, 20, 0.08);
+    }
+
+    .swatch-info {
+      padding: 10px 12px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .rules-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .rules-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rules-list strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .strip-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .strip-row-label {
+        padding-bottom: 0;
+      }
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Brand Identity System</p>
+        <h1>Cedar Bench Tool Library</h1>
+        <p class="lede">
+          Logo system for a neighborhood community tool library where members borrow hand tools, ladders, and garden gear for weekly home projects.
+        </p>
+      </div>
+      <div class="lockup-preview" aria-label="Horizontal wordmark lockup preview">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <g fill="#2E7B56">
+            <path d="M32 4 L43 12.5 H21 Z"/>
+            <path d="M23 15.5 H41 L49 21.5 H15 Z"/>
+            <path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+          </g>
+          <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+        </svg>
+        <div class="lockup-text">
+          <span class="lockup-title">Cedar Bench</span>
+          <span class="lockup-sub">Tool Library</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Canonical Four SVG Marks -->
+    <section aria-labelledby="sec-marks">
+      <div class="section-head">
+        <h2 id="sec-marks">Core Mark Suite</h2>
+        <span class="section-note">4 inline SVG assets · woodblock cedar crown + wedged tusk-tenon workbench</span>
+      </div>
+
+      <div class="marks-grid">
+        <!-- Primary Mark -->
+        <article class="mark-card">
+          <div class="mark-stage stage-grid">
+            <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="144" height="144" role="img" aria-label="Cedar Bench Tool Library primary full-color mark">
+              <title>Cedar Bench Tool Library: Primary Mark</title>
+              <g fill="#2E7B56">
+                <path d="M32 4 L43 12.5 H21 Z"/>
+                <path d="M23 15.5 H41 L49 21.5 H15 Z"/>
+                <path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+              </g>
+              <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+            </svg>
+          </div>
+          <div class="mark-meta">
+            <span class="mark-id">#logo-primary</span>
+            <h3 class="mark-name">Full-Color Primary Mark</h3>
+            <p class="mark-desc">Three-tier woodblock cedar over a beveled joiner's workbench with wedged tusk-tenons. Balanced luminance works on both light and dark surfaces.</p>
+          </div>
+        </article>
+
+        <!-- Monochrome Mark -->
+        <article class="mark-card">
+          <div class="mark-stage stage-grid">
+            <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="144" height="144" style="color: #181614;" role="img" aria-label="Cedar Bench Tool Library single-color monochrome mark">
+              <title>Cedar Bench Tool Library: Monochrome Mark</title>
+              <g fill="currentColor" fill-rule="evenodd">
+                <path d="M32 4 L43 12.5 H21 Z"/>
+                <path d="M23 15.5 H41 L49 21.5 H15 Z"/>
+                <path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="mark-meta">
+            <span class="mark-id">#logo-mono</span>
+            <h3 class="mark-name">Single-Color Monochrome Mark</h3>
+            <p class="mark-desc">True one-color flat silhouette with generous negative-space channels (3+ units) built for heated or inked wooden handle stamps and one-color paper loan cards.</p>
+          </div>
+        </article>
+
+        <!-- Optical Favicon Mark -->
+        <article class="mark-card">
+          <div class="mark-stage stage-grid stage-favicon">
+            <div class="favicon-pair">
+              <div class="favicon-sample">
+                <div class="favicon-box">
+                  <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" role="img" aria-label="Cedar Bench Tool Library optical-size favicon mark">
+                    <title>Cedar Bench Tool Library: Optical Favicon Mark</title>
+                    <g fill="#2E7B56">
+                      <path d="M8 1 L12.5 5 H3.5 Z"/>
+                      <path d="M4 6 H12 L14 8 H2 Z"/>
+                    </g>
+                    <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                  </svg>
+                </div>
+                <span class="favicon-cap">32 px</span>
+              </div>
+              <div class="favicon-sample">
+                <div class="favicon-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <g fill="#2E7B56">
+                      <path d="M8 1 L12.5 5 H3.5 Z"/>
+                      <path d="M4 6 H12 L14 8 H2 Z"/>
+                    </g>
+                    <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                  </svg>
+                </div>
+                <span class="favicon-cap">16 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="mark-meta">
+            <span class="mark-id">#logo-favicon</span>
+            <h3 class="mark-name">Optical-Size Favicon Mark</h3>
+            <p class="mark-desc">Redrawn on a 16 by 16 integer pixel grid: simplifies the cedar crown to two bold tiers and omits tiny wedge pins for crisp 16 px and 32 px rasterization.</p>
+          </div>
+        </article>
+
+        <!-- Apple Touch Icon -->
+        <article class="mark-card">
+          <div class="mark-stage stage-grid">
+            <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Cedar Bench Tool Library 180 by 180 Apple touch icon">
+              <title>Cedar Bench Tool Library: Apple Touch Icon</title>
+              <rect width="180" height="180" fill="#ECE2D0"/>
+              <g transform="translate(26 26) scale(2)">
+                <g fill="#2E7B56">
+                  <path d="M32 4 L43 12.5 H21 Z"/>
+                  <path d="M23 15.5 H41 L49 21.5 H15 Z"/>
+                  <path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                </g>
+                <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="mark-meta">
+            <span class="mark-id">#logo-apple-touch</span>
+            <h3 class="mark-name">Apple Touch Icon (180 × 180)</h3>
+            <p class="mark-desc">Full-bleed square canvas on unbleached kraft paper tone (#ECE2D0) with a 26 px safe margin on all sides so system corner masks never clip the mark.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Size Strip on Light (#ffffff) and Dark (#111111) -->
+    <section aria-labelledby="sec-sizes">
+      <div class="section-head">
+        <h2 id="sec-sizes">Optical Size Strip</h2>
+        <span class="section-note">Rendered at 16, 32, 48, 64, and 180 px on #ffffff and #111111</span>
+      </div>
+
+      <div class="strip-stack">
+        <!-- Light Background Panel (#ffffff) -->
+        <div class="strip-panel light">
+          <div class="strip-panel-head">
+            <span class="strip-panel-title">Light Background</span>
+            <span class="strip-panel-hex">#ffffff</span>
+          </div>
+
+          <div class="strip-group">
+            <!-- Full-Color Optical Row -->
+            <div class="strip-row">
+              <div class="strip-row-label">Color Marks</div>
+              <div class="strip-sizes">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-label="Favicon at 16px on light">
+                      <g fill="#2E7B56"><path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px<span class="size-sub">favicon</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" aria-label="Favicon at 32px on light">
+                      <g fill="#2E7B56"><path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px<span class="size-sub">favicon</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" aria-label="Primary mark at 48px on light">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px<span class="size-sub">primary</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-label="Primary mark at 64px on light">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px<span class="size-sub">primary</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180" aria-label="Primary mark at 180px on light">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px<span class="size-sub">primary</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monochrome Row on Light -->
+            <div class="strip-row">
+              <div class="strip-row-label">Monochrome</div>
+              <div class="strip-sizes" style="color: #181614;">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-label="Monochrome mark at 16px on light">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/>
+                        <path d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" aria-label="Monochrome mark at 32px on light">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/>
+                        <path d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" aria-label="Monochrome mark at 48px on light">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-label="Monochrome mark at 64px on light">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180" aria-label="Monochrome mark at 180px on light">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apple Touch Icon Row on Light -->
+            <div class="strip-row">
+              <div class="strip-row-label">Apple Touch</div>
+              <div class="strip-sizes">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="16" height="16" aria-label="Apple touch icon at 16px on light">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="32" height="32" aria-label="Apple touch icon at 32px on light">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="48" height="48" aria-label="Apple touch icon at 48px on light">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="64" height="64" aria-label="Apple touch icon at 64px on light">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" aria-label="Apple touch icon at 180px on light">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px<span class="size-sub">native</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Background Panel (#111111) -->
+        <div class="strip-panel dark">
+          <div class="strip-panel-head">
+            <span class="strip-panel-title">Dark Background</span>
+            <span class="strip-panel-hex">#111111</span>
+          </div>
+
+          <div class="strip-group">
+            <!-- Full-Color Optical Row on Dark -->
+            <div class="strip-row">
+              <div class="strip-row-label">Color Marks</div>
+              <div class="strip-sizes">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-label="Favicon at 16px on dark">
+                      <g fill="#2E7B56"><path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px<span class="size-sub">favicon</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" aria-label="Favicon at 32px on dark">
+                      <g fill="#2E7B56"><path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px<span class="size-sub">favicon</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" aria-label="Primary mark at 48px on dark">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px<span class="size-sub">primary</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-label="Primary mark at 64px on dark">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px<span class="size-sub">primary</span></span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180" aria-label="Primary mark at 180px on dark">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px<span class="size-sub">primary</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monochrome Row on Dark -->
+            <div class="strip-row">
+              <div class="strip-row-label">Monochrome</div>
+              <div class="strip-sizes" style="color: #FFFFFF;">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-label="Monochrome mark at 16px on dark">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/>
+                        <path d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" aria-label="Monochrome mark at 32px on dark">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/>
+                        <path d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" aria-label="Monochrome mark at 48px on dark">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-label="Monochrome mark at 64px on dark">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180" aria-label="Monochrome mark at 180px on dark">
+                      <g fill="currentColor" fill-rule="evenodd">
+                        <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                        <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apple Touch Icon Row on Dark -->
+            <div class="strip-row">
+              <div class="strip-row-label">Apple Touch</div>
+              <div class="strip-sizes">
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="16" height="16" aria-label="Apple touch icon at 16px on dark">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">16 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="32" height="32" aria-label="Apple touch icon at 32px on dark">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">32 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="48" height="48" aria-label="Apple touch icon at 48px on dark">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">48 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="64" height="64" aria-label="Apple touch icon at 64px on dark">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">64 px</span>
+                </div>
+                <div class="size-item">
+                  <div class="size-render">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" aria-label="Apple touch icon at 180px on dark">
+                      <rect width="180" height="180" fill="#ECE2D0"/>
+                      <g transform="translate(26 26) scale(2)">
+                        <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                        <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="size-label">180 px<span class="size-sub">native</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Practical Applications -->
+    <section aria-labelledby="sec-apps">
+      <div class="section-head">
+        <h2 id="sec-apps">Production Applications</h2>
+        <span class="section-note">Wood handle stamp · one-color paper loan card · browser &amp; mobile chrome</span>
+      </div>
+
+      <div class="apps-grid">
+        <!-- Wooden Tool Handle Stamp -->
+        <article class="app-card">
+          <div class="app-stage">
+            <div class="wood-handle" aria-label="Mockup of mark branded onto a wooden tool handle">
+              <div class="wood-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                  <g fill="currentColor" fill-rule="evenodd">
+                    <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                    <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                  </g>
+                </svg>
+                <div class="wood-brand-text">Cedar Bench<br>Tool Library</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <h3>Wooden Tool Handle Stamp</h3>
+            <p>Monochrome mark stamped or heat-branded onto ash and hickory tool handles. Wide channels prevent char or ink bleed across wood grain.</p>
+          </div>
+        </article>
+
+        <!-- One-Color Paper Loan Card -->
+        <article class="app-card">
+          <div class="app-stage">
+            <div class="loan-card" aria-label="Mockup of one-color printed paper loan card">
+              <div class="loan-card-head">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+                  <g fill="currentColor" fill-rule="evenodd">
+                    <path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/>
+                    <path d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                  </g>
+                </svg>
+                <div>
+                  <div class="loan-card-title">Cedar Bench Tool Library</div>
+                  <div class="loan-card-sub">Tool Loan Card</div>
+                </div>
+              </div>
+              <table class="loan-table" aria-hidden="true">
+                <thead>
+                  <tr>
+                    <th>Tool / Gear</th>
+                    <th>Out</th>
+                    <th>Due</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td></td><td></td><td></td></tr>
+                  <tr><td></td><td></td><td></td></tr>
+                  <tr><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="app-meta">
+            <h3>One-Color Paper Loan Card</h3>
+            <p>Single-ink layout on uncoated card stock. Zero screens, gradients, or multi-plate registration required for inexpensive local printing.</p>
+          </div>
+        </article>
+
+        <!-- Browser Favicon & Home Screen -->
+        <article class="app-card">
+          <div class="app-stage">
+            <div class="digital-preview">
+              <div class="browser-tab">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g fill="#2E7B56"><path d="M8 1 L12.5 5 H3.5 Z"/><path d="M4 6 H12 L14 8 H2 Z"/></g>
+                  <path fill="#C24F2A" fill-rule="evenodd" d="M1 9 H15 V11 H13 V13 H14 V14 H13 V15 H11 V14 H5 V15 H3 V14 H2 V13 H3 V11 H1 Z M5 11 V13 H11 V11 Z"/>
+                </svg>
+                <span>Cedar Bench Tool Library</span>
+              </div>
+              <div class="ios-preview">
+                <div class="ios-squircle">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="72" height="72" aria-hidden="true">
+                    <rect width="180" height="180" fill="#ECE2D0"/>
+                    <g transform="translate(26 26) scale(2)">
+                      <g fill="#2E7B56"><path d="M32 4 L43 12.5 H21 Z"/><path d="M23 15.5 H41 L49 21.5 H15 Z"/><path d="M17 24.5 H47 L55 30.5 H9 Z"/></g>
+                      <path fill="#C24F2A" fill-rule="evenodd" d="M4 34.5 H60 V40.5 L58 42.5 H51 V49.5 H54 V47.5 H57 V57 H54 V55 H51 V60 H43 V55 H21 V60 H13 V55 H10 V57 H7 V47.5 H10 V49.5 H13 V42.5 H6 L4 40.5 Z M21 42.5 V49.5 H43 V42.5 Z"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="ios-note">
+                  iOS corner mask test<br>
+                  180 px full-bleed source<br>
+                  26 px safe inset
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <h3>Favicon &amp; Touch Icon Chrome</h3>
+            <p>Integer-snapped 16 px favicon holds crisp silhouette in browser tabs, while the full-bleed 180 px icon stays clear of rounded home-screen masks.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Color System & Specs -->
+    <section aria-labelledby="sec-specs">
+      <div class="section-head">
+        <h2 id="sec-specs">Color Palette &amp; Reproduction Rules</h2>
+        <span class="section-note">Flat spot-ready colors · WCAG-checked on #ffffff and #111111</span>
+      </div>
+
+      <div class="specs-grid">
+        <div class="palette-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #2E7B56;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Evergreen Cedar</div>
+              <div class="swatch-hex">#2E7B56</div>
+              <div class="swatch-role">Cedar crown</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #C24F2A;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Western Red Cedar</div>
+              <div class="swatch-hex">#C24F2A</div>
+              <div class="swatch-role">Workbench trestle</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #ECE2D0;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Kraft Card Stock</div>
+              <div class="swatch-hex">#ECE2D0</div>
+              <div class="swatch-role">Touch icon ground</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #181614;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Stamp Charcoal</div>
+              <div class="swatch-hex">#181614</div>
+              <div class="swatch-role">1-color light ink</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rules-card">
+          <h3>Usage Guidelines</h3>
+          <ul class="rules-list">
+            <li><strong>Optical sizing:</strong> Use <code>#logo-favicon</code> at 16 px through 32 px; use <code>#logo-primary</code> at 48 px and larger.</li>
+            <li><strong>Physical stamping:</strong> Use <code>#logo-mono</code> at 16 mm minimum width for rubber or heated brass stamps on wooden handles and ladders.</li>
+            <li><strong>Clear space:</strong> Keep at least 1/8 of the mark width clear on all sides around standalone marks.</li>
+            <li><strong>Single-color printing:</strong> Print <code>#logo-mono</code> at 100% solid ink on paper loan cards without halftones or outlines.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

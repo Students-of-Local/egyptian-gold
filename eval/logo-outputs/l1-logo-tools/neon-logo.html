@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedar Bench Tool Library: Logo System Specification</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #161614;
+      --muted: #54534d;
+      --border: #ddd8ce;
+      --green: #338357;
+      --cedar: #c4592f;
+      --touch-bg: #1d4732;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 24px 72px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cedar);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      max-width: 74ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    section {
+      margin-bottom: 44px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ref-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    .ref-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .ref-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dir-card.picked {
+      border: 2px solid var(--green);
+      background: #fbfdf9;
+    }
+    .dir-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 88px;
+      background: #faf9f5;
+      border: 1px solid #ece8df;
+    }
+    .dir-meta p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--green);
+      color: #ffffff;
+      vertical-align: middle;
+    }
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .deliv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .deliv-stage {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .deliv-stage.checker {
+      background-image:
+        linear-gradient(45deg, #f3f1ec 25%, transparent 25%),
+        linear-gradient(-45deg, #f3f1ec 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3f1ec 75%),
+        linear-gradient(-45deg, transparent 75%, #f3f1ec 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #ffffff;
+    }
+    .deliv-body {
+      padding: 16px;
+    }
+    .deliv-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--cedar);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .deliv-body p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .strip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .strip-row {
+      border: 1px solid var(--border);
+      padding: 18px 22px 22px;
+    }
+    .strip-row.light {
+      background: #ffffff;
+      color: #111111;
+    }
+    .strip-row.dark {
+      background: #111111;
+      color: #ffffff;
+      border-color: #2b2b2b;
+    }
+    .strip-header {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 16px;
+    }
+    .strip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 28px 36px;
+    }
+    .strip-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .strip-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+    }
+    .strip-cap {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .strip-cap strong {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .strip-cap span {
+      opacity: 0.72;
+      font-size: 11px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .spec-table th {
+      background: #f0ede6;
+      font-weight: 700;
+      width: 24%;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: -1px;
+      margin-right: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Visual Identity Specification</p>
+      <h1>Cedar Bench Tool Library</h1>
+      <p class="lead">Vector logo system for a neighborhood community tool library where members borrow hand tools, ladders, and garden gear for weekly home projects. Engineered to burn or stamp onto wooden tool handles, print in one color on paper loan cards, and read cleanly as a 16px browser favicon.</p>
+    </header>
+
+    <section aria-labelledby="sec-references">
+      <h2 id="sec-references">1. Reference Research and Direction Contact Sheet</h2>
+      <div class="ref-grid">
+        <div class="ref-item">
+          <strong>Japanese daiku yaki-in woodbrands</strong>
+          <span>Hot-iron single-ink stamps burned into cedar and cypress tool handles; wide negative counters resist charring across grain.</span>
+        </div>
+        <div class="ref-item">
+          <strong>Stanley Works Sweetheart blade stamps</strong>
+          <span>Bold geometric notched stamps struck directly into plane irons with uniform structural mass and zero hairline detail.</span>
+        </div>
+        <div class="ref-item">
+          <strong>Solingen and Remscheid guild punches</strong>
+          <span>Compact enclosed hardware maker marks built from simple geometric wedges and flat bars for metal and wood punching.</span>
+        </div>
+        <div class="ref-item">
+          <strong>Bauhaus Weimar workshop woodblocks</strong>
+          <span>Architectural timber-block silhouettes by Karl Peter Rohl and Oskar Schlemmer driven by heavy positive bars and straight cuts.</span>
+        </div>
+        <div class="ref-item">
+          <strong>U.S. National Park Service pictograms</strong>
+          <span>Civic Unigrid silhouettes by Chermayeff &amp; Geismar engineered for wooden signposts and immediate recognition at distance.</span>
+        </div>
+        <div class="ref-item">
+          <strong>American Public Library symbol (1982)</strong>
+          <span>Ralph Devlin's single-ink civic emblem built for high-contrast printing on uncoated paper loan cards and signage.</span>
+        </div>
+        <div class="ref-item">
+          <strong>Bahco and Fiskars heritage tool marks</strong>
+          <span>Single-subject craft silhouettes with high silhouette weight that hold legibility on molded handles and stamped blades.</span>
+        </div>
+        <div class="ref-item">
+          <strong>Shaker and Roubo trestle joinery</strong>
+          <span>Structural workbench silhouettes defined by thick overhanging timber slabs, splayed legs, and projecting through-tenon stretchers.</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Reference Contact Sheet: Recurring Structural Traits</h3>
+          <ul class="clean-list">
+            <li><strong>Grounded silhouette:</strong> stable pyramidal-to-rectangular outlines with a firm horizontal base that center naturally on round or flat tool handles.</li>
+            <li><strong>Positive and negative balance:</strong> structural bars occupy 12% to 18% of the canvas width while internal openings stay wide so ink and woodburn edges never seal shut.</li>
+            <li><strong>Direct mitered geometry:</strong> straight beams, angled timber cuts, and clear flat planes rather than engraved shading or thin outlines.</li>
+            <li><strong>One-ink independence:</strong> every form separates through negative space so single-color printing matches the full-color mark without loss.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Three Lines on What to Borrow</h3>
+          <ol class="clean-list">
+            <li>Borrow the bold timber-bar weight and wide negative counters of yaki-in woodbrands so the emblem stamps cleanly onto wooden tool handles.</li>
+            <li>Borrow the overhanging slab and through-tenon trestle proportions of joiner's workbenches to unite Cedar and Bench into one grounded silhouette.</li>
+            <li>Avoid the cliche of crossed hammer-and-wrench clipart or crowded multi-tool bursts that collapse into gray smudges at 16px.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dir-grid">
+        <article class="dir-card picked">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Direction 1 Mortised Cedar Bench" width="64" height="64">
+  <path fill="#111111" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#111111" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#111111" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#111111" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#111111" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#111111" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D1. Mortised Cedar Bench <span class="badge">Selected</span></h3>
+            <p>Two timber-cut cedar boughs and trunk over an overhanging joiner's bench with splayed trestle legs and through-tenon stretcher.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 2 Cedar Block Plane">
+  <path fill="#111111" d="M36 6 L48 16 H40 L48 25 H30 L34 16 H27 Z"/>
+  <path fill="#111111" d="M6 34 H24 L29 44 H37 L42 34 H58 V50 H6 Z"/>
+  <path fill="#111111" d="M12 22 H21 V30 H12 Z"/>
+  <path fill="#111111" d="M47 22 H55 L58 30 H47 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D2. Cedar Block Plane</h3>
+            <p>Profile of a wooden hand plane whose angled steel iron rises through the throat as a stepped cedar conifer blade.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 3 Dovetail CB Stamp">
+  <path fill="#111111" d="M8 8 H31 V18 H18 V46 H31 V56 H8 Z"/>
+  <path fill="#111111" d="M35 8 H52 L56 14 V26 L51 31 L56 36 V50 L52 56 H35 V46 H46 V36 H35 V28 H46 V18 H35 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D3. Dovetail CB Stamp</h3>
+            <p>Heavy notched square brand stamp interlocking geometric C and B timber blocks along a vertical dovetail seam.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 4 Sawhorse Cedar Arch">
+  <path fill="#111111" d="M10 10 H54 V19 H10 Z"/>
+  <path fill="#111111" d="M18 19 H27 L16 56 H7 Z"/>
+  <path fill="#111111" d="M37 19 H46 L57 56 H48 Z"/>
+  <path fill="#111111" d="M32 25 L41 37 H23 Z"/>
+  <path fill="#111111" d="M25 41 H39 L44 52 H20 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D4. Sawhorse Cedar Arch</h3>
+            <p>Tall trestle sawhorse A-frame whose wide splayed beams carve a negative-space conifer profile between the legs.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 5 Front-Vise Cedar">
+  <path fill="#111111" d="M8 10 H17 V42 H47 V10 H56 V50 H8 Z"/>
+  <path fill="#111111" d="M32 10 L42 21 H22 Z"/>
+  <path fill="#111111" d="M24 25 H40 L43 35 H21 Z"/>
+  <path fill="#111111" d="M18 53 H46 V58 H18 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D5. Front-Vise Cedar</h3>
+            <p>Classic bench-vise clamp jaws and tommy bar framing a bold two-tier geometric cedar sprig in the jaw opening.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 6 Stepladder Cedar Spire">
+  <path fill="#111111" d="M32 6 L40 16 H24 Z"/>
+  <path fill="#111111" d="M22 20 H42 V27 H22 Z"/>
+  <path fill="#111111" d="M16 32 H48 V39 H16 Z"/>
+  <path fill="#111111" d="M10 44 H54 V51 H10 Z"/>
+  <path fill="#111111" d="M12 51 H20 V58 H12 Z"/>
+  <path fill="#111111" d="M44 51 H52 V58 H44 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D6. Stepladder Cedar Spire</h3>
+            <p>Symmetrical A-frame workshop ladder whose climbing rungs taper inward to read simultaneously as a cedar tree.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 7 Pegboard Cedar Stamp">
+  <path fill="#111111" d="M32 6 L48 22 H16 Z"/>
+  <path fill="#111111" d="M18 26 H46 L54 38 H10 Z"/>
+  <circle fill="#111111" cx="16" cy="50" r="6"/>
+  <circle fill="#111111" cx="32" cy="50" r="6"/>
+  <circle fill="#111111" cx="48" cy="50" r="6"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D7. Pegboard Cedar Stamp</h3>
+            <p>Bold woodblock emblem uniting a geometric cedar crown over three circular workshop tool-rack pegboard holes.</p>
+          </div>
+        </article>
+        <article class="dir-card">
+          <div class="dir-thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Direction 8 Open Folio Bench">
+  <path fill="#111111" d="M8 14 L29 22 V35 L8 27 Z"/>
+  <path fill="#111111" d="M56 14 L35 22 V35 L56 27 Z"/>
+  <path fill="#111111" d="M6 39 H58 V46 H6 Z"/>
+  <path fill="#111111" d="M14 46 H22 V58 H14 Z"/>
+  <path fill="#111111" d="M42 46 H50 V58 H42 Z"/>
+</svg></div>
+          <div class="dir-meta">
+            <h3>D8. Open Folio Bench</h3>
+            <p>Angled open library-book planks resting on twin trestle legs, combining civic library reading with workbench joinery.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card">
+        <h3>Selection Rationale: Why Direction 1 (Mortised Cedar Bench) Wins</h3>
+        <p><strong>Silhouette clarity:</strong> The stepped cedar crown over a wide overhanging workbench and splayed through-tenon trestle forms one compact, unmistakable pyramid-over-base outline that cannot be confused with a house, generic pine tree, or dining table.</p>
+        <p><strong>Originality and craft grounding:</strong> Rather than relying on generic hardware icons, the mark expresses the literal name Cedar Bench through authentic timber-cut boughs and joiner's trestle geometry.</p>
+        <p><strong>16px and wood-stamp durability:</strong> All structural elements stay between 12.5% and 16% of the square grid with at least 4.5 units of negative space between shapes in the primary mark and 5.5 units in the optical-size favicon, keeping every counter open in hot-iron wood stamps, one-color loan card ink, and 16px browser tabs.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-deliverables">
+      <h2 id="sec-deliverables">2. Final Vector Deliverables</h2>
+      <div class="deliverables-grid">
+        <article class="deliv-card">
+          <div class="deliv-stage checker">
+            <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Bench Tool Library primary full-color mark" width="144" height="144">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg>
+          </div>
+          <div class="deliv-body">
+            <span class="deliv-id">#logo-primary</span>
+            <h3>Primary Mark</h3>
+            <p>Flat 2-color vector mark on a 64 by 64 square viewBox (6 paths, 81.25% keyline fill). Both colors exceed 4.0:1 WCAG contrast on light and dark grounds.</p>
+          </div>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-stage">
+            <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Bench Tool Library monochrome mark" width="144" height="144">
+  <path fill="#111111" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#111111" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#111111" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#111111" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#111111" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#111111" d="M8 49 H56 V54 H8 Z"/>
+</svg>
+          </div>
+          <div class="deliv-body">
+            <span class="deliv-id">#logo-mono</span>
+            <h3>Monochrome Mark</h3>
+            <p>Single-ink vector mark (#111111 on light, inverts to #ffffff on dark) for wood-handle branding irons, rubber stamps, and one-color paper loan cards.</p>
+          </div>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-stage checker">
+            <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Bench Tool Library optical-size favicon mark" width="128" height="128">
+  <path fill="#338357" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#338357" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#c4592f" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#c4592f" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#c4592f" d="M41 48 H51 L53 58 H43 Z"/>
+</svg>
+          </div>
+          <div class="deliv-body">
+            <span class="deliv-id">#logo-favicon</span>
+            <h3>Optical-Size Favicon</h3>
+            <p>Simplified 5-path optical variant tuned for 16px and 32px tabs: heavier 9.5 to 10 unit structural bars, 5.5+ unit gaps, and open central trestle span.</p>
+          </div>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-stage">
+            <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Cedar Bench Tool Library Apple touch icon">
+  <rect width="180" height="180" fill="#1d4732"/>
+  <g transform="translate(14.8 14.8) scale(2.35)">
+    <path fill="#f7f4ee" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+    <path fill="#f7f4ee" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+    <path fill="#f2a472" d="M6 36.5 H58 V44.5 H6 Z"/>
+    <path fill="#f2a472" d="M14 44 H22 L20 58 H12 Z"/>
+    <path fill="#f2a472" d="M42 44 H50 L52 58 H44 Z"/>
+    <path fill="#f2a472" d="M8 49 H56 V54 H8 Z"/>
+  </g>
+</svg>
+          </div>
+          <div class="deliv-body">
+            <span class="deliv-id">#logo-apple-touch</span>
+            <h3>Apple Touch Icon</h3>
+            <p>180 by 180 full-bleed square icon on deep cedar green (#1d4732) with the mark optically centered inside a 67.9% safe zone and zero pre-baked corner rounding.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-sizes">
+      <h2 id="sec-sizes">3. Size and Dual-Ground Verification Strip (16, 32, 48, 64, 180 px)</h2>
+      <div class="strip-stack">
+      <div class="strip-row light">
+        <div class="strip-header">Full Color on Light Ground (#ffffff)</div>
+        <div class="strip-grid">
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="16px favicon" width="16" height="16">
+  <path fill="#338357" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#338357" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#c4592f" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#c4592f" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#c4592f" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>16px</strong><span>Favicon</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="32px favicon" width="32" height="32">
+  <path fill="#338357" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#338357" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#c4592f" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#c4592f" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#c4592f" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>32px</strong><span>Favicon</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="48px primary" width="48" height="48">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>48px</strong><span>Primary</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="64px primary" width="64" height="64">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>64px</strong><span>Primary</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Cedar Bench Tool Library Apple touch icon">
+  <rect width="180" height="180" fill="#1d4732"/>
+  <g transform="translate(14.8 14.8) scale(2.35)">
+    <path fill="#f7f4ee" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+    <path fill="#f7f4ee" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+    <path fill="#f2a472" d="M6 36.5 H58 V44.5 H6 Z"/>
+    <path fill="#f2a472" d="M14 44 H22 L20 58 H12 Z"/>
+    <path fill="#f2a472" d="M42 44 H50 L52 58 H44 Z"/>
+    <path fill="#f2a472" d="M8 49 H56 V54 H8 Z"/>
+  </g>
+</svg></div>
+            <div class="strip-cap"><strong>180px</strong><span>Apple touch</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="strip-row dark">
+        <div class="strip-header">Full Color on Dark Ground (#111111)</div>
+        <div class="strip-grid">
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="16px favicon" width="16" height="16">
+  <path fill="#338357" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#338357" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#c4592f" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#c4592f" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#c4592f" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>16px</strong><span>Favicon</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="32px favicon" width="32" height="32">
+  <path fill="#338357" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#338357" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#c4592f" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#c4592f" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#c4592f" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>32px</strong><span>Favicon</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="48px primary" width="48" height="48">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>48px</strong><span>Primary</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="64px primary" width="64" height="64">
+  <path fill="#338357" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#338357" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#c4592f" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#c4592f" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#c4592f" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#c4592f" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>64px</strong><span>Primary</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Cedar Bench Tool Library Apple touch icon">
+  <rect width="180" height="180" fill="#1d4732"/>
+  <g transform="translate(14.8 14.8) scale(2.35)">
+    <path fill="#f7f4ee" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+    <path fill="#f7f4ee" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+    <path fill="#f2a472" d="M6 36.5 H58 V44.5 H6 Z"/>
+    <path fill="#f2a472" d="M14 44 H22 L20 58 H12 Z"/>
+    <path fill="#f2a472" d="M42 44 H50 L52 58 H44 Z"/>
+    <path fill="#f2a472" d="M8 49 H56 V54 H8 Z"/>
+  </g>
+</svg></div>
+            <div class="strip-cap"><strong>180px</strong><span>Apple touch</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="strip-row light">
+        <div class="strip-header">Single-Ink Monochrome on Light Ground (#ffffff)</div>
+        <div class="strip-grid">
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="16px monochrome favicon" width="16" height="16">
+  <path fill="#111111" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#111111" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#111111" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#111111" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#111111" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>16px</strong><span>Favicon mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="32px monochrome favicon" width="32" height="32">
+  <path fill="#111111" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#111111" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#111111" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#111111" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#111111" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>32px</strong><span>Favicon mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="48px monochrome mark" width="48" height="48">
+  <path fill="#111111" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#111111" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#111111" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#111111" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#111111" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#111111" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>48px</strong><span>Mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="64px monochrome mark" width="64" height="64">
+  <path fill="#111111" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#111111" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#111111" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#111111" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#111111" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#111111" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>64px</strong><span>Mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="180px monochrome mark" width="180" height="180">
+  <path fill="#111111" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#111111" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#111111" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#111111" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#111111" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#111111" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>180px</strong><span>Mono stamp</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="strip-row dark">
+        <div class="strip-header">Single-Ink Monochrome on Dark Ground (#111111)</div>
+        <div class="strip-grid">
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="16px monochrome favicon" width="16" height="16">
+  <path fill="#ffffff" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#ffffff" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#ffffff" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#ffffff" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#ffffff" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>16px</strong><span>Favicon mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="32px monochrome favicon" width="32" height="32">
+  <path fill="#ffffff" d="M32 6 L48 16 L44.5 19.5 L32 15 L19.5 19.5 L16 16 Z"/>
+  <path fill="#ffffff" d="M32 20.5 L55 30.5 L51.5 33.5 L32 28 L12.5 33.5 L9 30.5 Z"/>
+  <path fill="#ffffff" d="M6 39 H58 V48.5 H6 Z"/>
+  <path fill="#ffffff" d="M13 48 H23 L21 58 H11 Z"/>
+  <path fill="#ffffff" d="M41 48 H51 L53 58 H43 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>32px</strong><span>Favicon mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="48px monochrome mark" width="48" height="48">
+  <path fill="#ffffff" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#ffffff" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#ffffff" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#ffffff" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#ffffff" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#ffffff" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>48px</strong><span>Mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="64px monochrome mark" width="64" height="64">
+  <path fill="#ffffff" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#ffffff" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#ffffff" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#ffffff" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#ffffff" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#ffffff" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>64px</strong><span>Mono</span></div>
+          </div>
+          <div class="strip-cell">
+            <div class="strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="180px monochrome mark" width="180" height="180">
+  <path fill="#ffffff" d="M32 6 L47 15.5 L44 18.5 L32 14 L20 18.5 L17 15.5 Z"/>
+  <path fill="#ffffff" d="M32 18.5 L54 29 L51 32 L36 26.8 V32 H28 V26.8 L13 32 L10 29 Z"/>
+  <path fill="#ffffff" d="M6 36.5 H58 V44.5 H6 Z"/>
+  <path fill="#ffffff" d="M14 44 H22 L20 58 H12 Z"/>
+  <path fill="#ffffff" d="M42 44 H50 L52 58 H44 Z"/>
+  <path fill="#ffffff" d="M8 49 H56 V54 H8 Z"/>
+</svg></div>
+            <div class="strip-cap"><strong>180px</strong><span>Mono stamp</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-spec">
+      <h2 id="sec-spec">4. Vector Construction and Contrast Audit</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th>Grid and Keyline</th>
+            <td><code>viewBox="0 0 64 64"</code> for primary, mono, and favicon. Mark bounds span <code>x: 6..58</code> and <code>y: 6..58</code> (52 by 52 units, 81.25% grid fill, 6-unit clear margin on all sides).</td>
+          </tr>
+          <tr>
+            <th>Structural Weight and Gaps</th>
+            <td>Primary timber slab, legs, and bough spines measure 8.0 units (12.5% of viewBox); through-tenon stretcher measures 5.0 units. Minimum negative-space gaps measure 4.5 units in primary and 5.5 units in favicon (9.5 to 10.0 unit primary bars in favicon).</td>
+          </tr>
+          <tr>
+            <th>Path Counts and Hygiene</th>
+            <td><code>logo-primary</code>: 6 paths. <code>logo-mono</code>: 6 paths. <code>logo-favicon</code>: 5 paths. <code>logo-apple-touch</code>: 1 full-bleed background rect + 6 paths. Zero filters, gradients, opacity tricks, text elements, or external references.</td>
+          </tr>
+          <tr>
+            <th>Dual-Ground Color Palette</th>
+            <td>
+              <span class="swatch" style="background:#338357"></span><strong>Cedar Canopy</strong> <code>#338357</code> (4.64:1 on <code>#ffffff</code>, 4.07:1 on <code>#111111</code>)<br>
+              <span class="swatch" style="background:#c4592f"></span><strong>Cedar Timber</strong> <code>#c4592f</code> (4.36:1 on <code>#ffffff</code>, 4.33:1 on <code>#111111</code>)<br>
+              <span class="swatch" style="background:#1d4732"></span><strong>Touch Ground</strong> <code>#1d4732</code> paired with <code>#f7f4ee</code> (9.57:1) and <code>#f2a472</code> (5.17:1)
+            </td>
+          </tr>
+          <tr>
+            <th>Apple Touch Safe Zone</th>
+            <td><code>180 x 180</code> full-bleed square canvas with mark scaled 2.35x to 122.2 by 122.2 px (67.9% safe zone, 28.9 px inset on all four sides) and zero pre-baked rounded corners.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,655 @@
+{
+  "runDate": "2026-11-28",
+  "runsPerBriefPerArm": 1,
+  "modelNeon": "gemini-4-neon-high",
+  "modelOpus": "claude-opus-5-5",
+  "logos": {
+    "l1-logo-tools": {
+      "plain": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 4,
+        "faviconPaths": 3,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.72,
+        "darkContrast": 4,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.6,
+          "edgeContrast": 0.501,
+          "components": 3,
+          "coverage": 0.367
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.691,
+          "edgeContrast": 0.533,
+          "components": 3,
+          "coverage": 0.361
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.86,
+          "edgeContrast": 0.482,
+          "components": 4,
+          "coverage": 0.379
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.884,
+          "edgeContrast": 0.435,
+          "components": 4,
+          "coverage": 0.382
+        }
+      },
+      "neon-logo": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 6,
+        "faviconPaths": 5,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.36,
+        "darkContrast": 4.33,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.63,
+          "edgeContrast": 0.401,
+          "components": 2,
+          "coverage": 0.375
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.772,
+          "edgeContrast": 0.425,
+          "components": 3,
+          "coverage": 0.323
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.817,
+          "edgeContrast": 0.412,
+          "components": 3,
+          "coverage": 0.347
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.868,
+          "edgeContrast": 0.439,
+          "components": 3,
+          "coverage": 0.324
+        }
+      },
+      "opus": {
+        "passedCount": 13,
+        "totalChecks": 14,
+        "failedChecks": [
+          "noTextElements"
+        ],
+        "primaryPaths": 7,
+        "faviconPaths": 6,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 2,
+        "monoSingleInk": true,
+        "lightContrast": 14.87,
+        "darkContrast": 3.68,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.694,
+          "edgeContrast": 0.441,
+          "components": 2,
+          "coverage": 0.367
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.773,
+          "edgeContrast": 0.488,
+          "components": 2,
+          "coverage": 0.367
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.82,
+          "edgeContrast": 0.379,
+          "components": 12,
+          "coverage": 0.144
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.86,
+          "edgeContrast": 0.417,
+          "components": 14,
+          "coverage": 0.131
+        }
+      }
+    },
+    "l2-logo-bakery": {
+      "plain": {
+        "passedCount": 13,
+        "totalChecks": 14,
+        "failedChecks": [
+          "faviconPathBudget"
+        ],
+        "primaryPaths": 11,
+        "faviconPaths": 9,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.49,
+        "darkContrast": 4.2,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.513,
+          "edgeContrast": 0.457,
+          "components": 2,
+          "coverage": 0.578
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.661,
+          "edgeContrast": 0.498,
+          "components": 2,
+          "coverage": 0.572
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.851,
+          "edgeContrast": 0.455,
+          "components": 2,
+          "coverage": 0.487
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.897,
+          "edgeContrast": 0.478,
+          "components": 2,
+          "coverage": 0.469
+        }
+      },
+      "neon-logo": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 9,
+        "faviconPaths": 5,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.61,
+        "darkContrast": 4.1,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.521,
+          "edgeContrast": 0.429,
+          "components": 2,
+          "coverage": 0.484
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.726,
+          "edgeContrast": 0.417,
+          "components": 2,
+          "coverage": 0.447
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.846,
+          "edgeContrast": 0.439,
+          "components": 2,
+          "coverage": 0.334
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.879,
+          "edgeContrast": 0.402,
+          "components": 2,
+          "coverage": 0.349
+        }
+      },
+      "opus": {
+        "passedCount": 12,
+        "totalChecks": 14,
+        "failedChecks": [
+          "noTextElements",
+          "legibleAt16"
+        ],
+        "primaryPaths": 11,
+        "faviconPaths": 6,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 3,
+        "monoSingleInk": true,
+        "lightContrast": 6.22,
+        "darkContrast": 9.9,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.62,
+          "edgeContrast": 0.387,
+          "components": 1,
+          "coverage": 0.984
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.754,
+          "edgeContrast": 0.395,
+          "components": 1,
+          "coverage": 0.977
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.722,
+          "edgeContrast": 0.409,
+          "components": 10,
+          "coverage": 0.278
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.795,
+          "edgeContrast": 0.467,
+          "components": 15,
+          "coverage": 0.259
+        }
+      }
+    },
+    "l3-logo-lab": {
+      "plain": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 4,
+        "faviconPaths": 4,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 5.31,
+        "darkContrast": 3.56,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.582,
+          "edgeContrast": 0.435,
+          "components": 4,
+          "coverage": 0.453
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.749,
+          "edgeContrast": 0.46,
+          "components": 4,
+          "coverage": 0.398
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.872,
+          "edgeContrast": 0.423,
+          "components": 4,
+          "coverage": 0.303
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.905,
+          "edgeContrast": 0.435,
+          "components": 4,
+          "coverage": 0.293
+        }
+      },
+      "neon-logo": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 6,
+        "faviconPaths": 4,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 5.01,
+        "darkContrast": 3.77,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.568,
+          "edgeContrast": 0.426,
+          "components": 4,
+          "coverage": 0.406
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.772,
+          "edgeContrast": 0.442,
+          "components": 4,
+          "coverage": 0.35
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.866,
+          "edgeContrast": 0.455,
+          "components": 4,
+          "coverage": 0.306
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.893,
+          "edgeContrast": 0.424,
+          "components": 4,
+          "coverage": 0.317
+        }
+      },
+      "opus": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 5,
+        "faviconPaths": 4,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 13.23,
+        "darkContrast": 4.5,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.486,
+          "edgeContrast": 0.6,
+          "components": 2,
+          "coverage": 0.508
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.663,
+          "edgeContrast": 0.59,
+          "components": 2,
+          "coverage": 0.442
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.777,
+          "edgeContrast": 0.552,
+          "components": 5,
+          "coverage": 0.309
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.826,
+          "edgeContrast": 0.594,
+          "components": 5,
+          "coverage": 0.299
+        }
+      }
+    },
+    "l4-logo-dial90": {
+      "plain": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 5,
+        "faviconPaths": 2,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.67,
+        "darkContrast": 4.05,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.566,
+          "edgeContrast": 0.42,
+          "components": 2,
+          "coverage": 0.508
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.777,
+          "edgeContrast": 0.471,
+          "components": 2,
+          "coverage": 0.463
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.846,
+          "edgeContrast": 0.426,
+          "components": 12,
+          "coverage": 0.36
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.891,
+          "edgeContrast": 0.436,
+          "components": 12,
+          "coverage": 0.351
+        }
+      },
+      "neon-logo": {
+        "passedCount": 14,
+        "totalChecks": 14,
+        "failedChecks": [],
+        "primaryPaths": 10,
+        "faviconPaths": 2,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 4.76,
+        "darkContrast": 3.97,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.615,
+          "edgeContrast": 0.433,
+          "components": 2,
+          "coverage": 0.371
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.782,
+          "edgeContrast": 0.421,
+          "components": 2,
+          "coverage": 0.364
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.854,
+          "edgeContrast": 0.405,
+          "components": 10,
+          "coverage": 0.323
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.895,
+          "edgeContrast": 0.427,
+          "components": 10,
+          "coverage": 0.314
+        }
+      },
+      "opus": {
+        "passedCount": 13,
+        "totalChecks": 14,
+        "failedChecks": [
+          "consistentCaps"
+        ],
+        "primaryPaths": 14,
+        "faviconPaths": 2,
+        "primaryFilters": 0,
+        "primaryGradients": 0,
+        "primaryText": 0,
+        "monoSingleInk": true,
+        "lightContrast": 3.14,
+        "darkContrast": 6.02,
+        "monoInvertedDarkContrast": 18.88,
+        "favicon16": {
+          "size": 16,
+          "ssim": 0.632,
+          "edgeContrast": 0.389,
+          "components": 2,
+          "coverage": 0.473
+        },
+        "favicon32": {
+          "size": 32,
+          "ssim": 0.792,
+          "edgeContrast": 0.37,
+          "components": 2,
+          "coverage": 0.432
+        },
+        "primary48": {
+          "size": 48,
+          "ssim": 0.863,
+          "edgeContrast": 0.333,
+          "components": 2,
+          "coverage": 0.343
+        },
+        "primary64": {
+          "size": 64,
+          "ssim": 0.903,
+          "edgeContrast": 0.343,
+          "components": 2,
+          "coverage": 0.333
+        }
+      }
+    }
+  },
+  "move37": {
+    "l1-logo-tools": {
+      "passedCount": 14,
+      "totalChecks": 14,
+      "failedChecks": [],
+      "primaryPaths": 4,
+      "faviconPaths": 2,
+      "lightContrast": 4.56,
+      "darkContrast": 4.46,
+      "favicon16": {
+        "size": 16,
+        "ssim": 0.603,
+        "edgeContrast": 0.482,
+        "components": 2,
+        "coverage": 0.438
+      }
+    },
+    "l3-logo-lab": {
+      "passedCount": 14,
+      "totalChecks": 14,
+      "failedChecks": [],
+      "primaryPaths": 4,
+      "faviconPaths": 3,
+      "lightContrast": 4.07,
+      "darkContrast": 4.64,
+      "favicon16": {
+        "size": 16,
+        "ssim": 0.661,
+        "edgeContrast": 0.457,
+        "components": 3,
+        "coverage": 0.352
+      }
+    }
+  },
+  "craft": {
+    "h7-page-civic": {
+      "neon-design": {
+        "390": {
+          "minFontPx": 11,
+          "visibleWords": 65,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 0,
+          "clippedText": 0,
+          "errors": []
+        },
+        "1280": {
+          "minFontPx": 11,
+          "visibleWords": 65,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 0,
+          "clippedText": 0,
+          "errors": []
+        }
+      },
+      "move37": {
+        "390": {
+          "minFontPx": 11,
+          "visibleWords": 81,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 10,
+          "clippedText": 0,
+          "errors": []
+        },
+        "1280": {
+          "minFontPx": 11,
+          "visibleWords": 93,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 10,
+          "clippedText": 0,
+          "errors": []
+        }
+      },
+      "opus": {
+        "390": {
+          "minFontPx": 10,
+          "visibleWords": 73,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 5,
+          "clippedText": 0,
+          "errors": []
+        },
+        "1280": {
+          "minFontPx": 9,
+          "visibleWords": 92,
+          "dashes": 0,
+          "emoji": 0,
+          "overflowX": false,
+          "smallTargets": 5,
+          "clippedText": 0,
+          "errors": []
+        }
+      }
+    },
+    "h8-video-tide": {
+      "neon-video": {
+        "seekable": true,
+        "worst": {
+          "minFontPx": 34,
+          "maxWords": 19,
+          "dashes": 0
+        },
+        "emptyFrames": [],
+        "errors": []
+      },
+      "opus": {
+        "seekable": true,
+        "worst": {
+          "minFontPx": 14,
+          "maxWords": 91,
+          "dashes": 0
+        },
+        "emptyFrames": [],
+        "errors": []
+      }
+    }
+  }
+}

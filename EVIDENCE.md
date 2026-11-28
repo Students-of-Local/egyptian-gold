@@ -316,3 +316,149 @@ tested against Opus again.
 Rerun it yourself: [`eval/run.sh`](eval/run.sh) runs a prompt through Neon,
 `eval/check.ts` measures what it made, and `eval/judge.ts` judges two folders
 of answers blind.
+
+## 7. Logo design and craft refresh (November 28, 2026)
+
+To add vector logo design (`skills/neon-logo`) and measure updates adapted from
+[google-gemini/demolab](https://github.com/google-gemini/demolab) (Apache
+License 2.0) and a divergence ablation from
+[move-37](https://github.com/DannyMac180/skills/tree/main/move-37) (MIT
+License, Copyright (c) 2026 Dan McAteer), we ran seven new generic public
+briefs (`n = 1` run per brief per arm): four logo briefs (`l1-logo-tools`,
+`l2-logo-bakery`, `l3-logo-lab`, `l4-logo-dial90`) and three craft briefs
+(`h7-page-civic`, `h8-video-tide`, `h9-art-poster`).
+
+### Method and isolation
+
+- **Isolated Neon runs:** Both plain Neon and Neon with skills ran on
+  `gemini-4-neon-high` through [`eval/run.sh`](eval/run.sh) with identical
+  flags and an isolated temporary `HOME` containing an empty skills directory
+  and no `GEMINI.md` or `AGENTS.md`.
+- **One-shot Opus 5.5 reference:** Each of the seven briefs ran exactly once on
+  Claude Opus 5.5 with no skills and no tools.
+- **Objective checks first:** Every logo kit was measured with
+  [`eval/logo.ts`](eval/logo.ts) (14 checks: all 4 deliverables present, valid
+  SVG parse + `viewBox`, zero filters/blur, zero gradients in primary/mono/favicon,
+  zero `<text>` elements, zero external URLs, primary <= 14 paths, favicon <= 6
+  paths and distinct from primary, consistent stroke caps/joins, single-ink
+  mono, WCAG >= 3:1 contrast on `#ffffff` and `#111111`, and 16px raster
+  legibility via SSIM, Sobel edge contrast, connected components, and coverage).
+  Web pages and code videos were measured in headless Chromium with
+  [`eval/check.ts`](eval/check.ts). Full metrics:
+  [`eval/results/logo-metrics.json`](eval/results/logo-metrics.json).
+- **Blind judging (secondary to objective checks):** Gemini 4 Neon and Claude
+  Opus 5.5 judged rendered blind contact sheets (and prompt text for `h9`) as
+  `Option A` vs `Option B` with order shuffled by deterministic SHA-256 seed
+  (`eval/judge.ts` `seededOrder`). Any split between the two judges is broken
+  by a recorded seeded coin-flip (`resolvePairWithCoinFlip`). Opus-only
+  verdicts are listed separately with the caveat that Opus is also a contestant
+  in the Opus pairs. Every verdict and rationale is in
+  [`eval/results/logo-verdicts.json`](eval/results/logo-verdicts.json).
+- **Published outputs:** Every arm's HTML sheet, all four standalone SVGs, and
+  the side-by-side 3-way contact sheets (`16, 32, 64, 256 px` on light and
+  dark, mono light/dark, and Apple touch) are in
+  [`eval/logo-outputs/`](eval/logo-outputs/).
+
+### Objective logo metrics (4 briefs, n = 1 per arm)
+
+| Brief | Arm | Checks | Primary / Favicon paths | 16px SSIM | 16px edge | Light / Dark contrast | Failed checks |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `l1-logo-tools` (Cedar Bench) | Plain Neon | 14/14 | 4 / 3 | 0.600 | 0.501 | 4.72 / 4.00 | none |
+| `l1-logo-tools` (Cedar Bench) | **Neon + neon-logo** | **14/14** | 6 / 5 | 0.630 | 0.401 | 4.36 / 4.33 | none |
+| `l1-logo-tools` (Cedar Bench) | Opus 5.5 | 13/14 | 7 / 6 | 0.694 | 0.441 | 14.87 / 3.68 | `noTextElements` |
+| `l2-logo-bakery` (Hearth & Rye) | Plain Neon | 13/14 | 11 / 9 | 0.513 | 0.457 | 4.49 / 4.20 | `faviconPathBudget` |
+| `l2-logo-bakery` (Hearth & Rye) | **Neon + neon-logo** | **14/14** | 9 / 5 | 0.521 | 0.429 | 4.61 / 4.10 | none |
+| `l2-logo-bakery` (Hearth & Rye) | Opus 5.5 | 12/14 | 11 / 6 | 0.620 | 0.387 | 6.22 / 9.90 | `noTextElements`, `legibleAt16` |
+| `l3-logo-lab` (Meridian Lab) | Plain Neon | 14/14 | 4 / 4 | 0.582 | 0.435 | 5.31 / 3.56 | none |
+| `l3-logo-lab` (Meridian Lab) | **Neon + neon-logo** | **14/14** | 6 / 4 | 0.568 | 0.426 | 5.01 / 3.77 | none |
+| `l3-logo-lab` (Meridian Lab) | Opus 5.5 | 14/14 | 5 / 4 | 0.486 | 0.600 | 13.23 / 4.50 | none |
+| `l4-logo-dial90` (Dial 90) | Plain Neon | 14/14 | 5 / 2 | 0.566 | 0.420 | 4.67 / 4.05 | none |
+| `l4-logo-dial90` (Dial 90) | **Neon + neon-logo** | **14/14** | 10 / 2 | 0.615 | 0.433 | 4.76 / 3.97 | none |
+| `l4-logo-dial90` (Dial 90) | Opus 5.5 | 13/14 | 14 / 2 | 0.632 | 0.389 | 3.14 / 6.02 | `consistentCaps` |
+| **Totals** | Plain Neon / **Neon + neon-logo** / Opus 5.5 | 55/56 / **56/56** / 52/56 | | | | | |
+
+Two skill iterations shaped the shipped `skills/neon-logo/SKILL.md`:
+
+- **Round 1 -> Round 2 (dual-ground contrast):** Visual inspection of Round 1
+  contact sheets showed all four `neon-logo` primary marks vanishing on
+  `#111111` dark grounds (`1.00:1` to `1.54:1` contrast) because Neon picked
+  hardcoded dark ink. Requiring dual-ground mid-value colors (`>= 3:1` on both
+  `#ffffff` and `#111111`) or `currentColor` lifted every Round 2 and Round 3
+  mark above `3.7:1` on both grounds.
+- **Round 2 -> Round 3 (structural weight and ownable form):** Both blind
+  judges penalized Round 2 on `l3` and `l4` for thin rings and over-abstracted
+  floating wedges (Round 2 went 3 to 1 under Opus judge and 2 to 2 under Neon
+  judge against Opus). Separating bold primary craft (12% to 18% stroke weight,
+  4 to 14 paths, cohesive silhouette) from radical favicon reduction (2 to 6
+  paths) moved `Neon + neon-logo` vs Opus 5.5 to **4 to 0 unanimous**.
+
+### Blind verdicts: Neon with skills vs Opus 5.5 (7 new briefs)
+
+| Brief | Kind | Neon judge | Opus judge | Combined (coin-flip) |
+| --- | --- | --- | --- | --- |
+| `l1-logo-tools` | Logo (`neon-logo`) | **Neon** (9 to 4) | **Neon** (8 to 5) | **Neon** |
+| `l2-logo-bakery` | Logo (`neon-logo`) | **Neon** (8 to 5) | **Neon** (8 to 6) | **Neon** |
+| `l3-logo-lab` | Logo (`neon-logo`) | **Neon** (9 to 5) | **Neon** (7 to 5) | **Neon** |
+| `l4-logo-dial90` | Logo (`neon-logo`) | **Neon** (8 to 7) | **Neon** (8 to 7) | **Neon** |
+| `h7-page-civic` | Web page (`neon-design`) | Opus (9 to 7) | Opus (8 to 6) | Opus |
+| `h8-video-tide` | 20 s code video (`neon-video`) | **Neon** (9 to 6) | **Neon** (8 to 5) | **Neon** |
+| `h9-art-poster` | Image prompt (`neon-art`) | **Neon** (8 to 7) | **Neon** (8 to 7) | **Neon** |
+| **Total** | **7 briefs** | **6 to 1** | **6 to 1** | **6 to 1** (0 ties) |
+
+- **Opus-only verdicts (self-judging caveat):** Opus 5.5 judging blind preferred
+  Neon with the skills **4 to 0** on logos and **6 to 1** across all 7 briefs.
+- **Craft numbers:** On `h8-video-tide`, Neon kept smallest text at `34px` with
+  at most `19` words on screen and `0` empty frames, against Opus's `14px` and
+  `91` words. On `h7-page-civic`, Neon beat Opus on `eval/check.ts` tap targets
+  (`0` small targets vs Opus's `5`) and minimum text (`11px` vs `9px`/`10px`),
+  but both blind judges picked Opus visually because Neon's schedule table
+  expanded into six tall stacked cards on 390px phone screens while Opus used a
+  compact 2x3 departure grid.
+- **Contact sheets:**
+  [`l1-logo-tools.png`](eval/logo-outputs/sheets/l1-logo-tools.png),
+  [`l2-logo-bakery.png`](eval/logo-outputs/sheets/l2-logo-bakery.png),
+  [`l3-logo-lab.png`](eval/logo-outputs/sheets/l3-logo-lab.png),
+  [`l4-logo-dial90.png`](eval/logo-outputs/sheets/l4-logo-dial90.png).
+
+### Blind verdicts: Neon + neon-logo vs plain Neon (honest gap)
+
+| Brief | Objective checks (skill vs plain) | Neon judge | Opus judge | Combined (recorded coin-flip) |
+| --- | --- | --- | --- | --- |
+| `l1-logo-tools` | 14/14 vs 14/14 (`ssim16` 0.630 vs 0.600) | **Skill** (9 to 8) | Plain (8 to 7) | Plain (coin-flip: `opus`) |
+| `l2-logo-bakery` | **14/14** vs 13/14 (favicon 5 vs 9 paths) | Plain (9 to 8) | Plain (8 to 7) | Plain |
+| `l3-logo-lab` | 14/14 vs 14/14 (`darkC` 3.77 vs 3.56) | **Skill** (9 to 7) | Plain (8 to 7) | **Skill** (coin-flip: `neon`) |
+| `l4-logo-dial90` | 14/14 vs 14/14 (`ssim16` 0.615 vs 0.566) | Plain (9 to 8) | Plain (8 to 7) | Plain |
+| **Total** | **56/56 vs 55/56** | **2 to 2** | **0 to 4** | **1 to 3** |
+
+Plain Neon is already strong on SVG geometry when given explicit deliverable
+IDs and light/dark strip constraints in the brief itself. `neon-logo` wins on
+strict objective craft (56/56 vs 55/56, tighter 2 to 5 path optical favicons,
+zero radial gradients in Apple touch icons, higher 16px SSIM on 3 of 4 briefs),
+and sweeps Opus 5.5 4 to 0. On blind visual preference against plain Neon,
+scores were within 1 point on three briefs and judges liked two plain-Neon
+touches: a filled dark oven cavity inside `l2` and a subtle 10% remainder track
+arc on `l4`. We report that gap rather than hiding it.
+
+### Move-37 divergence ablation (negative result, not adopted)
+
+We tested a pre-build divergence step adapted from
+[Move 37](https://github.com/DannyMac180/skills/tree/main/move-37) (MIT
+License, Copyright (c) 2026 Dan McAteer): before building, restate the real
+problem, surface 2 to 3 hidden assumptions, propose three structurally distinct
+moves (Direct baseline, Upstream/Elimination, and a non-obvious Move 37) with
+sharpest risk and a cheap check, and pick honestly.
+
+| Brief | Move-37 vs Opus 5.5 (Neon / Opus judge) | Move-37 vs Neon skill alone (Neon / Opus judge) | Objective impact |
+| --- | --- | --- | --- |
+| `l1-logo-tools` | **Move-37** (7-4 / 7-5) | Lost **0 to 2** (`neon-logo` 9-7 / 8-6) | 14/14; dropped the cedar cue |
+| `l3-logo-lab` | **Move-37** (8-5 / 6-5) | Lost **0 to 2** (`neon-logo` 9-8 / 7-6) | 14/14; over-abstracted silhouette |
+| `h7-page-civic` | Lost **0 to 2** (Opus 9-8 / 8-7) | **Move-37** won **2 to 0** (8-6 / 7-6) | Regressed `smallTargets` from `0` to `10` |
+
+Move-37 did not improve Neon's win rate against Opus 5.5 (2 to 1 on the same
+three briefs, identical to the base skills' 2 to 1, with lower logo scores and
+10 new small tap targets on `h7`). On logos, forcing divergence caused Neon to
+discard concrete brand cues ("cedar" on `l1`, "M gauge" on `l3`). On the civic
+ferry page, Move-37 did improve mobile compactness with a 2x3 departure strip,
+suggesting a narrower future rule for compact timetable grids rather than a
+general divergence step. Per our rule to keep only additions that improve the
+numbers, Move-37 is not adopted in the shipped skills.

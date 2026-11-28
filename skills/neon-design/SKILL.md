@@ -24,13 +24,29 @@ Write three lines in your answer before the code:
 
 Then pick from the character, not from habit:
 
-- **Type:** one display face for headings and one text face, or one family in
-  two weights. Display headings at 1280px wide: 48 to 72px. Body 17 to 18px.
-- **Color:** a background that is not pure white, one ink color, one accent
-  used for the main action and almost nothing else.
-- **Imagery:** the first viewport has a picture. With no photos available, draw
-  it: inline SVG illustration, shapes and texture in CSS, or a product drawn as
-  simple geometry. A text-only hero is a failure.
+- **Opening format:** match the first screen to the job. Dashboards, news front
+  pages, docs, directories, and utility tools open directly into live content
+  or workspace with zero marketing hero banner. When a page earns a hero
+  (brands, storefronts, events, portfolios), skip the generic 50/50 split with
+  a bottom stat row: let a full-width headline or visual command the viewport,
+  with at most 25 words of supporting copy and one primary action.
+- **Type:** at most 2 font families (use `font-variant-numeric: tabular-nums`
+  instead of adding a 3rd monospace font for prices or counts unless building a
+  code or terminal tool). Lock at most 3 font sizes across the body below the
+  hero (differentiate subheadings and labels by weight and color), keep all
+  body paragraphs and bullet lists at the same size (`<= 65ch` wide), use
+  sentence case for UI labels, and set display headings at 48 to 72px (or
+  larger on hero-led pages) with body 17 to 18px.
+- **Color:** explore beyond default beige/terracotta or dark-slate/neon-purple
+  unless the brief calls for them. Use a background that is not pure white, one
+  ink color, and one deliberate accent used for the main action and almost
+  nothing else.
+- **Imagery:** hero-led pages have a real visual in the first viewport. With no
+  photos available, draw it: inline SVG illustration, shapes and texture in
+  CSS, or a product drawn as simple geometry. A text-only hero is a failure.
+- **Brand mark:** when a page needs a logo, monogram, or favicon, follow
+  `neon-logo`: flat inline SVG paths only, zero `<text>` or filters, one clear
+  idea that still reads at 16px and in one color.
 
 ## 2. Detail rules
 
@@ -69,6 +85,18 @@ Then pick from the character, not from habit:
     never shows a bracketed placeholder. Put the facts they did give to work:
     hours become a today's-hours line or an open-now badge, a price becomes a
     plan card, a rule becomes a step.
+13. **Zero decorative UI clutter.** Start sections directly with `<h1>` or
+    `<h2>`: no pre-heading eyebrow kickers, no decorative non-interactive pills
+    or category chips above headings or inside cards, no decorative `01`/`02`
+    heading prefixes, and no fake `"LIVE"` or `"SCROLL"` cues. Use non-button
+    controls (tabs, segmented toggles, radios, `<select>`) for mode or filter
+    choices instead of clusters of bordered buttons.
+14. **Benefit-led headings and calibrated motion.** Lead headings with what
+    helps the visitor rather than raw specs, and keep headlines whole without
+    `<br><em>` italic splits. Keep transitions explicit and brisk (140 to
+    240ms ease-out, never `transition: all`), avoid idle bobbing loops, and
+    honor `prefers-reduced-motion`. Sustain visual craft below the fold instead
+    of dropping into generic three-column card rows after screen one.
 
 ## 3. Social graphics (1600 by 900 or 1080 by 1080)
 
@@ -113,3 +141,7 @@ can't, check the source:
    plan or column of a table can be read without scrolling sideways.
 10. No text under 13px at either width, table headers and fine print
     included.
+
+*Note: Opening-format, typography-scale, anti-clutter, and motion patterns
+incorporate ideas adapted from [google-gemini/demolab](https://github.com/google-gemini/demolab)
+(`gemini-frontend-design`, Apache License 2.0).*

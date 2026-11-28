@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { fillRubric, extractJsonVerdict, mapSwappedVerdict, splitCommand } from "./judge.ts";
+import {
+  extractJsonVerdict,
+  fillRubric,
+  mapSwappedVerdict,
+  resolvePairWithCoinFlip,
+  seededOrder,
+  seededTieBreak,
+  splitCommand,
+} from "./judge.ts";
 
 test("mapSwappedVerdict maps xy and yx orders symmetrically", () => {
   const alwaysPreferAfterXY = mapSwappedVerdict({ A: 6, B: 9, winner: "B", why: "B wins" }, "xy");
@@ -37,4 +45,20 @@ test("extractJsonVerdict parses the last valid verdict object and splitCommand h
 test("fillRubric keeps answer text literal", () => {
   const out = fillRubric({ prompt: "P", key: "K", a: "costs $& and {b}", b: "B text" }, "{prompt}|{key}|{a}|{b}");
   assert.equal(out, "P|K|costs $& and {b}|B text");
+});
+
+test("seededOrder and resolvePairWithCoinFlip are deterministic and record tie breaks", () => {
+  const seed = "2026-11-28-eval";
+  assert.equal(seededOrder(seed, "l1-logo-tools"), seededOrder(seed, "l1-logo-tools"));
+  assert.ok(["xy", "yx"].includes(seededOrder(seed, "l1-logo-tools")));
+
+  const agreed = resolvePairWithCoinFlip(seed, "l1", { neon: "after", opus: "after" });
+  assert.equal(agreed.winner, "after");
+  assert.equal(agreed.tieBreak, undefined);
+
+  const split = resolvePairWithCoinFlip(seed, "l2", { neon: "after", opus: "before" });
+  assert.ok(split.tieBreak);
+  const expectedPicker = seededTieBreak(seed, "l2", ["neon", "opus"]);
+  assert.equal(split.tieBreak.coinFlipJudge, expectedPicker);
+  assert.equal(split.winner, expectedPicker === "neon" ? "after" : "before");
 });

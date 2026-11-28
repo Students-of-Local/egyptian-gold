@@ -1,0 +1,20 @@
+<svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title-favicon">
+                  <title id="title-favicon">Hearth and Rye optical-size favicon mark</title>
+                  <g id="sym-favicon">
+                    <!-- Firebox cavity aligned to 16px/32px pixel grid -->
+                    <path fill="#231A15" d="M 7.5,24 L 7.5,14 A 8.5,8.5 0 0 1 24.5,14 L 24.5,24 Z"/>
+                    <!-- Thickened pixel-aligned arch matching primary proportions -->
+                    <path fill="#C6532D" d="M 4,24 L 4,14 A 12,12 0 0 1 28,14 L 28,24 L 24,24 L 24,14 A 8,8 0 0 0 8,14 L 8,24 Z"/>
+                    <!-- Crisp 2px-tall hearthstone sill -->
+                    <rect fill="#C6532D" x="2" y="26" width="28" height="4" rx="1"/>
+                    <!-- Simplified high-contrast optical rye ear -->
+                    <g fill="#EBB34C">
+                      <path d="M 14.4,24 L 15,13.6 Q 16,12.6 17,13.6 L 17.6,24 Z"/>
+                      <path d="M 16,7.4 C 17.9,9.1 18.2,11.1 16,12.9 C 13.8,11.1 14.1,9.1 16,7.4 Z"/>
+                      <path d="M 17.4,16.4 C 17.7,13.7 19.3,11.6 22.2,10.7 C 21.8,13.7 20,15.8 17.4,16.4 Z"/>
+                      <path d="M 14.6,16.4 C 14.3,13.7 12.7,11.6 9.8,10.7 C 10.2,13.7 12,15.8 14.6,16.4 Z"/>
+                      <path d="M 17.5,22.2 C 17.9,19.4 19.6,17.3 22.6,16.4 C 22,19.5 20.1,21.6 17.5,22.2 Z"/>
+                      <path d="M 14.5,22.2 C 14.1,19.4 12.4,17.3 9.4,16.4 C 10,19.5 11.9,21.6 14.5,22.2 Z"/>
+                    </g>
+                  </g>
+                </svg>
