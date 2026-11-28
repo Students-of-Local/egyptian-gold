@@ -163,6 +163,9 @@ npm ci && npm i -g playwright && npx playwright install chromium
 node eval/check.ts page    page.html   out/page          # 390 and 1280 screenshots + metrics
 node eval/check.ts graphic social.html out/social 1600 900
 node eval/check.ts video   video.html  out/video 20      # frames + smallest text + words on screen
+node eval/site.ts site     site/       out/site          # link preview, card, icon, speed, CSP: metrics.json + sheet.png
+node eval/site.ts logo     logo/       out/logo          # logo.svg, mark.svg, logo-mono.svg at every size + sheet.png
+node eval/site.ts sheet    out/s.png 3 a=a.png b=b.png   # labeled contact sheet of any renders
 node eval/lint.ts answer.md --max-words 450               # dashes, redirect links, placeholders, padding
 node eval/judge.ts opus_answers/ neon_answers/            # blind A/B on eval/chat/heldout.json
 npm run typecheck && npm test && npm run lint:docs        # what CI runs on every push
@@ -170,6 +173,10 @@ npm run typecheck && npm test && npm run lint:docs        # what CI runs on ever
 
 `check.ts` measures the smallest rendered text, words on screen, text cut
 off by its container, dashes, emoji, sideways scroll and small tap targets.
+`site.ts site` serves a site folder with its `_headers` applied and checks the
+link preview tags, the 1200x630 card, the tab icon, load speed on a throttled
+phone, the CSP and invented contact details; `site.ts logo` checks a logo set.
+`metrics.json` lists each failed rule in `fails`; `sheet.png` shows every render.
 Rerun the judge on your own prompts before you rely on a number here.
 
 ## How the skills were made
