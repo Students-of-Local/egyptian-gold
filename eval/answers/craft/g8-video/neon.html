@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Vaccines Train Immunity</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060b13;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #F8FAFC;
+  }
+  #viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #0B1320;
+    overflow: hidden;
+    transform-origin: center center;
+    flex-shrink: 0;
+  }
+
+  /* Static layout surfaces: flat left reading zone, calm right illustration panel */
+  #bg-visual-panel {
+    position: absolute;
+    left: 824px;
+    top: 96px;
+    width: 1000px;
+    height: 812px;
+    border-radius: 32px;
+    background: #0F1C2E;
+    border: 2px solid #1E324D;
+    overflow: hidden;
+  }
+  #bg-grid-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Left flat text zone strictly inside 96px margins */
+  .beat-copy {
+    position: absolute;
+    left: 96px;
+    top: 256px;
+    width: 688px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .beat-copy.title-copy {
+    top: 190px;
+  }
+  .accent-rule {
+    width: 84px;
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 36px;
+  }
+  .headline {
+    font-size: 90px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #F8FAFC;
+    margin-bottom: 34px;
+  }
+  .title-copy .headline {
+    font-size: 120px;
+    line-height: 1.02;
+    margin-bottom: 40px;
+  }
+  .support {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #CBD5E1;
+  }
+  .title-copy .support {
+    font-size: 44px;
+    color: #94A3B8;
+  }
+
+  /* Right illustration stage strictly inside 96px margins */
+  .beat-art {
+    position: absolute;
+    left: 824px;
+    top: 96px;
+    width: 1000px;
+    height: 812px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .beat-art svg {
+    width: 1000px;
+    height: 812px;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Bottom progress chrome strictly inside 96px safe margin (bottom edge at y=984) */
+  #hud {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 932px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    pointer-events: none;
+  }
+  #step-num {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #94A3B8;
+    font-variant-numeric: tabular-nums;
+    min-width: 72px;
+  }
+  #progress-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: #17263C;
+    overflow: hidden;
+  }
+  #progress-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #2DD4BF 0%, #38BDF8 50%, #FBBF24 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <!-- Static microscope stage panel (never behind text) -->
+    <div id="bg-visual-panel">
+      <svg id="bg-grid-svg" viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#1C314D" stroke-width="1.5" fill="none" opacity="0.55">
+          <circle cx="500" cy="406" r="160"/>
+          <circle cx="500" cy="406" r="290"/>
+          <circle cx="500" cy="406" r="420"/>
+          <line x1="500" y1="0" x2="500" y2="812"/>
+          <line x1="0" y1="406" x2="1000" y2="406"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 1: TITLE (0.00 - 2.85s) -->
+    <div id="copy-1" class="beat-copy title-copy">
+      <div id="b1-rule" class="accent-rule" style="background:#2DD4BF;"></div>
+      <div id="b1-head" class="headline">How Vaccines<br>Train Immunity</div>
+      <div id="b1-sub" class="support">Practice without disease</div>
+    </div>
+    <div id="art-1" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g-shield-core" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#193855"/>
+            <stop offset="100%" stop-color="#0D1E32"/>
+          </radialGradient>
+          <linearGradient id="g-shield-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2DD4BF"/>
+            <stop offset="55%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </linearGradient>
+          <linearGradient id="g-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <circle id="a1-ring" cx="500" cy="406" r="322" fill="none" stroke="#1E3A5A" stroke-width="4" stroke-dasharray="14 14"/>
+        <g id="a1-shield">
+          <path d="M500 108 L748 192 L748 416 C748 584 636 672 500 722 C364 672 252 584 252 416 L252 192 Z"
+                fill="url(#g-shield-core)" stroke="url(#g-shield-rim)" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M500 144 L714 216 L714 412 C714 556 618 634 500 680 C382 634 286 556 286 412 L286 216 Z"
+                fill="none" stroke="#2DD4BF" stroke-width="2.5" opacity="0.45"/>
+          <circle cx="500" cy="406" r="108" fill="#13253B" stroke="#38BDF8" stroke-width="4"/>
+          <circle cx="500" cy="406" r="68" fill="#1C3552" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="10 8"/>
+          <path d="M460 408 L488 436 L546 374" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Three Y-shaped antibodies locking onto shield perimeter -->
+        <g id="a1-ab-1">
+          <g transform="translate(500, 200)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="url(#g-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a1-ab-2">
+          <g transform="translate(324, 496) rotate(-122)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="url(#g-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a1-ab-3">
+          <g transform="translate(676, 496) rotate(122)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="url(#g-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 2: HARMLESS ANTIGEN ENTERS (2.85 - 6.05s) -->
+    <div id="copy-2" class="beat-copy">
+      <div class="accent-rule" style="background:#2DD4BF;"></div>
+      <div id="b2-head" class="headline">1. Harmless<br>Antigen Enters</div>
+      <div id="b2-sub" class="support">Surface protein, no germ</div>
+    </div>
+    <div id="art-2" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g-fluid" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0D9488"/>
+            <stop offset="100%" stop-color="#2DD4BF"/>
+          </linearGradient>
+          <linearGradient id="g-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#334E6E" stop-opacity="0.72"/>
+            <stop offset="50%" stop-color="#1A2F49" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#0E1E33" stop-opacity="0.82"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Detailed Vaccine Syringe -->
+        <g id="a2-syringe" transform="translate(116, 198) rotate(22)">
+          <g id="a2-plunger">
+            <rect x="-54" y="42" width="16" height="68" rx="6" fill="#94A3B8"/>
+            <rect x="-38" y="68" width="110" height="16" rx="4" fill="#CBD5E1"/>
+            <rect x="66" y="44" width="22" height="64" rx="5" fill="#1E293B" stroke="#64748B" stroke-width="3"/>
+          </g>
+          <rect id="a2-fluid" x="88" y="46" width="186" height="60" rx="4" fill="url(#g-fluid)" opacity="0.88"/>
+          <rect x="36" y="34" width="250" height="84" rx="10" fill="url(#g-glass)" stroke="#7DD3FC" stroke-width="4"/>
+          <rect x="24" y="14" width="18" height="124" rx="7" fill="#64748B"/>
+          <g stroke="#E2E8F0" stroke-width="3" opacity="0.75">
+            <line x1="94" y1="36" x2="94" y2="60"/>
+            <line x1="134" y1="36" x2="134" y2="54"/>
+            <line x1="174" y1="36" x2="174" y2="60"/>
+            <line x1="214" y1="36" x2="214" y2="54"/>
+            <line x1="254" y1="36" x2="254" y2="60"/>
+          </g>
+          <path d="M286 52 L322 62 L322 90 L286 100 Z" fill="#94A3B8" stroke="#CBD5E1" stroke-width="3"/>
+          <path d="M322 72 L408 74 L398 81 L322 80 Z" fill="#E2E8F0"/>
+        </g>
+
+        <!-- Three detailed surface-protein Antigen fragments -->
+        <g id="a2-ag-1">
+          <g transform="translate(612, 292) rotate(-14)">
+            <rect x="-13" y="16" width="26" height="62" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="4"/>
+            <circle cx="-28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="28" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="10" fill="#0F766E"/>
+          </g>
+        </g>
+        <g id="a2-ag-2">
+          <g transform="translate(778, 360) rotate(18)">
+            <rect x="-13" y="16" width="26" height="62" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="4"/>
+            <circle cx="-28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="28" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="10" fill="#0F766E"/>
+          </g>
+        </g>
+        <g id="a2-ag-3">
+          <g transform="translate(674, 474) rotate(-6)">
+            <rect x="-13" y="16" width="26" height="62" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="4"/>
+            <circle cx="-28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="28" cy="-4" r="26" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="28" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="4"/>
+            <circle cx="0" cy="-26" r="10" fill="#0F766E"/>
+          </g>
+        </g>
+
+        <!-- Crossed-out live pathogen contrast badge -->
+        <g id="a2-no-germ" transform="translate(274, 598)">
+          <circle cx="0" cy="0" r="106" fill="#1A1525" stroke="#FB7185" stroke-width="6"/>
+          <g opacity="0.52">
+            <circle cx="0" cy="0" r="46" fill="#7F1D1D" stroke="#FB7185" stroke-width="4"/>
+            <g stroke="#FB7185" stroke-width="8" stroke-linecap="round">
+              <line x1="0" y1="-46" x2="0" y2="-70"/>
+              <line x1="0" y1="46" x2="0" y2="70"/>
+              <line x1="-46" y1="0" x2="-70" y2="0"/>
+              <line x1="46" y1="0" x2="70" y2="0"/>
+              <line x1="-33" y1="-33" x2="-50" y2="-50"/>
+              <line x1="33" y1="-33" x2="50" y2="-50"/>
+              <line x1="-33" y1="33" x2="-50" y2="50"/>
+              <line x1="33" y1="33" x2="50" y2="50"/>
+            </g>
+          </g>
+          <line x1="-74" y1="-74" x2="74" y2="74" stroke="#FB7185" stroke-width="12" stroke-linecap="round"/>
+        </g>
+
+        <!-- Diagram pill labels (36px) -->
+        <g id="a2-lbl-1">
+          <rect x="116" y="88" width="214" height="66" rx="16" fill="#132238" stroke="#38BDF8" stroke-width="3"/>
+          <text x="223" y="133" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Vaccine</text>
+        </g>
+        <g id="a2-lbl-2">
+          <rect x="646" y="124" width="214" height="66" rx="16" fill="#132238" stroke="#2DD4BF" stroke-width="3"/>
+          <text x="753" y="169" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Antigen</text>
+        </g>
+        <g id="a2-lbl-3">
+          <rect x="412" y="644" width="286" height="66" rx="16" fill="#231627" stroke="#FB7185" stroke-width="3"/>
+          <text x="555" y="689" text-anchor="middle" fill="#FFE4E6" font-size="36" font-weight="700">No Infection</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 3: SCOUTS ALERT T CELLS (6.05 - 9.45s) -->
+    <div id="copy-3" class="beat-copy">
+      <div class="accent-rule" style="background:#38BDF8;"></div>
+      <div id="b3-head" class="headline">2. Scouts Alert<br>T Cells</div>
+      <div id="b3-sub" class="support">Dendritic cells display antigen</div>
+    </div>
+    <div id="art-3" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g-dc" cx="45%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#1E4B6E"/>
+            <stop offset="100%" stop-color="#102C46"/>
+          </radialGradient>
+          <radialGradient id="g-tcell" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#294A78"/>
+            <stop offset="100%" stop-color="#132744"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Lymph node chamber backdrop -->
+        <path d="M56 170 C190 74 810 74 944 170 L944 656 C810 748 190 748 56 656 Z"
+              fill="#112238" stroke="#213A59" stroke-width="4" stroke-dasharray="14 10"/>
+
+        <!-- Branching Dendritic Cell + MHC clasp holding Antigen -->
+        <g id="a3-dc">
+          <path d="M254 252
+                   C280 188 320 176 338 244
+                   C364 264 392 282 450 258
+                   C494 240 508 278 458 320
+                   C434 356 444 396 480 408
+                   C444 426 434 464 458 502
+                   C502 546 484 586 436 562
+                   C388 538 360 556 338 588
+                   C318 650 276 644 256 576
+                   C234 544 200 538 154 572
+                   C108 604 86 564 130 518
+                   C164 478 166 446 112 426
+                   C56 406 60 364 120 358
+                   C168 352 174 318 134 276
+                   C94 232 124 198 172 232
+                   C212 260 238 268 254 252 Z"
+                fill="url(#g-dc)" stroke="#38BDF8" stroke-width="7" stroke-linejoin="round"/>
+          <ellipse cx="290" cy="408" rx="84" ry="74" fill="#0B2239" stroke="#7DD3FC" stroke-width="4"/>
+          <ellipse cx="278" cy="396" rx="40" ry="34" fill="#173D61"/>
+          <circle cx="218" cy="322" r="12" fill="#2DD4BF" opacity="0.65"/>
+          <circle cx="224" cy="492" r="14" fill="#38BDF8" opacity="0.5"/>
+          <circle cx="368" cy="336" r="11" fill="#38BDF8" opacity="0.55"/>
+
+          <!-- MHC-II clasp extending right -->
+          <path d="M456 394 L512 394 L528 376 M456 422 L512 422 L528 440"
+                fill="none" stroke="#7DD3FC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Captured Teal Antigen displayed cleanly in MHC cradle -->
+          <g transform="translate(534, 408) rotate(90)">
+            <circle cx="-18" cy="-4" r="17" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="18" cy="-4" r="17" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="0" cy="-18" r="19" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="3.5"/>
+          </g>
+        </g>
+
+        <!-- Helper T Cell with receptor calibrated to cradle the Antigen on dock -->
+        <g id="a3-tcell">
+          <circle id="a3-halo" cx="766" cy="408" r="160" fill="none" stroke="#FBBF24" stroke-width="10" opacity="0"/>
+          <circle id="a3-halo2" cx="766" cy="408" r="184" fill="none" stroke="#FDE68A" stroke-width="4" stroke-dasharray="16 14" opacity="0"/>
+          <!-- T-cell receptor extending left (at dock, cups right face of antigen at x~586) -->
+          <path d="M630 394 L606 394 L590 376 M630 422 L606 422 L590 440"
+                fill="none" stroke="#FBBF24" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="766" cy="408" r="136" fill="url(#g-tcell)" stroke="#60A5FA" stroke-width="8"/>
+          <circle cx="766" cy="408" r="116" fill="none" stroke="#93C5FD" stroke-width="2.5" opacity="0.45"/>
+          <circle cx="776" cy="408" r="78" fill="#172F54" stroke="#93C5FD" stroke-width="4"/>
+          <circle cx="764" cy="392" r="34" fill="#24477B"/>
+        </g>
+
+        <!-- Diagram pill labels (36px) -->
+        <g id="a3-lbl-1">
+          <rect x="122" y="666" width="318" height="66" rx="16" fill="#132238" stroke="#38BDF8" stroke-width="3"/>
+          <text x="281" y="711" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Dendritic Cell</text>
+        </g>
+        <g id="a3-lbl-2">
+          <rect x="606" y="666" width="304" height="66" rx="16" fill="#132238" stroke="#FBBF24" stroke-width="3"/>
+          <text x="758" y="711" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Helper T Cell</text>
+        </g>
+        <g id="a3-lbl-3">
+          <rect x="646" y="78" width="276" height="64" rx="16" fill="#132238" stroke="#475569" stroke-width="3"/>
+          <text x="784" y="122" text-anchor="middle" fill="#CBD5E1" font-size="36" font-weight="700">Lymph Node</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 4: B CELLS MAKE ANTIBODIES (9.45 - 12.90s) -->
+    <div id="copy-4" class="beat-copy">
+      <div class="accent-rule" style="background:#FBBF24;"></div>
+      <div id="b4-head" class="headline">3. B Cells Make<br>Antibodies</div>
+      <div id="b4-sub" class="support">Tailored Y-shaped protein locks</div>
+    </div>
+    <div id="art-4" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g-bcell" cx="42%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#3B2E6B"/>
+            <stop offset="100%" stop-color="#1B1638"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Activated Plasma B Cell -->
+        <g id="a4-bcell">
+          <ellipse cx="268" cy="356" rx="176" ry="152" fill="url(#g-bcell)" stroke="#A78BFA" stroke-width="8"/>
+          <path d="M168 252 C240 212 368 238 402 318" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M192 280 C252 250 348 268 374 332" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+          <path d="M174 456 C246 492 366 468 400 392" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M202 430 C260 458 346 440 370 380" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="216" cy="356" r="76" fill="#241B4D" stroke="#DDD6FE" stroke-width="4"/>
+          <circle cx="204" cy="346" r="34" fill="#3C2D7A"/>
+        </g>
+
+        <!-- Target surface Antigens on the right -->
+        <g id="a4-targets">
+          <g transform="translate(838, 208) rotate(-85)">
+            <circle cx="-18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="0" cy="-20" r="20" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="3.5"/>
+          </g>
+          <g transform="translate(866, 362) rotate(-90)">
+            <circle cx="-18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="0" cy="-20" r="20" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="3.5"/>
+          </g>
+          <g transform="translate(836, 512) rotate(-95)">
+            <circle cx="-18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="18" cy="-4" r="18" fill="#2DD4BF" stroke="#CCFBF1" stroke-width="3.5"/>
+            <circle cx="0" cy="-20" r="20" fill="#5EEAD4" stroke="#F0FDFA" stroke-width="3.5"/>
+          </g>
+        </g>
+
+        <!-- Five golden Y-shaped IgG Antibodies -->
+        <g id="a4-ab-1">
+          <g transform="translate(760, 216) rotate(90)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a4-ab-2">
+          <g transform="translate(788, 362) rotate(90)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a4-ab-3">
+          <g transform="translate(758, 508) rotate(90)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a4-ab-4">
+          <g transform="translate(572, 286) rotate(78)">
+            <path d="M0 40 L0 8 M0 8 L-25 -20 M0 8 L25 -20" fill="none" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-14 -25 L-30 -9 M14 -25 L30 -9" fill="none" stroke="#FDE68A" stroke-width="6.5" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="a4-ab-5">
+          <g transform="translate(576, 444) rotate(102)">
+            <path d="M0 40 L0 8 M0 8 L-25 -20 M0 8 L25 -20" fill="none" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-14 -25 L-30 -9 M14 -25 L30 -9" fill="none" stroke="#FDE68A" stroke-width="6.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Primary response timeline meter -->
+        <g id="a4-meter" transform="translate(92, 660)">
+          <rect x="0" y="0" width="816" height="92" rx="20" fill="#132238" stroke="#294366" stroke-width="3"/>
+          <rect x="28" y="34" width="468" height="24" rx="12" fill="#0B1525"/>
+          <rect id="a4-meter-fill" x="28" y="34" width="468" height="24" rx="12" fill="#FBBF24"/>
+          <text x="656" y="58" text-anchor="middle" fill="#FDE68A" font-size="36" font-weight="800">10 to 14 days</text>
+        </g>
+
+        <!-- Diagram pill labels (36px) -->
+        <g id="a4-lbl-1">
+          <rect x="174" y="84" width="188" height="64" rx="16" fill="#132238" stroke="#A78BFA" stroke-width="3"/>
+          <text x="268" y="128" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">B Cell</text>
+        </g>
+        <g id="a4-lbl-2">
+          <rect x="572" y="84" width="256" height="64" rx="16" fill="#132238" stroke="#FBBF24" stroke-width="3"/>
+          <text x="700" y="128" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Antibodies</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 5: MEMORY CELLS REMAIN (12.90 - 16.05s) -->
+    <div id="copy-5" class="beat-copy">
+      <div class="accent-rule" style="background:#A78BFA;"></div>
+      <div id="b5-head" class="headline">4. Memory<br>Cells Remain</div>
+      <div id="b5-sub" class="support">Blueprints last for years</div>
+    </div>
+    <div id="art-5" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g-memb" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#4C368A"/>
+            <stop offset="100%" stop-color="#1D1640"/>
+          </radialGradient>
+          <radialGradient id="g-memt" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#1D5C7A"/>
+            <stop offset="100%" stop-color="#0E2A3D"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Protective long-term archive ring enclosing both Memory cells cleanly -->
+        <circle cx="500" cy="364" r="286" fill="none" stroke="#1F3452" stroke-width="12"/>
+        <circle id="a5-arc" cx="500" cy="364" r="286" fill="none" stroke="#A78BFA" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="1797" stroke-dashoffset="1797"
+                transform="rotate(-90 500 364)"/>
+        <!-- Milestone ticks around ring -->
+        <g stroke="#64748B" stroke-width="4" stroke-linecap="round">
+          <line x1="500" y1="54" x2="500" y2="70"/>
+          <line x1="810" y1="364" x2="794" y2="364"/>
+          <line x1="500" y1="674" x2="500" y2="658"/>
+          <line x1="190" y1="364" x2="206" y2="364"/>
+        </g>
+
+        <!-- Clearing spent antigen fragments fading away -->
+        <g id="a5-clearing">
+          <circle cx="496" cy="182" r="13" fill="#2DD4BF" opacity="0.5"/>
+          <circle cx="530" cy="204" r="10" fill="#5EEAD4" opacity="0.4"/>
+          <circle cx="476" cy="542" r="12" fill="#2DD4BF" opacity="0.45"/>
+        </g>
+
+        <!-- Memory B Cell nested cleanly inside orbital ring -->
+        <g id="a5-memb">
+          <circle cx="362" cy="364" r="118" fill="url(#g-memb)" stroke="#C4B5FD" stroke-width="7"/>
+          <circle cx="362" cy="364" r="96" fill="none" stroke="#DDD6FE" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+          <circle cx="362" cy="364" r="64" fill="#181236" stroke="#A78BFA" stroke-width="4"/>
+          <g transform="translate(362, 370)">
+            <path d="M0 30 L0 3 M0 3 L-22 -20 M0 3 L22 -20" fill="none" stroke="#FBBF24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-12 -24 L-26 -10 M12 -24 L26 -10" fill="none" stroke="#FDE68A" stroke-width="5.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Memory T Cell nested cleanly inside orbital ring -->
+        <g id="a5-memt">
+          <circle cx="638" cy="364" r="118" fill="url(#g-memt)" stroke="#7DD3FC" stroke-width="7"/>
+          <circle cx="638" cy="364" r="96" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+          <circle cx="638" cy="364" r="64" fill="#0B2233" stroke="#38BDF8" stroke-width="4"/>
+          <g transform="translate(638, 364)">
+            <polygon points="0,-28 26,18 -26,18" fill="none" stroke="#2DD4BF" stroke-width="8" stroke-linejoin="round"/>
+            <circle cx="0" cy="3" r="9" fill="#5EEAD4"/>
+          </g>
+        </g>
+
+        <!-- Diagram pill labels positioned cleanly below ring (36px) -->
+        <g id="a5-lbl-1">
+          <rect x="164" y="694" width="320" height="66" rx="16" fill="#132238" stroke="#A78BFA" stroke-width="3"/>
+          <text x="324" y="739" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Memory B Cell</text>
+        </g>
+        <g id="a5-lbl-2">
+          <rect x="516" y="694" width="316" height="66" rx="16" fill="#132238" stroke="#38BDF8" stroke-width="3"/>
+          <text x="674" y="739" text-anchor="middle" fill="#F8FAFC" font-size="36" font-weight="700">Memory T Cell</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 6: REAL GERM STOPPED FAST (16.05 - 20.00s, held from 17.90s) -->
+    <div id="copy-6" class="beat-copy">
+      <div class="accent-rule" style="background:#34D399;"></div>
+      <div id="b6-head" class="headline">5. Real Germ<br>Stopped Fast</div>
+      <div id="b6-sub" class="support">Antibodies surge: 1 to 3 days</div>
+    </div>
+    <div id="art-6" class="beat-art">
+      <svg viewBox="0 0 1000 812" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g-virus" cx="42%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#BE123C"/>
+            <stop offset="100%" stop-color="#4C0519"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Protective Emerald Containment Shield Ring -->
+        <circle id="a6-shield" cx="500" cy="396" r="286" fill="#0B2A26" fill-opacity="0.35" stroke="#34D399" stroke-width="10"/>
+        <circle id="a6-shield2" cx="500" cy="396" r="312" fill="none" stroke="#34D399" stroke-width="3.5" stroke-dasharray="16 14" opacity="0.65"/>
+
+        <!-- Detailed Real Pathogen with 6 evenly spaced spikes (every 60 deg) -->
+        <g id="a6-virus">
+          <g transform="translate(500, 396)">
+            <g stroke="#FB7185" stroke-width="14" stroke-linecap="round">
+              <line x1="0" y1="-114" x2="0" y2="-158"/>
+              <line x1="99" y1="-57" x2="137" y2="-79"/>
+              <line x1="99" y1="57" x2="137" y2="79"/>
+              <line x1="0" y1="114" x2="0" y2="158"/>
+              <line x1="-99" y1="57" x2="-137" y2="79"/>
+              <line x1="-99" y1="-57" x2="-137" y2="-79"/>
+            </g>
+            <g fill="#FDA4AF" stroke="#E11D48" stroke-width="4">
+              <circle cx="0" cy="-166" r="18"/>
+              <circle cx="144" cy="-83" r="18"/>
+              <circle cx="144" cy="83" r="18"/>
+              <circle cx="0" cy="166" r="18"/>
+              <circle cx="-144" cy="83" r="18"/>
+              <circle cx="-144" cy="-83" r="18"/>
+            </g>
+            <circle cx="0" cy="0" r="120" fill="url(#g-virus)" stroke="#FB7185" stroke-width="8"/>
+            <circle cx="0" cy="0" r="94" fill="none" stroke="#FDA4AF" stroke-width="3" stroke-dasharray="10 8" opacity="0.5"/>
+            <path d="M-46 -22 C-26 -58 26 -58 46 -22 C60 4 -60 4 -46 30 C-26 62 26 62 46 30"
+                  fill="none" stroke="#FECDD3" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+          </g>
+        </g>
+
+        <!-- Six Golden Antibodies radially aligned (alpha = theta - 90 deg) onto all 6 spikes -->
+        <!-- 1: top (theta=-90, rot=180) -->
+        <g id="a6-ab-1">
+          <g transform="translate(500, 186) rotate(180)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 2: upper-right (theta=-30, rot=-120) -->
+        <g id="a6-ab-2">
+          <g transform="translate(682, 291) rotate(-120)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 3: lower-right (theta=30, rot=-60) -->
+        <g id="a6-ab-3">
+          <g transform="translate(682, 501) rotate(-60)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 4: bottom (theta=90, rot=0) -->
+        <g id="a6-ab-4">
+          <g transform="translate(500, 606) rotate(0)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 5: lower-left (theta=150, rot=60) -->
+        <g id="a6-ab-5">
+          <g transform="translate(318, 501) rotate(60)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 6: upper-left (theta=210, rot=120) -->
+        <g id="a6-ab-6">
+          <g transform="translate(318, 291) rotate(120)">
+            <path d="M0 44 L0 8 M0 8 L-28 -22 M0 8 L28 -22" fill="none" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-16 -28 L-34 -10 M16 -28 L34 -10" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Bold Emerald "Blocked" Stamp -->
+        <g id="a6-blocked">
+          <rect x="372" y="354" width="256" height="84" rx="20" fill="#064E3B" stroke="#34D399" stroke-width="6"/>
+          <text x="500" y="410" text-anchor="middle" fill="#ECFDF5" font-size="44" font-weight="800" letter-spacing="0.04em">Blocked</text>
+        </g>
+
+        <!-- Diagram pill labels (36px) -->
+        <g id="a6-lbl-1">
+          <rect x="76" y="72" width="246" height="64" rx="16" fill="#231627" stroke="#FB7185" stroke-width="3"/>
+          <text x="199" y="116" text-anchor="middle" fill="#FFE4E6" font-size="36" font-weight="700">Real Virus</text>
+        </g>
+        <g id="a6-lbl-2">
+          <rect x="596" y="692" width="340" height="66" rx="16" fill="#0C2A24" stroke="#34D399" stroke-width="3"/>
+          <text x="766" y="737" text-anchor="middle" fill="#D1FAE5" font-size="36" font-weight="700">Memory Defense</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Persistent bottom HUD strictly within 96px safe zone -->
+    <div id="hud">
+      <div id="step-num">1/6</div>
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DUR = 20;
+  const stage = document.getElementById('stage');
+
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function prog(t, start, dur) { return clamp((t - start) / dur, 0, 1); }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let u = x;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const bx = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dbx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dbx) < 1e-6) break;
+        u = clamp(u - (bx - x) / dbx, 0, 1);
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.2, 0.8, 0.2, 1.0);
+  const easeIn = function (x) { const c = clamp(x, 0, 1); return c * c * c; };
+
+  function el(id) { return document.getElementById(id); }
+
+  // Beat windows: copy exits 250ms ease-in before next copy enters (no double-exposed text),
+  // while art overlaps gently so no frame is ever empty.
+  const beats = [
+    { copy: el('copy-1'), art: el('art-1'), copyIn: 0.00,  artIn: 0.00,  copyExit: 2.85,  artExit: 2.90 },
+    { copy: el('copy-2'), art: el('art-2'), copyIn: 3.08,  artIn: 3.00,  copyExit: 6.05,  artExit: 6.10 },
+    { copy: el('copy-3'), art: el('art-3'), copyIn: 6.28,  artIn: 6.20,  copyExit: 9.45,  artExit: 9.50 },
+    { copy: el('copy-4'), art: el('art-4'), copyIn: 9.68,  artIn: 9.60,  copyExit: 12.90, artExit: 12.95 },
+    { copy: el('copy-5'), art: el('art-5'), copyIn: 13.13, artIn: 13.05, copyExit: 16.05, artExit: 16.10 },
+    { copy: el('copy-6'), art: el('art-6'), copyIn: 16.28, artIn: 16.20, copyExit: 99.0,  artExit: 99.0 }
+  ];
+
+  const stepNum = el('step-num');
+  const progressFill = el('progress-fill');
+
+  // Beat 1 refs
+  const b1Rule = el('b1-rule'), b1Head = el('b1-head'), b1Sub = el('b1-sub');
+  const a1Ring = el('a1-ring'), a1Shield = el('a1-shield');
+  const a1Ab1 = el('a1-ab-1'), a1Ab2 = el('a1-ab-2'), a1Ab3 = el('a1-ab-3');
+
+  // Beat 2 refs
+  const b2Head = el('b2-head'), b2Sub = el('b2-sub');
+  const a2Syringe = el('a2-syringe'), a2Plunger = el('a2-plunger'), a2Fluid = el('a2-fluid');
+  const a2Ag1 = el('a2-ag-1'), a2Ag2 = el('a2-ag-2'), a2Ag3 = el('a2-ag-3');
+  const a2NoGerm = el('a2-no-germ');
+  const a2Lbl1 = el('a2-lbl-1'), a2Lbl2 = el('a2-lbl-2'), a2Lbl3 = el('a2-lbl-3');
+
+  // Beat 3 refs
+  const b3Head = el('b3-head'), b3Sub = el('b3-sub');
+  const a3Dc = el('a3-dc'), a3Tcell = el('a3-tcell'), a3Halo = el('a3-halo'), a3Halo2 = el('a3-halo2');
+  const a3Lbl1 = el('a3-lbl-1'), a3Lbl2 = el('a3-lbl-2'), a3Lbl3 = el('a3-lbl-3');
+
+  // Beat 4 refs
+  const b4Head = el('b4-head'), b4Sub = el('b4-sub');
+  const a4Bcell = el('a4-bcell'), a4Targets = el('a4-targets');
+  const a4Abs = [el('a4-ab-1'), el('a4-ab-2'), el('a4-ab-3'), el('a4-ab-4'), el('a4-ab-5')];
+  const a4Meter = el('a4-meter'), a4MeterFill = el('a4-meter-fill');
+  const a4Lbl1 = el('a4-lbl-1'), a4Lbl2 = el('a4-lbl-2');
+
+  // Beat 5 refs
+  const b5Head = el('b5-head'), b5Sub = el('b5-sub');
+  const a5Arc = el('a5-arc'), a5Clearing = el('a5-clearing');
+  const a5Memb = el('a5-memb'), a5Memt = el('a5-memt');
+  const a5Lbl1 = el('a5-lbl-1'), a5Lbl2 = el('a5-lbl-2');
+
+  // Beat 6 refs
+  const b6Head = el('b6-head'), b6Sub = el('b6-sub');
+  const a6Virus = el('a6-virus'), a6Shield = el('a6-shield'), a6Shield2 = el('a6-shield2');
+  const a6Abs = [el('a6-ab-1'), el('a6-ab-2'), el('a6-ab-3'), el('a6-ab-4'), el('a6-ab-5'), el('a6-ab-6')];
+  const a6Blocked = el('a6-blocked');
+  const a6Lbl1 = el('a6-lbl-1'), a6Lbl2 = el('a6-lbl-2');
+
+  function setFadeSlide(node, p, dx, dy) {
+    const e = easeOut(p);
+    node.style.opacity = e.toFixed(4);
+    node.style.transform = 'translate(' + ((1 - e) * dx).toFixed(2) + 'px,' + ((1 - e) * dy).toFixed(2) + 'px)';
+  }
+
+  function setSvgTransform(node, opacity, tx, ty) {
+    node.setAttribute('opacity', clamp(opacity, 0, 1).toFixed(4));
+    node.setAttribute('transform', 'translate(' + tx.toFixed(2) + ',' + ty.toFixed(2) + ')');
+  }
+
+  function render(rawT) {
+    const t = clamp(rawT, 0, DUR);
+
+    // Linear progress bar and step counter
+    progressFill.style.transform = 'scaleX(' + (t / DUR).toFixed(5) + ')';
+    let activeStep = 1;
+    if (t >= 16.15) activeStep = 6;
+    else if (t >= 13.00) activeStep = 5;
+    else if (t >= 9.55) activeStep = 4;
+    else if (t >= 6.15) activeStep = 3;
+    else if (t >= 2.95) activeStep = 2;
+    stepNum.textContent = activeStep + '/6';
+
+    // Beat container visibility & clean ease-in exits
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      const copyExitP = b.copyExit < 90 ? prog(t, b.copyExit, 0.25) : 0;
+      const artExitP = b.artExit < 90 ? prog(t, b.artExit, 0.28) : 0;
+
+      const copyVisible = (t >= b.copyIn) && (copyExitP < 1);
+      const artVisible = (t >= b.artIn) && (artExitP < 1);
+
+      const copyFade = 1 - easeIn(copyExitP);
+      const artFade = 1 - easeIn(artExitP);
+
+      b.copy.style.visibility = copyVisible ? 'visible' : 'hidden';
+      b.copy.style.opacity = copyVisible ? copyFade.toFixed(4) : '0';
+      b.copy.style.transform = 'translateY(' + (-24 * easeIn(copyExitP)).toFixed(2) + 'px)';
+
+      b.art.style.visibility = artVisible ? 'visible' : 'hidden';
+      b.art.style.opacity = artVisible ? artFade.toFixed(4) : '0';
+      b.art.style.transform = 'translateY(' + (-20 * easeIn(artExitP)).toFixed(2) + 'px)';
+    }
+
+    // --- BEAT 1 (0.00 - 2.85s, settles at 1.40s -> 1.45s hold) ---
+    if (t < 3.25) {
+      const pShield = easeOut(prog(t, 0.00, 0.50));
+      a1Shield.setAttribute('opacity', (0.78 + 0.22 * pShield).toFixed(4));
+      a1Shield.setAttribute('transform', 'translate(0,' + ((1 - pShield) * 24).toFixed(2) + ')');
+      a1Ring.setAttribute('opacity', (0.45 + 0.55 * pShield).toFixed(4));
+
+      setFadeSlide(b1Rule, prog(t, 0.00, 0.40), 0, 24);
+      setFadeSlide(b1Head, prog(t, 0.00, 0.42), 0, 32);
+      setFadeSlide(b1Sub, prog(t, 0.10, 0.42), 0, 28);
+
+      const pA1 = easeOut(prog(t, 0.62, 0.54));
+      const pA2 = easeOut(prog(t, 0.73, 0.54));
+      const pA3 = easeOut(prog(t, 0.84, 0.54));
+      setSvgTransform(a1Ab1, pA1, 0, -(1 - pA1) * 38);
+      setSvgTransform(a1Ab2, pA2, -(1 - pA2) * 34, (1 - pA2) * 20);
+      setSvgTransform(a1Ab3, pA3, (1 - pA3) * 34, (1 - pA3) * 20);
+    }
+
+    // --- BEAT 2 (2.85 - 6.05s, settles at 4.95s -> 1.10s hold) ---
+    if (t >= 2.98 && t < 6.45) {
+      setFadeSlide(b2Head, prog(t, 3.08, 0.45), 0, 32);
+      setFadeSlide(b2Sub, prog(t, 3.18, 0.45), 0, 28);
+
+      const pSyr = easeOut(prog(t, 3.00, 0.48));
+      a2Syringe.setAttribute('opacity', pSyr.toFixed(4));
+
+      const pPush = easeOut(prog(t, 3.50, 0.85));
+      a2Plunger.setAttribute('transform', 'translate(' + (pPush * 46).toFixed(2) + ',0)');
+      a2Fluid.setAttribute('x', (88 + pPush * 46).toFixed(2));
+      a2Fluid.setAttribute('width', (186 - pPush * 46).toFixed(2));
+
+      const g1 = easeOut(prog(t, 3.90, 0.65));
+      const g2 = easeOut(prog(t, 4.02, 0.65));
+      const g3 = easeOut(prog(t, 4.14, 0.65));
+      setSvgTransform(a2Ag1, g1, -(1 - g1) * 48, -(1 - g1) * 20);
+      setSvgTransform(a2Ag2, g2, -(1 - g2) * 52, -(1 - g2) * 18);
+      setSvgTransform(a2Ag3, g3, -(1 - g3) * 46, -(1 - g3) * 22);
+
+      const pNo = easeOut(prog(t, 3.35, 0.50));
+      setSvgTransform(a2NoGerm, pNo, 274, 598 + (1 - pNo) * 28);
+
+      const l1 = easeOut(prog(t, 3.15, 0.45));
+      const l2 = easeOut(prog(t, 3.26, 0.45));
+      const l3 = easeOut(prog(t, 3.38, 0.45));
+      setSvgTransform(a2Lbl1, l1, 0, (1 - l1) * 24);
+      setSvgTransform(a2Lbl2, l2, 0, (1 - l2) * 24);
+      setSvgTransform(a2Lbl3, l3, 0, (1 - l3) * 24);
+    }
+
+    // --- BEAT 3 (6.05 - 9.45s, settles at 8.30s -> 1.15s hold) ---
+    if (t >= 6.18 && t < 9.85) {
+      setFadeSlide(b3Head, prog(t, 6.28, 0.45), 0, 32);
+      setFadeSlide(b3Sub, prog(t, 6.38, 0.45), 0, 28);
+
+      const pDcIn = easeOut(prog(t, 6.20, 0.50));
+      const pTcIn = easeOut(prog(t, 6.32, 0.50));
+      const pDock = easeOut(prog(t, 7.05, 0.65));
+
+      // Calibrated synapse dock: antigen face meets golden T-cell receptor with zero overlap
+      setSvgTransform(a3Dc, pDcIn, -(1 - pDcIn) * 28 + pDock * 14, 0);
+      setSvgTransform(a3Tcell, pTcIn, (1 - pTcIn) * 28 - pDock * 14, 0);
+
+      const pAct = easeOut(prog(t, 7.68, 0.60));
+      a3Halo.setAttribute('opacity', pAct.toFixed(4));
+      a3Halo2.setAttribute('opacity', (pAct * 0.72).toFixed(4));
+
+      const l1 = easeOut(prog(t, 6.40, 0.45));
+      const l2 = easeOut(prog(t, 6.52, 0.45));
+      const l3 = easeOut(prog(t, 6.64, 0.45));
+      setSvgTransform(a3Lbl1, l1, 0, (1 - l1) * 24);
+      setSvgTransform(a3Lbl2, l2, 0, (1 - l2) * 24);
+      setSvgTransform(a3Lbl3, l3, 0, (1 - l3) * 24);
+    }
+
+    // --- BEAT 4 (9.45 - 12.90s, settles at 11.75s -> 1.15s hold) ---
+    if (t >= 9.58 && t < 13.30) {
+      setFadeSlide(b4Head, prog(t, 9.68, 0.45), 0, 32);
+      setFadeSlide(b4Sub, prog(t, 9.78, 0.45), 0, 28);
+
+      const pB = easeOut(prog(t, 9.60, 0.50));
+      const pTgt = easeOut(prog(t, 9.72, 0.50));
+      setSvgTransform(a4Bcell, pB, -(1 - pB) * 32, 0);
+      setSvgTransform(a4Targets, pTgt, (1 - pTgt) * 28, 0);
+
+      for (let i = 0; i < a4Abs.length; i++) {
+        const pAb = easeOut(prog(t, 10.18 + i * 0.10, 0.65));
+        setSvgTransform(a4Abs[i], pAb, -(1 - pAb) * 54, 0);
+      }
+
+      const pMetIn = easeOut(prog(t, 9.85, 0.45));
+      setSvgTransform(a4Meter, pMetIn, 92, 660 + (1 - pMetIn) * 24);
+      const pFill = easeOut(prog(t, 10.25, 1.48));
+      a4MeterFill.setAttribute('width', (468 * pFill).toFixed(2));
+
+      const l1 = easeOut(prog(t, 9.75, 0.45));
+      const l2 = easeOut(prog(t, 9.87, 0.45));
+      setSvgTransform(a4Lbl1, l1, 0, (1 - l1) * 24);
+      setSvgTransform(a4Lbl2, l2, 0, (1 - l2) * 24);
+    }
+
+    // --- BEAT 5 (12.90 - 16.05s, settles at 14.95s -> 1.10s hold) ---
+    if (t >= 13.03 && t < 16.45) {
+      setFadeSlide(b5Head, prog(t, 13.13, 0.45), 0, 32);
+      setFadeSlide(b5Sub, prog(t, 13.23, 0.45), 0, 28);
+
+      const pClr = easeOut(prog(t, 13.10, 0.88));
+      setSvgTransform(a5Clearing, (1 - pClr) * 0.85, 0, -pClr * 32);
+
+      const pMb = easeOut(prog(t, 13.08, 0.52));
+      const pMt = easeOut(prog(t, 13.20, 0.52));
+      setSvgTransform(a5Memb, pMb, -(1 - pMb) * 32, 0);
+      setSvgTransform(a5Memt, pMt, (1 - pMt) * 32, 0);
+
+      const pArc = easeOut(prog(t, 13.45, 1.48));
+      a5Arc.setAttribute('stroke-dashoffset', (1797 * (1 - pArc)).toFixed(2));
+
+      const l1 = easeOut(prog(t, 13.25, 0.45));
+      const l2 = easeOut(prog(t, 13.37, 0.45));
+      setSvgTransform(a5Lbl1, l1, 0, (1 - l1) * 24);
+      setSvgTransform(a5Lbl2, l2, 0, (1 - l2) * 24);
+    }
+
+    // --- BEAT 6 (16.05 - 20.00s, settles at 17.90s -> 2.10s final hold) ---
+    if (t >= 16.18) {
+      setFadeSlide(b6Head, prog(t, 16.28, 0.45), 0, 32);
+      setFadeSlide(b6Sub, prog(t, 16.38, 0.45), 0, 28);
+
+      const pVir = easeOut(prog(t, 16.20, 0.52));
+      setSvgTransform(a6Virus, pVir, (1 - pVir) * 44, 0);
+
+      // 6 antibodies surge inward radially onto all 6 spikes (staggered 85ms)
+      const dirs = [
+        [0, -44],
+        [38, -22],
+        [38, 22],
+        [0, 44],
+        [-38, 22],
+        [-38, -22]
+      ];
+      for (let i = 0; i < a6Abs.length; i++) {
+        const pAb = easeOut(prog(t, 16.60 + i * 0.085, 0.50));
+        setSvgTransform(a6Abs[i], pAb, (1 - pAb) * dirs[i][0], (1 - pAb) * dirs[i][1]);
+      }
+
+      const pSh = easeOut(prog(t, 17.28, 0.52));
+      a6Shield.setAttribute('opacity', pSh.toFixed(4));
+      a6Shield2.setAttribute('opacity', (pSh * 0.65).toFixed(4));
+
+      const pBlk = easeOut(prog(t, 17.42, 0.48));
+      setSvgTransform(a6Blocked, pBlk, 0, -(1 - pBlk) * 24);
+
+      const l1 = easeOut(prog(t, 16.32, 0.45));
+      const l2 = easeOut(prog(t, 16.44, 0.45));
+      setSvgTransform(a6Lbl1, l1, 0, (1 - l1) * 24);
+      setSvgTransform(a6Lbl2, l2, 0, (1 - l2) * 24);
+    }
+  }
+
+  window.DUR = DUR;
+  window.seek = function (t) { render(t); };
+
+  const q = new URLSearchParams(location.search).get('t');
+  if (q !== null) {
+    render(+q);
+  } else {
+    let t0 = performance.now();
+    render(0);
+    function frame(now) {
+      const t = Math.min((now - t0) / 1000, DUR);
+      render(t);
+      if (t < DUR) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

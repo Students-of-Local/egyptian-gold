@@ -10,16 +10,12 @@ const verdicts: { prompt: string; kind: string }[] = JSON.parse(
   fs.readFileSync(path.join(here, "results", "fresh-verdicts.json"), "utf8"),
 );
 
-// Rendered pages and videos are published in follow-up PRs, each removing its ids from this set.
-const renderedPending = new Set(["f8-video", "g8-video"]);
-
 // The files a verdict was judged on, relative to eval/answers.
 function judgedFiles(v: { prompt: string; kind: string }): string[] {
   const sample = /^chat, sample (\d)$/.exec(v.kind);
   if (sample) return ["neon", "opus"].map((who) => `chat/${who}-${sample[1]}/${v.prompt}.md`);
   if (v.kind === "art prompt") return ["neon", "opus"].map((who) => `craft/${v.prompt}/${who}.md`);
   if (v.kind.startsWith("rendered")) {
-    if (renderedPending.has(v.prompt)) return [];
     return ["neon", "opus"].flatMap((who) => [`craft/${v.prompt}/${who}.html`, `craft/${v.prompt}/${who}-judged.jpg`]);
   }
   throw new Error(`unknown verdict kind: ${v.kind}`);

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How a Heat Pump Moves Heat Out in Summer</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #141A21;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #F7F4EE;
+    overflow: hidden;
+    transform-origin: center center;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Header text container inside 96px safe zone */
+  .header-layer {
+    position: absolute;
+    left: 96px;
+    top: 96px;
+    width: 1360px;
+    height: 210px;
+    pointer-events: none;
+  }
+
+  .beat-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    opacity: 0;
+  }
+
+  .beat-title .headline {
+    font-size: 120px;
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -2.4px;
+    color: #141D26;
+  }
+
+  .beat-title .subline {
+    margin-top: 14px;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #314152;
+  }
+
+  .beat-step .headline {
+    margin-top: 8px;
+    font-size: 88px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.6px;
+    color: #141D26;
+  }
+
+  .beat-step .subline {
+    margin-top: 14px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: #314152;
+  }
+
+  /* Top-right step tracker inside 96px safe zone */
+  #step-tracker {
+    position: absolute;
+    right: 96px;
+    top: 112px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    opacity: 0;
+  }
+
+  .step-pill {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    border: 3px solid #C6BEB0;
+    background: #EDE8DE;
+    color: #465463;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-pill.active {
+    background: #141D26;
+    border-color: #141D26;
+    color: #F7F4EE;
+  }
+
+  .step-pill.done {
+    background: #DCE8F2;
+    border-color: #0E6BA8;
+    color: #0E6BA8;
+  }
+
+  /* Main architectural SVG stage inside 96px margins */
+  #diagram {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+
+  .svg-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    fill: #141D26;
+  }
+
+  .svg-label-cold {
+    fill: #0B5588;
+  }
+
+  .svg-label-hot {
+    fill: #A83512;
+  }
+
+  .svg-label-warm {
+    fill: #8E4706;
+  }
+
+  .svg-label-white {
+    fill: #FFFFFF;
+  }
+
+  .svg-gauge-num {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    fill: #141D26;
+  }
+
+  /* Bottom progress bar inside 96px safe zone */
+  #progress-track {
+    position: absolute;
+    left: 96px;
+    bottom: 96px;
+    width: 1728px;
+    height: 8px;
+    border-radius: 4px;
+    background: #DDD6C8;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #1B4B75;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Main Illustrated Architectural Stage (1920x1080 coordinate space) -->
+  <svg id="diagram" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="stage-clip">
+        <rect x="96" y="312" width="1728" height="636" rx="26" />
+      </clipPath>
+
+      <pattern id="insulation-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="16" stroke="#C5B299" stroke-width="4" />
+      </pattern>
+
+      <pattern id="evap-fins" width="12" height="220" patternUnits="userSpaceOnUse">
+        <line x1="6" y1="0" x2="6" y2="220" stroke="#BCCAD6" stroke-width="2.5" />
+      </pattern>
+
+      <pattern id="cond-fins" width="12" height="290" patternUnits="userSpaceOnUse">
+        <line x1="6" y1="0" x2="6" y2="290" stroke="#D7C3B2" stroke-width="2.5" />
+      </pattern>
+
+      <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FCE8CE" />
+        <stop offset="100%" stop-color="#FDF4E7" />
+      </linearGradient>
+
+      <linearGradient id="room-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#EAF2F8" />
+        <stop offset="100%" stop-color="#F2F6FA" />
+      </linearGradient>
+    </defs>
+
+    <!-- Clipped Stage Backdrop -->
+    <g clip-path="url(#stage-clip)">
+      <!-- Outdoor Summer Backdrop -->
+      <rect x="956" y="312" width="868" height="636" fill="url(#sky-grad)" />
+      <!-- Indoor House Backdrop -->
+      <rect x="96" y="312" width="860" height="636" fill="#E8EEF3" />
+
+      <!-- Outdoor Ground & Lawn -->
+      <rect x="956" y="886" width="868" height="62" fill="#A9C197" />
+      <line x1="956" y1="886" x2="1824" y2="886" stroke="#7A9468" stroke-width="4" />
+
+      <!-- Concrete Condenser Pad -->
+      <rect x="1102" y="870" width="660" height="28" rx="5" fill="#BFC6CC" stroke="#5D6B78" stroke-width="3" />
+
+      <!-- Summer Sun (Static Architectural Graphic) -->
+      <g id="summer-sun" transform="translate(1764, 378)">
+        <circle cx="0" cy="0" r="26" fill="#F29F3D" />
+        <g stroke="#E08222" stroke-width="4.5" stroke-linecap="round">
+          <line x1="0" y1="-42" x2="0" y2="-33" />
+          <line x1="0" y1="33" x2="0" y2="42" />
+          <line x1="-42" y1="0" x2="-33" y2="0" />
+          <line x1="33" y1="0" x2="42" y2="0" />
+          <line x1="-30" y1="-30" x2="-23" y2="-23" />
+          <line x1="23" y1="23" x2="30" y2="30" />
+          <line x1="30" y1="-30" x2="23" y2="-23" />
+          <line x1="-23" y1="23" x2="-30" y2="30" />
+        </g>
+      </g>
+
+      <!-- HOUSE CUTAWAY STRUCTURE -->
+      <g id="house-structure">
+        <!-- Living Room Interior Wall -->
+        <rect x="148" y="422" width="808" height="464" fill="url(#room-grad)" />
+
+        <!-- Subtle Room Cooling Tint Overlay (animates gently on Beat 1 & 2) -->
+        <rect id="room-cool-tint" x="148" y="422" width="808" height="464" fill="#CBE7F8" opacity="0" />
+
+        <!-- Attic Triangle -->
+        <polygon points="122,422 552,324 988,422" fill="#E3D9C8" stroke="#253445" stroke-width="4" stroke-linejoin="round" />
+        <!-- Attic Rafters / Truss Lines -->
+        <line x1="552" y1="328" x2="552" y2="422" stroke="#B6A891" stroke-width="4" />
+        <line x1="350" y1="374" x2="552" y2="422" stroke="#B6A891" stroke-width="3.5" />
+        <line x1="754" y1="374" x2="552" y2="422" stroke="#B6A891" stroke-width="3.5" />
+
+        <!-- Pitched Cedar Roof Overhang -->
+        <polyline points="104,428 552,320 1012,428" fill="none" stroke="#854D2E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="104,428 552,320 1012,428" fill="none" stroke="#253445" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Ceiling Beam -->
+        <rect x="148" y="416" width="808" height="14" fill="#C9BEB0" stroke="#253445" stroke-width="3" />
+
+        <!-- Left Exterior Wall -->
+        <rect x="122" y="422" width="32" height="476" fill="#D5C8B8" stroke="#253445" stroke-width="3.5" />
+
+        <!-- Hardwood Floor & Baseboard -->
+        <rect x="148" y="878" width="812" height="22" fill="#B88758" stroke="#253445" stroke-width="3" />
+        <rect x="96" y="900" width="864" height="48" fill="#D9D3C7" />
+        <line x1="154" y1="870" x2="956" y2="870" stroke="#CBD5DF" stroke-width="6" />
+
+        <!-- Living Room Window -->
+        <g id="room-window">
+          <rect x="184" y="518" width="134" height="156" rx="4" fill="#FCF0DC" stroke="#4D6072" stroke-width="5" />
+          <line x1="251" y1="518" x2="251" y2="674" stroke="#4D6072" stroke-width="4" />
+          <line x1="184" y1="596" x2="318" y2="596" stroke="#4D6072" stroke-width="4" />
+          <rect x="176" y="672" width="150" height="12" rx="3" fill="#7D8E9E" />
+        </g>
+
+        <!-- Clean Mid-Century Sofa Silhouette -->
+        <g id="room-sofa" opacity="0.85">
+          <rect x="184" y="772" width="184" height="68" rx="14" fill="#B7C5D1" stroke="#6E8191" stroke-width="3" />
+          <rect x="176" y="800" width="24" height="58" rx="8" fill="#A6B7C5" stroke="#6E8191" stroke-width="3" />
+          <rect x="352" y="800" width="24" height="58" rx="8" fill="#A6B7C5" stroke="#6E8191" stroke-width="3" />
+          <rect x="200" y="814" width="152" height="44" rx="8" fill="#C4D1DC" stroke="#6E8191" stroke-width="3" />
+          <line x1="276" y1="814" x2="276" y2="858" stroke="#6E8191" stroke-width="2.5" />
+          <line x1="196" y1="858" x2="190" y2="878" stroke="#5D6F7E" stroke-width="6" stroke-linecap="round" />
+          <line x1="356" y1="858" x2="362" y2="878" stroke="#5D6F7E" stroke-width="6" stroke-linecap="round" />
+        </g>
+
+        <!-- Insulated Exterior Dividing Wall -->
+        <rect x="956" y="422" width="40" height="478" fill="#F0E4D2" stroke="#253445" stroke-width="4" />
+        <rect x="960" y="426" width="32" height="470" fill="url(#insulation-hatch)" />
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- OUTDOOR HEAT PUMP CONDENSER UNIT CABINET (BEHIND PIPES & COILS)  -->
+      <!-- ================================================================ -->
+      <g id="outdoor-cabinet">
+        <!-- Main Cutaway Outdoor Cabinet -->
+        <rect x="1122" y="454" width="620" height="416" rx="20" fill="#FFFFFF" stroke="#1E2D3D" stroke-width="5.5" />
+        <!-- Cabinet Side Louver Frame Accent -->
+        <rect x="1718" y="476" width="24" height="372" rx="6" fill="#DCE3EA" stroke="#1E2D3D" stroke-width="3" />
+
+        <!-- Top Fan Shroud / Exhaust Grille -->
+        <rect x="1122" y="454" width="620" height="60" rx="16" fill="#2C3D4F" stroke="#1E2D3D" stroke-width="4" />
+        <rect x="1220" y="466" width="424" height="36" rx="10" fill="#182430" />
+
+        <!-- Animated Top Exhaust Fan Blades (perspective horizontal rotor) -->
+        <g id="condenser-fan" transform="translate(1432, 484)">
+          <ellipse id="fan-blade-a" cx="-88" cy="0" rx="74" ry="11" fill="#89A4BC" stroke="#141D26" stroke-width="2.5" />
+          <ellipse id="fan-blade-b" cx="88" cy="0" rx="74" ry="11" fill="#A9C1D6" stroke="#141D26" stroke-width="2.5" />
+          <rect x="-24" y="-12" width="48" height="24" rx="8" fill="#D2DCE6" stroke="#141D26" stroke-width="3" />
+        </g>
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- REFRIGERANT CLOSED PIPE LOOP (ZERO CROSSINGS, COUNTER-CLOCKWISE) -->
+      <!-- ================================================================ -->
+
+      <!-- 1. Bottom Suction Pipe: Evaporator -> Compressor (40F Cool Low-Pressure Gas) -->
+      <g id="pipe-suction">
+        <path d="M 642 794 L 1168 794" fill="none" stroke="#1E2D3D" stroke-width="24" stroke-linecap="round" />
+        <path d="M 642 794 L 1168 794" fill="none" stroke="#0EA5E9" stroke-width="14" stroke-linecap="round" />
+        <!-- Animated flow dashes -->
+        <path id="flow-suction" d="M 656 794 L 1158 794" fill="none" stroke="#E0F5FE" stroke-width="6" stroke-dasharray="18 28" stroke-linecap="round" opacity="0" />
+        <!-- Wall Sleeve Collar -->
+        <rect x="948" y="776" width="56" height="36" rx="6" fill="#526273" stroke="#1E2D3D" stroke-width="3" />
+      </g>
+
+      <!-- 2. Short Discharge Pipe: Compressor -> Condenser (130F Hot High-Pressure Gas) -->
+      <g id="pipe-discharge">
+        <path d="M 1358 794 L 1478 794" fill="none" stroke="#1E2D3D" stroke-width="24" stroke-linecap="round" />
+        <path id="discharge-core" d="M 1358 794 L 1478 794" fill="none" stroke="#C84319" stroke-width="14" stroke-linecap="round" />
+        <path id="flow-discharge" d="M 1368 794 L 1468 794" fill="none" stroke="#FFE3D6" stroke-width="6" stroke-dasharray="16 24" stroke-linecap="round" opacity="0" />
+      </g>
+
+      <!-- 3. Top Liquid Pipe (Warm High-Pressure Side): Condenser -> Expansion Valve -->
+      <g id="pipe-liquid-warm">
+        <path d="M 1478 544 L 860 544" fill="none" stroke="#1E2D3D" stroke-width="24" stroke-linecap="round" />
+        <path d="M 1478 544 L 860 544" fill="none" stroke="#D06B14" stroke-width="14" stroke-linecap="round" />
+        <path id="flow-liquid-warm" d="M 1466 544 L 868 544" fill="none" stroke="#FDE7C8" stroke-width="6" stroke-dasharray="18 28" stroke-linecap="round" opacity="0" />
+        <!-- Wall Sleeve Collar -->
+        <rect x="948" y="526" width="56" height="36" rx="6" fill="#526273" stroke="#1E2D3D" stroke-width="3" />
+      </g>
+
+      <!-- 4. Top Liquid Pipe (Cold Low-Pressure Side): Expansion Valve -> Evaporator -->
+      <g id="pipe-liquid-cold">
+        <path d="M 768 544 L 642 544" fill="none" stroke="#1E2D3D" stroke-width="24" stroke-linecap="round" />
+        <path id="cold-liquid-core" d="M 768 544 L 642 544" fill="none" stroke="#0E6BA8" stroke-width="14" stroke-linecap="round" />
+        <path id="flow-liquid-cold" d="M 760 544 L 650 544" fill="none" stroke="#C8EBFF" stroke-width="6" stroke-dasharray="14 22" stroke-linecap="round" opacity="0" />
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- COMPONENT 1: INDOOR EVAPORATOR CABINET & COIL                    -->
+      <!-- ================================================================ -->
+      <g id="comp-evaporator">
+        <!-- Cutaway Air Handler Cabinet -->
+        <rect x="424" y="458" width="248" height="398" rx="18" fill="#FFFFFF" stroke="#1E2D3D" stroke-width="5" />
+        <rect x="424" y="458" width="248" height="46" rx="14" fill="#2A3B4C" />
+        <!-- Supply Air Grille Vents -->
+        <g stroke="#8FB7D6" stroke-width="4" stroke-linecap="round">
+          <line x1="466" y1="474" x2="630" y2="474" />
+          <line x1="466" y1="488" x2="630" y2="488" />
+        </g>
+
+        <!-- Aluminum Fin Pack Background -->
+        <rect x="458" y="526" width="180" height="284" rx="8" fill="#E6F2FA" stroke="#89ACC7" stroke-width="3" />
+        <rect x="458" y="526" width="180" height="284" rx="8" fill="url(#evap-fins)" />
+
+        <!-- Serpentine Evaporator Tubing -->
+        <path d="M 642 544 L 486 544 C 464 544 464 606 486 606 L 610 606 C 632 606 632 668 610 668 L 486 668 C 464 668 464 730 486 730 L 610 730 C 632 730 632 794 610 794 L 642 794"
+              fill="none" stroke="#1E2D3D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Base Cold Liquid Fill inside Evaporator -->
+        <path d="M 642 544 L 486 544 C 464 544 464 606 486 606 L 610 606 C 632 606 632 668 610 668 L 486 668 C 464 668 464 730 486 730 L 610 730 C 632 730 632 794 610 794 L 642 794"
+              fill="none" stroke="#0E6BA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Boiling Transition Overlay (shifts lower passes to cool cyan gas) -->
+        <path id="evap-boil-path" d="M 610 606 C 632 606 632 668 610 668 L 486 668 C 464 668 464 730 486 730 L 610 730 C 632 730 632 794 610 794 L 642 794"
+              fill="none" stroke="#22B8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620" />
+
+        <!-- Crisp Boiling Vapor Bubbles inside Evaporator -->
+        <g id="evap-bubbles" opacity="0">
+          <circle cx="520" cy="668" r="5" fill="#E0F7FF" />
+          <circle cx="566" cy="668" r="4.5" fill="#E0F7FF" />
+          <circle cx="502" cy="730" r="5.5" fill="#E0F7FF" />
+          <circle cx="554" cy="730" r="5" fill="#E0F7FF" />
+          <circle cx="598" cy="730" r="4.5" fill="#E0F7FF" />
+          <circle cx="622" cy="794" r="5" fill="#E0F7FF" />
+        </g>
+
+        <!-- Condensate Drip Pan -->
+        <path d="M 454 824 L 642 824 L 634 840 L 462 840 Z" fill="#5D7285" stroke="#1E2D3D" stroke-width="3" />
+      </g>
+
+      <!-- Beat 2 Indoor Heat Absorption Arrows (Room -> Evaporator) -->
+      <g id="evap-heat-arrows" opacity="0">
+        <g fill="none" stroke="#C84319" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path id="in-arrow-1" d="M 332 582 C 368 582 384 592 418 592" />
+          <path id="in-arrow-2" d="M 332 668 C 368 668 384 668 418 668" />
+          <path id="in-arrow-3" d="M 332 754 C 368 754 384 744 418 744" />
+        </g>
+        <polygon id="in-head-1" points="416,577 440,592 416,607" fill="#C84319" />
+        <polygon id="in-head-2" points="416,653 440,668 416,683" fill="#C84319" />
+        <polygon id="in-head-3" points="416,729 440,744 416,759" fill="#C84319" />
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- COMPONENT 4: BRASS EXPANSION VALVE (TXV)                         -->
+      <!-- ================================================================ -->
+      <g id="comp-valve">
+        <!-- Valve Diaphragm Top Dome -->
+        <path d="M 786 502 L 842 502 C 842 478 786 478 786 502 Z" fill="#D9A441" stroke="#1E2D3D" stroke-width="4" />
+        <rect x="805" y="502" width="18" height="20" fill="#B9852B" stroke="#1E2D3D" stroke-width="3.5" />
+
+        <!-- Hourglass Brass Valve Body -->
+        <polygon points="766,516 862,516 832,544 862,572 766,572 796,544" fill="#E3B353" stroke="#1E2D3D" stroke-width="4.5" stroke-linejoin="round" />
+
+        <!-- Internal Throttling Pin / Orifice -->
+        <circle cx="814" cy="544" r="10" fill="#2A3B4C" />
+        <circle id="valve-pin" cx="814" cy="544" r="5" fill="#FDE6B6" />
+
+        <!-- Cold Flash-Spray Cone Exiting Left of Valve (animated on Beat 5) -->
+        <g id="valve-spray" opacity="0">
+          <line x1="760" y1="544" x2="722" y2="532" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+          <line x1="760" y1="544" x2="714" y2="544" stroke="#0E6BA8" stroke-width="6" stroke-linecap="round" />
+          <line x1="760" y1="544" x2="722" y2="556" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+          <circle cx="702" cy="536" r="4.5" fill="#0E6BA8" />
+          <circle cx="690" cy="548" r="5" fill="#38BDF8" />
+          <circle cx="708" cy="555" r="4" fill="#0E6BA8" />
+        </g>
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- COMPONENT 2: OUTDOOR COMPRESSOR + ANALOG PRESSURE GAUGE          -->
+      <!-- ================================================================ -->
+      <g id="comp-compressor">
+        <!-- Heavy Domed Steel Compressor Housing -->
+        <path d="M 1164 704 C 1164 654 1364 654 1364 704 L 1364 844 C 1364 854 1354 858 1344 858 L 1184 858 C 1174 858 1164 854 1164 844 Z"
+              fill="#314457" stroke="#141D26" stroke-width="5" />
+        <!-- Mounting Feet -->
+        <rect x="1154" y="852" width="38" height="16" rx="4" fill="#1E2D3D" />
+        <rect x="1336" y="852" width="38" height="16" rx="4" fill="#1E2D3D" />
+
+        <!-- Cutaway Internal Compression Chamber -->
+        <rect x="1194" y="694" width="140" height="136" rx="12" fill="#EBF2F7" stroke="#141D26" stroke-width="4" />
+
+        <!-- Compressed Gas Chamber Tint (shifts from cool cyan to hot vermilion) -->
+        <rect id="comp-gas-fill" x="1198" y="698" width="132" height="62" rx="8" fill="#38BDF8" />
+
+        <!-- Animated Piston Head & Connecting Rod -->
+        <g id="comp-piston" transform="translate(0, 0)">
+          <rect x="1202" y="758" width="124" height="26" rx="5" fill="#5A6E82" stroke="#141D26" stroke-width="3.5" />
+          <line x1="1214" y1="766" x2="1314" y2="766" stroke="#B7C8D8" stroke-width="3" />
+          <rect x="1254" y="784" width="20" height="44" rx="4" fill="#7D92A6" stroke="#141D26" stroke-width="3" />
+        </g>
+
+        <!-- Analog Pressure Gauge Mounted Cleanly Above Compressor -->
+        <g id="pressure-gauge" transform="translate(1264, 610)">
+          <!-- Brass Gauge Stem -->
+          <rect x="-7" y="34" width="14" height="24" fill="#C69436" stroke="#141D26" stroke-width="3" />
+          <!-- Dial Face -->
+          <circle cx="0" cy="0" r="40" fill="#FFFFFF" stroke="#1E2D3D" stroke-width="5" />
+          <!-- Colored Low-to-High Arc -->
+          <path d="M -26 16 A 30 30 0 0 1 0 -30" fill="none" stroke="#0E6BA8" stroke-width="8" stroke-linecap="round" />
+          <path d="M 0 -30 A 30 30 0 0 1 26 16" fill="none" stroke="#C84319" stroke-width="8" stroke-linecap="round" />
+          <!-- Rotating Needle -->
+          <g id="gauge-needle" transform="rotate(-115)">
+            <line x1="0" y1="6" x2="0" y2="-26" stroke="#141D26" stroke-width="5" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="6" fill="#C84319" stroke="#141D26" stroke-width="2.5" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- COMPONENT 3: OUTDOOR CONDENSER COIL                              -->
+      <!-- ================================================================ -->
+      <g id="comp-condenser">
+        <!-- Aluminum Fin Stack -->
+        <rect x="1464" y="530" width="236" height="296" rx="10" fill="#FBF0E4" stroke="#C59D7B" stroke-width="3" />
+        <rect x="1464" y="530" width="236" height="296" rx="10" fill="url(#cond-fins)" />
+
+        <!-- Serpentine Condenser Tubing (enters bottom at 794, exits top at 544) -->
+        <path d="M 1474 794 L 1656 794 C 1682 794 1682 732 1656 732 L 1510 732 C 1484 732 1484 670 1510 670 L 1656 670 C 1682 670 1682 608 1656 608 L 1510 608 C 1484 608 1484 544 1510 544 L 1474 544"
+              fill="none" stroke="#1E2D3D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Hot Vermilion Gas Base Fill -->
+        <path d="M 1474 794 L 1656 794 C 1682 794 1682 732 1656 732 L 1510 732 C 1484 732 1484 670 1510 670 L 1656 670 C 1682 670 1682 608 1656 608 L 1510 608 C 1484 608 1484 544 1510 544 L 1474 544"
+              fill="none" stroke="#C84319" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Condensing Warm Amber Liquid Overlay (upper passes condense to liquid) -->
+        <path id="cond-liquid-path" d="M 1510 670 L 1656 670 C 1682 670 1682 608 1656 608 L 1510 608 C 1484 608 1484 544 1510 544 L 1474 544"
+              fill="none" stroke="#D06B14" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="560" stroke-dashoffset="560" />
+      </g>
+
+      <!-- Beat 4 Rising Heat-Rejection Arrows Out of Outdoor Unit -->
+      <g id="cond-heat-arrows" opacity="0">
+        <g fill="none" stroke="#C84319" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path id="out-arrow-1" d="M 1364 446 C 1352 414 1376 394 1364 362" />
+          <path id="out-arrow-2" d="M 1432 446 C 1420 414 1444 394 1432 354" />
+          <path id="out-arrow-3" d="M 1500 446 C 1488 414 1512 394 1500 362" />
+        </g>
+        <polygon id="out-head-1" points="1349,368 1364,340 1379,368" fill="#C84319" />
+        <polygon id="out-head-2" points="1417,360 1432,332 1447,360" fill="#C84319" />
+        <polygon id="out-head-3" points="1485,368 1500,340 1515,368" fill="#C84319" />
+      </g>
+
+      <!-- Beat 1 Hero Heat-Transfer Sweep Arrow (Indoor House -> Outdoor Air) -->
+      <g id="hero-heat-sweep" opacity="0">
+        <path id="hero-sweep-path" d="M 416 668 C 660 668 810 668 996 668 C 1210 668 1405 606 1490 412"
+              fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" opacity="0.88" stroke-dasharray="1280" stroke-dashoffset="1280" />
+        <path id="hero-sweep-core" d="M 416 668 C 660 668 810 668 996 668 C 1210 668 1405 606 1490 412"
+              fill="none" stroke="#C84319" stroke-width="14" stroke-linecap="round" stroke-dasharray="1280" stroke-dashoffset="1280" />
+        <polygon id="hero-sweep-head" points="1466,418 1502,374 1514,432" fill="#C84319" opacity="0" />
+      </g>
+
+      <!-- Beat 6 Directional Closed-Loop Chevrons -->
+      <g id="loop-chevrons" opacity="0">
+        <!-- Bottom suction chevron (rightward) -->
+        <polygon points="884,782 910,794 884,806" fill="#FFFFFF" />
+        <polygon points="1044,782 1070,794 1044,806" fill="#FFFFFF" />
+        <!-- Discharge chevron (rightward) -->
+        <polygon points="1408,782 1434,794 1408,806" fill="#FFFFFF" />
+        <!-- Top liquid warm chevron (leftward) -->
+        <polygon points="1310,532 1284,544 1310,556" fill="#FFFFFF" />
+        <polygon points="1058,532 1032,544 1058,556" fill="#FFFFFF" />
+        <!-- Top liquid cold chevron (leftward) -->
+        <polygon points="722,532 696,544 722,556" fill="#FFFFFF" />
+      </g>
+
+      <!-- ================================================================ -->
+      <!-- CALLOUT LABELS (FLAT HIGH-CONTRAST PILLS, ZERO OVERLAP)          -->
+      <!-- ================================================================ -->
+
+      <!-- Beat 1 Labels -->
+      <g id="labels-beat1" opacity="0">
+        <g transform="translate(174, 444)">
+          <rect x="0" y="0" width="246" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="123" y="41" text-anchor="middle" class="svg-label svg-label-cold">75&#176;F INSIDE</text>
+        </g>
+        <g transform="translate(1096, 348)">
+          <rect x="0" y="0" width="276" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="138" y="41" text-anchor="middle" class="svg-label svg-label-hot">95&#176;F OUTSIDE</text>
+        </g>
+      </g>
+
+      <!-- Beat 2 Labels (Indoor Evaporator) -->
+      <g id="labels-beat2" opacity="0">
+        <g transform="translate(174, 444)">
+          <rect x="0" y="0" width="224" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="112" y="41" text-anchor="middle" class="svg-label svg-label-hot">75&#176;F ROOM</text>
+        </g>
+        <g transform="translate(432, 874)">
+          <rect x="0" y="0" width="232" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="116" y="41" text-anchor="middle" class="svg-label svg-label-cold">40&#176;F COIL</text>
+        </g>
+        <g transform="translate(700, 704)">
+          <rect x="0" y="0" width="230" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="115" y="41" text-anchor="middle" class="svg-label svg-label-cold">COOL GAS</text>
+        </g>
+      </g>
+
+      <!-- Beat 3 Labels (Compressor) -->
+      <g id="labels-beat3" opacity="0">
+        <g transform="translate(700, 704)">
+          <rect x="0" y="0" width="224" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="112" y="41" text-anchor="middle" class="svg-label svg-label-cold">40&#176;F GAS</text>
+        </g>
+        <g transform="translate(1148, 352)">
+          <rect x="0" y="0" width="230" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="115" y="41" text-anchor="middle" class="svg-label svg-label-hot">HIGH PSI</text>
+        </g>
+        <g transform="translate(1154, 874)">
+          <rect x="0" y="0" width="244" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="122" y="41" text-anchor="middle" class="svg-label svg-label-hot">130&#176;F GAS</text>
+        </g>
+      </g>
+
+      <!-- Beat 4 Labels (Outdoor Condenser) -->
+      <g id="labels-beat4" opacity="0">
+        <g transform="translate(1062, 352)">
+          <rect x="0" y="0" width="232" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="116" y="41" text-anchor="middle" class="svg-label svg-label-hot">HEAT OUT</text>
+        </g>
+        <g transform="translate(1524, 352)">
+          <rect x="0" y="0" width="184" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="92" y="41" text-anchor="middle" class="svg-label svg-label-hot">95&#176;F AIR</text>
+        </g>
+        <g transform="translate(1434, 874)">
+          <rect x="0" y="0" width="290" height="58" rx="14" fill="#FFFFFF" stroke="#D06B14" stroke-width="3.5" />
+          <text x="145" y="41" text-anchor="middle" class="svg-label svg-label-warm">110&#176;F LIQUID</text>
+        </g>
+      </g>
+
+      <!-- Beat 5 Labels (Expansion Valve) -->
+      <g id="labels-beat5" opacity="0">
+        <!-- Leader tick from high-pressure label to top liquid pipe -->
+        <line x1="1084" y1="410" x2="1084" y2="522" stroke="#D06B14" stroke-width="4" stroke-dasharray="8 8" />
+        <g transform="translate(1024, 352)">
+          <rect x="0" y="0" width="256" height="58" rx="14" fill="#FFFFFF" stroke="#D06B14" stroke-width="3.5" />
+          <text x="128" y="41" text-anchor="middle" class="svg-label svg-label-warm">110&#176;F HIGH</text>
+        </g>
+        <g transform="translate(698, 622)">
+          <rect x="0" y="0" width="224" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="112" y="41" text-anchor="middle" class="svg-label svg-label-cold">40&#176;F LOW</text>
+        </g>
+        <g transform="translate(402, 874)">
+          <rect x="0" y="0" width="292" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="146" y="41" text-anchor="middle" class="svg-label svg-label-cold">COLD LIQUID</text>
+        </g>
+      </g>
+
+      <!-- Beat 6 Efficiency Card + Temp Anchor Pills -->
+      <g id="labels-beat6" opacity="0">
+        <g transform="translate(1024, 330)">
+          <rect x="0" y="0" width="664" height="104" rx="18" fill="#FFFFFF" stroke="#1E2D3D" stroke-width="4" />
+          <!-- 1 kW IN bar -->
+          <rect x="24" y="22" width="166" height="60" rx="10" fill="#2A3B4C" />
+          <text x="107" y="64" text-anchor="middle" class="svg-label svg-label-white">1 kW IN</text>
+          <!-- Arrow -->
+          <polygon points="208,40 232,52 208,64" fill="#141D26" />
+          <!-- 3 kW OUT animated bar -->
+          <rect x="248" y="22" width="392" height="60" rx="10" fill="#FBE5DA" />
+          <rect id="cop-bar-fill" x="248" y="22" width="0" height="60" rx="10" fill="#C84319" />
+          <text x="444" y="64" text-anchor="middle" class="svg-label svg-label-white">3 kW OUT</text>
+        </g>
+        <g transform="translate(184, 874)">
+          <rect x="0" y="0" width="144" height="58" rx="14" fill="#FFFFFF" stroke="#0E6BA8" stroke-width="3.5" />
+          <text x="72" y="41" text-anchor="middle" class="svg-label svg-label-cold">75&#176;F</text>
+        </g>
+        <g transform="translate(1524, 874)">
+          <rect x="0" y="0" width="144" height="58" rx="14" fill="#FFFFFF" stroke="#C84319" stroke-width="3.5" />
+          <text x="72" y="41" text-anchor="middle" class="svg-label svg-label-hot">95&#176;F</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Crisp Outer Frame around Diagram Stage -->
+    <rect x="96" y="312" width="1728" height="636" rx="26" fill="none" stroke="#C8C0B2" stroke-width="4" />
+  </svg>
+
+  <!-- Beat Headlines & Supporting Lines -->
+  <div class="header-layer">
+    <div id="text-1" class="beat-text beat-title">
+      <div class="headline">Summer Heat Pump</div>
+      <div class="subline">Moves indoor heat outside.</div>
+    </div>
+
+    <div id="text-2" class="beat-text beat-step">
+      <div class="headline">1. Indoor Evaporator</div>
+      <div class="subline">40&#176;F liquid boils to gas.</div>
+    </div>
+
+    <div id="text-3" class="beat-text beat-step">
+      <div class="headline">2. Compressor</div>
+      <div class="subline">Squeezes gas to 130&#176;F.</div>
+    </div>
+
+    <div id="text-4" class="beat-text beat-step">
+      <div class="headline">3. Outdoor Condenser</div>
+      <div class="subline">Dumps heat to 95&#176;F air.</div>
+    </div>
+
+    <div id="text-5" class="beat-text beat-step">
+      <div class="headline">4. Expansion Valve</div>
+      <div class="subline">Drops pressure to 40&#176;F.</div>
+    </div>
+
+    <div id="text-6" class="beat-text beat-step">
+      <div class="headline">Heat Moved, Not Made</div>
+      <div class="subline">Moves 3x more heat than power.</div>
+    </div>
+  </div>
+
+  <!-- Step Tracker (Beats 2 to 5) -->
+  <div id="step-tracker">
+    <div id="pill-1" class="step-pill">1</div>
+    <div id="pill-2" class="step-pill">2</div>
+    <div id="pill-3" class="step-pill">3</div>
+    <div id="pill-4" class="step-pill">4</div>
+  </div>
+
+  <!-- Linear Progress Bar -->
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DUR = 20;
+
+  // Responsive fixed-stage scaler (keeps 1920x1080 coordinates exact)
+  const stage = document.getElementById('stage');
+  function fitStage() {
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    const scale = Math.min(sx, sy);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  // Math and cubic-bezier easing helpers
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function prog(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  // Exact cubic-bezier(.2, .8, .2, 1) ease-out solver
+  function cubicBezier(p1x, p1y, p2x, p2y, u) {
+    u = clamp(u, 0, 1);
+    let x = u;
+    for (let i = 0; i < 6; i++) {
+      const t = x;
+      const mt = 1 - t;
+      const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+      const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+      if (Math.abs(dx) < 1e-5) break;
+      x -= (bx - u) / dx;
+      x = clamp(x, 0, 1);
+    }
+    const mt = 1 - x;
+    return 3 * mt * mt * x * p1y + 3 * mt * x * x * p2y + x * x * x;
+  }
+
+  function easeOut(u) {
+    return cubicBezier(0.2, 0.8, 0.2, 1.0, u);
+  }
+
+  function easeIn(u) {
+    return cubicBezier(0.55, 0.05, 0.85, 0.25, u);
+  }
+
+  function lerp(a, b, u) {
+    return a + (b - a) * u;
+  }
+
+  function mixHex(c1, c2, u) {
+    u = clamp(u, 0, 1);
+    const a = parseInt(c1.slice(1), 16);
+    const b = parseInt(c2.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, u));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, u));
+    const bl = Math.round(lerp(a & 255, b & 255, u));
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  // Cached DOM references
+  const texts = [
+    document.getElementById('text-1'),
+    document.getElementById('text-2'),
+    document.getElementById('text-3'),
+    document.getElementById('text-4'),
+    document.getElementById('text-5'),
+    document.getElementById('text-6')
+  ];
+
+  const sublines = texts.map(el => el.querySelector('.subline'));
+  const headlines = texts.map(el => el.querySelector('.headline'));
+
+  const stepTracker = document.getElementById('step-tracker');
+  const pills = [
+    document.getElementById('pill-1'),
+    document.getElementById('pill-2'),
+    document.getElementById('pill-3'),
+    document.getElementById('pill-4')
+  ];
+
+  const progressFill = document.getElementById('progress-fill');
+
+  // SVG element references
+  const roomCoolTint = document.getElementById('room-cool-tint');
+  const compEvap = document.getElementById('comp-evaporator');
+  const compValve = document.getElementById('comp-valve');
+  const compComp = document.getElementById('comp-compressor');
+  const compCond = document.getElementById('comp-condenser');
+  const outdoorCab = document.getElementById('outdoor-cabinet');
+  const pipeSuction = document.getElementById('pipe-suction');
+  const pipeDischarge = document.getElementById('pipe-discharge');
+  const pipeLiqWarm = document.getElementById('pipe-liquid-warm');
+  const pipeLiqCold = document.getElementById('pipe-liquid-cold');
+
+  const flowSuction = document.getElementById('flow-suction');
+  const flowDischarge = document.getElementById('flow-discharge');
+  const flowLiqWarm = document.getElementById('flow-liquid-warm');
+  const flowLiqCold = document.getElementById('flow-liquid-cold');
+
+  const evapBoilPath = document.getElementById('evap-boil-path');
+  const evapBubbles = document.getElementById('evap-bubbles');
+  const evapHeatArrows = document.getElementById('evap-heat-arrows');
+
+  const compGasFill = document.getElementById('comp-gas-fill');
+  const compPiston = document.getElementById('comp-piston');
+  const gaugeNeedle = document.getElementById('gauge-needle');
+
+  const condLiquidPath = document.getElementById('cond-liquid-path');
+  const condHeatArrows = document.getElementById('cond-heat-arrows');
+  const fanBladeA = document.getElementById('fan-blade-a');
+  const fanBladeB = document.getElementById('fan-blade-b');
+
+  const valveSpray = document.getElementById('valve-spray');
+  const valvePin = document.getElementById('valve-pin');
+
+  const heroSweep = document.getElementById('hero-heat-sweep');
+  const heroSweepPath = document.getElementById('hero-sweep-path');
+  const heroSweepCore = document.getElementById('hero-sweep-core');
+  const heroSweepHead = document.getElementById('hero-sweep-head');
+
+  const loopChevrons = document.getElementById('loop-chevrons');
+  const copBarFill = document.getElementById('cop-bar-fill');
+
+  const labelGroups = [
+    document.getElementById('labels-beat1'),
+    document.getElementById('labels-beat2'),
+    document.getElementById('labels-beat3'),
+    document.getElementById('labels-beat4'),
+    document.getElementById('labels-beat5'),
+    document.getElementById('labels-beat6')
+  ];
+
+  // Beat windows (each >= 3.05s, every line visible >= words/3 + 1s, >= 1.1s hold per beat, 2.05s final hold)
+  const beats = [
+    { start: 0.00, end: 3.05, enterDur: 0.42, exitStart: 2.96, exitDur: 0.25, stagger: 0.10 },
+    { start: 3.05, end: 6.45, enterDur: 0.40, exitStart: 6.36, exitDur: 0.25, stagger: 0.08 },
+    { start: 6.45, end: 9.75, enterDur: 0.40, exitStart: 9.66, exitDur: 0.25, stagger: 0.08 },
+    { start: 9.75, end: 13.15, enterDur: 0.40, exitStart: 13.06, exitDur: 0.25, stagger: 0.08 },
+    { start: 13.15, end: 16.30, enterDur: 0.40, exitStart: 16.21, exitDur: 0.25, stagger: 0.08 },
+    { start: 16.30, end: 20.00, enterDur: 0.40, exitStart: 99.0, exitDur: 0.25, stagger: 0.08 }
+  ];
+
+  function beatVisibility(t, idx) {
+    const b = beats[idx];
+    const enterStart = idx === 0 ? 0.00 : b.start + 0.10;
+    const hIn = easeOut(prog(t, enterStart, enterStart + b.enterDur));
+    const sIn = easeOut(prog(t, enterStart + b.stagger, enterStart + b.stagger + b.enterDur));
+    const out = idx === 5 ? 0 : easeIn(prog(t, b.exitStart, b.exitStart + b.exitDur));
+    // Slide down slightly on exit so top margin never breaches 96px safe zone
+    return {
+      hOp: hIn * (1 - out),
+      hY: lerp(26, 0, hIn) + lerp(0, 14, out),
+      sOp: sIn * (1 - out),
+      sY: lerp(22, 0, sIn) + lerp(0, 12, out),
+      lblOp: easeOut(prog(t, enterStart + 0.06, enterStart + 0.46)) * (1 - out),
+      lblY: lerp(18, 0, easeOut(prog(t, enterStart + 0.06, enterStart + 0.46)))
+    };
+  }
+
+  // Smooth spotlight focus helper (Beat 1 starts at 1.0 immediately at t=0, no dim initial frame)
+  function focusWeight(t, beatIdx) {
+    const b = beats[beatIdx];
+    const fi = beatIdx === 0 ? 1 : easeOut(prog(t, b.start, b.start + 0.42));
+    const fo = beatIdx === 5 ? 0 : easeIn(prog(t, b.end - 0.08, b.end + 0.28));
+    return clamp(fi * (1 - fo), 0, 1);
+  }
+
+  function render(rawT) {
+    const t = clamp(Number.isFinite(rawT) ? rawT : 0, 0, DUR);
+
+    // 1. Progress bar (linear)
+    progressFill.style.width = ((t / DUR) * 100).toFixed(3) + '%';
+
+    // 2. Beat headlines, sublines, and diagram callout labels
+    for (let i = 0; i < 6; i++) {
+      const v = beatVisibility(t, i);
+      const active = v.hOp > 0.001 || v.sOp > 0.001;
+      texts[i].style.opacity = active ? '1' : '0';
+      headlines[i].style.opacity = v.hOp.toFixed(4);
+      headlines[i].style.transform = 'translateY(' + v.hY.toFixed(2) + 'px)';
+      sublines[i].style.opacity = v.sOp.toFixed(4);
+      sublines[i].style.transform = 'translateY(' + v.sY.toFixed(2) + 'px)';
+
+      labelGroups[i].setAttribute('opacity', v.lblOp.toFixed(4));
+      labelGroups[i].setAttribute('transform', 'translate(0,' + v.lblY.toFixed(2) + ')');
+    }
+
+    // 3. Step tracker (visible during Beats 2 to 5)
+    const trackerIn = easeOut(prog(t, 3.10, 3.55));
+    const trackerOut = easeIn(prog(t, 16.21, 16.46));
+    const trackerOp = trackerIn * (1 - trackerOut);
+    stepTracker.style.opacity = trackerOp.toFixed(4);
+    const activeStep = t < 6.45 ? 1 : t < 9.75 ? 2 : t < 13.15 ? 3 : 4;
+    for (let s = 1; s <= 4; s++) {
+      const el = pills[s - 1];
+      if (s === activeStep) {
+        el.className = 'step-pill active';
+      } else if (s < activeStep) {
+        el.className = 'step-pill done';
+      } else {
+        el.className = 'step-pill';
+      }
+    }
+
+    // 4. Component spotlight opacities (full system visible on Beats 1 and 6; focused on Beats 2 to 5)
+    const w1 = focusWeight(t, 0);
+    const w2 = focusWeight(t, 1);
+    const w3 = focusWeight(t, 2);
+    const w4 = focusWeight(t, 3);
+    const w5 = focusWeight(t, 4);
+    const w6 = focusWeight(t, 5);
+    const dim = 0.36;
+
+    const opEvap = clamp(w1 + w2 + w5 * 0.72 + w6 + (1 - (w1 + w2 + w5 * 0.72 + w6)) * dim, dim, 1);
+    const opComp = clamp(w1 + w3 + w6 + (1 - (w1 + w3 + w6)) * dim, dim, 1);
+    const opCond = clamp(w1 + w4 + w6 + (1 - (w1 + w4 + w6)) * dim, dim, 1);
+    const opValve = clamp(w1 + w5 + w6 + (1 - (w1 + w5 + w6)) * dim, dim, 1);
+    const opOutdoorCab = clamp(w1 + w3 + w4 + w6 + (1 - (w1 + w3 + w4 + w6)) * 0.48, 0.48, 1);
+
+    compEvap.setAttribute('opacity', opEvap.toFixed(3));
+    compComp.setAttribute('opacity', opComp.toFixed(3));
+    compCond.setAttribute('opacity', opCond.toFixed(3));
+    compValve.setAttribute('opacity', opValve.toFixed(3));
+    outdoorCab.setAttribute('opacity', opOutdoorCab.toFixed(3));
+
+    const opSuction = clamp(w1 + w2 + w3 + w6 + (1 - (w1 + w2 + w3 + w6)) * dim, dim, 1);
+    const opDischarge = clamp(w1 + w3 + w4 + w6 + (1 - (w1 + w3 + w4 + w6)) * dim, dim, 1);
+    const opLiqWarm = clamp(w1 + w4 + w5 + w6 + (1 - (w1 + w4 + w5 + w6)) * dim, dim, 1);
+    const opLiqCold = clamp(w1 + w2 * 0.7 + w5 + w6 + (1 - (w1 + w2 * 0.7 + w5 + w6)) * dim, dim, 1);
+
+    pipeSuction.setAttribute('opacity', opSuction.toFixed(3));
+    pipeDischarge.setAttribute('opacity', opDischarge.toFixed(3));
+    pipeLiqWarm.setAttribute('opacity', opLiqWarm.toFixed(3));
+    pipeLiqCold.setAttribute('opacity', opLiqCold.toFixed(3));
+
+    // 5. BEAT 1 ACTION (0.45s to 1.85s, then 1.11s still hold): Hero heat-out sweep arrow
+    const b1Draw = easeOut(prog(t, 0.45, 1.75));
+    const b1Head = easeOut(prog(t, 1.50, 1.85));
+    const b1Out = easeIn(prog(t, 2.96, 3.21));
+    const b1Op = (b1Draw > 0.001 ? 1 : 0) * (1 - b1Out);
+    heroSweep.setAttribute('opacity', b1Op.toFixed(4));
+    const sweepOffset = lerp(1280, 0, b1Draw);
+    heroSweepPath.setAttribute('stroke-dashoffset', sweepOffset.toFixed(1));
+    heroSweepCore.setAttribute('stroke-dashoffset', sweepOffset.toFixed(1));
+    heroSweepHead.setAttribute('opacity', b1Head.toFixed(4));
+
+    // Subtle cool indoor room tint grows during Beat 2 and stays gently cool
+    const roomCool = 0.42 * easeOut(prog(t, 3.80, 5.20));
+    roomCoolTint.setAttribute('opacity', roomCool.toFixed(3));
+
+    // 6. BEAT 2 ACTION (3.65s to 5.20s, then 1.16s still hold): Indoor heat enters coil, liquid boils to gas
+    const b2ArrowIn = easeOut(prog(t, 3.65, 4.35));
+    const b2ArrowOut = easeIn(prog(t, 6.36, 6.61));
+    const b2ArrowShift = lerp(-26, 0, b2ArrowIn);
+    evapHeatArrows.setAttribute('opacity', (b2ArrowIn * (1 - b2ArrowOut)).toFixed(4));
+    evapHeatArrows.setAttribute('transform', 'translate(' + b2ArrowShift.toFixed(2) + ', 0)');
+
+    // Evaporator boiling fill remains active once reached
+    const boilAmt = easeOut(prog(t, 3.75, 5.20));
+    evapBoilPath.setAttribute('stroke-dashoffset', lerp(620, 0, boilAmt).toFixed(1));
+    const bubbleIn = easeOut(prog(t, 4.40, 5.20));
+    const bubbleVis = bubbleIn * (1 - easeIn(prog(t, 6.36, 6.61)));
+    evapBubbles.setAttribute('opacity', bubbleVis.toFixed(4));
+
+    // 7. BEAT 3 ACTION (7.05s to 8.55s, then 1.11s still hold): Compressor squeezes gas, pressure & heat spike
+    const b3Comp = easeOut(prog(t, 7.05, 8.55));
+    const b5Release = easeOut(prog(t, 13.75, 15.10));
+    const b6Settle = easeOut(prog(t, 16.85, 17.95));
+
+    // Piston strokes up during Beat 3, stays compressed through Beat 4, relaxes slightly at Beat 5/6
+    const pistonLift = b3Comp * (1 - 0.35 * b5Release);
+    const pistonY = lerp(0, -34, pistonLift);
+    compPiston.setAttribute('transform', 'translate(0,' + pistonY.toFixed(2) + ')');
+    compGasFill.setAttribute('height', lerp(62, 32, pistonLift).toFixed(1));
+    compGasFill.setAttribute('fill', mixHex('#38BDF8', '#C84319', b3Comp));
+
+    // Pressure gauge needle: starts LOW (-115deg), sweeps to HIGH (+65deg) in Beat 3, drops to LOW (-105deg) in Beat 5, rests at active mark (+55deg) in Beat 6
+    let needleDeg = -115;
+    if (t < 13.20) {
+      needleDeg = lerp(-115, 65, b3Comp);
+    } else if (t < 16.30) {
+      needleDeg = lerp(65, -105, b5Release);
+    } else {
+      needleDeg = lerp(-105, 55, b6Settle);
+    }
+    gaugeNeedle.setAttribute('transform', 'rotate(' + needleDeg.toFixed(2) + ')');
+
+    // 8. BEAT 4 ACTION (10.35s to 11.95s, then 1.11s still hold): Condenser fan spins, heat leaves out top, gas condenses to liquid
+    const b4Fan = easeOut(prog(t, 10.35, 11.95));
+    const fanPhase = b4Fan * Math.PI * 4;
+    const bladeScale = 0.28 + 0.72 * Math.abs(Math.cos(fanPhase));
+    fanBladeA.setAttribute('rx', (74 * bladeScale).toFixed(1));
+    fanBladeB.setAttribute('rx', (74 * bladeScale).toFixed(1));
+
+    const b4ArrowsIn = easeOut(prog(t, 10.45, 11.65));
+    const b4ArrowsOut = easeIn(prog(t, 13.06, 13.31));
+    const b4ArrowShift = lerp(28, 0, b4ArrowsIn);
+    condHeatArrows.setAttribute('opacity', (b4ArrowsIn * (1 - b4ArrowsOut)).toFixed(4));
+    condHeatArrows.setAttribute('transform', 'translate(0,' + b4ArrowShift.toFixed(2) + ')');
+
+    // Condenser top passes turn warm amber liquid
+    const condAmt = easeOut(prog(t, 10.55, 11.95));
+    condLiquidPath.setAttribute('stroke-dashoffset', lerp(560, 0, condAmt).toFixed(1));
+
+    // 9. BEAT 5 ACTION (13.75s to 15.10s, then 1.11s still hold): Expansion valve throttles & sprays 40F liquid
+    const b5SprayIn = easeOut(prog(t, 13.75, 14.85));
+    const b5SprayOut = easeIn(prog(t, 16.21, 16.46));
+    const b5SprayShift = lerp(18, 0, b5SprayIn);
+    valveSpray.setAttribute('opacity', (b5SprayIn * (1 - b5SprayOut)).toFixed(4));
+    valveSpray.setAttribute('transform', 'translate(' + b5SprayShift.toFixed(2) + ', 0)');
+    valvePin.setAttribute('fill', mixHex('#FDE6B6', '#38BDF8', b5SprayIn));
+
+    // 10. BEAT 6 ACTION (16.80s to 17.95s, then 2.05s pure still hold until 20.00s):
+    // Full loop flow dashes + chevrons + 1 kW IN -> 3 kW OUT efficiency bar
+    const b6Flow = easeOut(prog(t, 16.80, 17.95));
+    const dashShift = lerp(0, 92, b6Flow);
+
+    // Single-segment flow indicator during each step's active motion, stopping cleanly for every hold
+    const fSucOp = Math.max(easeOut(prog(t, 3.95, 4.45)) * (1 - easeIn(prog(t, 6.36, 6.61))), b6Flow);
+    const fDisOp = Math.max(easeOut(prog(t, 7.30, 7.80)) * (1 - easeIn(prog(t, 9.66, 9.91))), b6Flow);
+    const fWarmOp = Math.max(easeOut(prog(t, 10.75, 11.25)) * (1 - easeIn(prog(t, 13.06, 13.31))), b6Flow);
+    const fColdOp = Math.max(easeOut(prog(t, 13.85, 14.35)) * (1 - easeIn(prog(t, 16.21, 16.46))), b6Flow);
+
+    const sShift2 = lerp(0, 56, easeOut(prog(t, 3.95, 5.20)));
+    const sShift3 = lerp(0, 48, easeOut(prog(t, 7.30, 8.55)));
+    const sShift4 = lerp(0, 56, easeOut(prog(t, 10.75, 11.95)));
+    const sShift5 = lerp(0, 48, easeOut(prog(t, 13.85, 15.10)));
+
+    flowSuction.setAttribute('opacity', fSucOp.toFixed(3));
+    flowSuction.setAttribute('stroke-dashoffset', (-(sShift2 + dashShift)).toFixed(1));
+
+    flowDischarge.setAttribute('opacity', fDisOp.toFixed(3));
+    flowDischarge.setAttribute('stroke-dashoffset', (-(sShift3 + dashShift)).toFixed(1));
+
+    flowLiqWarm.setAttribute('opacity', fWarmOp.toFixed(3));
+    flowLiqWarm.setAttribute('stroke-dashoffset', (-(sShift4 + dashShift)).toFixed(1));
+
+    flowLiqCold.setAttribute('opacity', fColdOp.toFixed(3));
+    flowLiqCold.setAttribute('stroke-dashoffset', (-(sShift5 + dashShift)).toFixed(1));
+
+    loopChevrons.setAttribute('opacity', b6Flow.toFixed(4));
+
+    // 3 kW OUT efficiency bar fills from 0 to 392px during 16.85s..17.95s, then holds still
+    const copFill = easeOut(prog(t, 16.85, 17.95));
+    copBarFill.setAttribute('width', (392 * copFill).toFixed(1));
+  }
+
+  // Expose deterministic seek API
+  window.seek = function (t) {
+    render(t);
+  };
+
+  let t0 = performance.now();
+  function frame(now) {
+    const t = Math.min((now - t0) / 1000, DUR);
+    render(t);
+    if (t < DUR) {
+      requestAnimationFrame(frame);
+    }
+  }
+
+  const q = new URLSearchParams(window.location.search).get('t');
+  if (q !== null) {
+    render(parseFloat(q));
+  } else {
+    render(0);
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

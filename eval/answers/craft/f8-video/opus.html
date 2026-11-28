@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How a Heat Pump Cools Your Home</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* 20-second explainer: heat pump in summer (cooling) mode.
+   Plays automatically. Press R or click to restart. */
+const W = 1920, H = 1080, DURATION = 20;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = W * s + 'px';
+  cv.style.height = H * s + 'px';
+}
+addEventListener('resize', fit); fit();
+
+let start = performance.now();
+function restart() { start = performance.now(); }
+addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') restart(); });
+cv.addEventListener('click', restart);
+
+/* ---------- helpers ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, f) => a + (b - a) * f;
+const ease = f => f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+function win(t, a, b, f = 0.45) {
+  if (t < a || t > b) return 0;
+  return clamp(Math.min((t - a) / f, (b - t) / f));
+}
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* temperature (0 = cold, 1 = hot) -> color */
+const STOPS = [[0, [40, 130, 255]], [0.3, [120, 210, 255]], [0.55, [255, 165, 60]], [1, [255, 55, 40]]];
+function tcol(v, a = 1) {
+  v = clamp(v);
+  for (let i = 0; i < STOPS.length - 1; i++) {
+    const [p0, c0] = STOPS[i], [p1, c1] = STOPS[i + 1];
+    if (v <= p1) {
+      const f = (v - p0) / (p1 - p0);
+      return `rgba(${Math.round(lerp(c0[0], c1[0], f))},${Math.round(lerp(c0[1], c1[1], f))},${Math.round(lerp(c0[2], c1[2], f))},${a})`;
+    }
+  }
+  return `rgba(255,55,40,${a})`;
+}
+
+/* ---------- refrigerant loop (x, y, temperature) ---------- */
+const P = [
+  [860, 720, .05],  // bottom of indoor coil (cold liquid enters)
+  [860, 400, .30],  // top of indoor coil (cool gas leaves)
+  [1420, 400, .30], // suction line through wall
+  [1420, 575, .30], // compressor inlet
+  [1420, 645, 1.0], // compressor outlet (hot gas)
+  [1660, 645, 1.0], // to outdoor coil
+  [1660, 860, .55], // outdoor coil out (warm liquid)
+  [1185, 860, .55], // expansion valve inlet
+  [1125, 860, 0.0], // expansion valve outlet (cold)
+  [860, 860, 0.0]   // back to indoor coil
+].map(([x, y, t]) => ({ x, y, t }));
+const SEG = P.map((p, i) => { const q = P[(i + 1) % P.length]; return Math.hypot(q.x - p.x, q.y - p.y); });
+const L = SEG.reduce((a, b) => a + b, 0);
+function at(s) {
+  s = ((s % L) + L) % L;
+  for (let i = 0; i < P.length; i++) {
+    if (s <= SEG[i]) {
+      const a = P[i], b = P[(i + 1) % P.length], f = s / SEG[i];
+      return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), t: lerp(a.t, b.t, f) };
+    }
+    s -= SEG[i];
+  }
+  return P[0];
+}
+
+/* ---------- story timeline ---------- */
+const STEPS = [
+  { a: 3, b: 7, n: 1, comp: 'evap',
+    title: "Indoor coil absorbs the heat",
+    body: "Cold refrigerant flows through the indoor coil, soaking up heat from your home's air until it boils into a gas." },
+  { a: 7, b: 10.5, n: 2, comp: 'comp',
+    title: "Compressor squeezes the gas",
+    body: "Compressing the vapor raises its pressure and temperature, making it even hotter than the summer air outside." },
+  { a: 10.5, b: 14, n: 3, comp: 'cond',
+    title: "Outdoor coil dumps the heat",
+    body: "Heat flows from the hot refrigerant into the cooler outdoor air, and the gas condenses back into a liquid." },
+  { a: 14, b: 17.5, n: 4, comp: 'valve',
+    title: "Expansion valve drops the pressure",
+    body: "The liquid suddenly expands and becomes ice-cold, ready to head back inside and absorb more heat." },
+  { a: 17.5, b: 99, n: 0, comp: null,
+    title: "Heat isn't created. It's moved.",
+    body: "The refrigerant keeps looping, carrying indoor heat outside until your home reaches its set temperature." }
+];
+const act = (t, comp) => { const s = STEPS.find(s => s.comp === comp); return win(t, s.a, s.b); };
+
+/* ---------- drawing ---------- */
+function drawSky(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, '#5fb4ef'); g.addColorStop(1, '#ffe3b0');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900);
+
+  // sun
+  const sx = 1720, sy = 140;
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.25);
+  ctx.strokeStyle = 'rgba(255,200,60,0.8)'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, r0 = 92, r1 = 125 + 8 * Math.sin(t * 3 + i);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+    ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke();
+  }
+  ctx.restore();
+  const sg = ctx.createRadialGradient(sx, sy, 10, sx, sy, 80);
+  sg.addColorStop(0, '#fff6b0'); sg.addColorStop(1, '#ffc23a');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 78, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#7a4a1c'; ctx.font = '600 34px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.fillText('95°F outside', 1720, 290);
+
+  // ground
+  ctx.fillStyle = '#6fae4e'; ctx.fillRect(0, 900, W, 30);
+  ctx.fillStyle = '#5a9440'; ctx.fillRect(0, 922, W, 8);
+}
+
+function drawHouse(t) {
+  // roof
+  ctx.fillStyle = '#8a4b3a';
+  ctx.beginPath(); ctx.moveTo(80, 345); ctx.lineTo(595, 105); ctx.lineTo(1110, 345); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#6e3a2c'; ctx.fillRect(80, 335, 1030, 14);
+  // cutaway interior
+  const ig = ctx.createLinearGradient(0, 350, 0, 900);
+  ig.addColorStop(0, '#fff7ec'); ig.addColorStop(1, '#f3e2cc');
+  ctx.fillStyle = ig; ctx.fillRect(130, 349, 910, 551);
+  // walls
+  ctx.fillStyle = '#d9b48c';
+  ctx.fillRect(110, 349, 22, 551);
+  ctx.fillRect(1040, 349, 30, 551);
+  // floor
+  ctx.fillStyle = '#b98a5e'; ctx.fillRect(130, 884, 910, 16);
+  // picture frame decor
+  ctx.strokeStyle = '#c9a57f'; ctx.lineWidth = 6; ctx.strokeRect(440, 770, 150, 80);
+  ctx.fillStyle = '#e9d6bd'; ctx.fillRect(443, 773, 144, 74);
+  ctx.fillStyle = '#a9c79a'; ctx.beginPath(); ctx.moveTo(445, 845); ctx.lineTo(500, 795); ctx.lineTo(540, 830); ctx.lineTo(585, 800); ctx.lineTo(585, 845); ctx.fill();
+  ctx.fillStyle = 'rgba(110,70,40,0.7)'; ctx.font = '700 26px system-ui, sans-serif';
+  ctx.textAlign = 'left'; ctx.fillText('INSIDE', 160, 870);
+}
+
+function drawThermometer(t) {
+  const temp = 82 - 8 * ease(clamp((t - 4) / 14));
+  const x = 240, top = 410, bot = 620;
+  const frac = (temp - 65) / 25;
+  ctx.fillStyle = '#ffffff'; rr(x - 20, top - 20, 40, bot - top + 40, 20); ctx.fill();
+  ctx.strokeStyle = '#9aa6b2'; ctx.lineWidth = 3; ctx.stroke();
+  const col = tcol(lerp(0.25, 0.8, clamp((temp - 72) / 10)));
+  ctx.fillStyle = col;
+  const h = (bot - top) * frac;
+  rr(x - 8, bot - h, 16, h, 8); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, bot + 20, 28, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#9aa6b2'; ctx.stroke();
+  ctx.fillStyle = '#334'; ctx.font = '700 40px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(Math.round(temp) + '°F', x, top - 40);
+}
+
+function drawIndoorUnit(t) {
+  ctx.fillStyle = '#e6ebf0'; rr(790, 370, 140, 380, 14); ctx.fill();
+  ctx.strokeStyle = '#a7b2bd'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = '#c3ccd5'; ctx.lineWidth = 2;
+  for (let y = 390; y < 735; y += 12) { ctx.beginPath(); ctx.moveTo(805, y); ctx.lineTo(915, y); ctx.stroke(); }
+  // frost glow while absorbing
+  const a = 0.25 + 0.35 * act(t, 'evap');
+  const g = ctx.createRadialGradient(860, 560, 10, 860, 560, 200);
+  g.addColorStop(0, `rgba(120,200,255,${a})`); g.addColorStop(1, 'rgba(120,200,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(660, 360, 400, 400);
+}
+
+function drawOutdoorUnit(t) {
+  ctx.fillStyle = '#cfd6de'; rr(1300, 520, 470, 380, 18); ctx.fill();
+  ctx.strokeStyle = '#8f9aa6'; ctx.lineWidth = 4; ctx.stroke();
+  // fan grill
+  const fx = 1530, fy = 770;
+  ctx.fillStyle = '#9aa5b1'; ctx.beginPath(); ctx.arc(fx, fy, 100, 0, Math.PI * 2); ctx.fill();
+  ctx.save(); ctx.translate(fx, fy); ctx.rotate(t * (6 + 6 * act(t, 'cond')));
+  ctx.fillStyle = '#5e6977';
+  for (let i = 0; i < 3; i++) {
+    ctx.rotate(Math.PI * 2 / 3);
+    ctx.beginPath(); ctx.ellipse(0, -48, 22, 50, 0.35, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.fillStyle = '#4a5462'; ctx.beginPath(); ctx.arc(fx, fy, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(70,80,92,0.6)'; ctx.lineWidth = 2;
+  for (let r = 30; r <= 100; r += 18) { ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.stroke(); }
+  // condenser fins
+  const hot = 0.15 + 0.35 * act(t, 'cond');
+  ctx.fillStyle = `rgba(255,120,60,${hot})`; rr(1610, 560, 110, 320, 8); ctx.fill();
+  ctx.strokeStyle = '#a3adb8'; ctx.lineWidth = 2;
+  for (let x = 1618; x < 1716; x += 10) { ctx.beginPath(); ctx.moveTo(x, 570); ctx.lineTo(x, 870); ctx.stroke(); }
+  ctx.fillStyle = '#7c8794'; ctx.fillRect(1320, 900, 430, 10);
+}
+
+function drawPipes(t) {
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#2d3440'; ctx.lineWidth = 24;
+  ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+  ctx.lineWidth = 14;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length];
+    const g = ctx.createLinearGradient(a.x, a.y, b.x + 0.01, b.y + 0.01);
+    g.addColorStop(0, tcol(a.t)); g.addColorStop(1, tcol(b.t));
+    ctx.strokeStyle = g;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+}
+
+function drawCompressor(t) {
+  const a = act(t, 'comp');
+  const sq = 1 - 0.07 * a * (0.5 + 0.5 * Math.sin(t * 22));
+  ctx.save(); ctx.translate(1420, 610); ctx.scale(1 / Math.sqrt(sq), sq);
+  const g = ctx.createLinearGradient(-48, 0, 48, 0);
+  g.addColorStop(0, '#2c333d'); g.addColorStop(0.45, '#5d6876'); g.addColorStop(1, '#262c35');
+  ctx.fillStyle = g; rr(-48, -62, 96, 124, 40); ctx.fill();
+  ctx.strokeStyle = '#1b2027'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = `rgba(255,90,50,${0.25 + 0.55 * a})`; rr(-30, -10, 60, 20, 10); ctx.fill();
+  ctx.restore();
+}
+
+function drawValve(t) {
+  const a = act(t, 'valve');
+  ctx.save(); ctx.translate(1155, 860);
+  ctx.fillStyle = '#2d3440';
+  ctx.beginPath(); ctx.moveTo(-34, -24); ctx.lineTo(0, 0); ctx.lineTo(-34, 24); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(34, -24); ctx.lineTo(0, 0); ctx.lineTo(34, 24); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-5, -46, 10, 30); ctx.fillRect(-18, -52, 36, 10);
+  // cold puff
+  if (a > 0) {
+    for (let i = 0; i < 6; i++) {
+      const ph = (t * 1.2 + i / 6) % 1;
+      ctx.fillStyle = `rgba(150,215,255,${(1 - ph) * 0.7 * a})`;
+      ctx.beginPath(); ctx.arc(-40 - ph * 70, (i % 3 - 1) * 14 * ph, 6 + ph * 10, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawRefrigerant(t) {
+  const alpha = clamp((t - 1) / 1.2);
+  if (!alpha) return;
+  const flow = Math.max(0, t - 1) * 0.11;
+  const N = 64;
+  ctx.save();
+  for (let i = 0; i < N; i++) {
+    const p = at((i / N + flow) * L);
+    ctx.shadowColor = tcol(p.t, 0.9); ctx.shadowBlur = 14;
+    ctx.fillStyle = tcol(Math.min(1, p.t + 0.05), alpha);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${0.55 * alpha})`;
+    ctx.beginPath(); ctx.arc(p.x - 2, p.y - 2, 2.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawIndoorAir(t) {
+  const I = clamp((t - 2.6) / 0.8) * (0.45 + 0.55 * act(t, 'evap'));
+  if (!I) return;
+  ctx.save();
+  for (let i = 0; i < 20; i++) {
+    // warm room air drifting into coil
+    let ph = (t * 0.33 + i * 0.618) % 1;
+    let x = 330 + ph * 450, y = 435 + (i % 6) * 20 + Math.sin(ph * 9 + i) * 10;
+    ctx.shadowColor = 'rgba(255,140,40,0.9)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = `rgba(255,150,50,${Math.sin(ph * Math.PI) * I})`;
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+    // cooled air returning to room
+    ph = (t * 0.3 + i * 0.381) % 1;
+    x = 770 - ph * 430; y = 640 + (i % 5) * 18 + Math.sin(ph * 7 + i) * 8;
+    ctx.shadowColor = 'rgba(90,180,255,0.9)';
+    ctx.fillStyle = `rgba(110,195,255,${Math.sin(ph * Math.PI) * I})`;
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.globalAlpha = I;
+  ctx.font = '600 26px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#c4621a'; ctx.fillText('warm air in →', 560, 418);
+  ctx.fillStyle = '#2a7cc8'; ctx.fillText('← cool air out', 560, 760);
+  ctx.globalAlpha = 1;
+}
+
+function drawOutdoorHeat(t) {
+  const I = clamp((t - 10.3) / 0.8) * (0.4 + 0.6 * act(t, 'cond'));
+  if (!I) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 6;
+  for (let k = 0; k < 6; k++) {
+    for (let j = 0; j < 2; j++) {
+      const ph = (t * 0.45 + k * 0.17 + j * 0.5) % 1;
+      const x0 = 1600 + k * 26, yc = 520 - ph * 260;
+      ctx.strokeStyle = `rgba(255,${Math.round(90 + 60 * ph)},40,${(1 - ph) * I})`;
+      ctx.beginPath();
+      for (let s = 0; s <= 50; s += 5) {
+        const y = yc + 25 - s;
+        const x = x0 + Math.sin((s / 50) * Math.PI * 2 + t * 4 + k) * 8 + ph * 40;
+        s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.globalAlpha = I; ctx.fillStyle = '#c0391b';
+  ctx.font = '700 30px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('heat released', 1440, 470);
+  ctx.globalAlpha = 1;
+}
+
+function label(text, x, y, align, a, color = '#1f2a37') {
+  ctx.globalAlpha = a;
+  ctx.font = '800 26px system-ui, sans-serif'; ctx.textAlign = align;
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.strokeText(text, x, y);
+  ctx.fillStyle = color; ctx.fillText(text, x, y);
+  ctx.globalAlpha = 1;
+}
+
+function drawLabels(t) {
+  const base = clamp((t - 2.5) / 0.8) * 0.55;
+  const L1 = (c) => Math.max(base, act(t, c));
+  label('INDOOR COIL', 860, 352, 'center', L1('evap'));
+  label('COMPRESSOR', 1350, 615, 'right', L1('comp'));
+  label('OUTDOOR COIL', 1665, 548, 'center', L1('cond'));
+  label('EXPANSION VALVE', 1155, 795, 'center', L1('valve'));
+
+  // refrigerant state tags (cumulative)
+  const small = (txt, x, y, v, from) => {
+    const a = clamp((t - from) / 0.6);
+    if (!a) return;
+    ctx.globalAlpha = a; ctx.font = 'italic 600 24px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.strokeText(txt, x, y);
+    ctx.fillStyle = tcol(v); ctx.fillText(txt, x, y); ctx.globalAlpha = 1;
+  };
+  small('cool gas · low pressure', 1180, 385, 0.32, 4.5);
+  small('hot gas · high pressure', 1545, 690, 1, 8.2);
+  small('warm liquid', 1420, 845, 0.6, 12);
+  small('ice-cold liquid', 990, 845, 0.02, 15.2);
+}
+
+function drawRings(t) {
+  const rings = [
+    ['evap', () => rr(770, 350, 180, 420, 22)],
+    ['comp', () => rr(1355, 530, 130, 160, 30)],
+    ['cond', () => rr(1592, 552, 146, 336, 18)],
+    ['valve', () => { ctx.beginPath(); ctx.arc(1155, 855, 62, 0, Math.PI * 2); }]
+  ];
+  for (const [c, path] of rings) {
+    const a = act(t, c);
+    if (!a) continue;
+    ctx.save();
+    ctx.globalAlpha = a * (0.65 + 0.35 * Math.sin(t * 6));
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 6; ctx.setLineDash([16, 10]);
+    ctx.lineDashOffset = -t * 40;
+    ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = 18;
+    path(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawSummaryArrow(t) {
+  const a = clamp((t - 17.6) / 0.8);
+  if (!a) return;
+  const grow = ease(clamp((t - 17.6) / 1.4));
+  const x0 = 260, x1 = lerp(x0, 1480, grow), y = 62;
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(x0, 0, 1480, 0);
+  g.addColorStop(0, '#ff9a3c'); g.addColorStop(1, '#ff3b2f');
+  ctx.fillStyle = g;
+  rr(x0, y - 18, Math.max(0, x1 - x0 - 30), 36, 18); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x1 + 20, y); ctx.lineTo(x1 - 40, y - 42); ctx.lineTo(x1 - 40, y + 42); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 26px system-ui, sans-serif'; ctx.textAlign = 'center';
+  if (grow > 0.5) ctx.fillText('HEAT MOVED FROM INSIDE  →  OUTSIDE', (x0 + x1) / 2 - 10, y + 9);
+  ctx.restore();
+}
+
+function drawCaption(t) {
+  const g = ctx.createLinearGradient(0, 930, 0, 1080);
+  g.addColorStop(0, '#152238'); g.addColorStop(1, '#0c1524');
+  ctx.fillStyle = g; ctx.fillRect(0, 930, W, 150);
+
+  for (const s of STEPS) {
+    const a = win(t, s.a, s.b);
+    if (!a) continue;
+    ctx.globalAlpha = a;
+    const shift = (1 - a) * 20;
+    let tx = 90;
+    if (s.n) {
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(110, 1003, 38, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#152238'; ctx.font = '900 44px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(s.n, 110, 1019);
+      tx = 175;
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 44px system-ui, sans-serif';
+    ctx.fillText(s.title, tx + shift, 990);
+    ctx.fillStyle = '#b9c7da'; ctx.font = '500 29px system-ui, sans-serif';
+    ctx.fillText(s.body, tx + shift, 1038);
+    ctx.globalAlpha = 1;
+  }
+
+  // step progress dots
+  const capA = clamp((t - 2.6) / 0.6);
+  ctx.globalAlpha = capA;
+  for (let i = 0; i < 4; i++) {
+    const s = STEPS[i];
+    const done = t >= s.a;
+    ctx.fillStyle = done ? '#ffd23f' : 'rgba(255,255,255,0.25)';
+    ctx.beginPath(); ctx.arc(1760 + i * 34, 966, win(t, s.a, s.b) > 0.5 ? 11 : 7, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // time bar
+  ctx.fillStyle = 'rgba(255,210,63,0.8)';
+  ctx.fillRect(0, 1074, W * clamp(t / DURATION), 6);
+}
+
+function drawIntro(t) {
+  const a = 1 - clamp((t - 2.3) / 0.8);
+  if (a <= 0) return;
+  ctx.fillStyle = `rgba(10,20,36,${0.8 * a})`; ctx.fillRect(0, 0, W, H);
+  const rise = (1 - ease(clamp(t / 0.9))) * 40;
+  ctx.globalAlpha = a * clamp(t / 0.6);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffd23f'; ctx.font = '800 34px system-ui, sans-serif';
+  ctx.fillText('SUMMER MODE', 960, 420 + rise);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 96px system-ui, sans-serif';
+  ctx.fillText('How a Heat Pump Cools Your Home', 960, 530 + rise);
+  ctx.fillStyle = '#b9c7da'; ctx.font = '500 40px system-ui, sans-serif';
+  ctx.fillText('It doesn\u2019t make cold air. It moves heat outside.', 960, 610 + rise);
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- main loop ---------- */
+function frame(now) {
+  const t = Math.min(DURATION, (now - start) / 1000);
+  ctx.clearRect(0, 0, W, H);
+  drawSky(t);
+  drawHouse(t);
+  drawThermometer(t);
+  drawIndoorUnit(t);
+  drawOutdoorUnit(t);
+  drawPipes(t);
+  drawCompressor(t);
+  drawValve(t);
+  drawRefrigerant(t);
+  drawIndoorAir(t);
+  drawOutdoorHeat(t);
+  drawLabels(t);
+  drawRings(t);
+  drawSummaryArrow(t);
+  drawCaption(t);
+  drawIntro(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(now => { start = now; frame(now); });
+</script>
+</body>
+</html>
