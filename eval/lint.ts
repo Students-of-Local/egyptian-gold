@@ -72,23 +72,24 @@ export function lintText(text: string, options: LintOptions = {}): LintFinding[]
     });
   }
 
+  // Docs may quote these patterns in code or quotation marks on purpose, so docs mode checks prose only.
+  const redirectHits = (docsMode ? proseForDocs : text).match(REDIRECT_RX);
+  if (redirectHits && redirectHits.length > 0) {
+    findings.push({
+      quirk: "redirect-link",
+      detail: `${redirectHits.length} x search redirect link in place of the real page`,
+    });
+  }
+
+  const placeholderHits = (docsMode ? proseForDocs : text).match(PLACEHOLDER_RX);
+  if (placeholderHits && placeholderHits.length > 0) {
+    findings.push({
+      quirk: "placeholder",
+      detail: `${placeholderHits.length} x bracket placeholder left in the answer`,
+    });
+  }
+
   if (!docsMode) {
-    const redirectHits = text.match(REDIRECT_RX);
-    if (redirectHits && redirectHits.length > 0) {
-      findings.push({
-        quirk: "redirect-link",
-        detail: `${redirectHits.length} x search redirect link in place of the real page`,
-      });
-    }
-
-    const placeholderHits = text.match(PLACEHOLDER_RX);
-    if (placeholderHits && placeholderHits.length > 0) {
-      findings.push({
-        quirk: "placeholder",
-        detail: `${placeholderHits.length} x bracket placeholder left in the answer`,
-      });
-    }
-
     const paddingHits = prose.match(PADDING_RX);
     if (paddingHits && paddingHits.length > 0) {
       findings.push({

@@ -58,3 +58,11 @@ test("all shipped skills have valid YAML frontmatter and zero em/en dashes", () 
     );
   }
 });
+
+test("docs mode flags redirect links and placeholders in prose, not in code or quotes", () => {
+  const bare = "See https://vertexaisearch.cloud.google.com/grounding-api-redirect/xyz and sign as [Your name].";
+  const quirks = lintText(bare, { docsMode: true }).map((f) => f.quirk).sort();
+  assert.deepEqual(quirks, ["placeholder", "redirect-link"]);
+  const quoted = 'Neon cites `vertexaisearch.cloud.google.com` links and writes "[Your name]".';
+  assert.deepEqual(lintText(quoted, { docsMode: true }), []);
+});
