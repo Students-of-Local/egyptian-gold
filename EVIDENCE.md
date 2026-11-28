@@ -299,6 +299,9 @@ tested against Opus again.
   both humanities prompts, both tutoring prompts, the proofreading and one
   Veo plan, and tied the other; it lost the PR description, one fact-check
   and one study plan.
+- On the skills as shipped alone, design, video and art went 5 to 7: the
+  page won 4 to 0, the code video lost 0 to 4 and the art prompt lost 1 to 3.
+  Video and art are where Opus still leads.
 - Both judges preferred Neon on the new prompts: Opus 39 to 21, Grok 37 to
   19 with 4 ties. Opus is a contestant, a judge, and the model that wrote the
   skills, so read both columns.

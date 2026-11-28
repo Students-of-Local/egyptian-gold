@@ -42,4 +42,6 @@ test("the docs report the published counts", () => {
   assert.match(evidence, /\*\*41\*\* \| 17 \| 2 \|/);
   assert.match(evidence, /won 76 blind verdicts to Opus's 40, with 4 ties/);
   assert.match(evidence, /Grok 37 to 19 with 4 ties, Opus as judge 39 to\s+21/);
+  const shippedCraft = count((v) => v.set.startsWith("fresh-2") && !v.kind.startsWith("chat"));
+  assert.match(evidence, new RegExp(`design, video and art went ${shippedCraft[0]} to ${shippedCraft[1]}:`));
 });
