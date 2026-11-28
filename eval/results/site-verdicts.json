@@ -22,9 +22,8 @@
         "order": null
       },
       "checker_fails": {
-        "neon_shipped_baseline": 5,
-        "opus_bare": 10,
-        "neon_upgraded": 0
+        "neon": 0,
+        "opus": 10
       },
       "files": {
         "neon": [
@@ -138,67 +137,6 @@
           "neon_only_outcome": "neon",
           "decisive_without_neon": true
         }
-      },
-      "baseline_summary": {
-        "per_judge": {
-          "neon": {
-            "neon": 2,
-            "opus": 0,
-            "tie": 0,
-            "avg_neon": 9.0,
-            "avg_opus": 6.5,
-            "errors": 0
-          },
-          "opus": {
-            "neon": 2,
-            "opus": 0,
-            "tie": 0,
-            "avg_neon": 8.0,
-            "avg_opus": 6.0,
-            "errors": 0
-          }
-        },
-        "aggregate_all": {
-          "neon": 4,
-          "opus": 0,
-          "tie": 0,
-          "avg_neon": 8.5,
-          "avg_opus": 6.25,
-          "errors": 0
-        },
-        "aggregate_opus_only": {
-          "neon": 2,
-          "opus": 0,
-          "tie": 0,
-          "avg_neon": 8.0,
-          "avg_opus": 6.0,
-          "errors": 0
-        },
-        "tiebreaks": {
-          "count": 0,
-          "by_judge": {
-            "opus": 0,
-            "neon": 0
-          },
-          "neon_caveat_count": 0,
-          "items": []
-        },
-        "item_outcome": {
-          "id": "k1-site",
-          "main_winner": "neon",
-          "main_wins_tied": false,
-          "judges_disagree": false,
-          "tiebreak_needed": false,
-          "tiebreak_judge": null,
-          "tiebreak_winner": null,
-          "tiebreak_neon_caveat": false,
-          "neon_only_win": false,
-          "decided_by": "main_pass",
-          "final_winner": "neon",
-          "opus_only_outcome": "neon",
-          "neon_only_outcome": "neon",
-          "decisive_without_neon": true
-        }
       }
     },
     {
@@ -216,9 +154,8 @@
         "order": null
       },
       "checker_fails": {
-        "neon_shipped_baseline": 4,
-        "opus_bare": 9,
-        "neon_upgraded": 0
+        "neon": 0,
+        "opus": 9
       },
       "files": {
         "neon": [
@@ -334,67 +271,6 @@
           "neon_only_outcome": "neon",
           "decisive_without_neon": true
         }
-      },
-      "baseline_summary": {
-        "per_judge": {
-          "neon": {
-            "neon": 0,
-            "opus": 2,
-            "tie": 0,
-            "avg_neon": 6.0,
-            "avg_opus": 7.0,
-            "errors": 0
-          },
-          "opus": {
-            "neon": 1,
-            "opus": 1,
-            "tie": 0,
-            "avg_neon": 5.5,
-            "avg_opus": 5.5,
-            "errors": 0
-          }
-        },
-        "aggregate_all": {
-          "neon": 1,
-          "opus": 3,
-          "tie": 0,
-          "avg_neon": 5.75,
-          "avg_opus": 6.25,
-          "errors": 0
-        },
-        "aggregate_opus_only": {
-          "neon": 1,
-          "opus": 1,
-          "tie": 0,
-          "avg_neon": 5.5,
-          "avg_opus": 5.5,
-          "errors": 0
-        },
-        "tiebreaks": {
-          "count": 0,
-          "by_judge": {
-            "opus": 0,
-            "neon": 0
-          },
-          "neon_caveat_count": 0,
-          "items": []
-        },
-        "item_outcome": {
-          "id": "k2-video",
-          "main_winner": "opus",
-          "main_wins_tied": false,
-          "judges_disagree": false,
-          "tiebreak_needed": false,
-          "tiebreak_judge": null,
-          "tiebreak_winner": null,
-          "tiebreak_neon_caveat": false,
-          "neon_only_win": true,
-          "decided_by": "main_pass",
-          "final_winner": "opus",
-          "opus_only_outcome": "tie",
-          "neon_only_outcome": "opus",
-          "decisive_without_neon": false
-        }
       }
     },
     {
@@ -412,9 +288,8 @@
         "order": null
       },
       "checker_fails": {
-        "neon_shipped_baseline": 0,
-        "opus_bare": 1,
-        "neon_upgraded": 0
+        "neon": 0,
+        "opus": 1
       },
       "files": {
         "neon": [
@@ -527,68 +402,11 @@
           "neon_only_outcome": "neon",
           "decisive_without_neon": true
         }
-      },
-      "baseline_summary": {
-        "per_judge": {
-          "neon": {
-            "neon": 2,
-            "opus": 0,
-            "tie": 0,
-            "avg_neon": 8.0,
-            "avg_opus": 5.5,
-            "errors": 0
-          },
-          "opus": {
-            "neon": 1,
-            "opus": 1,
-            "tie": 0,
-            "avg_neon": 5.0,
-            "avg_opus": 6.0,
-            "errors": 0
-          }
-        },
-        "aggregate_all": {
-          "neon": 3,
-          "opus": 1,
-          "tie": 0,
-          "avg_neon": 6.5,
-          "avg_opus": 5.75,
-          "errors": 0
-        },
-        "aggregate_opus_only": {
-          "neon": 1,
-          "opus": 1,
-          "tie": 0,
-          "avg_neon": 5.0,
-          "avg_opus": 6.0,
-          "errors": 0
-        },
-        "tiebreaks": {
-          "count": 0,
-          "by_judge": {
-            "opus": 0,
-            "neon": 0
-          },
-          "neon_caveat_count": 0,
-          "items": []
-        },
-        "item_outcome": {
-          "id": "k3-logo",
-          "main_winner": "neon",
-          "main_wins_tied": false,
-          "judges_disagree": false,
-          "tiebreak_needed": false,
-          "tiebreak_judge": null,
-          "tiebreak_winner": null,
-          "tiebreak_neon_caveat": false,
-          "neon_only_win": true,
-          "decided_by": "main_pass",
-          "final_winner": "neon",
-          "opus_only_outcome": "tie",
-          "neon_only_outcome": "neon",
-          "decisive_without_neon": false
-        }
       }
     }
-  ]
+  ],
+  "published_run": {
+    "neon": "Gemini 4 Neon with the frozen skills/neon-design and skills/neon-art text (prior to the unknown-domain head note added in review)",
+    "opus": "Claude Opus 5.5 with web search and fetch and no skills or extra instructions"
+  }
 }

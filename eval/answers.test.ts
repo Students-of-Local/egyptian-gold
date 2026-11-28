@@ -10,9 +10,36 @@ const root = path.join(here, "answers");
 const verdicts: { prompt: string; kind: string }[] = JSON.parse(
   fs.readFileSync(path.join(here, "results", "fresh-verdicts.json"), "utf8"),
 );
-const siteVerdicts: {
-  items: { id: string; files: { neon: string[]; opus: string[] } }[];
-} = JSON.parse(
+interface SiteVerdict {
+  id: string;
+  judge: "neon" | "opus";
+  order: "XY" | "YX";
+  neon: number;
+  opus: number;
+  winner: "neon" | "opus" | "tie";
+}
+
+interface SiteTally {
+  neon: number;
+  opus: number;
+  tie: number;
+  avg_neon: number;
+  avg_opus: number;
+  errors: number;
+}
+
+interface SiteItem {
+  id: string;
+  files: { neon: string[]; opus: string[] };
+  verdicts: SiteVerdict[];
+  summary: {
+    per_judge: Record<"neon" | "opus", SiteTally>;
+    aggregate_all: SiteTally;
+    aggregate_opus_only: SiteTally;
+  };
+}
+
+const siteVerdicts: { items: SiteItem[] } = JSON.parse(
   fs.readFileSync(path.join(here, "results", "site-verdicts.json"), "utf8"),
 );
 
@@ -72,4 +99,46 @@ test("no published answer changed after it was locked", () => {
   const actual: Record<string, string> = {};
   for (const f of onDisk) actual[f] = createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex");
   assert.deepEqual(actual, locked);
+});
+
+function summarizeSiteVerdicts(rows: SiteVerdict[]): SiteTally {
+  const counts = { neon: 0, opus: 0, tie: 0, errors: 0 };
+  let sumNeon = 0;
+  let sumOpus = 0;
+  for (const v of rows) {
+    if (v.winner === "neon" || v.winner === "opus" || v.winner === "tie") counts[v.winner]++;
+    else counts.errors++;
+    sumNeon += v.neon;
+    sumOpus += v.opus;
+  }
+  return {
+    ...counts,
+    avg_neon: Math.round((sumNeon / rows.length) * 100) / 100,
+    avg_opus: Math.round((sumOpus / rows.length) * 100) / 100,
+  };
+}
+
+test("site verdicts are complete and match their summaries", () => {
+  assert.ok(siteVerdicts.items.length > 0);
+  for (const item of siteVerdicts.items) {
+    const pairs = item.verdicts.map((v) => `${v.judge}:${v.order}`).sort();
+    assert.deepEqual(pairs, ["neon:XY", "neon:YX", "opus:XY", "opus:YX"], item.id);
+    const byJudge = (judge: "neon" | "opus") => item.verdicts.filter((v) => v.judge === judge);
+    assert.deepEqual(
+      {
+        per_judge: item.summary.per_judge,
+        aggregate_all: item.summary.aggregate_all,
+        aggregate_opus_only: item.summary.aggregate_opus_only,
+      },
+      {
+        per_judge: {
+          neon: summarizeSiteVerdicts(byJudge("neon")),
+          opus: summarizeSiteVerdicts(byJudge("opus")),
+        },
+        aggregate_all: summarizeSiteVerdicts(item.verdicts),
+        aggregate_opus_only: summarizeSiteVerdicts(byJudge("opus")),
+      },
+      item.id,
+    );
+  }
 });

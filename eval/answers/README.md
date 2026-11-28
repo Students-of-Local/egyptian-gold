@@ -1,6 +1,6 @@
 # The judged answers
 
-Every answer behind the 120 verdicts in [`../results/fresh-verdicts.json`](../results/fresh-verdicts.json), exactly as the judges saw it. Read any pair and decide for yourself, or judge them again.
+Every answer behind the 120 verdicts in [`../results/fresh-verdicts.json`](../results/fresh-verdicts.json) and the 12 held-out Set K verdicts in [`../results/site-verdicts.json`](../results/site-verdicts.json), exactly as the judges saw it. Read any pair and decide for yourself, or judge them again.
 
 ## Chat: 12 prompts, two samples from each model
 
@@ -36,4 +36,4 @@ No answer was edited after the judges saw it. [`SHA256SUMS`](SHA256SUMS) locks e
 | `site/<id>/neon/`, `site/<id>/opus/` | The HTML, SVG, preview animation and `_headers` files each model delivered |
 | `site/<id>/neon-judged.jpg`, `opus-judged.jpg` | A JPEG copy of the contact sheet `eval/site.ts` rendered and the judges graded |
 
-Verdicts for these three prompts are in [`../results/site-verdicts.json`](../results/site-verdicts.json). Both Gemini 4 Neon and Claude Opus 5.5 judged each pair blind in both orders with recorded seeds (random tiebreak on disagreement; none were needed). Because Neon judged its own outputs as one of two judges, `site-verdicts.json` reports Opus-only verdicts separately.
+Each `site/<id>/neon/` folder holds the exact output from Gemini 4 Neon on the frozen `neon-design` and `neon-art` skills, and `site/<id>/opus/` holds bare Claude Opus 5.5. Re-render and measure any folder with `node eval/site.ts site eval/answers/site/k1-site/neon out/` (or `logo` for `k3-logo`). Verdicts are in [`../results/site-verdicts.json`](../results/site-verdicts.json): Gemini 4 Neon and Claude Opus 5.5 judged each pair blind in both orders with recorded seeds (random tiebreak on disagreement; none were needed). `final_winner` includes Neon's self-judgments; `opus_only_outcome` and `decisive_without_neon` give the non-self Opus-only results.
