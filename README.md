@@ -8,24 +8,29 @@ published, losses included.
 
 ## The scoreboard
 
-Neon with these skills against Opus 5.5 on 18 prompts written after the
-skills were frozen. Two blind judges (Opus and Grok), each run in both answer
-orders: 4 verdicts per comparison, 8 for chat prompts (two samples). Full
-method, each judge's own count and every verdict:
+Neon with these skills against Opus 5.5 with no instructions, on prompts
+written after the skills were frozen. Two blind judges (Opus and Grok), each
+run in both answer orders: 4 verdicts per comparison, 8 for chat prompts (two
+samples). Method, each judge's own count and every verdict:
 [EVIDENCE.md](EVIDENCE.md).
 
-| Task | Prompts | Neon | Opus | Tie |
-| --- | --- | --- | --- | --- |
-| Chat: tutoring, fact-checks, humanities, Veo plans, proofreading, a PR description, study plans | 12 | **58** | 36 | 2 |
-| Web pages, phone and desktop | 2 | **5** | 3 | 0 |
-| 20 second code videos | 2 | 4 | 4 | 0 |
-| Image prompts for posters and covers | 2 | 4 | 4 | 0 |
-| **Total** | 18 | **71** | 47 | 2 |
+| Task | Prompts | Shipped skills: Neon | Opus | Tie | Both sets: Neon | Opus | Tie |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Chat: tutoring, fact-checks, humanities, Veo plans, proofreading, a PR description, study plans | 6 + 6 | **30** | 16 | 2 | **63** | 29 | 4 |
+| Web pages, phone and desktop | 1 + 1 | **4** | 0 | 0 | **5** | 3 | 0 |
+| 20 second code videos | 1 + 1 | 0 | **4** | 0 | 4 | 4 | 0 |
+| Image prompts for posters and covers | 1 + 1 | 1 | **3** | 0 | 4 | 4 | 0 |
+| **Total** | 9 + 9 | **35** | 23 | 2 | **76** | 40 | 4 |
 
-Grok preferred Neon 39 to 19 with 2 ties; Opus as judge preferred Neon 32 to
-28. Opus wins on some prompts: a vaccine video, a picture book cover and a
-fact-check about the flat-Earth myth. On the prompts used to build the
-skills, Neon won 60 to 30 on chat and 27 to 4 on design, video and art.
+"Shipped skills" is the second set of nine prompts. The first set ran on an
+earlier version, and the three failures it found were fixed in the skills
+shipped here. Both judges preferred Neon across all 18 prompts: Grok 37 to 19
+with 4 ties, Opus as judge 39 to 21.
+
+Opus won six of the 18: a pull request description, a page, a flat-Earth
+fact-check, a 3-day study plan, a vaccine code video and a picture book
+cover prompt. On the prompts used to build the skills, Neon won 60 to 30 on
+chat and 27 to 4 on design, video and art.
 
 ### See for yourself
 

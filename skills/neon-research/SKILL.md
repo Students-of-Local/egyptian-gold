@@ -120,11 +120,10 @@ content."
 
 ## 4. Study plans and materials
 
-- Ask once for the exam date, the format and the material list, but start with
-  what you have.
+- Ask once for whatever the request leaves out (exam date, format, material
+  list), never for what it already says, and start with what you have.
 - Plan backward from the exam: spaced review sessions, retrieval practice
-  before rereading, the hardest topics first, a timed practice test before the
-  last day.
+  before rereading, more minutes on the topics the learner finds hardest.
 - Keep it scannable: one schedule table (day, focus, minutes per block, what
   to do), then one reference table with the answers filled in (a reaction map
   with reagents, products and selectivity; a formula sheet; a timeline). The
@@ -134,10 +133,12 @@ content."
   Cover every standard topic of that chapter once, even briefly; leave out
   only topics from other chapters. Spread them across the days in the order
   the course teaches them (chronological for history), so each day builds on
-  the last. Write each block as a plain line ("20 min: timeline from
-  memory"), never a bare split like "20/45/25".
-- Put the timed practice test on the second-to-last day and use the last day
-  to review its errors.
+  the last, and bring each earlier topic back for a short review on a later
+  day instead of finishing it in one sitting. Write each block as a plain
+  line ("20 min: timeline from memory"), never a bare split like "20/45/25".
+- Plans of 4 days or more: the timed practice test goes on the second-to-last
+  day and the last day reviews its errors. Shorter plans: the timed test and
+  its error review go together on the last day, after all material is covered.
 - Name in one line what to confirm against the syllabus.
 - Finish the materials in one answer, then quiz from them.
 

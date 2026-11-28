@@ -7,20 +7,22 @@ Opus 5.5.
 ## Result
 
 On 18 prompts written after the skills were frozen, Neon with these skills
-won 71 blind verdicts to Opus's 47, with 2 ties. It won the chat prompts
-clearly (58 to 36, 2 ties) and split design, video and art evenly (13 to 11).
-The skills as shipped, tested alone on the second fresh set, won 37 to 21
-with 2 ties.
+won 76 blind verdicts to Opus's 40, with 4 ties. It won the chat prompts
+clearly (63 to 29, 4 ties) and split design, video and art about evenly (13
+to 11). The second set tested the skills as shipped, before two later edits
+to the study-plan rules: 35 to 23 with 2 ties.
 
-The two judges did not agree on how large the gap is. Grok preferred Neon 39
-to 19 with 2 ties. Opus as judge preferred Neon only narrowly, 32 to 28.
+Both judges preferred Neon: Grok 37 to 19 with 4 ties, Opus as judge 39 to
+21.
 
 On the prompts used to build the skills, Neon won 27 to 4 (1 tie) on design,
 video and art and 60 to 30 (6 ties) on chat. Those prompts shaped the skills,
-so they show fit, not how the skills do on new work.
+and the Opus chat answers there had a preferences prompt with older rules
+(see Disclosures), so they show fit, not how the skills do on new work.
 
-Where Opus still wins on new prompts: one code video, one picture book cover
-prompt and one historical fact-check. Section 1 lists every prompt.
+Opus won six of the 18 new prompts: a pull request description, a page, a
+fact-check, a study plan, a code video and a picture book cover prompt.
+Section 1 lists every prompt.
 
 ## Method
 
@@ -48,10 +50,9 @@ prompt and one historical fact-check. Section 1 lists every prompt.
 - **Settings.** Neon ran in the Antigravity CLI (`agy`) with the matching
   skill pasted into the prompt: `gemini-4-neon-xhigh` for chat,
   `gemini-4-neon-high` for design, video and art. For chat, Opus ran in
-  Claude Code with web search and fetch and a general preferences prompt
-  (answer first, plain English, primary sources, label fact and inference, no
-  dashes). For design, video and art, Opus got the bare prompt. Opus did not
-  get these skills.
+  Claude Code with web search and fetch and no other instructions:
+  `--setting-sources ""`, no MCP servers, no CLAUDE.md and no skills. For
+  design, video and art, Opus got the bare prompt with no tools.
 - **Renders.** Pages and videos were rendered in headless Chrome and measured
   with [`eval/check.ts`](eval/check.ts): smallest text, words on screen, text
   cut off by its container, dashes, emoji, sideways scroll and small tap
@@ -60,10 +61,27 @@ prompt and one historical fact-check. Section 1 lists every prompt.
   prompts; no images were generated.
 - **Text checks.** [`eval/lint.ts`](eval/lint.ts) flags dashes, search
   redirect links, bracket placeholders, padding lines, emoji and stock
-  phrases. The 24 Neon chat answers in the fresh sets had 0 findings; the
-  Opus answers had 1.
+  phrases. The 24 Neon chat answers in the fresh sets had 0 findings; the 24
+  Opus answers had 11, all dashes. The judges were not told to count dashes.
 
 ### Disclosures
+
+- **The first Opus chat runs, replaced.** At first the Opus chat answers got
+  a saved-preferences prompt that one user had written for Gemini. It carried
+  older versions of rules these skills later changed: open a tutoring verdict
+  with "Not yet", leave the study plan's reference table blank for the
+  learner, and open media work with a "who it's for" brief. A review caught
+  that the judges were marking Opus down for those habits. Neon, meanwhile,
+  got only the skill text. Both fresh sets' Opus chat answers were run again
+  with no instructions and judged again against the same Neon answers, and
+  only those verdicts are counted. With the old prompt, Neon had won the
+  fresh chat prompts 58 to 36 with 2 ties; bare Opus did worse, 63 to 29 with
+  4 ties. The tuned chat rounds in sections 2 and 3 used the old prompt and
+  were not rerun.
+- **Neon's own global rules.** `agy` loads `~/.gemini/GEMINI.md`,
+  `~/.gemini/AGENTS.md` and every skill in `~/.gemini/config/skills/` on
+  every run. On the test machine those held developer workflow notes and
+  unrelated browser and desktop skills, not these skills.
 
 - **A name and footer, removed.** The machine that ran Neon has a global
   `~/.gemini/AGENTS.md` that tells every agent to greet its owner by name and
@@ -79,6 +97,11 @@ prompt and one historical fact-check. Section 1 lists every prompt.
   three answer keys (s2, s4 and h4). They were replaced with unrelated
   examples before either fresh set ran. The tuned results for s2, s4 and h4
   came from the older text; s2 lost anyway.
+- **Two edits after the second set.** The second set's study-plan loss had
+  general causes, and the research skill was changed for them afterward: one
+  ordering rule instead of two that conflicted, the timed test on the last day
+  for plans under 4 days, spaced review of earlier topics, and no asking for
+  facts the request already gives. No fresh set has tested those edits.
 - **One video judging, discarded.** In the first fresh set, the first frame
   capture recorded each video's opening frame six times. That judging was
   thrown out and the videos were judged again on frames taken at 1, 4, 7, 10,
@@ -93,26 +116,34 @@ with ties last when there were any.
 
 | Prompt | Neon | Opus | Tie | Opus judge | Grok judge |
 | --- | --- | --- | --- | --- | --- |
-| Calculus tutor: is the derivative of x^x equal to x times x^(x-1)? | **7** | 1 | 0 | 3 to 1 | 4 to 0 |
-| Fact-check: did medieval people think the Earth was flat? | 1 | **6** | 1 | 0 to 4 | 1 to 2, 1 tie |
+| Calculus tutor: is the derivative of x^x equal to x times x^(x-1)? | 4 | 3 | 1 | 2 to 2 | 2 to 1, 1 tie |
+| Fact-check: did medieval people think the Earth was flat? | 3 | **5** | 0 | 3 to 1 | 0 to 4 |
 | Kierkegaard's teleological suspension of the ethical, short | **8** | 0 | 0 | 4 to 0 | 4 to 0 |
-| Veo prompts: the first step on the Moon, 24 s | **5** | 3 | 0 | 2 to 2 | 3 to 1 |
-| Proofread a cover letter paragraph without rewriting it | **5** | 2 | 1 | 2 to 2 | 3 to 0, 1 tie |
-| Study plan: Spanish 2 final in 3 days | **6** | 2 | 0 | 4 to 0 | 2 to 2 |
+| Veo prompts: the first step on the Moon, 24 s | **7** | 1 | 0 | 3 to 1 | 4 to 0 |
+| Proofread a cover letter paragraph without rewriting it | **7** | 1 | 0 | 4 to 0 | 3 to 1 |
+| Study plan: Spanish 2 final in 3 days | 1 | **6** | 1 | 1 to 3 | 0 to 3, 1 tie |
 | Lawn care business page, phone and desktop | **4** | 0 | 0 | 2 to 0 | 2 to 0 |
 | 20 s code video: how a vaccine trains the immune system | 0 | **4** | 0 | 0 to 2 | 0 to 2 |
 | Picture book cover art prompt | 1 | **3** | 0 | 0 to 2 | 1 to 1 |
-| **Total** | **37** | 21 | 2 | 17 to 13 | 20 to 8, 2 ties |
+| **Total** | **35** | 23 | 2 | 19 to 11 | 16 to 12, 2 ties |
 
+- The study plan: judges preferred Opus's plan, which spread vocabulary over
+  all three days and put the timed test with its error review on day 3.
+  Neon's put both grammar topics on day 1, the timed test on day 2, and asked
+  for an exam date the request already gave. The research skill was changed
+  for each of these afterward (see Disclosures).
+- The fact-check: Neon cited primary sources more closely, but it left out
+  points in the key (the royal orb, Dante, the Columbus dispute being about
+  size, not shape). Grok gave all four verdicts to Opus; Opus as judge gave
+  three of four to Neon.
+- The tutor: both answers were correct. Opus's covered more of the key (the
+  student's expression simplifies to x^x, and what the student got right).
 - The page: Neon's smallest text was 13px with 0 dashes and 0 small tap
   targets; Opus's was 11px with 2 dashes and 11 tap targets too small for a
   thumb.
 - The video: judges preferred Opus's more cinematic film. Neon's showed step
   3 twice and skipped step 4. Neon's text never fell below 29px; Opus's video
   had 2 em dashes on screen.
-- The fact-check: both answers were accurate and Neon's cited primary sources
-  more closely, but it left out points in the key (the royal orb, Dante, the
-  Columbus dispute being about size, not shape) and ran long.
 - The cover prompt: close, but Neon's left out the season and the bird the
   key asks for.
 
@@ -120,18 +151,18 @@ with ties last when there were any.
 
 | Prompt | Neon | Opus | Tie | Opus judge | Grok judge |
 | --- | --- | --- | --- | --- | --- |
-| Biology tutor: do enzymes make products more stable? | **6** | 2 | 0 | 2 to 2 | 4 to 0 |
-| Fact-check: was Napoleon short? | **6** | 2 | 0 | 2 to 2 | 4 to 0 |
-| Boethius and Fortune's wheel, short | 2 | **6** | 0 | 2 to 2 | 0 to 4 |
+| Biology tutor: do enzymes make products more stable? | **8** | 0 | 0 | 4 to 0 | 4 to 0 |
+| Fact-check: was Napoleon short? | **8** | 0 | 0 | 4 to 0 | 4 to 0 |
+| Boethius and Fortune's wheel, short | **5** | 1 | 2 | 3 to 1 | 2 to 0, 2 ties |
 | Veo prompts: the Wright brothers' first flight, 24 s | 4 | 4 | 0 | 1 to 3 | 3 to 1 |
 | Pull request description for a login timeout | 0 | **8** | 0 | 0 to 4 | 0 to 4 |
 | Study plan: statistics final in 5 days | **8** | 0 | 0 | 4 to 0 | 4 to 0 |
 | Tool library page, phone and desktop | 1 | **3** | 0 | 0 to 2 | 1 to 1 |
 | 20 s code video: how a heat pump cools a house | **4** | 0 | 0 | 2 to 0 | 2 to 0 |
 | Harvest festival poster art prompt | **3** | 1 | 0 | 2 to 0 | 1 to 1 |
-| **Total** | **34** | 26 | 0 | 15 to 15 | 19 to 11 |
+| **Total** | **41** | 17 | 2 | 20 to 10 | 21 to 7, 2 ties |
 
-The three losses had general causes, and each became a fix in the shipped
+This set found three general failures, and each became a fix in the shipped
 skills:
 
 - **Pull request.** The writing skill's PR template made Neon leave a stub
@@ -139,8 +170,9 @@ skills:
   for the tests the author named, steps to check by hand and a risk line,
   and forbids stub lines.
 - **Boethius.** Both samples ended the argument at virtue instead of where
-  Boethius ends it, at God. The research skill now says to follow an argument
-  to the author's own conclusion. In the second set, Kierkegaard won 8 to 0.
+  Boethius ends it, at God; judges who scored it a tie named that gap. The
+  research skill now says to follow an argument to the author's own
+  conclusion. In the second set, Kierkegaard won 8 to 0.
 - **The page.** Judges called the bracketed "[Street address]" tokens
   unfinished. The design skill now leaves unknown facts off the page, lists
   them for the owner, and turns given facts into features (hours into a
@@ -216,7 +248,8 @@ Where Opus won:
 
 ## 3. How the chat score moved
 
-Each row is a blind comparison against Opus on chat prompts.
+Each row is a blind comparison against Opus on chat prompts. Every row but
+the last two used the Opus preferences prompt described in Disclosures.
 
 | Round | What changed | Neon | Opus | Tie |
 | --- | --- | --- | --- | --- |
@@ -227,8 +260,8 @@ Each row is a blind comparison against Opus on chat prompts.
 | Round 4, all 12 prompts, 2 samples | Redirect links, recalled details, short-answer form | 57 | 35 | 4 |
 | Round 5, all 12 prompts, 2 samples | Verdict on the documented core, Veo clip lengths, study-plan order | 60 | 30 | 6 |
 | Round 6, s4 and h4 only, 2 samples | Veo wording: say what is there, one action per shot | 7 | 7 | 2 |
-| Fresh set 1, 6 new prompts, 2 samples | First test on prompts never seen | 26 | 22 | 0 |
-| Fresh set 2, 6 new prompts, 2 samples | PR template, author's conclusion | **32** | 14 | 2 |
+| Fresh set 1, 6 new prompts, 2 samples, bare Opus | First test on prompts never seen | **33** | 13 | 2 |
+| Fresh set 2, 6 new prompts, 2 samples, bare Opus | PR template, author's conclusion | **30** | 16 | 2 |
 
 ## 4. Skills against plain Neon
 
@@ -258,12 +291,16 @@ tested against Opus again.
 
 ## 6. What this does and does not show
 
-- On new prompts, Neon with the skills beats Opus 5.5 on chat work (tutoring,
-  study plans, humanities, proofreading, writing) and is about even on design,
-  video and art.
-- The judges disagree on the size of the gap. Opus as judge was close to even
-  on the new prompts (32 to 28); Grok was not (39 to 19). Opus is a contestant,
-  the judge, and the model that wrote the skills, so read both columns.
+- On new prompts, Neon with the skills beats Opus 5.5 on chat work overall
+  (63 to 29) and is about even on design, video and art (13 to 11). It won
+  both humanities prompts, both tutoring prompts, the proofreading and one
+  Veo plan, and tied the other; it lost the PR description, one fact-check
+  and one study plan.
+- Both judges preferred Neon on the new prompts: Opus 39 to 21, Grok 37 to
+  19 with 4 ties. Opus is a contestant, a judge, and the model that wrote the
+  skills, so read both columns.
+- Opus here is Opus 5.5 with no instructions. A user's own CLAUDE.md or
+  preferences can move its answers either way.
 - Nine prompts per set and 4 to 8 verdicts per prompt catch a clear
   difference, not a close one. A 4 to 4 split is a tie.
 - It does not cover coding or ML work. The `neon-engineering` skill is new and
