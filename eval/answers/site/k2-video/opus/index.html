@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote — soil moisture and frost alerts for your garden</title>
+<meta name="description" content="Fieldnote is a pocket weather station for gardeners. It clips to a garden stake and sends soil moisture and frost risk to your phone. Preorders open April 2 at $79. Ships in June.">
+<link rel="canonical" href="https://fieldnote.garden/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2f6b43">
+<meta name="color-scheme" content="light">
+
+<!-- X: large still card. Keep this ABOVE og:type: Discord uses the last layout tag. -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fieldnote — know when your garden is thirsty or about to freeze">
+<meta name="twitter:description" content="A pocket weather station that clips to a garden stake and sends soil moisture and frost alerts to your phone. Preorders open April 2 · $79 · Ships in June.">
+<meta name="twitter:image" content="https://fieldnote.garden/og.png">
+<meta name="twitter:image:alt" content="Fieldnote clipped to a garden stake at night beside frosted seedlings, with a phone alert: Frost risk tonight, 33°F at plant height.">
+
+<!-- Facebook + Discord -->
+<meta property="og:site_name" content="Fieldnote">
+<meta property="og:title" content="Fieldnote — know when your garden is thirsty or about to freeze">
+<meta property="og:description" content="A pocket weather station that clips to a garden stake and sends soil moisture and frost alerts to your phone. Preorders open April 2 · $79 · Ships in June.">
+<meta property="og:url" content="https://fieldnote.garden/">
+<meta property="og:image" content="https://fieldnote.garden/og.png">
+<meta property="og:image:secure_url" content="https://fieldnote.garden/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fieldnote clipped to a garden stake at night beside frosted seedlings, with a phone alert: Frost risk tonight, 33°F at plant height.">
+<meta property="og:video" content="https://fieldnote.garden/preview.mp4">
+<meta property="og:video:secure_url" content="https://fieldnote.garden/preview.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
+<meta property="og:type" content="video.other">
+
+<style>
+:root{--paper:#f4efe3;--card:#fffdf8;--ink:#1e2a22;--muted:#4e5c53;--leaf:#2f6b43;--leaf-d:#245536;--frost:#1f5e86;--line:#ddd5c3;--sun:#e8a33d;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 var(--sans)}
+img,video,svg{display:block;max-width:100%}
+a{color:var(--leaf-d)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.brand{display:flex;gap:10px;align-items:center;font:700 1.375rem/1 var(--serif);color:var(--ink);text-decoration:none}
+.navlink{font-weight:600;text-decoration:none;padding:10px 0}
+.hero{padding:8px 0 48px}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+@media (min-width:880px){.hero{padding:32px 0 80px}.hero .wrap{grid-template-columns:1fr 1.15fr;gap:52px}}
+.eyebrow{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);font-weight:700;margin:0 0 12px}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7vw,3.5rem);letter-spacing:-.01em}
+.lede{font-size:1.1875rem;color:var(--muted);margin:16px 0 26px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--leaf-d)}
+.price{font-weight:700;margin:0}
+.price span{color:var(--muted);font-weight:400}
+
+.media{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#cfe3d4;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(30,42,34,.45)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#still{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.toggle{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(244,239,227,.92);color:var(--ink);font-size:.875rem;font-weight:600;cursor:pointer;user-select:none}
+.toggle::before{content:"";width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+#still:checked ~ .toggle::before{width:0;height:0;border:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#still:focus-visible + .toggle{outline:3px solid var(--sun);outline-offset:2px}
+.toggle .play,#still:checked ~ .toggle .pause{display:none}
+#still:checked ~ .toggle .play{display:inline}
+#still:checked ~ video{display:none}
+@media (prefers-reduced-motion:reduce){.media video,.toggle{display:none}}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+@media (min-width:880px){section{padding:80px 0}}
+h2{font-size:clamp(1.75rem,4.8vw,2.5rem);margin-bottom:28px}
+.steps,.cards{display:grid;gap:16px;list-style:none;padding:0;margin:0}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+.steps{counter-reset:s}
+.steps li,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:700;margin-bottom:14px}
+h3{font-size:1.3rem;margin-bottom:6px}
+.steps p,.card p{margin:0;color:var(--muted)}
+.card svg{width:44px;height:44px;margin-bottom:14px}
+
+.offer{display:grid;gap:24px;background:var(--leaf-d);color:#f4efe3;border-radius:24px;padding:32px 24px}
+@media (min-width:720px){.offer{grid-template-columns:1.2fr 1fr;align-items:center;padding:48px}}
+.offer .eyebrow{color:#bfe0c6}
+.offer h2{font-size:clamp(3rem,10vw,4.5rem);margin:0 0 8px}
+.offer p{margin:0;max-width:30em}
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dates li{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.dates strong{font-family:var(--serif);font-size:1.25rem}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:1.0625rem;list-style-position:outside}
+details p{margin:0 0 18px;color:var(--muted)}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Fieldnote home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2f6b43"/><path d="M32 11C32 11 16 30 16 40.5a16 16 0 0 0 32 0C48 30 32 11 32 11Z" fill="#f4efe3"/><path d="M32 51V30M32 44l-7-7M32 38l7-7" stroke="#2f6b43" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
+      Fieldnote
+    </a>
+    <a class="navlink" href="#preorder">April 2 · $79</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">A pocket weather station for gardeners</p>
+        <h1>Know when your garden is thirsty — or about to freeze.</h1>
+        <p class="lede">Fieldnote clips to a garden stake, right where your plants grow, and sends soil moisture and frost risk to your phone.</p>
+        <div class="cta">
+          <a class="btn" href="#preorder">Preorders open April 2</a>
+          <p class="price">$79 <span>· ships in June</span></p>
+        </div>
+      </div>
+
+      <div class="media">
+        <input type="checkbox" id="still" aria-label="Pause animation">
+        <label class="toggle" for="still"><span class="pause">Pause animation</span><span class="play">Play animation</span></label>
+        <img src="/hero-1280.jpg" srcset="/hero-640.jpg 640w, /hero-1280.jpg 1280w" sizes="(min-width: 880px) 600px, 100vw" width="1280" height="720" fetchpriority="high" decoding="async" alt="Fieldnote clipped to a garden stake among seedlings, next to a phone showing soil moisture at 64 percent and low frost risk.">
+        <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" aria-hidden="true" tabindex="-1">
+          <source src="/preview.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">Set it up in a minute</h2>
+      <ol class="steps">
+        <li><h3>Clip it to a stake</h3><p>Fieldnote clips to a garden stake in the bed, pot or row you care about most, at plant height.</p></li>
+        <li><h3>Push the probe in</h3><p>The soil probe goes down by the roots, where wet and dry actually matter.</p></li>
+        <li><h3>Get a heads-up</h3><p>Your phone tells you when a bed is drying out and when tonight looks cold enough to frost.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="watch-h">
+    <div class="wrap">
+      <h2 id="watch-h">Two things every gardener wants to know</h2>
+      <div class="cards">
+        <div class="card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ddefd9"/><path d="M24 10s-10 12-10 19a10 10 0 0 0 20 0c0-7-10-19-10-19Z" fill="#2f6b43"/></svg>
+          <h3>Soil moisture</h3>
+          <p>See how wet the soil is around the roots, so you water when the bed needs it instead of on a schedule.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d6eaf7"/><path d="M24 10v28M12 17l24 14M12 31l24-14M20 12l4 4 4-4M20 36l4-4 4 4" stroke="#1f5e86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <h3>Frost risk</h3>
+          <p>Fieldnote watches conditions in your own beds and warns you before a frosty night, with time to cover seedlings or bring pots in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preorder" aria-labelledby="pre-h">
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <p class="eyebrow">Preorder</p>
+          <h2 id="pre-h">$79</h2>
+          <p>Preorders open here on April 2. Bookmark this page and come back then to reserve yours.</p>
+        </div>
+        <ul class="dates">
+          <li><span>Preorders open</span><strong>April 2</strong></li>
+          <li><span>Shipping begins</span><strong>June</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>When can I order?</summary><p>Preorders open on April 2, right here on fieldnote.garden.</p></details>
+      <details><summary>How much is it?</summary><p>$79.</p></details>
+      <details><summary>When does it ship?</summary><p>Fieldnote ships in June.</p></details>
+      <details><summary>What does it measure?</summary><p>Soil moisture and frost risk, reported to your phone.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Fieldnote · fieldnote.garden</div>
+</footer>
+</body>
+</html>

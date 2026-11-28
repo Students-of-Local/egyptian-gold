@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote: pocket weather station for gardeners</title>
+<meta name="description" content="Fieldnote clips to a garden stake and sends soil moisture and frost risk to your phone. Preorders open April 2 at $79 and ship in June.">
+<link rel="canonical" href="https://fieldnote.garden/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Fieldnote">
+<meta property="og:title" content="Fieldnote: pocket weather station for gardeners">
+<meta property="og:description" content="Clips to a garden stake and reports soil moisture and frost risk to your phone. Preorders open April 2 at $79 and ship in June.">
+<meta property="og:url" content="https://fieldnote.garden/">
+<meta property="og:image" content="https://fieldnote.garden/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fieldnote pocket weather station clipped to a wooden garden stake above layered soil, preorders open April 2 at $79, ships in June.">
+<meta property="og:video" content="https://fieldnote.garden/preview.mp4">
+<meta property="og:video:secure_url" content="https://fieldnote.garden/preview.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fieldnote: pocket weather station for gardeners">
+<meta name="twitter:description" content="Clips to a garden stake and reports soil moisture and frost risk to your phone. Preorders open April 2 at $79 and ship in June.">
+<meta name="twitter:image" content="https://fieldnote.garden/og.png">
+<meta name="twitter:image:alt" content="Fieldnote pocket weather station clipped to a wooden garden stake above layered soil, preorders open April 2 at $79, ships in June.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F2E9">
+<style>
+  :root {
+    --bg: #F6F2E9;
+    --bg-band: #EDE6D8;
+    --surface: #FBF9F4;
+    --ink: #1E241E;
+    --muted: #4A5249;
+    --border: #D6CCBA;
+    --accent: #A8401F;
+    --accent-hover: #8C3317;
+    --leaf: #2E5A3E;
+    --frost: #225478;
+    --font-display: Georgia, "Iowan Old Style", "Liberation Serif", "Times New Roman", serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--ink);
+    text-underline-offset: 4px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 20;
+  }
+
+  .skip-link:focus {
+    left: 16px;
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 0;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0 0 32px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Hero visual stage (single-level 12px framed media container) */
+  .stage-figure {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .stage-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #EFE8D9;
+  }
+
+  .stage-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-video[hidden] {
+    display: none;
+  }
+
+  .stage-caption-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 12px;
+  }
+
+  .stage-caption {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+
+  .btn-outline[hidden] {
+    display: none;
+  }
+
+  /* Sections */
+  section {
+    padding: 64px 0;
+  }
+
+  .band {
+    background: var(--bg-band);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head {
+    max-width: 58ch;
+    margin: 0 0 32px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .section-intro {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Single-level cards */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .card-lg {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .step-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .card p,
+  .card-lg p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .reading-visual {
+    margin: 0 0 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reading-visual svg {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .reading-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--leaf);
+  }
+
+  .reading-tag-frost {
+    color: var(--frost);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Launch schedule and preorder */
+  .preorder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ledger {
+    margin: 24px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .ledger-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ledger dt {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .ledger dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .notify-form {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  input[type="email"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #B5A894;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .card-lg .form-note,
+  .form-note {
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Questions */
+  .faq-list {
+    border-top: 1px solid var(--border);
+    max-width: 72ch;
+  }
+
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 16px 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-body {
+    margin: 0 0 24px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 48px;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .footer-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .faq-plus { transition: none; }
+  }
+
+  @media (max-width: 880px) {
+    .hero { padding: 32px 0 48px; }
+    .hero-grid,
+    .steps-grid,
+    .tracks-grid,
+    .preorder-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    h1 { font-size: 44px; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 48px 0; }
+    h1 { font-size: 36px; line-height: 1.12; }
+    h2 { font-size: 28px; }
+    .lead { font-size: 16px; }
+    .card-lg { padding: 24px; }
+    .hero-actions .btn-primary { width: 100%; }
+    .site-nav { gap: 4px 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#A8401F"/>
+        <path d="M16 15 L21 10 L26 15 L26 54 L16 54 Z" fill="#F6F2E9"/>
+        <rect x="14" y="23" width="16" height="5" rx="2.5" fill="#F6F2E9"/>
+        <rect x="14" y="38" width="16" height="5" rx="2.5" fill="#F6F2E9"/>
+        <rect x="27" y="17" width="23" height="32" rx="6" fill="#F6F2E9"/>
+        <path d="M38.5 23 C38.5 23 45 31.5 45 36 A6.5 6.5 0 0 1 32 36 C32 31.5 38.5 23 38.5 23 Z" fill="#1E241E"/>
+      </svg>
+      <span>Fieldnote</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#what-it-tracks">What it tracks</a>
+      <a href="#preorder">Preorder</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Preorders open April 2 · $79</p>
+        <h1>A pocket weather station for your garden stake.</h1>
+        <p class="lead">Fieldnote clips to a garden stake right beside your plants and reports soil moisture and frost risk to your phone. Ships in June.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#preorder">Reserve for April 2</a>
+          <p class="hero-meta">$79 · Ships in June</p>
+        </div>
+      </div>
+
+      <figure class="stage-figure">
+        <div class="stage-frame">
+          <!-- Static signature illustration sits beneath the looping video so the first viewport is immediate and never blank -->
+          <svg class="stage-svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Fieldnote pocket weather station clipped onto a wooden garden stake above layered soil, sending soil moisture and frost risk readings to a phone">
+            <rect width="1280" height="720" fill="#EFE8D9"/>
+            <circle cx="164" cy="148" r="56" fill="#E6CA9B"/>
+            <path d="M0 426 Q280 374 580 412 T1280 398 L1280 490 L0 490 Z" fill="#E3D9C4"/>
+
+            <!-- Layered garden loam cross-section -->
+            <rect x="0" y="484" width="1280" height="106" fill="#4B3A2B"/>
+            <rect x="0" y="590" width="1280" height="130" fill="#312419"/>
+            <path d="M0 484 Q240 470 500 486 T1040 480 T1280 488 L1280 500 L0 500 Z" fill="#5D4937"/>
+
+            <!-- Roots underground -->
+            <path d="M242 486 C236 528 214 558 190 584" fill="none" stroke="#886C50" stroke-width="5" stroke-linecap="round"/>
+            <path d="M242 486 C250 532 268 560 292 586" fill="none" stroke="#886C50" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M242 486 C240 542 232 582 224 618" fill="none" stroke="#725A42" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Seedling beside stake -->
+            <path d="M242 486 C242 384 250 310 260 248" fill="none" stroke="#2E5F40" stroke-width="10" stroke-linecap="round"/>
+            <path d="M246 392 C180 378 160 326 194 296 C230 300 242 348 246 392 Z" fill="#2E5F40"/>
+            <path d="M252 328 C310 312 326 262 292 238 C260 242 250 288 252 328 Z" fill="#46825B"/>
+            <path d="M260 260 C226 234 220 188 250 172 C278 186 274 228 260 260 Z" fill="#2E5F40"/>
+
+            <!-- Wooden garden stake -->
+            <polygon points="356,104 394,76 432,104 432,664 394,694 356,664" fill="#926B44"/>
+            <polygon points="410,89 432,104 432,664 410,680" fill="#6F4F30" opacity="0.5"/>
+            <line x1="376" y1="124" x2="376" y2="464" stroke="#B08B64" stroke-width="3.5" opacity="0.45"/>
+
+            <!-- Moisture waves underground -->
+            <path d="M424 544 Q496 580 568 544" fill="none" stroke="#5AA7D6" stroke-width="7" stroke-linecap="round"/>
+            <path d="M400 590 Q496 634 592 590" fill="none" stroke="#5AA7D6" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+            <path d="M442 634 Q496 662 550 634" fill="none" stroke="#5AA7D6" stroke-width="5" stroke-linecap="round" opacity="0.42"/>
+
+            <!-- Twin moisture sensing probes -->
+            <line x1="484" y1="406" x2="484" y2="612" stroke="#B2BCC1" stroke-width="11" stroke-linecap="round"/>
+            <line x1="510" y1="406" x2="510" y2="594" stroke="#859197" stroke-width="11" stroke-linecap="round"/>
+
+            <!-- Brass stake clips -->
+            <rect x="338" y="220" width="106" height="34" rx="8" fill="#C99A44"/>
+            <rect x="338" y="330" width="106" height="34" rx="8" fill="#C99A44"/>
+            <circle cx="358" cy="237" r="6" fill="#7D5C1E"/>
+            <circle cx="358" cy="347" r="6" fill="#7D5C1E"/>
+
+            <!-- Fieldnote pocket weather station -->
+            <rect x="422" y="172" width="154" height="244" rx="24" fill="#1E241E"/>
+            <path d="M422 196 Q422 172 446 172 L552 172 Q576 172 576 196 L576 216 L422 216 Z" fill="#A8401F"/>
+            <rect x="442" y="234" width="114" height="90" rx="12" fill="#2B352C"/>
+            <path d="M476 252 C476 252 492 272 492 284 A16 16 0 0 1 460 284 C460 272 476 252 476 252 Z" fill="#5AA7D6"/>
+            <rect x="506" y="262" width="34" height="9" rx="4.5" fill="#9BB09B"/>
+            <rect x="506" y="280" width="24" height="9" rx="4.5" fill="#748874"/>
+            <rect x="506" y="298" width="30" height="9" rx="4.5" fill="#C99A44"/>
+            <line x1="454" y1="354" x2="544" y2="354" stroke="#5A685A" stroke-width="7" stroke-linecap="round"/>
+            <line x1="454" y1="374" x2="544" y2="374" stroke="#5A685A" stroke-width="7" stroke-linecap="round"/>
+            <line x1="454" y1="394" x2="516" y2="394" stroke="#5A685A" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- Wireless signal arcs -->
+            <path d="M608 238 A54 54 0 0 1 608 324" fill="none" stroke="#A8401F" stroke-width="8" stroke-linecap="round"/>
+            <path d="M638 210 A92 92 0 0 1 638 352" fill="none" stroke="#A8401F" stroke-width="8" stroke-linecap="round" opacity="0.58"/>
+            <path d="M668 182 A132 132 0 0 1 668 380" fill="none" stroke="#A8401F" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
+
+            <!-- Phone readout beside garden stake (pure tactile instrument dials, zero tiny shrunk text or skeleton bars) -->
+            <rect x="760" y="96" width="430" height="528" rx="36" fill="#1E241E"/>
+            <rect x="776" y="114" width="398" height="492" rx="26" fill="#FBF9F4"/>
+            <rect x="928" y="130" width="94" height="8" rx="4" fill="#D6CCBA"/>
+
+            <!-- Upper instrument: soil moisture arc dial -->
+            <path d="M852 332 A123 123 0 0 1 1098 332" fill="none" stroke="#E5DEC9" stroke-width="26" stroke-linecap="round"/>
+            <path d="M852 332 A123 123 0 0 1 1036 226" fill="none" stroke="#2E5A3E" stroke-width="26" stroke-linecap="round"/>
+            <!-- Dial tick marks -->
+            <line x1="874" y1="248" x2="886" y2="258" stroke="#9B927F" stroke-width="4" stroke-linecap="round"/>
+            <line x1="975" y1="184" x2="975" y2="200" stroke="#9B927F" stroke-width="4" stroke-linecap="round"/>
+            <line x1="1076" y1="248" x2="1064" y2="258" stroke="#9B927F" stroke-width="4" stroke-linecap="round"/>
+            <!-- Center water droplet inside dial -->
+            <path d="M975 256 C975 256 1004 294 1004 314 A29 29 0 0 1 946 314 C946 294 975 256 975 256 Z" fill="#2E5A3E"/>
+            <path d="M966 300 C962 310 964 322 972 328" fill="none" stroke="#FBF9F4" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+            <line x1="818" y1="382" x2="1132" y2="382" stroke="#D6CCBA" stroke-width="2"/>
+
+            <!-- Lower instrument: frost-risk thermometer & frost crystal -->
+            <circle cx="888" cy="488" r="56" fill="#DCE8F0"/>
+            <g stroke="#225478" stroke-width="5" stroke-linecap="round">
+              <line x1="888" y1="448" x2="888" y2="528"/>
+              <line x1="848" y1="488" x2="928" y2="488"/>
+              <line x1="860" y1="460" x2="916" y2="516"/>
+              <line x1="916" y1="460" x2="860" y2="516"/>
+            </g>
+            <!-- Thermometer graphic showing freeze threshold -->
+            <rect x="996" y="424" width="28" height="106" rx="14" fill="#E5DEC9"/>
+            <rect x="1003" y="482" width="14" height="54" rx="7" fill="#225478"/>
+            <circle cx="1010" cy="542" r="24" fill="#225478"/>
+            <circle cx="1010" cy="542" r="10" fill="#5AA7D6"/>
+            <!-- Scale ticks and freeze-line marker -->
+            <line x1="1038" y1="442" x2="1062" y2="442" stroke="#9B927F" stroke-width="4" stroke-linecap="round"/>
+            <line x1="1038" y1="464" x2="1054" y2="464" stroke="#9B927F" stroke-width="4" stroke-linecap="round"/>
+            <line x1="1038" y1="486" x2="1104" y2="486" stroke="#A8401F" stroke-width="5" stroke-linecap="round"/>
+            <line x1="1038" y1="508" x2="1054" y2="508" stroke="#225478" stroke-width="4" stroke-linecap="round"/>
+            <line x1="1038" y1="530" x2="1062" y2="530" stroke="#225478" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+
+          <video id="hero-video" class="hero-video" muted autoplay loop playsinline preload="metadata" poster="/preview-poster.png" width="1280" height="720" aria-label="Looping demonstration of Fieldnote clipped to a garden stake reporting soil moisture and frost risk to a phone">
+            <source src="/preview.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <figcaption class="stage-caption-row">
+          <p class="stage-caption">Fieldnote clips onto a stake and sends soil moisture and frost risk to your phone.</p>
+          <button id="video-toggle" class="btn-outline" type="button" aria-pressed="false">Pause loop</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps from pocket to bed</h2>
+        <p class="section-intro">Designed for working beds and raised planters, with no pole mount or rooftop install.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="card">
+          <div class="step-num">
+            <span>Step 01</span>
+            <svg class="step-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3 L12 1 L15 3 L15 22 L9 22 Z"/>
+              <rect x="13" y="7" width="8" height="10" rx="2"/>
+            </svg>
+          </div>
+          <h3>Clip to a garden stake</h3>
+          <p>Snap Fieldnote onto a garden stake right next to your starts, herbs, or vegetables.</p>
+        </article>
+
+        <article class="card">
+          <div class="step-num">
+            <span>Step 02</span>
+            <svg class="step-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 C12 3 18 10.5 18 14.5 A6 6 0 0 1 6 14.5 C6 10.5 12 3 12 3 Z"/>
+            </svg>
+          </div>
+          <h3>Read the bed itself</h3>
+          <p>Fieldnote watches soil moisture and frost risk right at plant height instead of miles away at an airport.</p>
+        </article>
+
+        <article class="card">
+          <div class="step-num">
+            <span>Step 03</span>
+            <svg class="step-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2"/>
+              <line x1="10" y1="18" x2="14" y2="18"/>
+            </svg>
+          </div>
+          <h3>Check your phone</h3>
+          <p>See when a bed needs water and when frost risk calls for covers before you head outside.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-it-tracks" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it tracks</p>
+        <h2>Two readings that protect a planting</h2>
+        <p class="section-intro">Every report focuses on the two decisions gardeners face every morning and evening: whether to water and whether to cover.</p>
+      </div>
+
+      <div class="tracks-grid">
+        <article class="card-lg">
+          <div class="reading-visual">
+            <svg viewBox="0 0 460 120" width="460" height="120" role="img" aria-label="Soil cross-section showing moisture beneath the top crust">
+              <rect width="460" height="44" rx="8" fill="#EFE8D9"/>
+              <rect y="36" width="460" height="40" fill="#5D4937"/>
+              <rect y="76" width="460" height="44" rx="0" fill="#3B2D21"/>
+              <path d="M120 36 L120 96" stroke="#B2BCC1" stroke-width="6" stroke-linecap="round"/>
+              <path d="M134 36 L134 90" stroke="#859197" stroke-width="6" stroke-linecap="round"/>
+              <path d="M84 68 Q127 88 170 68" fill="none" stroke="#5AA7D6" stroke-width="4" stroke-linecap="round"/>
+              <path d="M68 92 Q127 116 186 92" fill="none" stroke="#5AA7D6" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+              <path d="M286 36 C286 16 290 10 294 4" fill="none" stroke="#2E5F40" stroke-width="4" stroke-linecap="round"/>
+              <path d="M288 26 C270 22 266 10 276 6 C286 8 288 18 288 26 Z" fill="#2E5F40"/>
+              <path d="M291 22 C308 18 312 6 302 2 C292 4 290 14 291 22 Z" fill="#46825B"/>
+            </svg>
+          </div>
+          <p class="reading-tag"><span class="status-dot" aria-hidden="true"></span>Soil moisture</p>
+          <h3>Water when roots need it</h3>
+          <p>Dry surface dust hides damp loam an inch below, while wind dries pots faster than expected. Fieldnote reports soil moisture to your phone so you water on real ground conditions.</p>
+        </article>
+
+        <article class="card-lg">
+          <div class="reading-visual">
+            <svg viewBox="0 0 460 120" width="460" height="120" role="img" aria-label="Cool night air with frost warning over a garden seedling">
+              <rect width="460" height="84" rx="8" fill="#DCE8F0"/>
+              <rect y="84" width="460" height="36" fill="#3B2D21"/>
+              <path d="M188 84 C188 52 192 34 198 18" fill="none" stroke="#2E5F40" stroke-width="5" stroke-linecap="round"/>
+              <path d="M191 62 C164 56 156 36 170 26 C186 28 190 46 191 62 Z" fill="#2E5F40"/>
+              <path d="M195 44 C220 38 228 20 214 10 C198 12 194 28 195 44 Z" fill="#46825B"/>
+              <path d="M170 26 C182 28 188 40 190 54" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M214 10 C204 12 197 24 195 36" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <g stroke="#225478" stroke-width="2.5" stroke-linecap="round">
+                <line x1="112" y1="24" x2="112" y2="48"/>
+                <line x1="100" y1="36" x2="124" y2="36"/>
+                <line x1="104" y1="28" x2="120" y2="44"/>
+                <line x1="120" y1="28" x2="104" y2="44"/>
+                <line x1="330" y1="30" x2="330" y2="54"/>
+                <line x1="318" y1="42" x2="342" y2="42"/>
+                <line x1="322" y1="34" x2="338" y2="50"/>
+                <line x1="338" y1="34" x2="322" y2="50"/>
+              </g>
+            </svg>
+          </div>
+          <p class="reading-tag reading-tag-frost"><span class="status-dot" aria-hidden="true"></span>Frost risk</p>
+          <h3>Catch spring cold snaps early</h3>
+          <p>Cold air pools low in backyard beds well before regional forecasts call a freeze. Fieldnote sends frost risk alerts to your phone while there is still time to throw on a cloth.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="preorder">
+    <div class="wrap preorder-grid">
+      <div>
+        <p class="eyebrow">Launch schedule</p>
+        <h2>First run opens April 2</h2>
+        <p class="section-intro">Simple pricing, one launch batch for early summer gardens.</p>
+
+        <dl class="ledger">
+          <div class="ledger-row">
+            <dt>Price</dt>
+            <dd>$79</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Preorders open</dt>
+            <dd>April 2</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Shipping</dt>
+            <dd>June</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Website</dt>
+            <dd>fieldnote.garden</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card-lg">
+        <h3>April 2 opening reminder</h3>
+        <p>Enter your email for a reminder the morning $79 preorders open. Orders ship in June.</p>
+        <form id="notify-form" class="notify-form" action="#preorder" method="get" novalidate>
+          <div class="field-group">
+            <label for="notify-email">Email address</label>
+            <input id="notify-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <button class="btn-primary" type="submit">Notify me April 2</button>
+        </form>
+        <p id="notify-status" class="form-note" role="status" aria-live="polite">Preorders open April 2 at $79 and ship in June.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Plain answers before launch</h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>
+            <span>How does Fieldnote mount in the garden?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="faq-body">Fieldnote clips directly to a garden stake right in your bed, keeping the sensor next to your plants.</p>
+        </details>
+
+        <details>
+          <summary>
+            <span>What does it send to my phone?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="faq-body">Fieldnote reports soil moisture and frost risk directly to your phone so you know when to water and when to protect tender plants.</p>
+        </details>
+
+        <details>
+          <summary>
+            <span>When can I order and when does it arrive?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="faq-body">Preorders open April 2 at $79. Units ship in June.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-text">Fieldnote: pocket weather station for gardeners · fieldnote.garden</p>
+    <p class="footer-text">Preorders open April 2 at $79 · Ships in June</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const video = document.getElementById("hero-video");
+  const toggle = document.getElementById("video-toggle");
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const syncButton = () => {
+    if (!video || !toggle) return;
+    const paused = video.paused;
+    toggle.textContent = paused ? "Play loop" : "Pause loop";
+    toggle.setAttribute("aria-pressed", String(paused));
+  };
+
+  const applyMotion = () => {
+    if (!video) return;
+    if (mq.matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+    syncButton();
+  };
+
+  if (video) {
+    const src = video.querySelector("source");
+    const hideVideo = () => {
+      video.hidden = true;
+      if (toggle) toggle.hidden = true;
+    };
+    video.addEventListener("error", hideVideo);
+    if (src) src.addEventListener("error", hideVideo);
+    video.addEventListener("play", syncButton);
+    video.addEventListener("pause", syncButton);
+    applyMotion();
+    if (typeof mq.addEventListener === "function") mq.addEventListener("change", applyMotion);
+  }
+
+  if (toggle && video) {
+    toggle.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      syncButton();
+    });
+  }
+
+  const form = document.getElementById("notify-form");
+  const input = document.getElementById("notify-email");
+  const status = document.getElementById("notify-status");
+  if (form && input && status) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!input.checkValidity()) {
+        status.textContent = "Enter a valid email address for the April 2 reminder.";
+        input.focus();
+        return;
+      }
+      status.textContent = "Noted. Preorders open April 2 at $79 and ship in June.";
+      input.value = "";
+    });
+  }
+})();
+</script>
+</body>
+</html>

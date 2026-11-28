@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote 8-second loop</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #F6F2E9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1E241E;
+  }
+  #stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F6F2E9;
+    transform-origin: center center;
+  }
+  .scene-layer {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+  /* Right flat copy column inside 68px safe margin (x: 724..1212, y: 68..652) */
+  .copy-panel {
+    position: absolute;
+    left: 720px;
+    top: 68px;
+    width: 492px;
+    height: 584px;
+    background: #F6F2E9;
+  }
+  .beat {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 0 24px;
+    will-change: opacity, transform;
+  }
+  .eyebrow {
+    margin: 0 0 16px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #A8401F;
+  }
+  .title-lg {
+    margin: 0 0 20px;
+    font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #1E241E;
+  }
+  .title-md {
+    margin: 0 0 24px;
+    font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #1E241E;
+  }
+  .support {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #3D453C;
+  }
+  .rule {
+    width: 100%;
+    height: 2px;
+    background: #D6CCBA;
+    margin: 28px 0;
+  }
+  .domain {
+    margin: 20px 0 0;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #A8401F;
+  }
+  /* Beat 2 phone readout container (flat, single level, high contrast) */
+  .phone-card {
+    background: #FBF9F4;
+    border: 2px solid #D6CCBA;
+    border-radius: 16px;
+    padding: 28px 28px;
+  }
+  .metric-label {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4F574E;
+  }
+  .metric-value {
+    margin: 0 0 14px;
+    font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #1E241E;
+  }
+  .meter-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: #E2DACB;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #2E5A3E;
+    transform-origin: left center;
+  }
+  .phone-divider {
+    height: 2px;
+    background: #E2DACB;
+    margin: 24px 0;
+  }
+  .frost-value {
+    margin: 0;
+    font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #1E241E;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Full-bleed left/center garden cross-section stage (always visible, never empty) -->
+  <svg class="scene-layer" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
+    <!-- Background linen & right divider -->
+    <rect width="1280" height="720" fill="#F6F2E9"/>
+    <!-- Left sky panel (x: 68..692, y: 68..652) -->
+    <defs>
+      <clipPath id="garden-frame">
+        <rect x="68" y="68" width="624" height="584" rx="16"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#garden-frame)">
+      <!-- Morning sky base -->
+      <rect id="sky-warm" x="68" y="68" width="624" height="410" fill="#EFE8D9"/>
+      <!-- Twilight frost overlay sky (fades in smoothly during frost beat) -->
+      <rect id="sky-frost" x="68" y="68" width="624" height="410" fill="#D5E3EC" opacity="0"/>
+
+      <!-- Sun / cool moon orb -->
+      <circle id="sun-orb" cx="176" cy="176" r="52" fill="#E6CA9B"/>
+
+      <!-- Distant garden horizon -->
+      <path id="hill-warm" d="M68 418 Q250 374 448 408 T692 396 L692 480 L68 480 Z" fill="#E3D9C4"/>
+      <path id="hill-frost" d="M68 418 Q250 374 448 408 T692 396 L692 480 L68 480 Z" fill="#BFD1DC" opacity="0"/>
+
+      <!-- Layered soil cross-section -->
+      <rect x="68" y="468" width="624" height="84" fill="#4B3A2B"/>
+      <rect x="68" y="552" width="624" height="100" fill="#312419"/>
+      <path d="M68 468 Q210 456 364 470 T692 466 L692 482 L68 482 Z" fill="#5D4937"/>
+
+      <!-- Subtle soil depth ticks on left edge of bed -->
+      <line x1="88" y1="504" x2="108" y2="504" stroke="#8C745D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="88" y1="544" x2="116" y2="544" stroke="#8C745D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="88" y1="584" x2="108" y2="584" stroke="#8C745D" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Seedling roots underground -->
+      <path d="M226 470 C222 504 202 528 182 552" fill="none" stroke="#886C50" stroke-width="4" stroke-linecap="round"/>
+      <path d="M226 470 C232 508 248 530 268 552" fill="none" stroke="#886C50" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M226 470 C224 516 218 548 212 580" fill="none" stroke="#725A42" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Garden plant beside stake -->
+      <g id="seedling">
+        <path d="M226 470 C226 382 232 320 240 264" fill="none" stroke="#2E5F40" stroke-width="9" stroke-linecap="round"/>
+        <path d="M229 384 C172 372 154 326 184 300 C216 304 226 346 229 384 Z" fill="#2E5F40"/>
+        <path d="M234 328 C284 314 298 270 268 248 C240 252 232 292 234 328 Z" fill="#46825B"/>
+        <path d="M240 272 C210 250 206 210 232 196 C256 208 252 244 240 272 Z" fill="#2E5F40"/>
+      </g>
+
+      <!-- Frost rim highlight on leaves during frost beat -->
+      <g id="frost-rime" opacity="0">
+        <path d="M184 300 C206 302 220 326 226 352" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <path d="M268 248 C250 252 238 276 235 304" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <path d="M232 196 C248 206 250 228 242 252" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <!-- Crisp geometric frost stars in cool air -->
+        <g stroke="#225478" stroke-width="3.5" stroke-linecap="round">
+          <line x1="154" y1="234" x2="154" y2="262"/>
+          <line x1="140" y1="248" x2="168" y2="248"/>
+          <line x1="144" y1="238" x2="164" y2="258"/>
+          <line x1="164" y1="238" x2="144" y2="258"/>
+          <line x1="596" y1="148" x2="596" y2="176"/>
+          <line x1="582" y1="162" x2="610" y2="162"/>
+          <line x1="586" y1="152" x2="606" y2="172"/>
+          <line x1="606" y1="152" x2="586" y2="172"/>
+        </g>
+      </g>
+
+      <!-- Wooden garden stake -->
+      <polygon points="318,128 350,104 382,128 382,610 350,636 318,610" fill="#926B44"/>
+      <polygon points="364,115 382,128 382,610 364,624" fill="#6F4F30" opacity="0.5"/>
+      <line x1="334" y1="144" x2="334" y2="452" stroke="#B08B64" stroke-width="3" opacity="0.45"/>
+
+      <!-- Moisture waves underground around probe -->
+      <g id="soil-waves">
+        <path id="wave-1" d="M376 516 Q436 546 496 516" fill="none" stroke="#5AA7D6" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+        <path id="wave-2" d="M356 554 Q436 592 516 554" fill="none" stroke="#5AA7D6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+        <path id="wave-3" d="M392 590 Q436 614 480 590" fill="none" stroke="#5AA7D6" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+      </g>
+
+      <!-- Fieldnote clipped assembly -->
+      <g id="device-group">
+        <!-- Twin stainless probes reaching into soil -->
+        <line x1="426" y1="392" x2="426" y2="574" stroke="#B2BCC1" stroke-width="10" stroke-linecap="round"/>
+        <line x1="448" y1="392" x2="448" y2="558" stroke="#859197" stroke-width="10" stroke-linecap="round"/>
+
+        <!-- Brass stake clips -->
+        <rect x="304" y="232" width="90" height="28" rx="7" fill="#C99A44"/>
+        <rect x="304" y="328" width="90" height="28" rx="7" fill="#C99A44"/>
+        <circle cx="322" cy="246" r="5" fill="#7D5C1E"/>
+        <circle cx="322" cy="342" r="5" fill="#7D5C1E"/>
+
+        <!-- Fieldnote pocket station housing -->
+        <rect x="372" y="190" width="136" height="214" rx="22" fill="#1E241E"/>
+        <path d="M372 212 Q372 190 394 190 L486 190 Q508 190 508 212 L508 228 L372 228 Z" fill="#A8401F"/>
+        <rect x="390" y="244" width="100" height="80" rx="10" fill="#2B352C"/>
+
+        <!-- Faceplate indicator droplet + bars -->
+        <path id="led-drop" d="M420 260 C420 260 434 278 434 288 A14 14 0 0 1 406 288 C406 278 420 260 420 260 Z" fill="#5AA7D6"/>
+        <rect x="446" y="268" width="30" height="8" rx="4" fill="#9BB09B"/>
+        <rect x="446" y="284" width="22" height="8" rx="4" fill="#748874"/>
+        <rect x="446" y="300" width="26" height="8" rx="4" fill="#C99A44"/>
+
+        <!-- Sensor vent louvers -->
+        <line x1="400" y1="348" x2="480" y2="348" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="400" y1="366" x2="480" y2="366" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="400" y1="384" x2="456" y2="384" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Wireless radio signal arcs to phone -->
+      <g id="signal-arcs">
+        <path id="arc-1" d="M534 244 A46 46 0 0 1 534 316" fill="none" stroke="#A8401F" stroke-width="7" stroke-linecap="round"/>
+        <path id="arc-2" d="M560 220 A80 80 0 0 1 560 340" fill="none" stroke="#A8401F" stroke-width="7" stroke-linecap="round"/>
+        <path id="arc-3" d="M586 196 A114 114 0 0 1 586 364" fill="none" stroke="#A8401F" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- Crisp border around garden stage -->
+    <rect x="68" y="68" width="624" height="584" rx="16" fill="none" stroke="#D6CCBA" stroke-width="2"/>
+  </svg>
+
+  <!-- Right-side flat typography stage (100% legible, flat #F6F2E9 ground, >= 28px text) -->
+  <div class="copy-panel">
+    <!-- Beat 1 (0.00s..2.35s and seamless return 7.65s..8.00s) -->
+    <div id="beat-1" class="beat">
+      <p class="eyebrow">Pocket weather station</p>
+      <h1 class="title-lg">Fieldnote</h1>
+      <p class="support">Clips straight to a garden stake.</p>
+    </div>
+
+    <!-- Beat 2 (2.35s..5.10s): Soil moisture and frost risk on your phone -->
+    <div id="beat-2" class="beat" style="opacity:0">
+      <h2 class="title-md">On your phone</h2>
+      <div class="phone-card">
+        <p class="metric-label">Soil moisture</p>
+        <p id="soil-status" class="metric-value">Dry loam</p>
+        <div class="meter-track">
+          <div id="soil-bar" class="meter-fill" style="transform:scaleX(0.32)"></div>
+        </div>
+        <div class="phone-divider"></div>
+        <p class="metric-label">Frost risk</p>
+        <p id="frost-status" class="frost-value">Clear</p>
+      </div>
+    </div>
+
+    <!-- Beat 3 (5.10s..7.75s): April 2 preorder at $79, ships June -->
+    <div id="beat-3" class="beat" style="opacity:0">
+      <p class="eyebrow">Preorders open</p>
+      <h2 class="title-lg">$79 · April 2</h2>
+      <p class="support">Ships in June.</p>
+      <div class="rule"></div>
+      <p class="domain">fieldnote.garden</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DUR = 8.0;
+  const stage = document.getElementById("stage");
+  const beat1 = document.getElementById("beat-1");
+  const beat2 = document.getElementById("beat-2");
+  const beat3 = document.getElementById("beat-3");
+  const skyFrost = document.getElementById("sky-frost");
+  const hillFrost = document.getElementById("hill-frost");
+  const frostRime = document.getElementById("frost-rime");
+  const sunOrb = document.getElementById("sun-orb");
+  const wave1 = document.getElementById("wave-1");
+  const wave2 = document.getElementById("wave-2");
+  const wave3 = document.getElementById("wave-3");
+  const arc1 = document.getElementById("arc-1");
+  const arc2 = document.getElementById("arc-2");
+  const arc3 = document.getElementById("arc-3");
+  const soilStatus = document.getElementById("soil-status");
+  const soilBar = document.getElementById("soil-bar");
+  const frostStatus = document.getElementById("frost-status");
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = `scale(${s})`;
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+  const easeIn = (x) => Math.pow(clamp01(x), 2.5);
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+  function setBeat(el, op, yPx) {
+    el.style.opacity = String(op.toFixed(4));
+    el.style.transform = `translate3d(0, ${yPx.toFixed(2)}px, 0)`;
+    el.style.visibility = op > 0.01 ? "visible" : "hidden";
+  }
+
+  function render(rawT) {
+    // Normalize into [0, DUR) so t=0 and t=8 are identical for a true seamless loop
+    const t = ((Number(rawT) % DUR) + DUR) % DUR;
+
+    // Beat 1: visible 0.00..2.45 (exits 2.15..2.45) and re-enters 7.60..7.98
+    let b1Op = 0;
+    let b1Y = 0;
+    if (t < 2.15) {
+      b1Op = 1;
+      b1Y = 0;
+    } else if (t < 2.45) {
+      const p = easeIn(seg(t, 2.15, 2.45));
+      b1Op = 1 - p;
+      b1Y = -28 * p;
+    } else if (t >= 7.60) {
+      const p = easeOut(seg(t, 7.60, 7.98));
+      b1Op = p;
+      b1Y = 32 * (1 - p);
+    }
+    setBeat(beat1, b1Op, b1Y);
+
+    // Beat 2: enters 2.25..2.60, held still 2.60..4.88, exits 4.88..5.18
+    let b2Op = 0;
+    let b2Y = 0;
+    if (t >= 2.25 && t < 2.60) {
+      const p = easeOut(seg(t, 2.25, 2.60));
+      b2Op = p;
+      b2Y = 32 * (1 - p);
+    } else if (t >= 2.60 && t < 4.88) {
+      b2Op = 1;
+      b2Y = 0;
+    } else if (t >= 4.88 && t < 5.18) {
+      const p = easeIn(seg(t, 4.88, 5.18));
+      b2Op = 1 - p;
+      b2Y = -28 * p;
+    }
+    setBeat(beat2, b2Op, b2Y);
+
+    // Beat 3: enters 4.95..5.25, held still 5.25..7.48, exits 7.48..7.78
+    let b3Op = 0;
+    let b3Y = 0;
+    if (t >= 4.95 && t < 5.25) {
+      const p = easeOut(seg(t, 4.95, 5.25));
+      b3Op = p;
+      b3Y = 32 * (1 - p);
+    } else if (t >= 5.25 && t < 7.48) {
+      b3Op = 1;
+      b3Y = 0;
+    } else if (t >= 7.48 && t < 7.78) {
+      const p = easeIn(seg(t, 7.48, 7.78));
+      b3Op = 1 - p;
+      b3Y = -28 * p;
+    }
+    setBeat(beat3, b3Op, b3Y);
+
+    // Soil moisture meter drop (moves early in Beat 2, then holds steady while reading)
+    const dryP = easeOut(seg(t, 2.35, 2.62));
+    const moistureFill = 0.72 - 0.44 * dryP;
+    soilBar.style.transform = `scaleX(${moistureFill.toFixed(3)})`;
+    soilBar.style.background = dryP > 0.5 ? "#A8401F" : "#2E5A3E";
+    soilStatus.textContent = dryP > 0.5 ? "Water soon" : "Moist loam";
+
+    // Frost arrival: cools smoothly 3.35..3.75, holds 3.75..4.88, warms back 4.88..5.25
+    let frostP = 0;
+    if (t >= 3.35 && t < 3.75) {
+      frostP = easeOut(seg(t, 3.35, 3.75));
+    } else if (t >= 3.75 && t < 4.88) {
+      frostP = 1;
+    } else if (t >= 4.88 && t < 5.25) {
+      frostP = 1 - easeOut(seg(t, 4.88, 5.25));
+    }
+    skyFrost.setAttribute("opacity", frostP.toFixed(3));
+    hillFrost.setAttribute("opacity", frostP.toFixed(3));
+    frostRime.setAttribute("opacity", frostP.toFixed(3));
+    sunOrb.setAttribute("fill", frostP > 0.5 ? "#EEF5FA" : "#E6CA9B");
+
+    if (frostP > 0.5) {
+      frostStatus.textContent = "Frost tonight";
+      frostStatus.style.color = "#225478";
+    } else {
+      frostStatus.textContent = "Low risk";
+      frostStatus.style.color = "#1E241E";
+    }
+
+    // Meaningful motion pulses: moisture waves highlight during soil read (2.30..2.75), calm during text holds
+    const soilPulse = t >= 2.25 && t <= 2.90 ? Math.sin(seg(t, 2.25, 2.90) * Math.PI) : 0;
+    wave1.setAttribute("opacity", (0.78 + 0.22 * soilPulse).toFixed(3));
+    wave2.setAttribute("opacity", (0.52 + 0.36 * soilPulse).toFixed(3));
+    wave3.setAttribute("opacity", (0.32 + 0.40 * soilPulse).toFixed(3));
+
+    // Signal arcs pulse once when sending soil reading (2.25..2.70) and once when sending frost alert (3.35..3.80)
+    const txA = t >= 2.25 && t <= 2.75 ? Math.sin(seg(t, 2.25, 2.75) * Math.PI) : 0;
+    const txB = t >= 3.35 && t <= 3.85 ? Math.sin(seg(t, 3.35, 3.85) * Math.PI) : 0;
+    const tx = Math.max(txA, txB);
+    arc1.setAttribute("opacity", (0.72 + 0.28 * tx).toFixed(3));
+    arc2.setAttribute("opacity", (0.42 + 0.48 * tx).toFixed(3));
+    arc3.setAttribute("opacity", (0.20 + 0.55 * tx).toFixed(3));
+    const arcColor = frostP > 0.5 ? "#225478" : "#A8401F";
+    arc1.setAttribute("stroke", arcColor);
+    arc2.setAttribute("stroke", arcColor);
+    arc3.setAttribute("stroke", arcColor);
+  }
+
+  let rafId = 0;
+  let t0 = performance.now();
+  function frame(now) {
+    render((now - t0) / 1000);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  window.seek = (sec) => {
+    cancelAnimationFrame(rafId);
+    render(sec);
+  };
+
+  const q = new URLSearchParams(location.search).get("t");
+  if (q !== null) {
+    render(Number(q));
+  } else {
+    render(0);
+    rafId = requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

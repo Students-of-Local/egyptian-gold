@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fieldnote — 8 s preview loop (1280×720)</title>
+<script>
+/* Live by default. For frame-exact capture open preview.html?record (or ?t=2.5):
+   animations start paused at t=0 and window.seek(seconds) jumps to any time. */
+(function(){var q=new URLSearchParams(location.search),r=document.documentElement.style;
+window.seek=function(s){r.setProperty('--seek',(+s||0)+'s')};
+if(q.has('record')||q.has('t')){r.setProperty('--state','paused');seek(q.get('t'))}})();
+</script>
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+svg{display:block}
+:root{--seek:0s;--state:running}
+*{--d:0s;animation-delay:calc(var(--d) - var(--seek))!important;animation-play-state:var(--state)!important}
+.a{animation-duration:8s;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
+.ease{animation-timing-function:ease-in-out}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+.dusk{animation-name:dusk}   @keyframes dusk{0%,42%{opacity:0}49%{opacity:.85}56%,84%{opacity:0}91%{opacity:.7}98%,100%{opacity:0}}
+.night{animation-name:night} @keyframes night{0%,46%{opacity:0}56%,84%{opacity:1}94%,100%{opacity:0}}
+.stars{animation-name:stars} @keyframes stars{0%,52%{opacity:0}60%,82%{opacity:1}88%,100%{opacity:0}}
+.shade{animation-name:shade} @keyframes shade{0%,44%{opacity:0}56%,84%{opacity:.42}94%,100%{opacity:0}}
+.sun{animation-name:sun}     @keyframes sun{0%,40%{transform:translateY(0)}52%,88%{transform:translateY(420px)}100%{transform:translateY(0)}}
+.moon{animation-name:moon}   @keyframes moon{0%,54%{transform:translateY(420px)}64%,80%{transform:translateY(0)}90%,100%{transform:translateY(420px)}}
+.cloud{animation-name:cloud} @keyframes cloud{0%,27%{opacity:0;transform:translateX(-40px)}32%,40%{opacity:1;transform:translateX(0)}45%,100%{opacity:0;transform:translateX(40px)}}
+.rainwin{animation-name:rainwin} @keyframes rainwin{0%,30%{opacity:0}32%,40%{opacity:1}42%,100%{opacity:0}}
+.rainfall{animation:rainfall .5s linear infinite} @keyframes rainfall{from{transform:translateY(0)}to{transform:translateY(60px)}}
+.frost{animation-name:frost} @keyframes frost{0%,58%{opacity:0}64%,84%{opacity:1}90%,100%{opacity:0}}
+.twinkle{animation:twinkle 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.led{animation:led 1s linear infinite} @keyframes led{0%,100%{opacity:.35}10%{opacity:1}35%{opacity:.35}}
+.arc{animation:arc 2s linear infinite} @keyframes arc{0%{opacity:0}20%{opacity:.9}70%,100%{opacity:0}}
+.bar{animation-name:bar;transform-box:fill-box;transform-origin:left center}
+@keyframes bar{0%{transform:scaleX(.64)}18%{transform:scaleX(.52)}29%,33%{transform:scaleX(.41)}38%{transform:scaleX(.73)}70%{transform:scaleX(.68)}100%{transform:scaleX(.64)}}
+.n64{animation-name:n64} @keyframes n64{0%,17.5%{opacity:1}18%,91.5%{opacity:0}92%,100%{opacity:1}}
+.n52{animation-name:n52} @keyframes n52{0%,17.5%{opacity:0}18%,28.5%{opacity:1}29%,100%{opacity:0}}
+.n41{animation-name:n41} @keyframes n41{0%,28.5%{opacity:0}29%,37.5%{opacity:1}38%,100%{opacity:0}}
+.n73{animation-name:n73} @keyframes n73{0%,37.5%{opacity:0}38%,69.5%{opacity:1}70%,100%{opacity:0}}
+.n68{animation-name:n68} @keyframes n68{0%,69.5%{opacity:0}70%,91.5%{opacity:1}92%,100%{opacity:0}}
+.sOk{animation-name:sOk}   @keyframes sOk{0%,23.5%{opacity:1}24%,69.5%{opacity:0}70%,100%{opacity:1}}
+.sDry{animation-name:sDry} @keyframes sDry{0%,23.5%{opacity:0}24%,37.5%{opacity:1}38%,100%{opacity:0}}
+.sWet{animation-name:sWet} @keyframes sWet{0%,37.5%{opacity:0}38%,69.5%{opacity:1}70%,100%{opacity:0}}
+.fLow{animation-name:fLow}   @keyframes fLow{0%,57.5%{opacity:1}58%,87.5%{opacity:0}88%,100%{opacity:1}}
+.fHigh{animation-name:fHigh} @keyframes fHigh{0%,57.5%{opacity:0}58%,87.5%{opacity:1}88%,100%{opacity:0}}
+.t64{animation-name:t64} @keyframes t64{0%,43.5%{opacity:1}44%,91.5%{opacity:0}92%,100%{opacity:1}}
+.t51{animation-name:t51} @keyframes t51{0%,43.5%{opacity:0}44%,55.5%{opacity:1}56%,100%{opacity:0}}
+.t33{animation-name:t33} @keyframes t33{0%,55.5%{opacity:0}56%,87.5%{opacity:1}88%,100%{opacity:0}}
+.t46{animation-name:t46} @keyframes t46{0%,87.5%{opacity:0}88%,91.5%{opacity:1}92%,100%{opacity:0}}
+.nDry{animation-name:nDry}     @keyframes nDry{0%,27%{transform:translateY(-150px)}29%,36%{transform:translateY(0)}38%,100%{transform:translateY(-150px)}}
+.nFrost{animation-name:nFrost} @keyframes nFrost{0%,58%{transform:translateY(-150px)}60.5%,84%{transform:translateY(0)}86.5%,100%{transform:translateY(-150px)}}
+</style>
+</head>
+<body>
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fieldnote preview animation">
+<defs>
+  <linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0e8"/><stop offset="1" stop-color="#eaf3e3"/></linearGradient>
+  <linearGradient id="duskg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a5b"/><stop offset="1" stop-color="#f7d9a8"/></linearGradient>
+  <linearGradient id="nightg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1b33"/><stop offset="1" stop-color="#2c3e5c"/></linearGradient>
+  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3f2a1c"/></linearGradient>
+  <mask id="cres"><rect width="1280" height="720" fill="#fff"/><circle cx="614" cy="120" r="27" fill="#000"/></mask>
+  <clipPath id="rainclip"><rect x="250" y="160" width="180" height="396"/></clipPath>
+  <clipPath id="screen"><rect x="866" y="70" width="288" height="580" rx="32"/></clipPath>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e2a22" flood-opacity=".2"/></filter>
+  <g id="seed">
+    <path d="M0 0C-2-26 2-46 0-66" stroke="#3e7a43" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M0-56C-14-74-38-72-46-62C-34-50-12-48 0-56Z" fill="#5fa05a"/>
+    <path d="M0-64C14-82 40-82 50-72C38-58 14-56 0-64Z" fill="#6db564"/>
+  </g>
+  <g id="rime">
+    <path d="M0-56C-14-74-38-72-46-62C-34-50-12-48 0-56Z M0-64C14-82 40-82 50-72C38-58 14-56 0-64Z" fill="none" stroke="#eaf7ff" stroke-width="2.5"/>
+  </g>
+  <path id="spark" d="M0-6V6M-6 0H6M-4-4L4 4M-4 4L4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</defs>
+
+<!-- sky -->
+<rect width="1280" height="720" fill="url(#day)"/>
+<rect class="a dusk" width="1280" height="720" fill="url(#duskg)"/>
+<rect class="a night" width="1280" height="720" fill="url(#nightg)"/>
+<g class="a stars" fill="#fff">
+  <circle cx="520" cy="60" r="2"/><circle cx="700" cy="70" r="1.6"/><circle cx="760" cy="150" r="2.2"/><circle cx="180" cy="60" r="1.6"/>
+  <circle cx="120" cy="150" r="2"/><circle cx="330" cy="46" r="1.5"/><circle cx="450" cy="130" r="1.8"/><circle cx="820" cy="40" r="1.6"/>
+  <circle cx="60" cy="240" r="1.5"/><circle cx="530" cy="220" r="1.8"/><circle cx="720" cy="270" r="1.5"/><circle cx="380" cy="230" r="1.6"/><circle cx="250" cy="260" r="1.4"/>
+</g>
+<g class="a sun ease"><circle cx="250" cy="170" r="70" fill="#f6c453" opacity=".25"/><circle cx="250" cy="170" r="46" fill="#f6c453"/></g>
+<g class="a moon ease"><circle cx="600" cy="130" r="32" fill="#eef0e6" mask="url(#cres)"/></g>
+
+<!-- land -->
+<path d="M0 470C160 430 300 455 420 445C560 432 680 470 820 450C960 432 1120 455 1280 440V560H0Z" fill="#8db27a"/>
+<path d="M0 520C200 495 380 515 560 505C740 495 900 520 1280 500V560H0Z" fill="#6f9a5f"/>
+
+<!-- rain cloud -->
+<g class="a cloud"><path d="M262 160a30 30 0 0 1 22-48a42 42 0 0 1 80-6a30 30 0 0 1 36 54Z" fill="#e4eaee"/></g>
+<g class="a rainwin" clip-path="url(#rainclip)">
+  <path class="rainfall" stroke="#7fb6d9" stroke-width="2.5" stroke-linecap="round" fill="none" d="M264 100v14M292 130v14M320 100v14M348 130v14M376 100v14M404 130v14M264 160v14M292 190v14M320 160v14M348 190v14M376 160v14M404 190v14M264 220v14M292 250v14M320 220v14M348 250v14M376 220v14M404 250v14M264 280v14M292 310v14M320 280v14M348 310v14M376 280v14M404 310v14M264 340v14M292 370v14M320 340v14M348 370v14M376 340v14M404 370v14M264 400v14M292 430v14M320 400v14M348 430v14M376 400v14M404 430v14M264 460v14M292 490v14M320 460v14M348 490v14M376 460v14M404 490v14M264 520v14M292 550v14M320 520v14M348 550v14M376 520v14M404 550v14"/>
+</g>
+
+<!-- stake + Fieldnote -->
+<path d="M408 240L420 226L432 240V600H408Z" fill="#b9875a"/>
+<path d="M414 250V590M425 260V590" stroke="#a0724a" stroke-width="1.5"/>
+<rect x="404" y="278" width="32" height="18" rx="5" fill="#24342a"/>
+<rect x="378" y="290" width="84" height="124" rx="30" fill="#efe9da" stroke="#24342a" stroke-width="3"/>
+<circle cx="420" cy="338" r="22" fill="#1e2a22"/>
+<path d="M420 326C420 326 411 337 411 342a9 9 0 0 0 18 0C429 337 420 326 420 326Z" fill="#7fb6d9"/>
+<path d="M404 370H436M408 378H432" stroke="#c9c1ad" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M444 404C458 430 446 480 446 560" stroke="#24342a" stroke-width="3" fill="none"/>
+
+<!-- soil -->
+<path d="M0 556C120 548 260 560 400 552C560 544 700 560 860 552C1000 546 1140 558 1280 550V720H0Z" fill="url(#soil)"/>
+<g fill="#4f3624"><ellipse cx="90" cy="600" rx="6" ry="3"/><ellipse cx="310" cy="590" rx="5" ry="2.5"/><ellipse cx="520" cy="606" rx="7" ry="3"/><ellipse cx="700" cy="592" rx="5" ry="2.5"/><ellipse cx="180" cy="700" rx="6" ry="3"/><ellipse cx="800" cy="700" rx="6" ry="3"/></g>
+<path d="M446 560V604" stroke="#9aa3a0" stroke-width="4" stroke-linecap="round"/>
+
+<!-- seedlings (sway, frost rime at night) -->
+<g transform="translate(150 556) scale(.8)"><g class="sway" style="--d:-1s"><use href="#seed"/><g class="a frost"><use href="#rime"/><g transform="translate(-42 -62)"><use class="twinkle" href="#spark"/></g></g></g></g>
+<g transform="translate(260 556) scale(1.1)"><g class="sway"><use href="#seed"/><g class="a frost"><use href="#rime"/><g transform="translate(-42 -62)"><use class="twinkle" href="#spark"/></g><g transform="translate(46 -72)"><use class="twinkle" href="#spark" style="--d:-.5s"/></g></g></g></g>
+<g transform="translate(570 556) scale(1.25)"><g class="sway" style="--d:-2.2s"><use href="#seed"/><g class="a frost"><use href="#rime"/><g transform="translate(44 -72)"><use class="twinkle" href="#spark" style="--d:-.3s"/></g><g transform="translate(-24 -60)"><use class="twinkle" href="#spark" style="--d:-.7s"/></g></g></g></g>
+<g transform="translate(690 556) scale(.9)"><g class="sway" style="--d:-3s"><use href="#seed"/><g class="a frost"><use href="#rime"/><g transform="translate(-40 -62)"><use class="twinkle" href="#spark" style="--d:-.6s"/></g></g></g></g>
+
+<!-- night shade over the scene -->
+<rect class="a shade" width="1280" height="720" fill="#0b1630"/>
+
+<!-- LED + signal -->
+<circle class="led" cx="420" cy="394" r="10" fill="#6fd18b" opacity=".35"/>
+<circle class="led" cx="420" cy="394" r="4.5" fill="#6fd18b"/>
+<g stroke="#f4efe3" stroke-width="3.5" stroke-linecap="round" fill="none">
+  <path class="arc" d="M468 292a14 14 0 0 1 14 14"/>
+  <path class="arc" style="--d:-1.75s" d="M468 280a26 26 0 0 1 26 26"/>
+  <path class="arc" style="--d:-1.5s" d="M468 268a38 38 0 0 1 38 38"/>
+</g>
+
+<!-- wordmark + caption -->
+<rect x="44" y="38" width="208" height="58" rx="29" fill="#f4efe3" opacity=".95"/>
+<rect x="56" y="47" width="40" height="40" rx="10" fill="#2f6b43"/>
+<path d="M76 53C76 53 66 65 66 71.5a10 10 0 0 0 20 0C86 65 76 53 76 53Z" fill="#f4efe3"/>
+<text x="106" y="77" class="serif" font-size="28" font-weight="700" fill="#1e2a22">Fieldnote</text>
+<text x="60" y="644" class="sans" font-size="26" font-weight="650" fill="#f4efe3">Soil moisture and frost alerts, from a garden stake.</text>
+<text x="60" y="682" class="sans" font-size="21" font-weight="700" fill="#f6c453">Preorders open April 2 · $79 · Ships in June</text>
+
+<!-- phone -->
+<rect x="852" y="56" width="316" height="608" rx="44" fill="#17211b" filter="url(#sh)"/>
+<rect x="866" y="70" width="288" height="580" rx="32" fill="#f6f2e8"/>
+<g clip-path="url(#screen)" class="sans">
+  <text x="892" y="100" font-size="15" font-weight="600" fill="#1e2a22">9:41</text>
+  <rect x="1106" y="90" width="24" height="11" rx="3" fill="none" stroke="#1e2a22" stroke-width="1.5"/><rect x="1109" y="93" width="15" height="5" rx="1" fill="#1e2a22"/>
+  <text x="890" y="150" class="serif" font-size="26" font-weight="700" fill="#1e2a22">Raised bed 2</text>
+  <circle cx="895" cy="170" r="4" fill="#4c9a5c"/><text x="906" y="175" font-size="14" fill="#5c6b60">Fieldnote · live</text>
+
+  <rect x="882" y="192" width="256" height="140" rx="20" fill="#fff" stroke="#e7e0d0"/>
+  <text x="900" y="220" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5c6b60">SOIL MOISTURE</text>
+  <g font-size="54" font-weight="750" fill="#1e2a22">
+    <text class="a n64" x="900" y="280">64%</text><text class="a n52" x="900" y="280">52%</text><text class="a n41" x="900" y="280">41%</text>
+    <text class="a n73" x="900" y="280">73%</text><text class="a n68" x="900" y="280">68%</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="end">
+    <text class="a sOk" x="1120" y="276" fill="#2f6b43">Just right</text>
+    <text class="a sDry" x="1120" y="276" fill="#b5651d">Thirsty</text>
+    <text class="a sWet" x="1120" y="276" fill="#2c7da0">Just watered</text>
+  </g>
+  <rect x="900" y="302" width="220" height="12" rx="6" fill="#e6e0d2"/>
+  <rect class="a bar" x="900" y="302" width="220" height="12" rx="6" fill="#4c9a5c"/>
+
+  <rect x="882" y="346" width="256" height="124" rx="20" fill="#fff" stroke="#e7e0d0"/>
+  <text x="900" y="374" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5c6b60">FROST RISK</text>
+  <g class="a fLow"><rect x="900" y="388" width="76" height="34" rx="17" fill="#ddefd9"/><text x="938" y="411" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6b43">Low</text>
+    <text x="900" y="450" font-size="15" fill="#45524a">Nothing to do tonight</text></g>
+  <g class="a fHigh"><rect x="900" y="388" width="92" height="34" rx="17" fill="#d6eaf7"/><text x="946" y="411" text-anchor="middle" font-size="16" font-weight="700" fill="#1f5e86">High</text>
+    <text x="900" y="450" font-size="15" font-weight="600" fill="#1f5e86">Cover seedlings tonight</text></g>
+
+  <rect x="882" y="484" width="256" height="112" rx="20" fill="#fff" stroke="#e7e0d0"/>
+  <text x="900" y="512" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5c6b60">AT THE STAKE</text>
+  <g font-size="42" font-weight="750" fill="#1e2a22">
+    <text class="a t64" x="900" y="566">64°F</text><text class="a t51" x="900" y="566">51°F</text>
+    <text class="a t33" x="900" y="566" fill="#1f5e86">33°F</text><text class="a t46" x="900" y="566">46°F</text>
+  </g>
+  <text x="1120" y="562" text-anchor="end" font-size="13" fill="#5c6b60">plant height</text>
+  <rect x="960" y="630" width="100" height="5" rx="2.5" fill="#17211b" opacity=".55"/>
+
+  <g class="a nDry ease">
+    <rect x="878" y="108" width="264" height="88" rx="18" fill="#fff" stroke="#e2dccd" filter="url(#sh)"/>
+    <rect x="892" y="124" width="28" height="28" rx="7" fill="#2f6b43"/>
+    <path d="M906 129C906 129 899 137 899 141a7 7 0 0 0 14 0C913 137 906 129 906 129Z" fill="#f4efe3"/>
+    <text x="932" y="138" font-size="15" font-weight="700" fill="#1e2a22">Bed 2 is thirsty</text>
+    <text x="932" y="158" font-size="13" fill="#45524a">Soil moisture is down to 41%.</text>
+    <text x="932" y="176" font-size="13" fill="#45524a">Water today.</text>
+  </g>
+  <g class="a nFrost ease">
+    <rect x="878" y="108" width="264" height="88" rx="18" fill="#fff" stroke="#e2dccd" filter="url(#sh)"/>
+    <rect x="892" y="124" width="28" height="28" rx="7" fill="#1f5e86"/>
+    <path d="M906 128V148M897 133L915 143M897 143L915 133" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text x="932" y="138" font-size="15" font-weight="700" fill="#1e2a22">Frost risk tonight</text>
+    <text x="932" y="158" font-size="13" fill="#45524a">33°F at plant height.</text>
+    <text x="932" y="176" font-size="13" fill="#45524a">Cover your seedlings.</text>
+  </g>
+</g>
+<rect x="972" y="82" width="76" height="24" rx="12" fill="#17211b"/>
+</svg>
+</body>
+</html>
