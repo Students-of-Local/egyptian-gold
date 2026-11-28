@@ -1,0 +1,1 @@
+Build a pricing page for Tidy, a small app that cleans up messy spreadsheets. There is a Free plan and a Pro plan at $8 a month. It should work on phones and desktops. Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.

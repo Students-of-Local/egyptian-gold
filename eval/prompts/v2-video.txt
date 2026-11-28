@@ -1,0 +1,1 @@
+Make a 20-second animated explainer video showing how a pin tumbler lock opens when the right key goes in, built in code as one self-contained HTML file at 1920x1080 that plays automatically when opened so I can screen-record it to MP4. Reply with the complete file in a single ```html code block.
