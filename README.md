@@ -55,6 +55,27 @@ Opus won six of the 18: a pull request description, a page, a flat-Earth
 fact-check, a 3-day study plan, a vaccine code video and a picture book
 cover prompt. Each loss and its cause is in [EVIDENCE.md](EVIDENCE.md).
 
+### Sites, link previews and logos: 3 new prompts
+
+Tested the updated `neon-design` and `neon-art` skills on three held-out prompts
+(Set K) frozen before any run. Every site and logo folder was rendered and
+checked with `eval/site.ts`, then judged blind by Claude Opus 5.5 and Gemini 4
+Neon in both orders with recorded seeds (random tiebreak on disagreement; 0
+needed). Every delivered file, judged contact sheet and verdict is in
+[`eval/answers/site/`](eval/answers/site) and
+[`eval/results/site-verdicts.json`](eval/results/site-verdicts.json).
+
+| Prompt | Neon | Opus | Tie | Opus judge | Neon judge | Checker fails (Neon / Opus) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Second Story Books site (`k1-site`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 10 |
+| Fieldnote launch page + preview video (`k2-video`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 9 |
+| Keystone Land Surveying logo set (`k3-logo`) | **4** | 0 | 0 | 2 to 0 | 2 to 0 | 0 / 1 |
+| **Total** | **12** | 0 | 0 | **6 to 0** | **6 to 0** | **0 / 20** |
+
+Caveat: Gemini 4 Neon judged its own outputs as one of the two judges, so
+Opus-only verdicts (6 to 0) are reported separately and Neon-only or
+tiebreak-Neon wins are not treated as decisive on their own.
+
 ### See for yourself
 
 Each image puts Neon with the skills on the left or top and Opus 5.5 on the
