@@ -78,10 +78,6 @@ Section 1 lists every prompt.
   fresh chat prompts 58 to 36 with 2 ties; bare Opus did worse, 63 to 29 with
   4 ties. The tuned chat rounds in sections 2 and 3 used the old prompt and
   were not rerun.
-- **Neon's own global rules.** `agy` loads `~/.gemini/GEMINI.md`,
-  `~/.gemini/AGENTS.md` and every skill in `~/.gemini/config/skills/` on
-  every run. On the test machine those held developer workflow notes and
-  unrelated browser and desktop skills, not these skills.
 
 - **A name and footer, removed.** The machine that ran Neon has a global
   `~/.gemini/AGENTS.md` that tells every agent to greet its owner by name and
