@@ -128,7 +128,11 @@ site's own domain:
 
 No platform shows an SVG preview: `og:image` is a PNG or JPG, under 600 KB
 (WhatsApp's limit), rendered from your og.svg or og.html. Say which PNGs and
-the `.ico` your SVGs become.
+the `.ico` your SVGs become. If the user gave no domain, do not invent one or
+ship `https://example.com/`: leave out `canonical`, `og:url`, `og:image`,
+`og:video`, `og:video:secure_url` and `twitter:image`, still deliver the card
+and icons, and list the live domain first under what the owner should add
+before deploy.
 
 **Moving preview.** When the site has a product video, add `og:video` and
 `og:video:secure_url` (the https `.mp4`), `og:video:type` `video/mp4`,
@@ -219,6 +223,8 @@ can't, check the source:
    plan or column of a table can be read without scrolling sideways.
 10. No text under 13px at either width, table headers and fine print
     included.
-11. The head has every tag in section 4, `og:image` is a PNG or JPG with
-    absolute https URLs, and the card and icon follow section 4's numbers.
+11. The head has every tag in section 4 (or omits domain-bound URLs and lists
+    the domain for the owner when none was given), `og:image` is a PNG or JPG
+    with absolute https URLs when a domain is known, and the card and icon
+    follow section 4's numbers.
 12. `_headers` has the CSP, and the CSP allows the page's own inline code.
