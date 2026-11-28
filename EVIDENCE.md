@@ -45,6 +45,8 @@ Section 1 lists every prompt.
   [`eval/chat/fresh.json`](eval/chat/fresh.json) and
   [`eval/prompts/`](eval/prompts), and every verdict with the judge's reason
   is in [`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json).
+  Every answer the judges read is in [`eval/answers/`](eval/answers), so any
+  verdict can be checked or judged again.
 - **Two samples.** Each chat prompt was run twice on Neon and twice on Opus,
   and each Neon sample was judged against a different Opus answer.
 - **Settings.** Neon ran in the Antigravity CLI (`agy`) with the matching

@@ -1,0 +1,30 @@
+# The judged answers
+
+Every answer behind the 120 verdicts in [`../results/fresh-verdicts.json`](../results/fresh-verdicts.json), exactly as the judges saw it. Read any pair and decide for yourself, or judge them again.
+
+## Chat: 12 prompts, two samples from each model
+
+| Folder | What it holds |
+| --- | --- |
+| `chat/neon-1/`, `chat/neon-2/` | Gemini 4 Neon with the skills, two independent runs |
+| `chat/opus-1/`, `chat/opus-2/` | Claude Opus 5.5 with web search and nothing else, two independent runs |
+
+Each file is named for its prompt: `f1-tutor.md` answers `f1-tutor` in [`../chat/fresh.json`](../chat/fresh.json), which also holds the answer key the judges graded against. Sample 1 of each model was judged against sample 1 of the other, and sample 2 against sample 2. Prompts starting with `f` are the first held-out set; prompts starting with `g` are the second, run on the skills as shipped.
+
+To judge them again on your own sign-in:
+
+```sh
+node eval/judge.ts eval/answers/chat/opus-1 eval/answers/chat/neon-1 eval/chat/fresh.json
+```
+
+## Pages, videos and art: 6 prompts, one run from each model
+
+| File | What it is |
+| --- | --- |
+| `craft/<id>/neon.html`, `opus.html` | The page or code video each model built. Open it in a browser. |
+| `craft/<id>/neon-judged.jpg`, `opus-judged.jpg` | What the judges saw: the page at 1280px and 390px side by side, or six frames of the video |
+| `craft/<id>/neon.md`, `opus.md` | For art, the image prompt each model wrote |
+
+The prompts are in [`../prompts/`](../prompts/), under the same ids.
+
+No answer was edited after the judges saw it.
