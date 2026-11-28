@@ -1,6 +1,6 @@
 ---
 name: neon-art
-description: Use when asked to make or plan an image, illustration, cover, poster, logo idea, icon, mood board or music, to write a prompt for an image or music model, or to fix a generation that looks generic, glossy or wrong.
+description: Use when asked to make or plan an image, illustration, cover, poster, logo, favicon or app icon, mood board or music, to write a prompt for an image or music model, or to fix a generation that looks generic, glossy or wrong.
 ---
 
 # Art with Gemini Neon
@@ -83,6 +83,41 @@ Brief the same way: who it's for, length, tempo in BPM, instruments by name,
 structure ("8 bars intro, verse, chorus, verse, chorus, 4 bars out"), and the
 mood in concrete terms ("a porch at dusk, brushed snare, upright bass"). No
 "epic" or "beautiful". Never imitate a living artist or a real voice.
+
+## 6. Logos and icons (vector)
+
+A logo is drawn, not generated: write it as SVG paths yourself.
+
+1. **One idea from the subject.** List three things only this business has
+   (a wood-fired oven, dawn flour dust, hearth loaves). Name the three marks
+   everyone in its category uses (a wheat stalk, a chef hat, a rolling pin for
+   a bakery) and don't use them as they are. The mark carries one idea, two at
+   most: stacking four category symbols together is clip art.
+2. **Geometry.** Build on a grid in a 64 or 128 unit viewBox, with round
+   numbers and one stroke weight. Two colors plus a neutral. No gradients,
+   shadows, filters, bevels or raster images: they don't embroider, stamp or
+   cut.
+3. **The mark at 16px.** The mark is the logo's symbol alone in a square,
+   filling it to about 4 units from the edge of 64. At 16px only shapes
+   wider than 2px survive: two or three bold shapes, open counters, nothing
+   thinner than 6 units of 64. If the full symbol is too busy, draw a
+   simpler one for small sizes; never shrink detail. Make `mark.svg` hold
+   contrast on both light (`#f1f3f4`) and dark (`#202124`) tab bars: place the
+   symbol on a solid mid-tone tile or pick a foreground color that contrasts
+   cleanly with both.
+4. **Lettering.** Pick a typeface with a reason from the character (a
+   stamped slab for a foundry, a warm serif for a bakery) and give a full
+   fallback stack, or draw the name as paths. A tagline under the name is
+   at least 40 percent of the name's cap height with tracking 0.2em or less;
+   drop it from small versions. Lockup 2:1 to 6:1 wide.
+5. **Versions.** `logo.svg` for light grounds, `logo-reversed.svg` for dark
+   ones (light ink, same shapes), `logo-mono.svg` in one solid color with no
+   tints (it must survive a rubber stamp: no hairlines, no counters that fill
+   in) and `mark.svg`. Deliver the reversed file even when not asked.
+6. **Review.** Render all of it on one contact sheet, light and dark, the
+   mark at 16, 32, 180 and 512 (`node eval/site.ts logo <dir> <out>` in this
+   repo). Fix what fails at 16px and on dark before you hand it over, and say
+   what you checked.
 
 ## Never
 
