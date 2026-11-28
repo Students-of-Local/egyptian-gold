@@ -1,36 +1,57 @@
 # Egyptian Gold
 
 [![CI](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml/badge.svg)](https://github.com/Students-of-Local/egyptian-gold/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d9ab4f.svg)](LICENSE)
+[![Verdicts published](https://img.shields.io/badge/verdicts-120%20published-d9ab4f.svg)](eval/results/fresh-verdicts.json)
 
-Skills and rules that make Gemini 4 Neon's design, video, art, writing and
-research match or beat Claude Opus 5.5 in blind tests, with every result
-published, losses included.
+![Egyptian Gold. Judged blind against Claude Opus 5.5 on prompts it had never seen, Neon with the skills as shipped won 35 verdicts to 23, and 76 to 40 over both rounds. It leads on chat and web pages and trails on code video and art.](assets/hero.png)
+
+Skills and rules for Gemini 4 Neon's design, video, art, writing and
+research, judged blind against Claude Opus 5.5 on prompts written after the
+skills were frozen. With them Neon leads on chat and web pages and still
+trails on code video and image prompts. Every verdict and both answers it
+judged are published, losses included.
+
+**[Set up in 60 seconds](#set-up-in-60-seconds)** ·
+**[The evidence](EVIDENCE.md)** · **[Every answer](eval/answers)** ·
+**[Neon's quirks and fixes](QUIRKS.md)** · **[Why this exists](WHY.md)**
 
 ## The scoreboard
 
-Neon with these skills against Opus 5.5 with no instructions, on prompts
-written after the skills were frozen. Two blind judges (Opus and Grok), each
-run in both answer orders: 4 verdicts per comparison, 8 for chat prompts (two
-samples). Method, each judge's own count and every verdict:
-[EVIDENCE.md](EVIDENCE.md).
+Neon with these skills against Opus 5.5 with no instructions. Two blind
+judges, Opus and Grok, graded every pair in both answer orders.
 
-| Task | Prompts | Shipped skills: Neon | Opus | Tie | Both sets: Neon | Opus | Tie |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Chat: tutoring, fact-checks, humanities, Veo plans, proofreading, a PR description, study plans | 6 + 6 | **30** | 16 | 2 | **63** | 29 | 4 |
-| Web pages, phone and desktop | 1 + 1 | **4** | 0 | 0 | **5** | 3 | 0 |
-| 20 second code videos | 1 + 1 | 0 | **4** | 0 | 4 | 4 | 0 |
-| Image prompts for posters and covers | 1 + 1 | 1 | **3** | 0 | 4 | 4 | 0 |
-| **Total** | 9 + 9 | **35** | 23 | 2 | **76** | 40 | 4 |
+### The skills as shipped: 9 new prompts
 
-"Shipped skills" is the second set of nine prompts. The first set ran on an
-earlier version, and the three failures it found were fixed in the skills
-shipped here. Both judges preferred Neon across all 18 prompts: Grok 37 to 19
-with 4 ties, Opus as judge 39 to 21.
+| Task | Neon | Opus | Tie |
+| --- | --- | --- | --- |
+| Chat, 6 prompts: a calculus tutor, a fact-check, Kierkegaard, Veo prompts, proofreading, a study plan | **30** | 16 | 2 |
+| Web page, phone and desktop | **4** | 0 | 0 |
+| 20 second code video | 0 | **4** | 0 |
+| Image prompt for a book cover | 1 | **3** | 0 |
+| **Total** | **35** | 23 | 2 |
+
+### Both rounds: 18 new prompts
+
+The first round of nine ran on an earlier version. Its three failures, a pull
+request description, a philosophy answer that stopped short of the author's
+conclusion and a page with placeholder text, were fixed in the shipped skills,
+and the second round tested the fixes.
+
+| Task | Neon | Opus | Tie |
+| --- | --- | --- | --- |
+| Chat, 12 prompts | **63** | 29 | 4 |
+| Web pages, 2 prompts | **5** | 3 | 0 |
+| 20 second code videos, 2 prompts | 4 | 4 | 0 |
+| Image prompts, 2 prompts | 4 | 4 | 0 |
+| **Total** | **76** | 40 | 4 |
+
+Both judges preferred Neon over both rounds: Grok 37 to 19 with 4 ties, Opus
+as judge 39 to 21.
 
 Opus won six of the 18: a pull request description, a page, a flat-Earth
 fact-check, a 3-day study plan, a vaccine code video and a picture book
-cover prompt. On the prompts used to build the skills, Neon won 60 to 30 on
-chat and 27 to 4 on design, video and art.
+cover prompt. Each loss and its cause is in [EVIDENCE.md](EVIDENCE.md).
 
 ### See for yourself
 

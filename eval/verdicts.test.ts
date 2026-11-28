@@ -36,12 +36,55 @@ test("the docs report the published counts", () => {
   assert.deepEqual(count((v) => v.set.startsWith("fresh-1")), [41, 17, 2]);
   assert.deepEqual(count((v) => v.judge === "grok"), [37, 19, 4]);
   assert.deepEqual(count((v) => v.judge === "opus"), [39, 21, 0]);
-  assert.match(readme, /\*\*76\*\* \| 40 \| 4 \|/);
-  assert.match(readme, /\*\*35\*\* \| 23 \| 2 \|/);
   assert.match(evidence, /\*\*35\*\* \| 23 \| 2 \|/);
   assert.match(evidence, /\*\*41\*\* \| 17 \| 2 \|/);
   assert.match(evidence, /won 76 blind verdicts to Opus's 40, with 4 ties/);
   assert.match(evidence, /Grok 37 to 19 with 4 ties, Opus as judge 39 to\s+21/);
   const shippedCraft = count((v) => v.set.startsWith("fresh-2") && !v.kind.startsWith("chat"));
   assert.match(evidence, new RegExp(`design, video and art went ${shippedCraft[0]} to ${shippedCraft[1]}:`));
+});
+
+type Task = "chat" | "page" | "video" | "art";
+
+function taskOf(v: Verdict): Task {
+  if (v.kind.startsWith("chat")) return "chat";
+  if (v.kind === "art prompt") return "art";
+  return v.prompt.endsWith("-page") ? "page" : "video";
+}
+
+// Rows of the first table under a README heading, keyed by label, as [neon, opus, tie].
+function table(heading: string): Map<string, number[]> {
+  const at = readme.indexOf(`### ${heading}`);
+  assert.ok(at >= 0, `README has no "### ${heading}" section`);
+  const rows = new Map<string, number[]>();
+  for (const line of readme.slice(at).split("\n").slice(1)) {
+    if (line.startsWith("#")) break;
+    const cells = line.split("|").slice(1, -1).map((c) => c.trim().replace(/\*\*/g, ""));
+    if (cells.length === 4 && /^\d+$/.test(cells[1] ?? "")) rows.set(cells[0] as string, cells.slice(1).map(Number));
+  }
+  return rows;
+}
+
+// Each README scoreboard row must equal the count from the verdicts, row by row.
+test("the README scoreboards match the verdicts", () => {
+  const labels: Array<[string, Task | "total"]> = [
+    ["Chat", "chat"],
+    ["Web page", "page"],
+    ["20 second code video", "video"],
+    ["Image prompt", "art"],
+    ["Total", "total"],
+  ];
+  for (const [heading, inSet] of [
+    ["The skills as shipped", (v: Verdict) => v.set.startsWith("fresh-2")],
+    ["Both rounds", () => true],
+  ] as const) {
+    const rows = table(heading);
+    assert.equal(rows.size, labels.length, `${heading}: expected ${labels.length} rows`);
+    for (const [prefix, task] of labels) {
+      const row = [...rows].find(([label]) => label.startsWith(prefix));
+      assert.ok(row, `${heading}: no row starting "${prefix}"`);
+      const want = count((v) => inSet(v) && (task === "total" || taskOf(v) === task));
+      assert.deepEqual(row[1], want, `${heading}: ${row[0]}`);
+    }
+  }
 });
