@@ -115,6 +115,11 @@ export function extractJsonVerdict(output: string): RawVerdict | null {
   }
 }
 
+/** Fills every slot in one pass, so text inside an answer ("{b}", "$&") is never read as a slot or a pattern. */
+export function fillRubric(slots: Record<"prompt" | "key" | "a" | "b", string>, rubric: string = RUBRIC): string {
+  return rubric.replace(/\{(prompt|key|a|b)\}/g, (_, name: keyof typeof slots) => slots[name]);
+}
+
 export function mapSwappedVerdict(raw: RawVerdict, order: "xy" | "yx"): MappedVerdict {
   const afterKey: "A" | "B" = order === "xy" ? "B" : "A";
   const beforeKey: "A" | "B" = order === "xy" ? "A" : "B";
@@ -218,10 +223,7 @@ async function main(argv: string[]): Promise<number> {
     for (const judgeCmd of judges) {
       for (const order of ["xy", "yx"] as const) {
         const [a, b] = order === "xy" ? [before, after] : [after, before];
-        const promptText = RUBRIC.replace("{prompt}", s.prompt)
-          .replace("{key}", s.key)
-          .replace("{a}", a)
-          .replace("{b}", b);
+        const promptText = fillRubric({ prompt: s.prompt, key: s.key, a, b });
         jobs.push({ id: s.id, judgeCmd, order, promptText });
       }
     }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { extractJsonVerdict, mapSwappedVerdict, splitCommand } from "./judge.ts";
+import { fillRubric, extractJsonVerdict, mapSwappedVerdict, splitCommand } from "./judge.ts";
 
 test("mapSwappedVerdict maps xy and yx orders symmetrically", () => {
   const alwaysPreferAfterXY = mapSwappedVerdict({ A: 6, B: 9, winner: "B", why: "B wins" }, "xy");
@@ -32,4 +32,9 @@ test("extractJsonVerdict parses the last valid verdict object and splitCommand h
     "--tools",
     "",
   ]);
+});
+
+test("fillRubric keeps answer text literal", () => {
+  const out = fillRubric({ prompt: "P", key: "K", a: "costs $& and {b}", b: "B text" }, "{prompt}|{key}|{a}|{b}");
+  assert.equal(out, "P|K|costs $& and {b}|B text");
 });
