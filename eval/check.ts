@@ -129,11 +129,17 @@ function measureInPage(): FrameMetrics {
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
     if (!rect.width) continue;
-    // Start at the text's own element: a box that hides its own overflow clips its own text.
-    for (let parent: HTMLElement | null = el; parent && parent !== document.body; parent = parent.parentElement) {
-      if (window.getComputedStyle(parent).overflowX === "visible") continue;
+    // Walk from the text's own element up to <html>. Only hidden and clip cut text off; auto and
+    // scroll leave it reachable. Each axis is checked only where that box hides it.
+    for (let parent: Element | null = el; parent; parent = parent.parentElement) {
+      const style = window.getComputedStyle(parent);
+      const hidesX = style.overflowX === "hidden" || style.overflowX === "clip";
+      const hidesY = style.overflowY === "hidden" || style.overflowY === "clip";
+      if (!hidesX && !hidesY) continue;
       const box = parent.getBoundingClientRect();
-      if (rect.right > box.right + 1 || rect.left < box.left - 1) {
+      const outX = rect.right > box.right + 1 || rect.left < box.left - 1;
+      const outY = rect.bottom > box.bottom + 1 || rect.top < box.top - 1;
+      if ((hidesX && outX) || (hidesY && outY)) {
         clippedText++;
         break;
       }
