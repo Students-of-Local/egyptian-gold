@@ -22,9 +22,9 @@ node eval/judge.ts eval/answers/chat/opus-1 eval/answers/chat/neon-1 eval/chat/f
 | File | What it is |
 | --- | --- |
 | `craft/<id>/neon.html`, `opus.html` | The page or code video each model built. Open it in a browser. |
-| `craft/<id>/neon-judged.jpg`, `opus-judged.jpg` | What the judges saw: the page at 1280px and 390px side by side, or six frames of the video |
+| `craft/<id>/neon-judged.jpg`, `opus-judged.jpg` | A JPEG copy of the image the judges saw: the page at 1280px and 390px side by side, or six frames of the video |
 | `craft/<id>/neon.md`, `opus.md` | For art, the image prompt each model wrote |
 
 The prompts are in [`../prompts/`](../prompts/), under the same ids.
 
-No answer was edited after the judges saw it.
+No answer was edited after the judges saw it. [`SHA256SUMS`](SHA256SUMS) locks every file, and the tests fail if one changes; `shasum -a 256 -c SHA256SUMS` in this folder checks them by hand.

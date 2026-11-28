@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,16 +11,12 @@ const verdicts: { prompt: string; kind: string }[] = JSON.parse(
   fs.readFileSync(path.join(here, "results", "fresh-verdicts.json"), "utf8"),
 );
 
-// Rendered pages and videos are published in follow-up PRs, each removing its ids from this set.
-const renderedPending = new Set(["f8-video", "g8-video"]);
-
 // The files a verdict was judged on, relative to eval/answers.
 function judgedFiles(v: { prompt: string; kind: string }): string[] {
   const sample = /^chat, sample (\d)$/.exec(v.kind);
   if (sample) return ["neon", "opus"].map((who) => `chat/${who}-${sample[1]}/${v.prompt}.md`);
   if (v.kind === "art prompt") return ["neon", "opus"].map((who) => `craft/${v.prompt}/${who}.md`);
   if (v.kind.startsWith("rendered")) {
-    if (renderedPending.has(v.prompt)) return [];
     return ["neon", "opus"].flatMap((who) => [`craft/${v.prompt}/${who}.html`, `craft/${v.prompt}/${who}-judged.jpg`]);
   }
   throw new Error(`unknown verdict kind: ${v.kind}`);
@@ -31,7 +28,7 @@ function walk(dir: string): string[] {
   );
 }
 
-const onDisk = walk(root).filter((f) => f !== "README.md");
+const onDisk = walk(root).filter((f) => f !== "README.md" && f !== "SHA256SUMS");
 const needed = new Set(verdicts.flatMap(judgedFiles));
 
 test("every verdict's answers are published", () => {
@@ -48,4 +45,16 @@ test("no published answer names a local path", () => {
     .filter((f) => /\.(md|html)$/.test(f))
     .filter((f) => /file:\/\/|\/Users\/|\/private\/|\/home\//.test(fs.readFileSync(path.join(root, f), "utf8")));
   assert.deepEqual(leaks, []);
+});
+
+test("no published answer changed after it was locked", () => {
+  const locked: Record<string, string> = {};
+  for (const line of fs.readFileSync(path.join(root, "SHA256SUMS"), "utf8").trim().split("\n")) {
+    const m = /^([0-9a-f]{64}) {2}(.+)$/.exec(line);
+    assert.ok(m, `bad SHA256SUMS line: ${line}`);
+    locked[m[2] as string] = m[1] as string;
+  }
+  const actual: Record<string, string> = {};
+  for (const f of onDisk) actual[f] = createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex");
+  assert.deepEqual(actual, locked);
 });
