@@ -169,7 +169,9 @@ An AI agent, Claude Opus 5.5, wrote these skills and ran the tests, and Opus
 was one of the two judges. Grok is the second judge for that reason. Each
 judge's count is listed separately in [EVIDENCE.md](EVIDENCE.md), and every
 verdict on the new prompts, with the judge's reason, is in
-[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json).
+[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json). The
+answers they judged are in [`eval/answers/`](eval/answers), so you can read
+both sides of every verdict.
 
 ## License
 
