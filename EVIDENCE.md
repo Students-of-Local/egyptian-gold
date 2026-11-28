@@ -9,7 +9,8 @@ Opus 5.5.
 On 18 prompts written after the skills were frozen, Neon with these skills
 won 76 blind verdicts to Opus's 40, with 4 ties. It won the chat prompts
 clearly (63 to 29, 4 ties) and split design, video and art about evenly (13
-to 11). The second set tested the skills as shipped: 35 to 23 with 2 ties.
+to 11). The second set tested the skills as shipped, before two later edits
+to the study-plan rules: 35 to 23 with 2 ties.
 
 Both judges preferred Neon: Grok 37 to 19 with 4 ties, Opus as judge 39 to
 21.
@@ -93,6 +94,11 @@ Section 1 lists every prompt.
   three answer keys (s2, s4 and h4). They were replaced with unrelated
   examples before either fresh set ran. The tuned results for s2, s4 and h4
   came from the older text; s2 lost anyway.
+- **Edits after the second set.** The second set's study-plan loss had
+  general causes, and the research skill was changed for them afterward: one
+  ordering rule instead of two that conflicted, the timed test on the last day
+  for plans under 4 days, spaced review of earlier topics, and no asking for
+  facts the request already gives. No fresh set has tested those edits.
 - **One video judging, discarded.** In the first fresh set, the first frame
   capture recorded each video's opening frame six times. That judging was
   thrown out and the videos were judged again on frames taken at 1, 4, 7, 10,
@@ -121,7 +127,8 @@ with ties last when there were any.
 - The study plan: judges preferred Opus's plan, which spread vocabulary over
   all three days and put the timed test with its error review on day 3.
   Neon's put both grammar topics on day 1, the timed test on day 2, and asked
-  for an exam date the request already gave.
+  for an exam date the request already gave. The research skill was changed
+  for each of these afterward (see Disclosures).
 - The fact-check: Neon cited primary sources more closely, but it left out
   points in the key (the royal orb, Dante, the Columbus dispute being about
   size, not shape). Grok gave all four verdicts to Opus; Opus as judge gave
