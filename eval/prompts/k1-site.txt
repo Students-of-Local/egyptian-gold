@@ -1,0 +1,5 @@
+Build the one-page website for Second Story Books, a used bookshop up the stairs above a hardware store. They buy books for cash or store credit, are open Wednesday to Sunday from 11 to 7, and host a reading group on the first Thursday of each month at 7 pm. The site will live at https://secondstorybooks.shop. Most people will find it through links shared in local Facebook groups, iMessage and Slack, so the link preview and the browser tab icon matter as much as the page. It should load fast on a phone and be safe to host.
+
+Deliver: index.html (complete and self-contained, works on phones), the 1200x630 link preview image as og.svg or og.html, the icon as icon.svg, and a _headers file for the host (Netlify or Cloudflare Pages format).
+
+Reply with every file in its own fenced code block, with the file name alone on the line just before its block, like `index.html`. Text and SVG files only: for any PNG, give its SVG or HTML source and say which PNG it becomes, and we will render it.

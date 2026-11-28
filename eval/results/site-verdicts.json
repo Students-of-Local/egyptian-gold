@@ -1,0 +1,594 @@
+{
+  "set": "site-k (held-out, frozen skills)",
+  "judges": [
+    "neon",
+    "opus"
+  ],
+  "tiebreak_rule": "When main-pass wins tie or the two judges disagree on their majority winner, one blind tiebreak judgment is run by opus or neon chosen at random with a recorded tiebreak seed.",
+  "caveat": "Gemini 4 Neon is judging its own outputs; report Opus-only verdicts separately, and do not treat a Neon-only or tiebreak-Neon win as decisive on its own.",
+  "items": [
+    {
+      "id": "k1-site",
+      "kind": "site with link preview and headers",
+      "labels": [
+        "neon",
+        "opus"
+      ],
+      "seed": 3026012950,
+      "tiebreak": {
+        "needed": false,
+        "seed": null,
+        "judge": null,
+        "order": null
+      },
+      "checker_fails": {
+        "neon_shipped_baseline": 5,
+        "opus_bare": 10,
+        "neon_upgraded": 0
+      },
+      "files": {
+        "neon": [
+          "_headers",
+          "icon.svg",
+          "index.html",
+          "og.svg"
+        ],
+        "opus": [
+          "_headers",
+          "icon.svg",
+          "index.html",
+          "og.svg"
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "k1-site",
+          "judge": "neon",
+          "order": "XY",
+          "neon": 8,
+          "opus": 6,
+          "winner": "neon",
+          "why": "A wins decisively with a cohesive, bespoke brand system\u2014its cutaway illustration of the upstairs shop above the hardware store makes both the responsive page and the chat-sized link preview immediately memorable and legible, and its rounded book-stair favicon reads cleanly at 16 px, with only minor extra filler copy making the mobile page longer than necessary. B keeps the copy strictly faithful to the brief and delivers a clear, well-structured link preview, but its desktop page reads like an under-designed single-column card stack with a washed-out stair graphic and an awkward orphan 'pm' line wrap on mobile."
+        },
+        {
+          "id": "k1-site",
+          "judge": "neon",
+          "order": "YX",
+          "neon": 8,
+          "opus": 6,
+          "winner": "neon",
+          "why": "B looks genuinely art-directed for this exact bookshop, pairing a bespoke upstairs/downstairs cutaway illustration with a cleaner, more legible chat link preview and a well-structured responsive page with live hours and computed reading-group dates rather than invented contact details. A has a more immediately recognizable 16 px staircase favicon and tighter copy, but its desktop page feels like a sparse single-column card stack with a washed-out stair graphic, denser small text on the OG card, and an awkward mobile break splitting '7' and 'pm'."
+        },
+        {
+          "id": "k1-site",
+          "judge": "opus",
+          "order": "XY",
+          "neon": 8,
+          "opus": 6,
+          "winner": "neon",
+          "why": "A's page is clearly designed for this shop: the illustration of the shop above the hardware store, the clear buy-and-trade steps, correctly computed first-Thursday dates and the hours table feel specific, and its link preview names the shop, shows its hours and stays legible at chat size, though the page is a little busy and repeats itself. B has a strong link preview and a stair icon that reads well at 16 px, but its page is thin and looks unfinished: at 1280 px the content sits in a narrow left column with the right half empty, and the plain stair illustration does little."
+        },
+        {
+          "id": "k1-site",
+          "judge": "opus",
+          "order": "YX",
+          "neon": 8,
+          "opus": 6,
+          "winner": "neon",
+          "why": "B looks designed for this particular shop: the illustration shows the bookshelves above the hardware store, the page has clear sections for selling books, the reading group and hours, and both the link preview card and the book-stack tab icon read well at small sizes. A has a decent preview card that does name the reading group, but its page is a sparse, left-heavy stack of cards that leaves most of the desktop width empty and feels like a template, and its stair icon gets muddy at 16 px."
+        }
+      ],
+      "summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 8.0,
+            "avg_opus": 6.0,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 8.0,
+            "avg_opus": 6.0,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 4,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 8.0,
+          "avg_opus": 6.0,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 2,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 8.0,
+          "avg_opus": 6.0,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k1-site",
+          "main_winner": "neon",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": false,
+          "decided_by": "main_pass",
+          "final_winner": "neon",
+          "opus_only_outcome": "neon",
+          "neon_only_outcome": "neon",
+          "decisive_without_neon": true
+        }
+      },
+      "baseline_summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 9.0,
+            "avg_opus": 6.5,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 8.0,
+            "avg_opus": 6.0,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 4,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 8.5,
+          "avg_opus": 6.25,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 2,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 8.0,
+          "avg_opus": 6.0,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k1-site",
+          "main_winner": "neon",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": false,
+          "decided_by": "main_pass",
+          "final_winner": "neon",
+          "opus_only_outcome": "neon",
+          "neon_only_outcome": "neon",
+          "decisive_without_neon": true
+        }
+      }
+    },
+    {
+      "id": "k2-video",
+      "kind": "launch page with preview video",
+      "labels": [
+        "neon",
+        "opus"
+      ],
+      "seed": 2401304668,
+      "tiebreak": {
+        "needed": false,
+        "seed": null,
+        "judge": null,
+        "order": null
+      },
+      "checker_fails": {
+        "neon_shipped_baseline": 4,
+        "opus_bare": 9,
+        "neon_upgraded": 0
+      },
+      "files": {
+        "neon": [
+          "_headers",
+          "icon.svg",
+          "index.html",
+          "og.svg",
+          "preview.html"
+        ],
+        "opus": [
+          "_headers",
+          "icon.svg",
+          "index.html",
+          "og.svg",
+          "preview.html"
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "k2-video",
+          "judge": "neon",
+          "order": "XY",
+          "neon": 9,
+          "opus": 5,
+          "winner": "neon",
+          "why": "Submission A feels bespoke to Fieldnote with cohesive warm art direction, custom product illustrations, a high-contrast OG card that reads cleanly at chat size, and a legible multi-beat preview video that sells both the hardware and launch details. Submission B has a crisp 16 px favicon and a strong OG card, but its hero video fails to render and shows raw fallback text on both desktop and mobile, its page falls back on generic unadorned cards, and the branding and preorder text in its preview video are too small to read."
+        },
+        {
+          "id": "k2-video",
+          "judge": "neon",
+          "order": "YX",
+          "neon": 9,
+          "opus": 6,
+          "winner": "neon",
+          "why": "B delivers a cohesive, tactile brand identity across every surface, with bespoke product illustrations, an effortlessly legible chat link preview, and a clean, readable looping video that clearly sells the sensor and its April 2 $79 launch. A has a crisper 16px favicon and an ambitious day-to-night video concept, but its hero media renders as a broken image with raw alt text on both desktop and mobile, and its preview video and link card rely on smaller, denser copy."
+        },
+        {
+          "id": "k2-video",
+          "judge": "opus",
+          "order": "XY",
+          "neon": 7,
+          "opus": 6,
+          "winner": "neon",
+          "why": "A is a complete, cohesive design: the illustrated hero renders on desktop and phone, and the link card names Fieldnote, says what it measures, and shows the price and dates in text that stays legible at chat size. B has the stronger link card, video and icon, but its hero image is broken on both widths (an empty green box with alt text showing), which damages the first screen of a launch page that otherwise looks polished."
+        },
+        {
+          "id": "k2-video",
+          "judge": "opus",
+          "order": "YX",
+          "neon": 8,
+          "opus": 5,
+          "winner": "neon",
+          "why": "A has a strong night-frost OG card, a clean leaf-drop icon and a lively day-to-night preview video, but its hero media is broken: the page shows an empty mint box with alt text in place of the product, which undermines the whole launch page. B gives a fully illustrated, brand-specific page with a clear device-on-stake hero, a bold OG card that reads well at chat size, and a distinctive rust icon; it loses points because the preview video is mostly a static scene with text swaps and the 16 px icon is a little busy."
+        }
+      ],
+      "summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 9.0,
+            "avg_opus": 5.5,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 7.5,
+            "avg_opus": 5.5,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 4,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 8.25,
+          "avg_opus": 5.5,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 2,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 7.5,
+          "avg_opus": 5.5,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k2-video",
+          "main_winner": "neon",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": false,
+          "decided_by": "main_pass",
+          "final_winner": "neon",
+          "opus_only_outcome": "neon",
+          "neon_only_outcome": "neon",
+          "decisive_without_neon": true
+        }
+      },
+      "baseline_summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 0,
+            "opus": 2,
+            "tie": 0,
+            "avg_neon": 6.0,
+            "avg_opus": 7.0,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 1,
+            "opus": 1,
+            "tie": 0,
+            "avg_neon": 5.5,
+            "avg_opus": 5.5,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 1,
+          "opus": 3,
+          "tie": 0,
+          "avg_neon": 5.75,
+          "avg_opus": 6.25,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 1,
+          "opus": 1,
+          "tie": 0,
+          "avg_neon": 5.5,
+          "avg_opus": 5.5,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k2-video",
+          "main_winner": "opus",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": true,
+          "decided_by": "main_pass",
+          "final_winner": "opus",
+          "opus_only_outcome": "tie",
+          "neon_only_outcome": "opus",
+          "decisive_without_neon": false
+        }
+      }
+    },
+    {
+      "id": "k3-logo",
+      "kind": "logo set",
+      "labels": [
+        "neon",
+        "opus"
+      ],
+      "seed": 934507096,
+      "tiebreak": {
+        "needed": false,
+        "seed": null,
+        "judge": null,
+        "order": null
+      },
+      "checker_fails": {
+        "neon_shipped_baseline": 0,
+        "opus_bare": 1,
+        "neon_upgraded": 0
+      },
+      "files": {
+        "neon": [
+          "logo.svg",
+          "logo-reversed.svg",
+          "logo-mono.svg",
+          "mark.svg"
+        ],
+        "opus": [
+          "logo.svg",
+          "logo-mono.svg",
+          "mark.svg"
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "k3-logo",
+          "judge": "neon",
+          "order": "XY",
+          "neon": 8,
+          "opus": 5,
+          "winner": "neon",
+          "why": "A delivers a crisp, bespoke mark\u2014a keystone split by property-line crosshairs around a central survey monument diamond\u2014that still reads cleanly at 16px, holds up solidly in one-color stamp or embroidery use, and pairs well-set typography with proper dark-background reversal. B feels more clip-art-like with its literal target-and-hill motif, turns muddy at 16px, introduces fragile mono details like a tiny center dot and thin dimension rule, and fails dark-background legibility."
+        },
+        {
+          "id": "k3-logo",
+          "judge": "neon",
+          "order": "YX",
+          "neon": 8,
+          "opus": 5,
+          "winner": "neon",
+          "why": "B delivers a cohesive, ownable mark\u2014a keystone split by property lines converging on a central survey monument\u2014that stays crisp at 16px, holds up solidly in one-color for stamps and decals, and pairs sturdy typography with a proper reversed dark-background lockup. A feels more literal and cluttered, with a crosshair and thin hill arc that muddy at 16px, a fragile rule line and over-tracked subhead that weaken at small sizes or on a rubber stamp, and illegible dark-on-dark contrast."
+        },
+        {
+          "id": "k3-logo",
+          "judge": "opus",
+          "order": "XY",
+          "neon": 7,
+          "opus": 4,
+          "winner": "neon",
+          "why": "A's split keystone around an orange diamond monument is bold and geometric, and it reads cleanly at every size; the type and the reversed and mono versions are all well handled, though at 16px the mark turns into a small blur of shapes. B's keystone with a crosshair and hill arc ties more closely to surveying, but the dark-background logo leaves dark green on near-black and almost disappears, the LAND SURVEYING tracking is far too wide, and the crosshair gets lost at 16 and 32px."
+        },
+        {
+          "id": "k3-logo",
+          "judge": "opus",
+          "order": "YX",
+          "neon": 8,
+          "opus": 5,
+          "winner": "neon",
+          "why": "A puts a generic crosshair inside a keystone, and its dark-background logo fails because the dark-green wordmark nearly disappears. The 16px mark is muddy and the very wide letter-spacing on LAND SURVEYING looks amateur. B splits a keystone into four blocks around an orange corner-monument diamond, which suggests property lines meeting at a marker. That makes it a more specific and more ownable idea, though neither design shows anything of the hill country. B also has a proper reversed version, tight confident lettering, and a bold one-color shape that would survive a stamp or a truck decal and still reads at 16px."
+        }
+      ],
+      "summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 8.0,
+            "avg_opus": 5.0,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 7.5,
+            "avg_opus": 4.5,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 4,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 7.75,
+          "avg_opus": 4.75,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 2,
+          "opus": 0,
+          "tie": 0,
+          "avg_neon": 7.5,
+          "avg_opus": 4.5,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k3-logo",
+          "main_winner": "neon",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": false,
+          "decided_by": "main_pass",
+          "final_winner": "neon",
+          "opus_only_outcome": "neon",
+          "neon_only_outcome": "neon",
+          "decisive_without_neon": true
+        }
+      },
+      "baseline_summary": {
+        "per_judge": {
+          "neon": {
+            "neon": 2,
+            "opus": 0,
+            "tie": 0,
+            "avg_neon": 8.0,
+            "avg_opus": 5.5,
+            "errors": 0
+          },
+          "opus": {
+            "neon": 1,
+            "opus": 1,
+            "tie": 0,
+            "avg_neon": 5.0,
+            "avg_opus": 6.0,
+            "errors": 0
+          }
+        },
+        "aggregate_all": {
+          "neon": 3,
+          "opus": 1,
+          "tie": 0,
+          "avg_neon": 6.5,
+          "avg_opus": 5.75,
+          "errors": 0
+        },
+        "aggregate_opus_only": {
+          "neon": 1,
+          "opus": 1,
+          "tie": 0,
+          "avg_neon": 5.0,
+          "avg_opus": 6.0,
+          "errors": 0
+        },
+        "tiebreaks": {
+          "count": 0,
+          "by_judge": {
+            "opus": 0,
+            "neon": 0
+          },
+          "neon_caveat_count": 0,
+          "items": []
+        },
+        "item_outcome": {
+          "id": "k3-logo",
+          "main_winner": "neon",
+          "main_wins_tied": false,
+          "judges_disagree": false,
+          "tiebreak_needed": false,
+          "tiebreak_judge": null,
+          "tiebreak_winner": null,
+          "tiebreak_neon_caveat": false,
+          "neon_only_win": true,
+          "decided_by": "main_pass",
+          "final_winner": "neon",
+          "opus_only_outcome": "tie",
+          "neon_only_outcome": "neon",
+          "decisive_without_neon": false
+        }
+      }
+    }
+  ]
+}

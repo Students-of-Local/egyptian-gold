@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Warm linen sky ground and deep garden soil horizon -->
+  <rect width="1200" height="442" fill="#F6F2E9"/>
+  <path d="M0 436 Q240 426 520 438 T1020 434 T1200 440 L1200 454 L0 454 Z" fill="#463527"/>
+  <rect y="446" width="1200" height="184" fill="#261D15"/>
+  <rect y="544" width="1200" height="86" fill="#1C150F"/>
+
+  <!-- Left column typography (inside safe area x 60..1140, y 40..590) -->
+  <text x="76" y="116" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="700" fill="#A8401F" letter-spacing="2.5">FIELDNOTE</text>
+  <text x="76" y="220" font-family="Georgia, 'Liberation Serif', serif" font-size="78" font-weight="700" fill="#1E241E">Soil moisture</text>
+  <text x="76" y="308" font-family="Georgia, 'Liberation Serif', serif" font-size="78" font-weight="700" fill="#1E241E">and frost risk</text>
+  <text x="76" y="384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="36" fill="#3F483E">Clips to a garden stake.</text>
+
+  <text x="76" y="514" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="700" fill="#F6F2E9">Preorders April 2, $79</text>
+  <text x="76" y="564" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="36" fill="#D9CEBF">Ships June at fieldnote.garden</text>
+
+  <!-- Signature Fieldnote-on-stake garden cross-section -->
+  <g>
+    <!-- Soft morning sun behind stake -->
+    <circle cx="812" cy="142" r="54" fill="#EBDAC0"/>
+
+    <!-- Underground root fibers -->
+    <path d="M778 446 C774 476 756 496 738 518" fill="none" stroke="#80654A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M778 446 C782 482 794 504 812 522" fill="none" stroke="#80654A" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M778 446 C776 488 768 516 762 544" fill="none" stroke="#6E563F" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Garden seedling beside stake -->
+    <path d="M778 446 C778 358 784 294 792 238" fill="none" stroke="#2E5F40" stroke-width="9" stroke-linecap="round"/>
+    <path d="M781 362 C726 350 708 304 736 278 C768 282 778 324 781 362 Z" fill="#2E5F40"/>
+    <path d="M786 306 C834 292 848 248 820 226 C792 230 784 270 786 306 Z" fill="#46825B"/>
+    <path d="M792 246 C762 224 756 184 782 170 C806 182 804 218 792 246 Z" fill="#2E5F40"/>
+
+    <!-- Wooden garden stake spanning sky and soil -->
+    <polygon points="852,82 884,58 916,82 916,566 884,590 852,566" fill="#926B44"/>
+    <polygon points="898,69 916,82 916,566 898,579" fill="#705030" opacity="0.5"/>
+    <line x1="868" y1="98" x2="868" y2="424" stroke="#B08B64" stroke-width="3" opacity="0.45"/>
+
+    <!-- Twin moisture sensing probes in loam -->
+    <line x1="952" y1="354" x2="952" y2="538" stroke="#AEB8BD" stroke-width="10" stroke-linecap="round"/>
+    <line x1="974" y1="354" x2="974" y2="522" stroke="#859197" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Moisture signal rings underground -->
+    <path d="M902 490 Q963 522 1024 490" fill="none" stroke="#5AA7D6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M884 530 Q963 566 1042 530" fill="none" stroke="#5AA7D6" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M920 564 Q963 586 1006 564" fill="none" stroke="#5AA7D6" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Brass mounting clips around stake -->
+    <rect x="836" y="186" width="92" height="30" rx="7" fill="#C99A44"/>
+    <rect x="836" y="284" width="92" height="30" rx="7" fill="#C99A44"/>
+    <circle cx="854" cy="201" r="5" fill="#7D5C1E"/>
+    <circle cx="854" cy="299" r="5" fill="#7D5C1E"/>
+
+    <!-- Fieldnote pocket weather station body -->
+    <rect x="900" y="144" width="136" height="218" rx="22" fill="#1E241E"/>
+    <path d="M900 166 Q900 144 922 144 L1014 144 Q1036 144 1036 166 L1036 184 L900 184 Z" fill="#A8401F"/>
+    <rect x="918" y="200" width="100" height="80" rx="10" fill="#2B352C"/>
+
+    <!-- Moisture droplet icon on sensor faceplate -->
+    <path d="M948 216 C948 216 963 236 963 246 A15 15 0 0 1 933 246 C933 236 948 216 948 216 Z" fill="#5AA7D6"/>
+    <!-- Status bars beside droplet -->
+    <rect x="974" y="224" width="30" height="8" rx="4" fill="#9BB09B"/>
+    <rect x="974" y="240" width="22" height="8" rx="4" fill="#748874"/>
+    <rect x="974" y="256" width="26" height="8" rx="4" fill="#C99A44"/>
+
+    <!-- Weather sensor air intake louvers -->
+    <line x1="928" y1="306" x2="1008" y2="306" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+    <line x1="928" y1="324" x2="1008" y2="324" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+    <line x1="928" y1="342" x2="984" y2="342" stroke="#5A685A" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Wireless broadcast arcs -->
+    <path d="M1060 198 A48 48 0 0 1 1060 274" fill="none" stroke="#A8401F" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1086 172 A84 84 0 0 1 1086 300" fill="none" stroke="#A8401F" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    <path d="M1110 148 A118 118 0 0 1 1110 324" fill="none" stroke="#A8401F" stroke-width="6" stroke-linecap="round" opacity="0.28"/>
+  </g>
+</svg>

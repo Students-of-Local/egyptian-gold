@@ -28,3 +28,12 @@ node eval/judge.ts eval/answers/chat/opus-1 eval/answers/chat/neon-1 eval/chat/f
 The prompts are in [`../prompts/`](../prompts/), under the same ids.
 
 No answer was edited after the judges saw it. [`SHA256SUMS`](SHA256SUMS) locks every file, and the tests fail if one changes; `shasum -a 256 -c SHA256SUMS` in this folder checks them by hand.
+
+## Sites, link previews and logos: 3 held-out prompts (Set K)
+
+| File | What it is |
+| --- | --- |
+| `site/<id>/neon/`, `site/<id>/opus/` | The HTML, SVG, preview animation and `_headers` files each model delivered |
+| `site/<id>/neon-judged.jpg`, `opus-judged.jpg` | A JPEG copy of the contact sheet `eval/site.ts` rendered and the judges graded |
+
+Verdicts for these three prompts are in [`../results/site-verdicts.json`](../results/site-verdicts.json). Both Gemini 4 Neon and Claude Opus 5.5 judged each pair blind in both orders with recorded seeds (random tiebreak on disagreement; none were needed). Because Neon judged its own outputs as one of two judges, `site-verdicts.json` reports Opus-only verdicts separately.

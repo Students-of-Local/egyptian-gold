@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Fieldnote</title>
+  <rect width="64" height="64" rx="16" fill="#2f6b43"/>
+  <path d="M32 11C32 11 16 30 16 40.5a16 16 0 0 0 32 0C48 30 32 11 32 11Z" fill="#f4efe3"/>
+  <path d="M32 51V30M32 44l-7-7M32 38l7-7" stroke="#2f6b43" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -10,6 +10,11 @@ const root = path.join(here, "answers");
 const verdicts: { prompt: string; kind: string }[] = JSON.parse(
   fs.readFileSync(path.join(here, "results", "fresh-verdicts.json"), "utf8"),
 );
+const siteVerdicts: {
+  items: { id: string; files: { neon: string[]; opus: string[] } }[];
+} = JSON.parse(
+  fs.readFileSync(path.join(here, "results", "site-verdicts.json"), "utf8"),
+);
 
 // The files a verdict was judged on, relative to eval/answers.
 function judgedFiles(v: { prompt: string; kind: string }): string[] {
@@ -22,6 +27,13 @@ function judgedFiles(v: { prompt: string; kind: string }): string[] {
   throw new Error(`unknown verdict kind: ${v.kind}`);
 }
 
+function siteJudgedFiles(item: { id: string; files: { neon: string[]; opus: string[] } }): string[] {
+  return (["neon", "opus"] as const).flatMap((who) => [
+    ...item.files[who].map((f) => `site/${item.id}/${who}/${f}`),
+    `site/${item.id}/${who}-judged.jpg`,
+  ]);
+}
+
 function walk(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : [path.relative(root, path.join(dir, e.name))],
@@ -29,7 +41,10 @@ function walk(dir: string): string[] {
 }
 
 const onDisk = walk(root).filter((f) => f !== "README.md" && f !== "SHA256SUMS");
-const needed = new Set(verdicts.flatMap(judgedFiles));
+const needed = new Set([
+  ...verdicts.flatMap(judgedFiles),
+  ...siteVerdicts.items.flatMap(siteJudgedFiles),
+]);
 
 test("every verdict's answers are published", () => {
   const missing = [...needed].filter((f) => !onDisk.includes(f));
@@ -42,7 +57,7 @@ test("every published answer belongs to a verdict", () => {
 
 test("no published answer names a local path", () => {
   const leaks = onDisk
-    .filter((f) => /\.(md|html)$/.test(f))
+    .filter((f) => /\.(md|html|svg)$/.test(f) || path.basename(f) === "_headers")
     .filter((f) => /file:\/\/|\/Users\/|\/private\/|\/home\//.test(fs.readFileSync(path.join(root, f), "utf8")));
   assert.deepEqual(leaks, []);
 });
