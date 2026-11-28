@@ -50,7 +50,8 @@ Section 1 lists every prompt.
   skill pasted into the prompt: `gemini-4-neon-xhigh` for chat,
   `gemini-4-neon-high` for design, video and art. For chat, Opus ran in
   Claude Code with web search and fetch and no other instructions:
-  `--setting-sources ""`, no MCP servers, no CLAUDE.md and no skills. For
+  `--setting-sources ""`, no MCP servers, no CLAUDE.md and no skills
+  ([`eval/opus.ts`](eval/opus.ts); a test fails if instructions are added). For
   design, video and art, Opus got the bare prompt with no tools.
 - **Renders.** Pages and videos were rendered in headless Chrome and measured
   with [`eval/check.ts`](eval/check.ts): smallest text, words on screen, text
