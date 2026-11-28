@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tool Shed · Volunteer-Run Community Tool Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F0E6;
+      --surface: #FFFDF8;
+      --ink: #1C221E;
+      --muted: #4A524D;
+      --accent: #1E5C45;
+      --accent-hover: #174936;
+      --border: #CFC5B2;
+      --border-strong: #8D8370;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --font-display: 'Bitter', 'Rockwell', 'Georgia', serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      min-height: 44px;
+      padding: 12px 16px;
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 4px;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .site-nav a:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .hero-hours-line {
+      margin: 0 0 32px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .hero-hours-line strong {
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 12px 24px;
+      background-color: var(--accent);
+      color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-control);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--surface);
+    }
+
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 4px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .hero-figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .hero-figure svg {
+      width: 100%;
+      border-radius: var(--radius-card);
+    }
+
+    .hero-caption {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 60ch;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Filter chips (no accent fill, wraps cleanly) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+      border-bottom: 3px solid var(--ink);
+      font-weight: 700;
+    }
+
+    .filter-status {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Tool cards (strictly one card level) */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tool-card {
+      min-width: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card[hidden] {
+      display: none;
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .tool-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .tool-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Hours section & responsive table */
+    .status-note {
+      margin: 0 0 24px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      text-align: left;
+      padding: 16px 24px;
+      font-size: 17px;
+      line-height: 1.5;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-table th {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background-color: var(--surface);
+    }
+
+    .hours-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-footnote {
+      margin: 16px 0 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Steps (editorial columns, no nested cards) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .step-item {
+      min-width: 0;
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+    }
+
+    .step-num {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--border);
+      max-width: 72ch;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      margin: 0 0 16px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Visit & Volunteer cards */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .info-card {
+      min-width: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .info-card p {
+      margin: 0 0 16px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-list {
+      margin: 16px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-row {
+      min-width: 0;
+    }
+
+    .detail-row dt {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .detail-row dd {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 960px) {
+      h1 {
+        font-size: 44px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .tool-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 17px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 32px 0 48px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      h1 {
+        font-size: 36px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .hero-lead,
+      .section-intro {
+        font-size: 17px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Stack hours table into single-level cards below 640px */
+      .hours-table {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .hours-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .hours-table tbody {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hours-table tbody tr {
+        display: block;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 16px;
+      }
+
+      .hours-table tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 16px;
+      }
+
+      .hours-table tbody td:first-child {
+        padding-top: 0;
+      }
+
+      .hours-table tbody td:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .hours-table tbody td::before {
+        content: attr(data-label);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="4" fill="#E8DCC6" stroke="#1C221E" stroke-width="2"/>
+          <circle cx="8" cy="8" r="1.6" fill="#1C221E"/>
+          <circle cx="14" cy="8" r="1.6" fill="#1C221E"/>
+          <circle cx="20" cy="8" r="1.6" fill="#1C221E"/>
+          <circle cx="8" cy="14" r="1.6" fill="#1C221E"/>
+          <circle cx="14" cy="14" r="1.6" fill="#1C221E"/>
+          <circle cx="20" cy="14" r="1.6" fill="#1C221E"/>
+          <path d="M8 20H20" stroke="#1E5C45" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>The Tool Shed</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#tools">Tools</a>
+        <a href="#hours">Hours</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Volunteer-run community tool library</p>
+          <h1 id="hero-heading">Borrow drills, ladders, and garden tools for free.</h1>
+          <p class="hero-lead">
+            The Tool Shed lends shared tools to neighbors with a library card. Pick up what you need for a repair or yard project, then bring it back for the next person.
+          </p>
+          <p class="hero-hours-line">
+            <strong>Open hours:</strong> Tuesday and Thursday, 5 to 8 PM · Saturday, 9 AM to noon.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#hours">Check open hours</a>
+            <a class="text-action" href="#tools">See what we lend</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <svg viewBox="0 0 540 440" role="img" aria-labelledby="pegboard-title pegboard-desc">
+            <title id="pegboard-title">The Tool Shed pegboard wall</title>
+            <desc id="pegboard-desc">An illustrated workshop pegboard hanging a drill, a folding stepladder, garden shears, and a garden trowel beside a brass checkout tag that reads Free to borrow with library card.</desc>
+            <defs>
+              <pattern id="peg-holes" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="2.2" fill="#B5A181"/>
+              </pattern>
+            </defs>
+
+            <!-- Pegboard backing -->
+            <rect x="8" y="8" width="524" height="424" rx="12" fill="#E8DCC6" stroke="#BFA988" stroke-width="2.5"/>
+            <rect x="24" y="68" width="492" height="348" fill="url(#peg-holes)"/>
+
+            <!-- Shop chalk header strip -->
+            <rect x="24" y="24" width="492" height="38" rx="6" fill="#222925"/>
+            <text x="270" y="50" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="700" letter-spacing="1.5">THE TOOL SHED · PEGBOARD</text>
+
+            <!-- Tool 1: Cordless Drill (top-left) -->
+            <g>
+              <!-- Steel peg hooks -->
+              <circle cx="108" cy="136" r="4" fill="#4A524D"/>
+              <path d="M108 136V144" stroke="#4A524D" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="180" cy="136" r="4" fill="#4A524D"/>
+              <path d="M180 136V144" stroke="#4A524D" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Drill body -->
+              <rect x="76" y="92" width="104" height="40" rx="6" fill="#1E5C45" stroke="#1C221E" stroke-width="2.5"/>
+              <line x1="94" y1="103" x2="94" y2="121" stroke="#E8DCC6" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="104" y1="103" x2="104" y2="121" stroke="#E8DCC6" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="114" y1="103" x2="114" y2="121" stroke="#E8DCC6" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Chuck and drill bit -->
+              <rect x="180" y="99" width="16" height="26" rx="2" fill="#3C443F" stroke="#1C221E" stroke-width="2.5"/>
+              <rect x="196" y="103" width="18" height="18" rx="2" fill="#707974" stroke="#1C221E" stroke-width="2.5"/>
+              <rect x="214" y="109" width="34" height="6" rx="1" fill="#3C443F"/>
+              <!-- Handle and battery -->
+              <polygon points="108,132 136,132 126,180 96,180" fill="#2E3631" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="135,137 148,137 144,151 131,151" fill="#707974" stroke="#1C221E" stroke-width="2"/>
+              <rect x="84" y="180" width="56" height="16" rx="4" fill="#1E5C45" stroke="#1C221E" stroke-width="2.5"/>
+
+              <!-- Label -->
+              <rect x="64" y="208" width="172" height="32" rx="4" fill="#222925"/>
+              <text x="150" y="231" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="700" letter-spacing="1">DRILLS</text>
+            </g>
+
+            <!-- Tool 2: Folding Stepladder (top-right) -->
+            <g>
+              <!-- Bracket hook -->
+              <circle cx="394" cy="84" r="4.5" fill="#4A524D"/>
+              <rect x="352" y="90" width="84" height="14" rx="3" fill="#8D6136" stroke="#1C221E" stroke-width="2.5"/>
+              <!-- Side rails -->
+              <polygon points="360,104 374,104 342,246 328,246" fill="#C79A63" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="414,104 428,104 460,246 446,246" fill="#C79A63" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Steps -->
+              <rect x="354" y="136" width="80" height="12" rx="2" fill="#B2824A" stroke="#1C221E" stroke-width="2.5"/>
+              <rect x="346" y="176" width="96" height="12" rx="2" fill="#B2824A" stroke="#1C221E" stroke-width="2.5"/>
+              <rect x="338" y="216" width="112" height="12" rx="2" fill="#B2824A" stroke="#1C221E" stroke-width="2.5"/>
+
+              <!-- Label -->
+              <rect x="316" y="256" width="156" height="32" rx="4" fill="#222925"/>
+              <text x="394" y="279" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="700" letter-spacing="1">LADDERS</text>
+            </g>
+
+            <!-- Tool 3: Garden Trowel & Shears (bottom-left) -->
+            <g>
+              <!-- Garden trowel -->
+              <circle cx="104" cy="264" r="4" fill="#4A524D"/>
+              <rect x="95" y="268" width="18" height="36" rx="6" fill="#A3693B" stroke="#1C221E" stroke-width="2.5"/>
+              <rect x="100" y="304" width="8" height="12" fill="#707974" stroke="#1C221E" stroke-width="2"/>
+              <path d="M84 316H124L118 346C116 353 110 358 104 358C98 358 92 353 90 346L84 316Z" fill="#707974" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="104" y1="316" x2="104" y2="352" stroke="#1C221E" stroke-width="2"/>
+
+              <!-- Pruning shears -->
+              <circle cx="196" cy="264" r="4" fill="#4A524D"/>
+              <path d="M180 268C172 284 176 300 192 312L200 306C188 296 186 284 191 271Z" fill="#1E5C45" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M212 268C220 284 216 300 200 312L192 306C204 296 206 284 201 271Z" fill="#1E5C45" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M192 310L178 352C188 352 197 344 201 330L202 310Z" fill="#707974" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M200 310L214 352C204 352 195 344 191 330L190 310Z" fill="#8C9690" stroke="#1C221E" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="196" cy="312" r="4.5" fill="#E3C16F" stroke="#1C221E" stroke-width="2"/>
+
+              <!-- Label -->
+              <rect x="52" y="368" width="196" height="32" rx="4" fill="#222925"/>
+              <text x="150" y="391" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="700" letter-spacing="1">GARDEN TOOLS</text>
+            </g>
+
+            <!-- Brass Checkout Tag (bottom-right) -->
+            <g>
+              <circle cx="394" cy="304" r="4.5" fill="#4A524D"/>
+              <path d="M394 304V322" stroke="#7A5D1E" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="304,314 484,314 504,334 504,404 284,404 284,334" fill="#E3C16F" stroke="#7A5D1E" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="394" cy="326" r="6" fill="#E8DCC6" stroke="#7A5D1E" stroke-width="2.5"/>
+              <text x="394" y="360" text-anchor="middle" fill="#1C221E" font-family="Bitter, Georgia, serif" font-size="22" font-weight="800">FREE TO BORROW</text>
+              <text x="394" y="388" text-anchor="middle" fill="#1C221E" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="600">WITH LIBRARY CARD</text>
+            </g>
+          </svg>
+          <figcaption class="hero-caption">
+            Drills, ladders, and garden tools ready to check out at the volunteer counter.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">On the shelves</p>
+          <h2 id="tools-heading">Tools you can borrow for free</h2>
+          <p class="section-intro">
+            Skip buying gear that sits in a closet all year. Filter by category below to see what is available to check out with your library card.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter tool categories">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All tools</button>
+          <button type="button" class="filter-btn" data-filter="drills" aria-pressed="false">Drills</button>
+          <button type="button" class="filter-btn" data-filter="ladders" aria-pressed="false">Ladders</button>
+          <button type="button" class="filter-btn" data-filter="garden" aria-pressed="false">Garden tools</button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite">Showing all 3 tool categories.</p>
+
+        <div class="tool-grid">
+          <article class="tool-card" data-category="drills">
+            <svg class="tool-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="10" width="20" height="10" rx="2" stroke="#1C221E" stroke-width="2.2"/>
+              <rect x="24" y="12" width="6" height="6" stroke="#1C221E" stroke-width="2.2"/>
+              <line x1="30" y1="15" x2="37" y2="15" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M11 20L9 32H16L18 20" stroke="#1C221E" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <h3>Drills</h3>
+            <p>
+              Hang shelves, tighten loose fixtures, and tackle home repairs without buying a drill you only need twice a year. Ask a volunteer at the desk to match a drill to your project.
+            </p>
+            <p class="tool-meta">Free with a library card</p>
+          </article>
+
+          <article class="tool-card" data-category="ladders">
+            <svg class="tool-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <line x1="13" y1="6" x2="8" y2="34" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="27" y1="6" x2="32" y2="34" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="11" y1="8" x2="29" y2="8" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="11" y1="16" x2="29" y2="16" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="10" y1="24" x2="30" y2="24" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="9" y1="31" x2="31" y2="31" stroke="#1C221E" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <h3>Ladders</h3>
+            <p>
+              Reach gutters, high ceilings, and paint lines safely without giving up hallway or garage storage. Volunteers can help you choose the right ladder for your space.
+            </p>
+            <p class="tool-meta">Free with a library card</p>
+          </article>
+
+          <article class="tool-card" data-category="garden">
+            <svg class="tool-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="17" y="5" width="6" height="12" rx="2" stroke="#1C221E" stroke-width="2.2"/>
+              <line x1="20" y1="17" x2="20" y2="21" stroke="#1C221E" stroke-width="2.2"/>
+              <path d="M13 21H27L25 32C24 34 22 35 20 35C18 35 16 34 15 32L13 21Z" stroke="#1C221E" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <h3>Garden tools</h3>
+            <p>
+              Keep up with seasonal planting, pruning, digging, and yard cleanup by sharing tools with your block. Brush off soil before returning so everything stays ready for the next borrower.
+            </p>
+            <p class="tool-meta">Free with a library card</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hours" aria-labelledby="hours-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Weekly schedule</p>
+          <h2 id="hours-heading">Open three sessions each week</h2>
+          <p class="section-intro">
+            Volunteers open the doors two evenings during the week and on Saturday mornings for checkouts and returns.
+          </p>
+        </div>
+
+        <p class="status-note" id="open-status">
+          Open Tuesday and Thursday evenings from 5 to 8 PM, and Saturday mornings from 9 AM to noon.
+        </p>
+
+        <table class="hours-table">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Hours</th>
+              <th scope="col">At the counter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Day"><strong>Tuesday evening</strong></td>
+              <td data-label="Hours">5 to 8 PM</td>
+              <td data-label="At the counter">Tool checkouts and returns</td>
+            </tr>
+            <tr>
+              <td data-label="Day"><strong>Thursday evening</strong></td>
+              <td data-label="Hours">5 to 8 PM</td>
+              <td data-label="At the counter">Tool checkouts and returns</td>
+            </tr>
+            <tr>
+              <td data-label="Day"><strong>Saturday morning</strong></td>
+              <td data-label="Hours">9 AM to noon</td>
+              <td data-label="At the counter">Tool checkouts and returns</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="hours-footnote">Closed Monday, Wednesday, Friday, and Sunday.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How borrowing works</p>
+          <h2 id="how-heading">Three steps from library card to project</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <p class="step-num">Step 1</p>
+            <h3>Bring your library card</h3>
+            <p>
+              Stop in during any open session and show your library card to a volunteer at the desk. Borrowing is completely free.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <p class="step-num">Step 2</p>
+            <h3>Pick out your tool</h3>
+            <p>
+              Choose the drills, ladders, or garden tools you need for your job. Our volunteers are happy to point you to the right shelf.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <p class="step-num">Step 3</p>
+            <h3>Return it for a neighbor</h3>
+            <p>
+              Bring the tool back during Tuesday or Thursday evening hours (5 to 8 PM) or Saturday morning hours (9 AM to noon) so someone else can use it next.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Common questions</p>
+          <h2 id="faq-heading">Before your first visit</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How much does it cost to borrow tools?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <p class="faq-body">
+              Nothing. Members borrow drills, ladders, and garden tools for free with a library card.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>When can I pick up or drop off a tool?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <p class="faq-body">
+              You can check out or return tools on Tuesday and Thursday evenings from 5 to 8 PM, and on Saturday mornings from 9 AM to noon.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Who runs The Tool Shed?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="#1C221E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <p class="faq-body">
+              The Tool Shed is completely volunteer-run. Neighbors staff the checkout counter, keep tools organized, and help borrowers find what they need.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Plan your trip</p>
+          <h2 id="visit-heading">Visit or pitch in</h2>
+        </div>
+
+        <div class="visit-grid">
+          <div class="info-card">
+            <h3>Find The Tool Shed</h3>
+            <p>
+              Bring your library card during any open session to borrow drills, ladders, and garden tools for free.
+            </p>
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt>Location</dt>
+                <dd>[Street address]</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Open hours</dt>
+                <dd>Tuesday and Thursday, 5 to 8 PM · Saturday, 9 AM to noon</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Contact</dt>
+                <dd>[Contact email]</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="info-card">
+            <h3>Volunteer a shift</h3>
+            <p>
+              The Tool Shed stays open because neighbors take turns running the desk, checking tools back onto the pegboard, and greeting first-time borrowers.
+            </p>
+            <p>
+              Stop by during Tuesday or Thursday evening hours (5 to 8 PM) or Saturday morning hours (9 AM to noon), or write to [Contact email] to ask about open shifts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>The Tool Shed</strong> · Volunteer-run community tool library</p>
+      <p>Tuesday and Thursday, 5 to 8 PM · Saturday, 9 AM to noon · Free with a library card</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.tool-card');
+      var statusEl = document.getElementById('filter-status');
+
+      var labels = {
+        all: 'Showing all 3 tool categories.',
+        drills: 'Showing Drills.',
+        ladders: 'Showing Ladders.',
+        garden: 'Showing Garden tools.'
+      };
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+
+          cards.forEach(function (card) {
+            var match = selected === 'all' || card.getAttribute('data-category') === selected;
+            card.hidden = !match;
+          });
+
+          if (statusEl && labels[selected]) {
+            statusEl.textContent = labels[selected];
+          }
+        });
+      });
+
+      var openStatusEl = document.getElementById('open-status');
+      if (openStatusEl) {
+        var now = new Date();
+        var day = now.getDay();
+        var hour = now.getHours();
+
+        var isTueOpen = day === 2 && hour >= 17 && hour < 20;
+        var isThuOpen = day === 4 && hour >= 17 && hour < 20;
+        var isSatOpen = day === 6 && hour >= 9 && hour < 12;
+
+        if (isTueOpen || isThuOpen) {
+          openStatusEl.textContent = 'Open right now until 8 PM · Bring your library card to borrow tools for free.';
+        } else if (isSatOpen) {
+          openStatusEl.textContent = 'Open right now until noon · Bring your library card to borrow tools for free.';
+        } else {
+          var nextText = 'Tuesday from 5 to 8 PM';
+          if ((day === 2 && hour < 17)) {
+            nextText = 'today (Tuesday) from 5 to 8 PM';
+          } else if ((day === 2 && hour >= 20) || day === 3 || (day === 4 && hour < 17)) {
+            nextText = day === 4 ? 'today (Thursday) from 5 to 8 PM' : 'Thursday from 5 to 8 PM';
+          } else if ((day === 4 && hour >= 20) || day === 5 || (day === 6 && hour < 9)) {
+            nextText = day === 6 ? 'today (Saturday) from 9 AM to noon' : 'Saturday from 9 AM to noon';
+          }
+          openStatusEl.textContent = 'Currently closed · Next open ' + nextText + '.';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
