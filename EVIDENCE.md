@@ -88,6 +88,10 @@ Section 1 lists every prompt.
   answer (an s1 sample in the tuned set) was judged again after the fix and
   went from 4 losses to 2 wins and 2 ties. With a clean `~/.gemini`, none of
   this applies.
+- **Neon's own global rules.** `agy` loads `~/.gemini/GEMINI.md`,
+  `~/.gemini/AGENTS.md` and every skill in `~/.gemini/config/skills/` on
+  every run. On the test machine those held developer workflow notes and
+  unrelated browser and desktop skills, not these skills.
 - **Examples taken from test prompts, removed.** A review found that the
   research and video skills used in the tuned rounds carried examples close to
   three answer keys (s2, s4 and h4). They were replaced with unrelated
@@ -126,6 +130,8 @@ with ties last when there were any.
   points in the key (the royal orb, Dante, the Columbus dispute being about
   size, not shape). Grok gave all four verdicts to Opus; Opus as judge gave
   three of four to Neon.
+- The tutor: both answers were correct. Opus's covered more of the key (the
+  student's expression simplifies to x^x, and what the student got right).
 - The page: Neon's smallest text was 13px with 0 dashes and 0 small tap
   targets; Opus's was 11px with 2 dashes and 11 tap targets too small for a
   thumb.
