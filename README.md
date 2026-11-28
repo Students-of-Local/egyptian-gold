@@ -36,7 +36,9 @@ judges, Opus and Grok, graded every pair in both answer orders.
 The first round of nine ran on an earlier version. Its three failures, a pull
 request description, a philosophy answer that stopped short of the author's
 conclusion and a page with placeholder text, were fixed in the shipped skills,
-and the second round tested the fixes.
+and the second round tested the fixes. The rounds used different prompts, so
+they don't compare one to one: on the earlier skills, the first round's code
+video won 4 to 0 and its art prompt 3 to 1.
 
 | Task | Neon | Opus | Tie |
 | --- | --- | --- | --- |
