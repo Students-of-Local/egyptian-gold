@@ -66,8 +66,9 @@ when left alone.
   before the last one has fully left, or the background and frame stay put
   while only the content changes. Sample every 0.25 s across each transition
   and confirm text or a picture is always on screen.
-- Stagger items in a group by 80 to 150 ms. Move things 24 to 60px, not across
-  the screen.
+- Stagger items in a group by 80 to 150 ms. Move text and UI entrances 24 to
+  60px, not across the screen (subject objects in the scene may travel across
+  the stage when the explanation calls for it).
 - Only one thing moves while the viewer reads. Idle loops (floating, pulsing,
   particles) stop or slow to near zero during reading time.
 - Each beat ends on a still frame held at least 1 second before the next

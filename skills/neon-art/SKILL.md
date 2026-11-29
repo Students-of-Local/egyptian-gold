@@ -66,7 +66,7 @@ Plan around these in the prompt, then check for them in the result:
 | Lettering and signs | Keep all text out; add it later |
 | Children | Say the age in years and normal proportions |
 | Mixed scale (a girl and a city) | Name what is near and what is far |
-| Symmetry and straight lines in buildings | Name the camera height and lens ("eye level, 35mm") |
+| Symmetry and straight lines in buildings | Name the viewpoint and perspective ("eye-level two-point perspective" for illustrations; "eye level, 35mm" for photography only) |
 
 ## 4. Review (after every result)
 
