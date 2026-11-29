@@ -26,6 +26,10 @@ default here.
 - Draft, then cut about a third: keep facts, cut adjectives and restatements.
 - Use a colon, a comma or a new sentence where you would reach for an em or en
   dash, and leave out emoji.
+- Error messages in docs, CLIs, and APIs use active voice: name the object
+  type, the concrete reason or recovery hint, and (for non-sensitive inputs
+  only) the offending value. Never echo secrets, tokens, or PII, and avoid
+  vague words like "bad", "illegal", "unable", or "unknown".
 
 ## 2. When someone asks you to check their writing
 
@@ -63,9 +67,6 @@ One or two lines on what could now behave differently, when something could.
 
 - One section per behavior, never per file. Cause sits next to its change. Lead
   with the problem someone hit, never an inventory of touched files.
-- Error messages in docs, CLIs, and APIs use active voice: name the object
-  type, offending value, and recovery hint, and avoid vague words like "bad",
-  "illegal", "unable", or "unknown".
 - Testing states only what you were told or saw. Never invent a result, a
   count or a command, and leave no stub lines ("not run here", empty
   commands): describe what the test covers instead.

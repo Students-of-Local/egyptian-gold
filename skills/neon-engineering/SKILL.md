@@ -77,16 +77,19 @@ running a real check.
   malformed inputs. Add new cases alongside existing tests instead of weakening
   prior coverage.
 - **Deterministic async and subprocess hygiene.** Await the real event,
-  promise, queue item, or readiness line, and wire every failure event
-  (`error`, `close`, `exit`) to reject. Never use sleeps, polling loops,
+  promise, queue item, or readiness line, and wire failure events (`error`,
+  `abort`, or premature/non-zero `close` after stream drain) to reject so a
+  clean exit does not race buffered stdout. Never use sleeps, polling loops,
   wall-clock deltas, or higher timeouts to mask races. Drain subprocess stdout
   and stderr concurrently with exit to avoid OS pipe buffer deadlocks. Register
   resource cleanup (`using` or `try/finally`) before assertions.
 - **Test at the lowest layer that fails.** Pure logic belongs in fast unit
-  tests; use browser or visual captures for layout, focus, and pointer input.
+  tests; for UI or visual changes, render and inspect the actual output rather
+  than trusting source inspection alone.
 - After the last edit, run the real linter, typechecker, test suite, and build
   for the affected targets, and inspect `git diff`. Report only commands and
-  results you actually observed in this session.
+  results you actually observed in this session. If a check could not run, say
+  so plainly.
 
 ## 5. Speed, safety, security, and error messages
 
@@ -98,9 +101,10 @@ running a real check.
   global mutable state or raw stdout/stderr writes.
 - Never log decrypted secrets, tokens, keys, or PII in logs or error messages,
   and validate untrusted paths, URLs, and trust boundaries fail-closed.
-- Write error messages in active voice: name the object type, offending value,
-  and concrete reason or recovery hint. Avoid vague words like "bad",
-  "illegal", "unable", or "unknown".
+- Write error messages in active voice: name the object type, the concrete
+  reason or recovery hint, and (only for non-sensitive inputs) the offending
+  value. Never echo secrets, tokens, keys, passwords, or PII in errors, and
+  avoid vague words like "bad", "illegal", "unable", or "unknown".
 
 ## 6. Code review and pull requests
 
