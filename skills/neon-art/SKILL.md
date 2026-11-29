@@ -37,10 +37,14 @@ Write it in your answer, three to five lines:
   "cinematic". They drag every result toward the same glossy average.
 - The image model sees only the prompt, never your brief. Put every
   constraint and requested detail inside the main prompt paragraph itself:
-  every named subject, creature, season, time of day, aspect ratio, where the
-  title space goes ("the top third is open sky with no detail", a quiet strip
-  at the bottom for the author's name), and the no-lettering line. Set text in
-  a layout tool afterward.
+  every named subject, creature, season or weather cue, time of day, aspect
+  ratio, where the title space goes (a calm, low-contrast wash or soft sky
+  rather than a sterile blank cutout, plus a quiet strip at the bottom for the
+  author's name), and the no-lettering line. Set text in a layout tool
+  afterward.
+- Match vocabulary to the medium: use camera-lens terms ("35mm", "f/2.8") only
+  for photography, never for watercolor, gouache, woodcut, or illustrated
+  mediums.
 - Real history, science and religious details must be right: clothing, tools,
   architecture, the exact wording of any quoted text.
 - Keep the main prompt to one paragraph of 80 to 130 words. Longer prompts

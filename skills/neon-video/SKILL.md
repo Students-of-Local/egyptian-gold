@@ -47,10 +47,13 @@ when left alone.
   of text beside a picture beats three cards.
 - Text sits on a flat area with 4.5:1 contrast, never on top of moving shapes.
 - Keep 96px clear at every edge. Players and phones crop.
-- Fill the stage. The picture that carries each beat spans at least half the
-  stage's width or height; no beat is a small box floating in empty space.
-  Make it rich: drawn objects with real detail (a dome with columns, a
-  document with a seal), not gray placeholder lines.
+- Fill the stage as one continuous visual world, not a static slide deck. Keep a
+  persistent environment where objects transform, travel, or assemble across
+  beats instead of swapping isolated cards in empty space. The picture that
+  carries each beat spans at least half the stage's width or height, drawn with
+  recognizable, domain-accurate geometry (Y-shaped antibodies, a dome with
+  columns, a document with a seal), never generic blobs or gray placeholder
+  lines.
 - No em or en dashes and no emoji in on-screen text.
 - A progress bar or step tracker is fine if its labels are 28px or larger;
   otherwise use numbers only, or leave it out.
@@ -157,10 +160,11 @@ for these:
 4. No em dash (U+2014), en dash (U+2013) or emoji in visible text.
 5. The video plays from `t = 0` to the end with no console errors and ends on a
    held frame.
-6. Every fact on screen is right (dates, counts, names, the order of steps),
-   every required step appears exactly once in sequence with none repeated or
-   skipped, and every symbol renders as written: "2/3" shows as 2/3, not as a
-   percent sign or a box.
+6. Every fact on screen is right (dates, counts, names, the order of steps) and
+   avoids sweeping overgeneralizations when a mechanism has variants. Step
+   numbers run strictly in sequence (1, 2, 3, ...) with every required step
+   appearing exactly once, none repeated or skipped, and every symbol renders as
+   written: "2/3" shows as 2/3, not as a percent sign or a box.
 
 For a video in code, say in your answer which checks you ran and which you
 could only read for.
