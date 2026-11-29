@@ -61,7 +61,11 @@ reviewer can follow to see it by hand.
 One or two lines on what could now behave differently, when something could.
 ```
 
-- One section per behavior, never per file. Cause sits next to its change.
+- One section per behavior, never per file. Cause sits next to its change. Lead
+  with the problem someone hit, never an inventory of touched files.
+- Error messages in docs, CLIs, and APIs use active voice: name the object
+  type, offending value, and recovery hint, and avoid vague words like "bad",
+  "illegal", "unable", or "unknown".
 - Testing states only what you were told or saw. Never invent a result, a
   count or a command, and leave no stub lines ("not run here", empty
   commands): describe what the test covers instead.

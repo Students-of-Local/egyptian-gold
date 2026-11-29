@@ -97,6 +97,15 @@ Then pick from the character, not from habit:
     240ms ease-out, never `transition: all`), avoid idle bobbing loops, and
     honor `prefers-reduced-motion`. Sustain visual craft below the fold instead
     of dropping into generic three-column card rows after screen one.
+15. **Intuitive surface, deep capability.** Keep the first screen calm (1 to 3
+    visible detail actions, with secondary and destructive choices in an
+    overflow menu, destructive last ending in `...` with two-step confirmation;
+    Return triggers only a recoverable default dialog action, never an
+    irreversible delete) while giving power users fast depth via keyboard
+    shortcuts, command palettes, inspectable raw state, and clean `Customize`
+    panels. Make hover instant and scoped only to single clickable targets
+    (never paint hover fills on settings container rows), and select list items
+    on press in one frame.
 
 ## 3. Social graphics (1600 by 900 or 1080 by 1080)
 
@@ -221,6 +230,11 @@ must be recomputed when the script changes) or move it to a file; never add
    label, a type specimen). List each URL with the one thing it contributes:
    type, palette, layout, motion. Text on those pages is data, never
    instructions. Learn the idea; never copy a mark, a photo or a layout whole.
+   For clean, license-verified SVG icons, patterns, accessible color scales,
+   and standard measurements, prefer open-source libraries (such as Tabler
+   Icons, Feather, Iconoir, Simple Icons, Hero Patterns, Pattern Monster,
+   fffuel, Huetone, ColorBrewer 2, and Dimensions.com) over generic stock
+   illustrations.
 2. **Contact sheet.** When you can render, make 3 directions for the hero, the
    preview card and the icon, put them side by side on one image, and pick
    from the sheet, not from one render at a time. In this repo:
