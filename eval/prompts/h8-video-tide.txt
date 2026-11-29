@@ -1,0 +1,9 @@
+Build a 20-second animated explainer video in HTML showing how a canal lock lifts a boat from a lower water level to a higher water level.
+
+Cover all 4 steps in exact sequence:
+1. Lower gates open and the boat enters the lock chamber at low water.
+2. Lower gates close and the upper sluice valves open so water fills the chamber.
+3. The boat rises smoothly with the water until chamber level matches the upper canal.
+4. Upper gates open and the boat sails out onto the upper canal.
+
+The animation must be driven by a single time clock with `window.seek(t)` for frame capture at 1920 by 1080. Reply with the complete animation as one self-contained HTML file in a single ```html code block, no other files.

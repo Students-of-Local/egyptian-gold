@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Second Story Books: Used Books Up the Stairs</title>
+  <meta name="description" content="Used bookshop up the stairs above the hardware store. Open Wednesday to Sunday, 11 to 7. Books bought for cash or store credit; monthly reading group.">
+  <link rel="canonical" href="https://secondstorybooks.shop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Second Story Books">
+  <meta property="og:title" content="Second Story Books: Used Books Up the Stairs">
+  <meta property="og:description" content="Open Wednesday to Sunday, 11 to 7, above the hardware store. We buy used books for cash or store credit and host a first-Thursday reading group at 7 pm.">
+  <meta property="og:url" content="https://secondstorybooks.shop/">
+  <meta property="og:image" content="https://secondstorybooks.shop/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cutaway drawing of wooden stairs climbing above a hardware store into Second Story Books, open Wednesday to Sunday 11 to 7, buying used books for cash or credit.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://secondstorybooks.shop/og.png">
+  <meta name="twitter:image:alt" content="Cutaway drawing of wooden stairs climbing above a hardware store into Second Story Books, open Wednesday to Sunday 11 to 7, buying used books for cash or credit.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#8A2B22">
+  <style>
+    :root {
+      --paper: #F5EFE4;
+      --surface: #FAF6EE;
+      --rule: #CBBFA8;
+      --ink: #1F1B17;
+      --muted: #534B42;
+      --accent: #8A2B22;
+      --accent-dark: #6D2019;
+      --green: #2B4C3B;
+      --brass: #B68437;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'P052', 'C059', Georgia, 'Liberation Serif', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Liberation Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .skip:focus { left: 16px; z-index: 20; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .brand svg { width: 32px; height: 32px; flex: none; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px 24px;
+      flex-wrap: wrap;
+    }
+    .site-nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-copy { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-family: var(--serif);
+      font-size: 60px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 24px;
+      padding: 8px 16px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 100%;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      flex: none;
+    }
+    .status-dot.is-closed { background: var(--muted); }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: var(--surface);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--accent-dark);
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+    }
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    /* Hero cutaway figure (single card level, no inner boxes) */
+    .cutaway-card {
+      margin: 0;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .cutaway-card svg { width: 100%; height: auto; }
+    .cutaway-caption {
+      margin: 16px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-head {
+      margin: 0 0 32px;
+      max-width: 58ch;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Two-column layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card p { margin: 0 0 16px; color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    .card-kicker {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .card-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 16px 0;
+    }
+    .card-body { margin: 0 0 16px; color: var(--muted); flex: 1 0 auto; }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .check-list li {
+      padding: 8px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .check-list li:first-child { border-top: 0; padding-top: 0; }
+    .check-list li:last-child { padding-bottom: 0; }
+
+    /* Selling steps (no cards, grouped by 1px rules on paper) */
+    .steps-block {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .steps-title {
+      margin: 0 0 24px;
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .step-item {
+      min-width: 0;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
+    }
+    .step-num {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .step-item p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+
+    /* Reading group */
+    .group-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .schedule-note {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .dates-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+    .dates-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .dates-list li:last-child { padding-bottom: 0; }
+    .dates-time { color: var(--muted); font-weight: 600; }
+
+    /* Hours list */
+    .hours-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .hours-list li:first-child { border-top: 0; padding-top: 0; }
+    .hours-list li:last-child { padding-bottom: 0; }
+    .hours-list li.is-today {
+      font-weight: 700;
+      color: var(--ink);
+      padding-left: 12px;
+      border-left: 3px solid var(--green);
+    }
+    .today-tag {
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--green);
+      margin-left: 8px;
+    }
+    .hours-day { font-weight: 600; }
+    .hours-closed { color: var(--muted); }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0 48px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 32px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+    .footer-note { margin: 0; }
+    .footer-links {
+      display: flex;
+      gap: 8px 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .group-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      h1 { font-size: 48px; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .wrap { padding: 0 16px; }
+      .hero { padding: 32px 0 48px; }
+      .section { padding: 48px 0; }
+      h1 { font-size: 38px; line-height: 1.1; }
+      h2 { font-size: 28px; }
+      .lead, .section-intro { font-size: 17px; }
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .cutaway-card, .card { padding: 16px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-outline { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="8" fill="#8A2B22"/>
+          <rect x="12" y="40" width="40" height="10" rx="2" fill="#FAF4E8"/>
+          <rect x="12" y="40" width="10" height="10" rx="2" fill="#E3AC44"/>
+          <rect x="20" y="26" width="32" height="10" rx="2" fill="#FAF4E8"/>
+          <rect x="20" y="26" width="10" height="10" rx="2" fill="#E3AC44"/>
+          <rect x="28" y="12" width="24" height="10" rx="2" fill="#FAF4E8"/>
+          <rect x="28" y="12" width="10" height="10" rx="2" fill="#E3AC44"/>
+        </svg>
+        <span>Second Story Books</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#sell">Sell Books</a>
+        <a href="#group">Reading Group</a>
+        <a href="#visit">Hours &amp; Stairs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Used Bookshop · Second Floor</p>
+          <h1>Up the stairs above the hardware store.</h1>
+          <p class="lead">Used books bought and sold for cash or store credit, one flight up from the street. Come browse the shelves or stay after close for our first-Thursday reading group.</p>
+          <p class="status-pill" id="hours-status">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Open Wednesday to Sunday, 11 am to 7 pm</span>
+          </p>
+          <div class="actions">
+            <a class="btn-primary" href="#sell">Sell or Trade Books</a>
+            <a class="btn-outline" href="#group">First-Thursday Group</a>
+          </div>
+        </div>
+
+        <figure class="cutaway-card">
+          <svg viewBox="0 0 520 420" role="img" aria-label="Architectural cutaway showing a hardware store on the ground floor, a wooden staircase with an upstairs arrow beside it, and bookshelves with a reading lamp on the second floor">
+            <rect width="520" height="420" fill="#F5EFE4" rx="6"/>
+            <circle cx="356" cy="116" r="88" fill="#EFE0C0"/>
+            <!-- Outer building frame -->
+            <rect x="32" y="24" width="456" height="372" fill="none" stroke="#1F1B17" stroke-width="3"/>
+            <!-- Floor beam dividing upstairs bookshop from downstairs hardware store -->
+            <rect x="32" y="218" width="456" height="14" fill="#1F1B17"/>
+            <!-- Ground floor: Hardware Store -->
+            <rect x="34" y="232" width="272" height="162" fill="#E8DFCD"/>
+            <!-- Green and cream striped awning -->
+            <rect x="48" y="232" width="244" height="28" fill="#2B4C3B"/>
+            <rect x="78" y="232" width="26" height="28" fill="#F5EFE4"/>
+            <rect x="130" y="232" width="26" height="28" fill="#F5EFE4"/>
+            <rect x="182" y="232" width="26" height="28" fill="#F5EFE4"/>
+            <rect x="234" y="232" width="26" height="28" fill="#F5EFE4"/>
+            <!-- Hardware storefront window -->
+            <rect x="58" y="282" width="132" height="88" fill="#FAF6EE" stroke="#1F1B17" stroke-width="2.5"/>
+            <line x1="124" y1="282" x2="124" y2="370" stroke="#1F1B17" stroke-width="2"/>
+            <!-- Hammer and wrench silhouettes in hardware display -->
+            <rect x="82" y="306" width="8" height="42" rx="2" fill="#534B42"/>
+            <rect x="74" y="300" width="24" height="10" rx="2" fill="#1F1B17"/>
+            <rect x="148" y="308" width="10" height="38" rx="3" fill="#B68437"/>
+            <circle cx="153" cy="305" r="9" fill="#B68437"/>
+            <circle cx="153" cy="305" r="4" fill="#FAF6EE"/>
+            <!-- Hardware door -->
+            <rect x="210" y="282" width="70" height="112" fill="#D5C7AE" stroke="#1F1B17" stroke-width="2.5"/>
+            <rect x="222" y="294" width="46" height="46" fill="#FAF6EE" stroke="#1F1B17" stroke-width="2"/>
+            <circle cx="270" cy="348" r="3.5" fill="#B68437"/>
+
+            <!-- Side stairwell rising to Second Story Books -->
+            <rect x="306" y="232" width="180" height="162" fill="#F5EFE4"/>
+            <line x1="306" y1="218" x2="306" y2="394" stroke="#1F1B17" stroke-width="3"/>
+            <path d="M486 394 V368 H456 V344 H426 V320 H396 V296 H366 V272 H336 V248 H306 V218" fill="#D4C2A3" stroke="#1F1B17" stroke-width="2.5"/>
+            <path d="M456 368 H486 M426 344 H456 M396 320 H426 M366 296 H396 M336 272 H366 M306 248 H336" stroke="#8A2B22" stroke-width="4"/>
+            <!-- Brass handrail and posts -->
+            <line x1="474" y1="324" x2="318" y2="194" stroke="#B68437" stroke-width="4" stroke-linecap="round"/>
+            <line x1="456" y1="344" x2="456" y2="308" stroke="#1F1B17" stroke-width="2"/>
+            <line x1="396" y1="296" x2="396" y2="258" stroke="#1F1B17" stroke-width="2"/>
+            <line x1="336" y1="248" x2="336" y2="208" stroke="#1F1B17" stroke-width="2"/>
+            <!-- Upstairs arrow plaque -->
+            <rect x="414" y="250" width="58" height="36" rx="4" fill="#8A2B22"/>
+            <path d="M430 272 L443 259 L456 272" fill="none" stroke="#FAF6EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="443" y1="261" x2="443" y2="278" stroke="#FAF6EE" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Second floor: Used Bookshop shelves -->
+            <rect x="50" y="44" width="238" height="174" fill="#DFD1B8" stroke="#1F1B17" stroke-width="2.5"/>
+            <rect x="50" y="100" width="238" height="6" fill="#1F1B17"/>
+            <rect x="50" y="158" width="238" height="6" fill="#1F1B17"/>
+            <!-- Top shelf books -->
+            <rect x="60" y="58" width="16" height="42" fill="#8A2B22"/>
+            <rect x="78" y="64" width="14" height="36" fill="#2B4C3B"/>
+            <rect x="94" y="54" width="18" height="46" fill="#B68437"/>
+            <rect x="114" y="62" width="14" height="38" fill="#465768"/>
+            <rect x="130" y="60" width="16" height="40" fill="#8A2B22"/>
+            <rect x="148" y="66" width="12" height="34" fill="#5D4838"/>
+            <rect x="162" y="56" width="18" height="44" fill="#2B4C3B"/>
+            <rect x="182" y="62" width="14" height="38" fill="#C7994F"/>
+            <rect x="198" y="58" width="16" height="42" fill="#8A2B22"/>
+            <path d="M220 100 L234 60 L248 65 L234 100 Z" fill="#465768"/>
+            <rect x="256" y="62" width="22" height="38" fill="#2B4C3B"/>
+            <!-- Middle shelf books -->
+            <rect x="60" y="116" width="18" height="42" fill="#2B4C3B"/>
+            <rect x="80" y="120" width="14" height="38" fill="#8A2B22"/>
+            <rect x="96" y="112" width="20" height="46" fill="#465768"/>
+            <rect x="118" y="122" width="14" height="36" fill="#B68437"/>
+            <rect x="134" y="116" width="16" height="42" fill="#8A2B22"/>
+            <rect x="156" y="146" width="54" height="12" fill="#2B4C3B"/>
+            <rect x="162" y="133" width="46" height="12" fill="#B68437"/>
+            <rect x="168" y="121" width="38" height="11" fill="#8A2B22"/>
+            <rect x="218" y="114" width="18" height="44" fill="#5D4838"/>
+            <rect x="238" y="118" width="18" height="40" fill="#465768"/>
+            <rect x="258" y="112" width="20" height="46" fill="#8A2B22"/>
+            <!-- Bottom shelf books -->
+            <rect x="60" y="174" width="14" height="44" fill="#B68437"/>
+            <rect x="76" y="178" width="18" height="40" fill="#8A2B22"/>
+            <rect x="96" y="172" width="16" height="46" fill="#2B4C3B"/>
+            <rect x="114" y="180" width="14" height="38" fill="#5D4838"/>
+            <rect x="130" y="174" width="20" height="44" fill="#465768"/>
+            <rect x="152" y="178" width="14" height="40" fill="#8A2B22"/>
+            <rect x="168" y="172" width="18" height="46" fill="#B68437"/>
+            <rect x="188" y="176" width="16" height="42" fill="#2B4C3B"/>
+            <rect x="206" y="182" width="14" height="36" fill="#8A2B22"/>
+            <rect x="222" y="174" width="18" height="44" fill="#465768"/>
+            <rect x="242" y="178" width="16" height="40" fill="#5D4838"/>
+            <rect x="260" y="172" width="18" height="46" fill="#2B4C3B"/>
+            <!-- Upstairs round window and reading table -->
+            <circle cx="406" cy="114" r="54" fill="#FAF6EE" stroke="#1F1B17" stroke-width="2.5"/>
+            <line x1="406" y1="60" x2="406" y2="168" stroke="#1F1B17" stroke-width="2"/>
+            <line x1="352" y1="114" x2="460" y2="114" stroke="#1F1B17" stroke-width="2"/>
+            <line x1="324" y1="24" x2="324" y2="72" stroke="#1F1B17" stroke-width="2.5"/>
+            <path d="M304 90 Q324 66 344 90 Z" fill="#8A2B22" stroke="#1F1B17" stroke-width="2"/>
+            <circle cx="324" cy="93" r="5" fill="#E3AC44"/>
+            <rect x="342" y="194" width="96" height="8" fill="#1F1B17"/>
+            <rect x="354" y="202" width="6" height="16" fill="#1F1B17"/>
+            <rect x="420" y="202" width="6" height="16" fill="#1F1B17"/>
+            <path d="M368 194 Q382 184 390 192 Q398 184 412 194 Z" fill="#FAF6EE" stroke="#1F1B17" stroke-width="2"/>
+          </svg>
+          <figcaption class="cutaway-caption">
+            <span>Upstairs: shelves &amp; table</span>
+            <span>Downstairs: hardware store</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="sell">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Buy &amp; Trade</p>
+          <h2>Bring in books you are ready to pass on.</h2>
+          <p class="section-intro">We buy used books during open hours, Wednesday to Sunday from 11 am to 7 pm. Choose cash on the spot or store credit toward anything on the shelves.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-kicker">Option 1</p>
+            <h3>Cash</h3>
+            <p class="card-body">Best when you are thinning a bookcase, packing for a move, or turning a finished stack into pocket money.</p>
+            <hr class="card-rule">
+            <ul class="check-list">
+              <li>Paid directly at the counter once we look through your books.</li>
+              <li>No account or store membership required.</li>
+              <li>Bring back any books we cannot take on the same trip.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">Option 2</p>
+            <h3>Store Credit</h3>
+            <p class="card-body">Best for regular readers who want to swap finished paperbacks and hardcovers straight into their next armload.</p>
+            <hr class="card-rule">
+            <ul class="check-list">
+              <li>Spend it the same afternoon or save it for a future visit.</li>
+              <li>Applies to any used book on our upstairs shelves.</li>
+              <li>Ask at the counter when you bring your bag in.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="steps-block">
+          <h3 class="steps-title">How selling works</h3>
+          <div class="grid-3">
+            <div class="step-item">
+              <p class="step-num">Step 1</p>
+              <h3>Pack a tote or box</h3>
+              <p>Gather clean, intact books with tight bindings and readable pages in a bag you can carry up one flight of stairs.</p>
+            </div>
+            <div class="step-item">
+              <p class="step-num">Step 2</p>
+              <h3>Head up the stairs</h3>
+              <p>Stop by Wednesday to Sunday between 11 am and 7 pm. Leave your stack at the counter and browse while we review it.</p>
+            </div>
+            <div class="step-item">
+              <p class="step-num">Step 3</p>
+              <h3>Pick cash or credit</h3>
+              <p>We will let you know what we can buy for the shelves, and you choose cash or store credit before you head back down.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="group">
+      <div class="wrap">
+        <div class="group-grid">
+          <div style="min-width:0">
+            <p class="eyebrow">Monthly Gathering</p>
+            <h2>First-Thursday Reading Group</h2>
+            <p class="section-intro">Once a month, as the shop winds down at closing time, we pull chairs around the upstairs table to talk through a book together. Regulars and first-time visitors are equally welcome.</p>
+          </div>
+
+          <aside class="card" aria-label="Reading group schedule">
+            <p class="card-kicker">Schedule</p>
+            <p class="schedule-note" id="next-group">First Thursday of each month at 7 pm</p>
+            <p>Meets upstairs in the shop right after regular hours end at 7 pm. Stop by the counter ahead of time to ask what we are reading next.</p>
+            <ul class="dates-list" id="upcoming-dates" aria-label="Upcoming reading group dates">
+              <li><span>Every first Thursday</span><span class="dates-time">7:00 pm</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Plan a Visit</p>
+          <h2>Hours and finding the stairs</h2>
+          <p class="section-intro">Second Story Books sits on the second floor right above the hardware store. Take the staircase entrance beside the storefront and follow the steps up.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-kicker">Shop Hours</p>
+            <h3>Open Wednesday to Sunday</h3>
+            <hr class="card-rule">
+            <ul class="hours-list" id="hours-list">
+              <li data-day="1"><span class="hours-day">Monday</span><span class="hours-closed">Closed</span></li>
+              <li data-day="2"><span class="hours-day">Tuesday</span><span class="hours-closed">Closed</span></li>
+              <li data-day="3"><span class="hours-day">Wednesday</span><span>11 am to 7 pm</span></li>
+              <li data-day="4"><span class="hours-day">Thursday</span><span>11 am to 7 pm</span></li>
+              <li data-day="5"><span class="hours-day">Friday</span><span>11 am to 7 pm</span></li>
+              <li data-day="6"><span class="hours-day">Saturday</span><span>11 am to 7 pm</span></li>
+              <li data-day="0"><span class="hours-day">Sunday</span><span>11 am to 7 pm</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">Up the Stairs</p>
+            <h3>Above the hardware store</h3>
+            <p>Look for the hardware store at street level. The doorway beside it opens onto the wooden stairs leading straight up into the bookshop.</p>
+            <hr class="card-rule">
+            <ul class="check-list">
+              <li>One flight of wooden stairs up to the second floor.</li>
+              <li>Open five days a week, Wednesday to Sunday, 11 am to 7 pm.</li>
+              <li>Closed Monday and Tuesday.</li>
+              <li>Books bought for cash or store credit during open hours.</li>
+              <li>First Thursday of every month: reading group begins at 7 pm.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-brand">Second Story Books</p>
+        <p class="footer-note">Up the stairs above the hardware store · Wed to Sun, 11 to 7</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#sell">Sell Books</a>
+        <a href="#group">Reading Group</a>
+        <a href="#visit">Hours</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>(function(){var now=new Date(),day=now.getDay(),hour=now.getHours(),openDays={0:1,3:1,4:1,5:1,6:1};var dot=document.getElementById("status-dot"),txt=document.getElementById("status-text");if(dot&&txt){if(openDays[day]&&hour>=11&&hour<19){txt.textContent="Open now \u00b7 Today 11 am to 7 pm";}else if(openDays[day]&&hour<11){dot.classList.add("is-closed");txt.textContent="Opens today at 11 am \u00b7 11 am to 7 pm";}else if(day===1||day===2||(day===0&&hour>=19)){dot.classList.add("is-closed");txt.textContent="Closed today \u00b7 Opens Wednesday at 11 am";}else{dot.classList.add("is-closed");txt.textContent="Closed for the evening \u00b7 Opens tomorrow at 11 am";}}var row=document.querySelector('#hours-list li[data-day="'+day+'"]');if(row){row.classList.add("is-today");var daySpan=row.querySelector(".hours-day");if(daySpan){var tag=document.createElement("span");tag.className="today-tag";tag.textContent="(Today)";daySpan.appendChild(tag);}}function firstThu(y,m){var d=new Date(y,m,1);var off=(4-d.getDay()+7)%7;return new Date(y,m,1+off,19,0,0);}var nextEl=document.getElementById("next-group"),listEl=document.getElementById("upcoming-dates");if(nextEl&&listEl){var y=now.getFullYear(),m=now.getMonth(),cand=firstThu(y,m);if(now.getTime()>cand.getTime()+3600000){m+=1;}var months=["January","February","March","April","May","June","July","August","September","October","November","December"];var items=[];for(var i=0;i<3;i++){var dt=firstThu(y,m+i);items.push("Thursday, "+months[dt.getMonth()]+" "+dt.getDate());}nextEl.textContent="Next meeting: "+items[0]+" at 7 pm";listEl.textContent="";for(var j=0;j<items.length;j++){var li=document.createElement("li");var s1=document.createElement("span");s1.textContent=items[j];var s2=document.createElement("span");s2.className="dates-time";s2.textContent="7:00 pm";li.appendChild(s1);li.appendChild(s2);listEl.appendChild(li);}}})();</script>
+</body>
+</html>

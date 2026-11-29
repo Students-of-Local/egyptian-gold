@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6efe2"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#7a2e28" stroke-width="4" rx="18"/>
+
+  <!-- stairs with books -->
+  <path d="M840 510V430h70V360h70V290h70V220h60v290z" fill="#2f4a3a"/>
+  <rect x="1056" y="198" width="48" height="22" rx="3" fill="#c8902e"/>
+  <rect x="1060" y="176" width="42" height="22" rx="3" fill="#7a2e28"/>
+  <rect x="1054" y="156" width="46" height="20" rx="3" fill="#e9dcc4" stroke="#2f4a3a" stroke-width="2"/>
+  <rect x="988" y="266" width="54" height="24" rx="3" fill="#7a2e28"/>
+  <rect x="994" y="244" width="44" height="22" rx="3" fill="#c8902e"/>
+  <rect x="920" y="336" width="52" height="24" rx="3" fill="#e9dcc4" stroke="#2f4a3a" stroke-width="2"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2420">
+    <text x="90" y="128" font-size="26" letter-spacing="4" fill="#7a2e28" font-weight="700">USED BOOKS · BOUGHT &amp; SOLD</text>
+    <text x="86" y="245" font-size="104" font-weight="700">Second Story</text>
+    <text x="86" y="350" font-size="104" font-weight="700" fill="#7a2e28">Books</text>
+    <text x="90" y="420" font-size="34">Up the stairs, above the hardware store</text>
+    <text x="90" y="470" font-size="30" fill="#5b5047">We buy books for cash or store credit</text>
+  </g>
+
+  <!-- info band -->
+  <path d="M24 510H1176V588a18 18 0 0 1-18 18H42a18 18 0 0 1-18-18z" fill="#7a2e28"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#f6efe2">
+    <text x="90" y="550" font-size="30" font-weight="700">Open Wed–Sun, 11 am – 7 pm</text>
+    <text x="90" y="590" font-size="26">Reading group: first Thursday, 7 pm</text>
+    <text x="1110" y="572" font-size="30" text-anchor="end">secondstorybooks.shop</text>
+  </g>
+</svg>

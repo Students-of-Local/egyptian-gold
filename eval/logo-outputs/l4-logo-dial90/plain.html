@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dial 90 Logo System</title>
+  <style>
+    :root {
+      --cobalt: #2B6BF3;
+      --vermilion: #E24E1B;
+      --slate: #6B7B8F;
+      --ink: #111111;
+      --muted: #525E6E;
+      --surface: #F7F8FA;
+      --card: #FFFFFF;
+      --border: #E2E7EE;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .lockup-title {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .lockup-sub {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+    }
+    .section-desc {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    section {
+      margin-bottom: 44px;
+    }
+    .marks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+    .mark-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .mark-stage {
+      height: 216px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+    }
+    .mark-stage.checker {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #F1F4F8 25%, transparent 25%),
+        linear-gradient(-45deg, #F1F4F8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #F1F4F8 75%),
+        linear-gradient(-45deg, transparent 75%, #F1F4F8 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .mark-stage.mono-stage {
+      color: #111111;
+    }
+    .mark-stage > #logo-primary,
+    .mark-stage > #logo-mono {
+      width: 144px;
+      height: 144px;
+    }
+    .favicon-unit > #logo-favicon {
+      width: 96px;
+      height: 96px;
+    }
+    .favicon-stage-inner {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .favicon-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .favicon-unit span {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .mark-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mark-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .mark-id {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--cobalt);
+    }
+    .mark-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .strip-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .strip-header {
+      background: var(--card);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .strip-header code {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .strip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 28px;
+    }
+    .strip-row.light {
+      background: #FFFFFF;
+      color: #111111;
+      border-bottom: 1px solid var(--border);
+    }
+    .strip-row.dark {
+      background: #111111;
+      color: #FFFFFF;
+    }
+    .strip-env {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      min-width: 112px;
+      align-self: center;
+      opacity: 0.72;
+    }
+    .strip-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 28px;
+      flex: 1;
+      justify-content: space-around;
+    }
+    .strip-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .strip-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+    .strip-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      opacity: 0.82;
+    }
+    .strip-sub {
+      opacity: 0.65;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table tr:last-child th, .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+    .spec-table th {
+      color: var(--muted);
+      font-weight: 500;
+      width: 44%;
+    }
+    .spec-table td {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+    .swatches {
+      display: grid;
+      gap: 10px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .swatch-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .swatch-meta strong {
+      display: block;
+      font-size: 0.86rem;
+    }
+    .swatch-meta code {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .context-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .doc-badge.light-b {
+      background: #FFFFFF;
+      color: #111111;
+      border-color: #CBD5E1;
+    }
+    .doc-badge.dark-b {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #2A2A2A;
+    }
+    .doc-badge.cobalt-b {
+      background: #2B6BF3;
+      color: #FFFFFF;
+    }
+    .doc-badge.subtle-b {
+      background: #EEF2F7;
+      color: #1E293B;
+      border-color: #D5DEE8;
+    }
+    .scoreboard-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .scoreboard-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+    .scoreboard-chip.sb-light {
+      background: #FFFFFF;
+      color: #111111;
+      border: 1px solid var(--border);
+    }
+    .scoreboard-chip.sb-dark {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #262626;
+    }
+    .sb-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+    .sb-sub {
+      font-size: 0.78rem;
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="lockup">
+        <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg>
+        <div>
+          <h1 class="lockup-title">Dial 90</h1>
+          <p class="lockup-sub">Logo system for an open software reliability benchmark</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="pill">Sweep: 324° (9/10 turn)</span>
+        <span class="pill">Open sector: 36° (1/10 turn)</span>
+        <span class="pill">Scale: 10 deciles</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="marks-heading">
+      <h2 id="marks-heading">Core Mark System</h2>
+      <p class="section-desc">Four inline SVG marks sharing an exact 324° clockwise sweep from 12 o'clock and a radial pointer aligned to the 90 percent boundary.</p>
+
+      <div class="marks-grid">
+        <article class="mark-card">
+          <div class="mark-stage">
+            <svg id="logo-primary" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dial 90 full-color primary logo mark showing a 90 percent dial">
+              <path d="M30.94 18.28A37 37 0 0 1 46.78 13.14" stroke="#6B7B8F" stroke-width="3.6" stroke-linecap="butt"/>
+              <path d="M50 6A44 44 0 1 1 24.14 14.4L32.37 25.73A30 30 0 1 0 50 20Z" fill="#2B6BF3"/>
+              <line x1="50" y1="29.8" x2="50" y2="24.2" stroke="#6B7B8F" stroke-width="2.6" stroke-linecap="butt"/>
+              <path d="M62.7 32.53L65.16 29.13M70.54 43.33L74.54 42.03M70.54 56.67L74.54 57.97M62.7 67.47L65.16 70.87M50 71.6L50 75.8M37.3 67.47L34.84 70.87M29.46 56.67L25.46 57.97M29.46 43.33L25.46 42.03" stroke="#6B7B8F" stroke-width="2" stroke-linecap="butt"/>
+              <path d="M43.89 46.19L33.12 28.64L34.9 27.35L48.26 43.01A7.2 7.2 0 1 1 43.89 46.19ZM52.8 50A2.8 2.8 0 1 0 47.2 50A2.8 2.8 0 1 0 52.8 50Z" fill="#E24E1B" fill-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="mark-info">
+            <div class="mark-name">Primary Mark</div>
+            <div class="mark-id">#logo-primary</div>
+            <div class="mark-note">Full-color mark balanced for both #ffffff and #111111 scoreboards.</div>
+          </div>
+        </article>
+
+        <article class="mark-card">
+          <div class="mark-stage mono-stage">
+            <svg id="logo-mono" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dial 90 single-color monochrome logo mark showing a 90 percent dial">
+              <path d="M30.94 18.28A37 37 0 0 1 46.78 13.14" stroke="currentColor" stroke-width="3" stroke-linecap="butt"/>
+              <path d="M50 6A44 44 0 1 1 24.14 14.4L32.37 25.73A30 30 0 1 0 50 20Z" fill="currentColor"/>
+              <line x1="50" y1="29.8" x2="50" y2="24.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"/>
+              <path d="M62.7 32.53L65.16 29.13M70.54 43.33L74.54 42.03M70.54 56.67L74.54 57.97M62.7 67.47L65.16 70.87M50 71.6L50 75.8M37.3 67.47L34.84 70.87M29.46 56.67L25.46 57.97M29.46 43.33L25.46 42.03" stroke="currentColor" stroke-width="2" stroke-linecap="butt"/>
+              <path d="M43.89 46.19L33.12 28.64L34.9 27.35L48.26 43.01A7.2 7.2 0 1 1 43.89 46.19ZM52.8 50A2.8 2.8 0 1 0 47.2 50A2.8 2.8 0 1 0 52.8 50Z" fill="currentColor" fill-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="mark-info">
+            <div class="mark-name">Monochrome Mark</div>
+            <div class="mark-id">#logo-mono</div>
+            <div class="mark-note">Single-color mark using currentColor for documentation badges and print.</div>
+          </div>
+        </article>
+
+        <article class="mark-card">
+          <div class="mark-stage checker">
+            <div class="favicon-stage-inner">
+              <div class="favicon-unit">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg>
+                <span>16px</span>
+              </div>
+              <div class="favicon-unit">
+                <svg width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg>
+                <span>32px</span>
+              </div>
+              <div class="favicon-unit">
+                <svg id="logo-favicon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dial 90 optical-size favicon mark for 16px and 32px">
+                  <path d="M8 0.5A7.5 7.5 0 1 1 3.59 1.93L5.24 4.2A4.7 4.7 0 1 0 8 3.3Z" fill="#2B6BF3"/>
+                  <path d="M6.61 7.32L5.29 5.08L6.06 4.53L7.78 6.47A1.55 1.55 0 1 1 6.61 7.32Z" fill="#E24E1B"/>
+                </svg>
+                <span>6x preview</span>
+              </div>
+            </div>
+          </div>
+          <div class="mark-info">
+            <div class="mark-name">Favicon Optical Mark</div>
+            <div class="mark-id">#logo-favicon</div>
+            <div class="mark-note">Heavier ring, open 36° gap, and simplified pointer tuned for 16px and 32px.</div>
+          </div>
+        </article>
+
+        <article class="mark-card">
+          <div class="mark-stage">
+            <svg id="logo-apple-touch" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dial 90 180 by 180 full-bleed Apple touch icon">
+              <defs>
+                <radialGradient id="dial90-at-bg" cx="50%" cy="42%" r="74%">
+                  <stop offset="0%" stop-color="#213557"/>
+                  <stop offset="100%" stop-color="#111E36"/>
+                </radialGradient>
+                <linearGradient id="dial90-at-arc" x1="20%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#4A8BFF"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="180" fill="url(#dial90-at-bg)"/>
+              <circle cx="90" cy="90" r="71" stroke="#294066" stroke-width="1.5"/>
+              <path d="M62.32 43.93A53.75 53.75 0 0 1 85.32 36.45" stroke="#4B648A" stroke-width="5.4" stroke-linecap="butt"/>
+              <path d="M90 26A64 64 0 1 1 52.38 38.22L64.43 54.81A43.5 43.5 0 1 0 90 46.5Z" fill="url(#dial90-at-arc)"/>
+              <line x1="90" y1="60.4" x2="90" y2="52.2" stroke="#CBD5E1" stroke-width="3.6" stroke-linecap="butt"/>
+              <path d="M108.69 64.27L112.22 59.42M120.24 80.17L125.95 78.32M120.24 99.83L125.95 101.68M108.69 115.73L112.22 120.58M90 121.8L90 127.8M71.31 115.73L67.78 120.58M59.76 99.83L54.05 101.68M59.76 80.17L54.05 78.32" stroke="#6E86AB" stroke-width="2.8" stroke-linecap="butt"/>
+              <path d="M80.99 84.41L65.31 58.74L67.9 56.86L87.47 79.71A10.6 10.6 0 1 1 80.99 84.41ZM94.1 90A4.1 4.1 0 1 0 85.9 90A4.1 4.1 0 1 0 94.1 90Z" fill="#F05A24" fill-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="mark-info">
+            <div class="mark-name">Apple Touch Icon</div>
+            <div class="mark-id">#logo-apple-touch</div>
+            <div class="mark-note">180x180 full-bleed opaque square with safe-zone margin for iOS masking.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="strip-heading">
+      <h2 id="strip-heading">Size Strip (16, 32, 48, 64, 180 px)</h2>
+      <p class="section-desc">Marks rendered at 16, 32, 48, 64, and 180 px on light (#ffffff) and dark (#111111) backgrounds.</p>
+
+      <div class="strip-group">
+        <div class="strip-header">
+          <span>Optical System (Favicon at 16 &amp; 32 px, Primary at 48, 64 &amp; 180 px)</span>
+          <code>#logo-favicon + #logo-primary</code>
+        </div>
+        <div class="strip-row light">
+          <span class="strip-env">Light #ffffff</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg></div><span class="strip-label">16px <span class="strip-sub">favicon</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg></div><span class="strip-label">32px <span class="strip-sub">favicon</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">48px <span class="strip-sub">primary</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">64px <span class="strip-sub">primary</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">180px <span class="strip-sub">primary</span></span></div>
+          </div>
+        </div>
+        <div class="strip-row dark">
+          <span class="strip-env">Dark #111111</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg></div><span class="strip-label">16px <span class="strip-sub">favicon</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><use href="#logo-favicon" width="16" height="16"/></svg></div><span class="strip-label">32px <span class="strip-sub">favicon</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">48px <span class="strip-sub">primary</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">64px <span class="strip-sub">primary</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg></div><span class="strip-label">180px <span class="strip-sub">primary</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-group">
+        <div class="strip-header">
+          <span>Single-Color Monochrome Mark</span>
+          <code>#logo-mono (currentColor)</code>
+        </div>
+        <div class="strip-row light">
+          <span class="strip-env">Light #ffffff</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">16px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">32px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">48px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">64px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">180px <span class="strip-sub">mono</span></span></div>
+          </div>
+        </div>
+        <div class="strip-row dark">
+          <span class="strip-env">Dark #111111</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">16px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">32px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">48px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">64px <span class="strip-sub">mono</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg></div><span class="strip-label">180px <span class="strip-sub">mono</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-group">
+        <div class="strip-header">
+          <span>Apple Touch Icon (Full-Bleed Square)</span>
+          <code>#logo-apple-touch</code>
+        </div>
+        <div class="strip-row light">
+          <span class="strip-env">Light #ffffff</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">16px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">32px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">48px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">64px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">180px <span class="strip-sub">touch</span></span></div>
+          </div>
+        </div>
+        <div class="strip-row dark">
+          <span class="strip-env">Dark #111111</span>
+          <div class="strip-items">
+            <div class="strip-cell"><div class="strip-box" style="width:16px;height:16px;"><svg width="16" height="16" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">16px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:32px;height:32px;"><svg width="32" height="32" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">32px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:48px;height:48px;"><svg width="48" height="48" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">48px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:64px;height:64px;"><svg width="64" height="64" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">64px <span class="strip-sub">touch</span></span></div>
+            <div class="strip-cell"><div class="strip-box" style="width:180px;height:180px;"><svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true"><use href="#logo-apple-touch" width="180" height="180"/></svg></div><span class="strip-label">180px <span class="strip-sub">touch</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="specs-heading">
+      <h2 id="specs-heading">Geometry, Color Contrast &amp; Usage Contexts</h2>
+      <p class="section-desc">Exact geometric parameters, dual-theme contrast calibration, and one-color documentation badge treatments.</p>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Geometric Specification</h3>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Start datum</th><td>0° (12 o'clock, top dead center)</td></tr>
+              <tr><th>Active sweep</th><td>324.00° clockwise (0.90 x 360°)</td></tr>
+              <tr><th>Remaining sector</th><td>36.00° (0.10 x 360°, 324° to 360°)</td></tr>
+              <tr><th>Pointer bearing</th><td>324.00° clockwise (90% boundary)</td></tr>
+              <tr><th>Calibration scale</th><td>10 deciles (36° interval)</td></tr>
+              <tr><th>Arc endcaps</th><td>Radial butt cuts (zero overshoot)</td></tr>
+              <tr><th>Favicon ring ratio</th><td>17.5% stroke weight vs 14.0% primary</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Dual-Theme Color Palette</h3>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#2B6BF3;"></div>
+              <div class="swatch-meta">
+                <strong>Dial Cobalt (90% Sweep)</strong>
+                <code>#2B6BF3 | 4.67:1 on #fff | 4.05:1 on #111</code>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#E24E1B;"></div>
+              <div class="swatch-meta">
+                <strong>Signal Vermilion (90% Pointer)</strong>
+                <code>#E24E1B | 3.93:1 on #fff | 4.80:1 on #111</code>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#6B7B8F;"></div>
+              <div class="swatch-meta">
+                <strong>Calibration Slate (Track &amp; Ticks)</strong>
+                <code>#6B7B8F | 4.33:1 on #fff | 4.37:1 on #111</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>One-Color Documentation Badges &amp; Scoreboard Headers</h3>
+        <div class="context-row">
+          <span class="doc-badge light-b"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg> Dial 90 / benchmark</span>
+          <span class="doc-badge dark-b"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg> Dial 90 / benchmark</span>
+          <span class="doc-badge cobalt-b"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg> Dial 90 / reliability</span>
+          <span class="doc-badge subtle-b"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mono" width="100" height="100"/></svg> Dial 90 / open spec</span>
+        </div>
+        <div class="scoreboard-pair">
+          <div class="scoreboard-chip sb-light">
+            <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg>
+            <div>
+              <div class="sb-title">Dial 90</div>
+              <div class="sb-sub">Light scoreboard header</div>
+            </div>
+          </div>
+          <div class="scoreboard-chip sb-dark">
+            <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-primary" width="100" height="100"/></svg>
+            <div>
+              <div class="sb-title">Dial 90</div>
+              <div class="sb-sub">Dark scoreboard header</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

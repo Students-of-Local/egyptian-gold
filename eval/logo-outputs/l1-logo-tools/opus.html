@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Bench Logo System</title>
+<style>
+  :root{
+    --cedar:#3F7A4A; --cedar-deep:#2F5D3A; --walnut:#A8692F;
+    --ink:#1F2A22; --paper:#F6F1E7; --line:#DDD5C6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1040px;margin:0 auto;padding:40px 16px 64px}
+  h1{font:700 28px/1.2 Georgia,"Iowan Old Style",serif;margin:0 0 4px}
+  h2{font:700 19px/1.3 Georgia,"Iowan Old Style",serif;margin:40px 0 12px}
+  p.lede{margin:0 0 24px;color:#4A554C;max-width:64ch}
+  .marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;
+    display:flex;flex-direction:column;gap:12px}
+  .card .stage{display:flex;align-items:center;justify-content:center;min-height:200px}
+  .card.wide{grid-column:1/-1}
+  .card h3{margin:0;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5A665C}
+  .card p{margin:0;font-size:14px;color:#4A554C}
+  code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#EFE9DC;padding:1px 5px;border-radius:4px}
+  .strip{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px;padding:24px 20px}
+  .row.light{background:#ffffff;color:#333}
+  .row.dark{background:#111111;color:#bbb}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px}
+  .cell svg{display:block}
+  .swatches{display:flex;flex-wrap:wrap;gap:12px}
+  .sw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:8px 12px;font-size:13px}
+  .sw i{width:28px;height:28px;border-radius:6px;display:block;border:1px solid rgba(0,0,0,.08)}
+  ul.rules{margin:0;padding-left:20px;max-width:72ch}
+  ul.rules li{margin:4px 0}
+  @media (max-width:520px){ .row{gap:18px} }
+</style>
+</head>
+<body>
+
+<!-- Shared symbols for the size strip -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym-primary" viewBox="0 0 64 64">
+      <g fill="#3F7A4A">
+        <polygon points="32,5 42,17 22,17"/>
+        <polygon points="25,20 39,20 47,30 17,30"/>
+        <polygon points="21,33 43,33 52,43 12,43"/>
+      </g>
+      <g fill="#A8692F">
+        <rect x="29" y="43" width="6" height="6"/>
+        <rect x="8" y="49" width="48" height="5" rx="1"/>
+        <rect x="13" y="54" width="5" height="7"/>
+        <rect x="46" y="54" width="5" height="7"/>
+      </g>
+    </symbol>
+    <symbol id="sym-favicon" viewBox="0 0 16 16">
+      <g fill="#3F7A4A" shape-rendering="crispEdges">
+        <polygon points="8,1 12,6 4,6"/>
+        <polygon points="5,7 11,7 14,11 2,11"/>
+      </g>
+      <g fill="#A8692F" shape-rendering="crispEdges">
+        <rect x="7" y="11" width="2" height="1"/>
+        <rect x="1" y="12" width="14" height="2"/>
+        <rect x="2" y="14" width="2" height="2"/>
+        <rect x="12" y="14" width="2" height="2"/>
+      </g>
+    </symbol>
+    <symbol id="sym-apple" viewBox="0 0 180 180">
+      <rect width="180" height="180" fill="#2F5D3A"/>
+      <g transform="translate(26 24) scale(2)">
+        <g fill="#F6F1E7">
+          <polygon points="32,5 42,17 22,17"/>
+          <polygon points="25,20 39,20 47,30 17,30"/>
+          <polygon points="21,33 43,33 52,43 12,43"/>
+        </g>
+        <g fill="#E0B07A">
+          <rect x="29" y="43" width="6" height="6"/>
+          <rect x="8" y="49" width="48" height="5" rx="1"/>
+          <rect x="13" y="54" width="5" height="7"/>
+          <rect x="46" y="54" width="5" height="7"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>Cedar Bench Tool Library</h1>
+  <p class="lede">A three-tier cedar standing on a workbench: the tree names the library, the bench names the work members take home. Every shape is a solid block with gaps of at least 3 units on a 64-unit grid, so the mark survives a branding iron on a wooden handle, a one-color stamp on a paper loan card, and a 16px browser tab.</p>
+
+  <h2>Marks</h2>
+  <div class="marks">
+
+    <div class="card wide">
+      <h3>Primary, full color</h3>
+      <div class="stage">
+        <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96" role="img" aria-labelledby="lp-t">
+          <title id="lp-t">Cedar Bench Tool Library</title>
+          <g transform="translate(16 16)">
+            <g fill="#3F7A4A">
+              <polygon points="32,5 42,17 22,17"/>
+              <polygon points="25,20 39,20 47,30 17,30"/>
+              <polygon points="21,33 43,33 52,43 12,43"/>
+            </g>
+            <g fill="#A8692F">
+              <rect x="29" y="43" width="6" height="6"/>
+              <rect x="8" y="49" width="48" height="5" rx="1"/>
+              <rect x="13" y="54" width="5" height="7"/>
+              <rect x="46" y="54" width="5" height="7"/>
+            </g>
+          </g>
+          <text x="96" y="52" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="34" font-weight="700" fill="#1F2A22">Cedar Bench</text>
+          <text x="97" y="75" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" letter-spacing="4.2" fill="#A8692F">TOOL LIBRARY</text>
+        </svg>
+      </div>
+      <p>Cedar green <code>#3F7A4A</code> tree, walnut <code>#A8692F</code> bench, ink <code>#1F2A22</code> name. Both mark colors keep at least 3:1 contrast on white and on near-black.</p>
+    </div>
+
+    <div class="card wide">
+      <h3>Monochrome, one color</h3>
+      <div class="stage">
+        <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96" role="img" aria-labelledby="lm-t" style="color:#1F2A22">
+          <title id="lm-t">Cedar Bench Tool Library, one color</title>
+          <g fill="currentColor">
+            <g transform="translate(16 16)">
+              <polygon points="32,5 42,17 22,17"/>
+              <polygon points="25,20 39,20 47,30 17,30"/>
+              <polygon points="21,33 43,33 52,43 12,43"/>
+              <rect x="29" y="43" width="6" height="6"/>
+              <rect x="8" y="49" width="48" height="5" rx="1"/>
+              <rect x="13" y="54" width="5" height="7"/>
+              <rect x="46" y="54" width="5" height="7"/>
+            </g>
+            <text x="96" y="52" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="34" font-weight="700">Cedar Bench</text>
+            <text x="97" y="75" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" letter-spacing="4.2">TOOL LIBRARY</text>
+          </g>
+        </svg>
+      </div>
+      <p>One fill, set by <code>currentColor</code>. Use it for loan card printing, rubber stamps and branding irons. For a handle stamp, cut the symbol alone; it holds at 12 mm wide.</p>
+    </div>
+
+    <div class="card">
+      <h3>Favicon, optical size</h3>
+      <div class="stage">
+        <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="128" height="128" role="img" aria-labelledby="lf-t">
+          <title id="lf-t">Cedar Bench favicon</title>
+          <g fill="#3F7A4A" shape-rendering="crispEdges">
+            <polygon points="8,1 12,6 4,6"/>
+            <polygon points="5,7 11,7 14,11 2,11"/>
+          </g>
+          <g fill="#A8692F" shape-rendering="crispEdges">
+            <rect x="7" y="11" width="2" height="1"/>
+            <rect x="1" y="12" width="14" height="2"/>
+            <rect x="2" y="14" width="2" height="2"/>
+            <rect x="12" y="14" width="2" height="2"/>
+          </g>
+        </svg>
+      </div>
+      <p>Redrawn on a 16-unit pixel grid: two tiers instead of three, a 1 px gap, a 2 px bench. Shown here at 8x.</p>
+    </div>
+
+    <div class="card">
+      <h3>Apple touch icon</h3>
+      <div class="stage">
+        <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="la-t">
+          <title id="la-t">Cedar Bench app icon</title>
+          <rect width="180" height="180" fill="#2F5D3A"/>
+          <g transform="translate(26 24) scale(2)">
+            <g fill="#F6F1E7">
+              <polygon points="32,5 42,17 22,17"/>
+              <polygon points="25,20 39,20 47,30 17,30"/>
+              <polygon points="21,33 43,33 52,43 12,43"/>
+            </g>
+            <g fill="#E0B07A">
+              <rect x="29" y="43" width="6" height="6"/>
+              <rect x="8" y="49" width="48" height="5" rx="1"/>
+              <rect x="13" y="54" width="5" height="7"/>
+              <rect x="46" y="54" width="5" height="7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p>Full-bleed 180 by 180 square with no rounded corners; iOS applies its own mask. Reversed mark on deep cedar <code>#2F5D3A</code>.</p>
+    </div>
+  </div>
+
+  <h2>Size strip</h2>
+  <div class="strip">
+    <div class="row light">
+      <div class="cell"><svg width="16" height="16"><use href="#sym-favicon"/></svg>16</div>
+      <div class="cell"><svg width="32" height="32"><use href="#sym-favicon"/></svg>32</div>
+      <div class="cell"><svg width="48" height="48"><use href="#sym-primary"/></svg>48</div>
+      <div class="cell"><svg width="64" height="64"><use href="#sym-primary"/></svg>64</div>
+      <div class="cell"><svg width="180" height="180"><use href="#sym-apple"/></svg>180</div>
+    </div>
+    <div class="row dark">
+      <div class="cell"><svg width="16" height="16"><use href="#sym-favicon"/></svg>16</div>
+      <div class="cell"><svg width="32" height="32"><use href="#sym-favicon"/></svg>32</div>
+      <div class="cell"><svg width="48" height="48"><use href="#sym-primary"/></svg>48</div>
+      <div class="cell"><svg width="64" height="64"><use href="#sym-primary"/></svg>64</div>
+      <div class="cell"><svg width="180" height="180"><use href="#sym-apple"/></svg>180</div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#5A665C;margin-top:8px">16 and 32 use the favicon drawing; 48 and 64 use the primary symbol; 180 uses the touch icon. Light row <code>#ffffff</code>, dark row <code>#111111</code>.</p>
+
+  <h2>Color</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#3F7A4A"></i>Cedar #3F7A4A</div>
+    <div class="sw"><i style="background:#2F5D3A"></i>Deep cedar #2F5D3A</div>
+    <div class="sw"><i style="background:#A8692F"></i>Walnut #A8692F</div>
+    <div class="sw"><i style="background:#E0B07A"></i>Light walnut #E0B07A</div>
+    <div class="sw"><i style="background:#1F2A22"></i>Ink #1F2A22</div>
+    <div class="sw"><i style="background:#F6F1E7"></i>Paper #F6F1E7</div>
+  </div>
+
+  <h2>Use</h2>
+  <ul class="rules">
+    <li>Wooden handles: burn or stamp the symbol alone in one color. Keep it at least 12 mm wide so the 3-unit gaps stay open in the grain.</li>
+    <li>Loan cards: print the mono lockup in ink or any single dark color. Do not add tints, outlines or shadows.</li>
+    <li>Web: serve the favicon drawing for 16 and 32 px tabs and the touch icon for home screens. Do not shrink the primary symbol below 48 px.</li>
+    <li>Clear space: keep one tree tier's height free on every side of the mark.</li>
+  </ul>
+</main>
+</body>
+</html>

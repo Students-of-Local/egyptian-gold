@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial 90 Logo System</title>
+<style>
+  :root {
+    --ink: #111111;
+    --paper: #ffffff;
+    --muted: #5b6472;
+    --rule: #e3e6ea;
+    --green: #13a57b;
+    --amber: #f2a516;
+    --navy: #0f1e2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; color: var(--muted); max-width: 70ch; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .card .stage {
+    width: 160px; height: 160px;
+    display: grid; place-items: center;
+  }
+  .card .stage svg { width: 128px; height: 128px; }
+  .card .stage svg#logo-apple-touch { width: 160px; height: 160px; }
+  .card .stage svg#logo-favicon { width: 64px; height: 64px; }
+  .card.mono { color: var(--ink); }
+  .label { font-weight: 600; }
+  .meta { font-size: 13px; color: var(--muted); text-align: center; }
+  .strip {
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .strip.light { background: #ffffff; color: #111111; border: 1px solid var(--rule); }
+  .strip.dark { background: #111111; color: #ffffff; }
+  .strip table { border-collapse: collapse; }
+  .strip th {
+    font: 600 12px system-ui, sans-serif;
+    text-align: left;
+    padding: 0 20px 10px 0;
+    white-space: nowrap;
+    opacity: 0.75;
+  }
+  .strip td {
+    padding: 8px 20px 8px 0;
+    vertical-align: middle;
+  }
+  .strip td:first-child { font-size: 13px; white-space: nowrap; opacity: 0.8; }
+  .strip svg { display: block; }
+  .spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .spec div { border-left: 3px solid var(--green); padding: 4px 0 4px 12px; }
+  .spec strong { display: block; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sw { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .sw i { width: 28px; height: 28px; border-radius: 6px; display: inline-block; border: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dial 90</h1>
+  <p>Logo system for an open software reliability benchmark. The symbol is a dial filled to exactly nine tenths of a full turn: the arc starts at 12 o'clock and sweeps 324 degrees clockwise, leaving a 36 degree gap. Ten ticks at 36 degree intervals make the missing tenth readable as one unit, and the needle rests on the end of the sweep.</p>
+
+  <h2>Marks</h2>
+  <div class="marks">
+
+    <div class="card">
+      <div class="stage">
+        <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t-primary">
+          <title id="t-primary">Dial 90 primary mark</title>
+          <g id="g-primary">
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#8a94a6" stroke-opacity="0.28" stroke-width="8"/>
+            <path d="M32 10 A22 22 0 1 1 19.069 14.202" fill="none" stroke="#13a57b" stroke-width="8" stroke-linecap="butt"/>
+            <g stroke="#8a94a6" stroke-width="2" stroke-linecap="round">
+              <line x1="32" y1="1.5" x2="32" y2="4.5"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(36 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(72 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(108 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(144 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(180 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(216 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(252 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(288 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(324 32 32)"/>
+            </g>
+            <line x1="32" y1="32" x2="24.359" y2="21.483" stroke="#f2a516" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="4" fill="#f2a516"/>
+          </g>
+        </svg>
+      </div>
+      <div class="label">Primary</div>
+      <div class="meta"><code>#logo-primary</code><br>Full color. Mid-tone palette reads on light and dark grounds.</div>
+    </div>
+
+    <div class="card mono">
+      <div class="stage">
+        <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t-mono">
+          <title id="t-mono">Dial 90 monochrome mark</title>
+          <g id="g-mono" fill="none" stroke="currentColor">
+            <path d="M32 10 A22 22 0 1 1 19.069 14.202" stroke-width="8" stroke-linecap="butt"/>
+            <g stroke-width="2" stroke-linecap="round">
+              <line x1="32" y1="1.5" x2="32" y2="4.5"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(36 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(72 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(108 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(144 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(180 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(216 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(252 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(288 32 32)"/>
+              <line x1="32" y1="1.5" x2="32" y2="4.5" transform="rotate(324 32 32)"/>
+            </g>
+            <line x1="32" y1="32" x2="24.359" y2="21.483" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="label">Monochrome</div>
+      <div class="meta"><code>#logo-mono</code><br>One color via <code>currentColor</code>. No tints, so it prints and stamps cleanly on badges.</div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="t-fav">
+          <title id="t-fav">Dial 90 favicon</title>
+          <g id="g-favicon">
+            <path d="M8 2.5 A5.5 5.5 0 1 1 4.767 3.550" fill="none" stroke="#13a57b" stroke-width="3" stroke-linecap="butt"/>
+            <circle cx="8" cy="8" r="1.75" fill="#13a57b"/>
+          </g>
+        </svg>
+      </div>
+      <div class="label">Favicon</div>
+      <div class="meta"><code>#logo-favicon</code><br>Optical size for 16 and 32 px. Detail removed; the gap carries the idea.</div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="t-apple">
+          <title id="t-apple">Dial 90 Apple touch icon</title>
+          <g id="g-apple">
+            <rect x="0" y="0" width="180" height="180" fill="#0f1e2e"/>
+            <circle cx="90" cy="90" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="22"/>
+            <path d="M90 36 A54 54 0 1 1 58.260 46.313" fill="none" stroke="#1bc48f" stroke-width="22" stroke-linecap="butt"/>
+            <g stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round">
+              <line x1="90" y1="12" x2="90" y2="20"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(36 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(72 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(108 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(144 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(180 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(216 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(252 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(288 90 90)"/>
+              <line x1="90" y1="12" x2="90" y2="20" transform="rotate(324 90 90)"/>
+            </g>
+            <line x1="90" y1="90" x2="70.015" y2="62.493" stroke="#f2a516" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="90" cy="90" r="11" fill="#f2a516"/>
+          </g>
+        </svg>
+      </div>
+      <div class="label">Apple touch icon</div>
+      <div class="meta"><code>#logo-apple-touch</code><br>180 by 180, square, full bleed navy ground.</div>
+    </div>
+
+  </div>
+
+  <h2>Size strip on #ffffff</h2>
+  <div class="strip light">
+    <table>
+      <tr><th>Mark</th><th>16</th><th>32</th><th>48</th><th>64</th><th>180</th></tr>
+      <tr>
+        <td>Primary</td>
+        <td><svg width="16" height="16" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+      </tr>
+      <tr>
+        <td>Mono</td>
+        <td><svg width="16" height="16" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+      </tr>
+      <tr>
+        <td>Favicon</td>
+        <td><svg width="16" height="16" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+      </tr>
+      <tr>
+        <td>Apple touch</td>
+        <td><svg width="16" height="16" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Size strip on #111111</h2>
+  <div class="strip dark">
+    <table>
+      <tr><th>Mark</th><th>16</th><th>32</th><th>48</th><th>64</th><th>180</th></tr>
+      <tr>
+        <td>Primary</td>
+        <td><svg width="16" height="16" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 64 64"><use href="#g-primary"/></svg></td>
+      </tr>
+      <tr>
+        <td>Mono</td>
+        <td><svg width="16" height="16" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 64 64"><use href="#g-mono"/></svg></td>
+      </tr>
+      <tr>
+        <td>Favicon</td>
+        <td><svg width="16" height="16" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 16 16"><use href="#g-favicon"/></svg></td>
+      </tr>
+      <tr>
+        <td>Apple touch</td>
+        <td><svg width="16" height="16" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="32" height="32" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="48" height="48" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="64" height="64" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+        <td><svg width="180" height="180" viewBox="0 0 180 180"><use href="#g-apple"/></svg></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Geometry and use</h2>
+  <div class="spec">
+    <div><strong>Sweep</strong>324 degrees clockwise from 12 o'clock, which is 0.9 of 360. The end point is (cx + r sin 324, cy - r cos 324).</div>
+    <div><strong>Gap</strong>36 degrees, exactly one tenth. Butt line caps keep the drawn arc at the true angle; round caps would close the gap.</div>
+    <div><strong>Ticks</strong>Ten ticks at 36 degree steps. The ticks at 0 and 324 degrees mark the edges of the gap.</div>
+    <div><strong>Favicon</strong>No ticks or needle at 16 and 32 px. The ring gets a heavier stroke so the gap survives pixel snapping.</div>
+    <div><strong>Monochrome</strong>Inherits <code>currentColor</code>. Use #111111 on light grounds and #ffffff on dark scoreboards.</div>
+    <div><strong>Clear space</strong>Keep a margin of at least one ring stroke width on all sides of the mark.</div>
+  </div>
+
+  <h2>Palette</h2>
+  <div class="swatches">
+    <span class="sw"><i style="background:#13a57b"></i>Dial green #13a57b</span>
+    <span class="sw"><i style="background:#1bc48f"></i>Dial green on navy #1bc48f</span>
+    <span class="sw"><i style="background:#f2a516"></i>Needle amber #f2a516</span>
+    <span class="sw"><i style="background:#0f1e2e"></i>Navy ground #0f1e2e</span>
+    <span class="sw"><i style="background:#8a94a6"></i>Track gray #8a94a6</span>
+  </div>
+</main>
+</body>
+</html>

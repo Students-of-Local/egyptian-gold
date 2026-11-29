@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Acre Mowing | Family-Run Lawn Care</title>
+<meta name="description" content="Green Acre Mowing is a family-run lawn care business offering mowing, edging and leaf raking for homes in town. Request a free quote.">
+<meta name="theme-color" content="#2f5d34">
+<style>
+  :root {
+    --green-900: #1e3d22;
+    --green-700: #2f5d34;
+    --green-500: #4a8a4f;
+    --green-100: #e6f0e2;
+    --cream: #faf7ef;
+    --wheat: #e9dfc4;
+    --bark: #5b4632;
+    --ink: #22261f;
+    --muted: #5d6458;
+    --white: #ffffff;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(30, 61, 34, 0.12);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  a { color: var(--green-700); }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    line-height: 1.2;
+    color: var(--green-900);
+    margin: 0 0 0.5em;
+  }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+  h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); }
+  h3 { font-size: 1.3rem; }
+
+  p { margin: 0 0 1em; }
+
+  .wrap {
+    width: min(1100px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--green-900);
+    color: var(--white);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 0.5rem; }
+
+  :focus-visible {
+    outline: 3px solid #d9a521;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--green-700); color: var(--white); }
+  .btn-primary:hover { background: var(--green-900); }
+  .btn-ghost { background: transparent; color: var(--green-900); border-color: var(--green-700); }
+  .btn-ghost:hover { background: var(--green-100); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 239, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--wheat);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--green-900);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  .brand svg { width: 38px; height: 38px; flex-shrink: 0; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a:not(.btn) {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .nav-links a:not(.btn):hover { color: var(--green-700); text-decoration: underline; }
+  .header-cta { min-height: 42px; padding: 0.6rem 1.1rem; }
+
+  @media (max-width: 760px) {
+    .nav-links li:not(:last-child) { display: none; }
+    .brand { font-size: 1.1rem; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(74, 138, 79, 0.18), transparent 60%),
+      var(--cream);
+    padding: clamp(3rem, 8vw, 6rem) 0 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: var(--green-100);
+    color: var(--green-900);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .hero p.lead {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 1.5rem 0 1.25rem;
+  }
+  .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .hero-points li::before {
+    content: "✓";
+    color: var(--green-500);
+    font-weight: 700;
+    margin-right: 0.35rem;
+  }
+  .hero-art {
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+  }
+  .grass-edge {
+    display: block;
+    width: 100%;
+    height: 60px;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 460px; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { scroll-margin-top: 76px; }
+  .section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  .section-green { background: var(--green-700); color: var(--white); }
+  .section-green h2, .section-green h3 { color: var(--white); }
+  .section-head { max-width: 640px; margin-bottom: 2.25rem; }
+  .section-head p { color: var(--muted); }
+  .section-green .section-head p { color: #d8e8d4; }
+
+  /* Services */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--green-500);
+  }
+  .card .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green-100);
+    display: grid;
+    place-items: center;
+    margin-bottom: 1rem;
+  }
+  .card .icon svg { width: 30px; height: 30px; }
+  .card ul {
+    padding-left: 1.1rem;
+    margin: 0;
+    color: var(--muted);
+  }
+  .card li { margin-bottom: 0.25rem; }
+  .card p { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .services { grid-template-columns: 1fr; }
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--wheat);
+    color: var(--green-900);
+    font: 700 1.2rem var(--serif);
+    margin-bottom: 0.9rem;
+  }
+  .steps p { color: #d8e8d4; margin: 0; }
+
+  @media (max-width: 760px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .about-art {
+    background: var(--wheat);
+    border-radius: 24px;
+    padding: 1.5rem;
+  }
+  .promise {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .promise li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .promise li span.dot {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-700);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+
+  @media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-art { max-width: 420px; }
+  }
+
+  /* Quote */
+  .quote-section { background: var(--green-100); }
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .quote-info p { color: var(--muted); }
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .contact-list strong { display: block; color: var(--green-900); }
+
+  form.quote-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .field { margin-bottom: 1.1rem; }
+  .field label, fieldset legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--green-900);
+  }
+  .req { color: #a63d2a; }
+  .hint { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem; /* prevents iOS zoom */
+    padding: 0.75rem 0.85rem;
+    min-height: 48px;
+    border: 1.5px solid #c9cfc2;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green-500);
+    outline: 3px solid rgba(74, 138, 79, 0.25);
+    outline-offset: 0;
+  }
+  .invalid input, .invalid select, .invalid textarea { border-color: #a63d2a; }
+  .error-msg {
+    display: none;
+    color: #a63d2a;
+    font-size: 0.88rem;
+    margin-top: 0.3rem;
+  }
+  .invalid .error-msg { display: block; }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.1rem;
+  }
+  .checks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+  .check {
+    position: relative;
+  }
+  .check input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .check label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid #c9cfc2;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+  }
+  .check label::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 2px solid #9aa391;
+    background: var(--white);
+  }
+  .check input:checked + label {
+    border-color: var(--green-500);
+    background: var(--green-100);
+  }
+  .check input:checked + label::before {
+    background: var(--green-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+    border-color: var(--green-700);
+  }
+  .check input:focus-visible + label {
+    outline: 3px solid #d9a521;
+    outline-offset: 2px;
+  }
+  .form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .form-foot small { color: var(--muted); }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .form-success svg { width: 64px; height: 64px; margin: 0 auto 1rem; }
+  form.sent .form-body { display: none; }
+  form.sent .form-success { display: block; }
+
+  @media (max-width: 860px) {
+    .quote-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; gap: 0; }
+    .checks { grid-template-columns: 1fr; }
+    .form-foot .btn { width: 100%; }
+  }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 10px rgba(30, 61, 34, 0.07);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.1rem 3rem 1.1rem 1.25rem;
+    font-weight: 600;
+    position: relative;
+    min-height: 48px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--green-700);
+  }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 1.25rem 1.1rem; margin: 0; color: var(--muted); }
+
+  /* Footer */
+  .site-footer {
+    background: var(--green-900);
+    color: #cfdcca;
+    padding: 2.5rem 0 6rem;
+    font-size: 0.95rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .site-footer .brand { color: var(--white); }
+  .site-footer a { color: var(--white); }
+
+  /* Mobile sticky action bar */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--wheat);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+  .mobile-bar .btn { flex: 1; }
+  @media (max-width: 760px) {
+    .mobile-bar { display: flex; }
+    .header-cta { display: none; }
+  }
+  @media (min-width: 761px) {
+    .site-footer { padding-bottom: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Green Acre Mowing home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#2f5d34"/>
+        <path d="M8 30c2-6 3-10 3-14 1 4 1 8 0 14M15 30c1-7 3-12 6-16-1 5-2 10-2 16M22 30c0-6 2-11 6-15-2 5-2 10-2 15M28 30c1-4 2-7 4-9-1 3-1 6-1 9" fill="none" stroke="#bfe0b5" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6 30h28" stroke="#e9dfc4" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      Green Acre Mowing
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#about">Our family</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary header-cta" href="#quote">Free quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Family-run · Serving homes in town</span>
+        <h1>A tidy lawn, from neighbors who care.</h1>
+        <p class="lead">We mow, edge and rake leaves so you can enjoy your weekends. Friendly, reliable, and priced fairly for your yard.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quote">Get a free quote</a>
+          <a class="btn btn-ghost" href="#services">See our services</a>
+        </div>
+        <ul class="hero-points">
+          <li>No contracts</li>
+          <li>Free, no-pressure quotes</li>
+          <li>We clean up after every visit</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dff0f7"/>
+              <stop offset="1" stop-color="#f4f9ef"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" rx="16" fill="url(#sky)"/>
+          <circle cx="330" cy="62" r="28" fill="#f6d36b"/>
+          <!-- house -->
+          <rect x="60" y="120" width="130" height="90" fill="#f3ead4" stroke="#5b4632" stroke-width="3"/>
+          <path d="M48 124 L125 66 L202 124 Z" fill="#a8553a" stroke="#5b4632" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="110" y="160" width="30" height="50" fill="#5b4632"/>
+          <rect x="74" y="140" width="24" height="22" fill="#cfe7f2" stroke="#5b4632" stroke-width="2.5"/>
+          <rect x="152" y="140" width="24" height="22" fill="#cfe7f2" stroke="#5b4632" stroke-width="2.5"/>
+          <!-- tree -->
+          <rect x="282" y="140" width="12" height="70" fill="#6b4f35"/>
+          <circle cx="288" cy="125" r="38" fill="#4a8a4f"/>
+          <circle cx="266" cy="140" r="22" fill="#3f7a45"/>
+          <circle cx="312" cy="138" r="24" fill="#3f7a45"/>
+          <!-- lawn stripes -->
+          <path d="M0 210 H400 V284 a16 16 0 0 1 -16 16 H16 a16 16 0 0 1 -16 -16 Z" fill="#5c9e5c"/>
+          <path d="M0 230 H400 V250 H0 Z M0 270 H400 V290 H0 Z" fill="#6fb06c"/>
+          <!-- edge line -->
+          <path d="M0 210 H400" stroke="#e9dfc4" stroke-width="4"/>
+          <!-- leaves -->
+          <ellipse cx="330" cy="222" rx="6" ry="3" fill="#d98b2b" transform="rotate(-20 330 222)"/>
+          <ellipse cx="345" cy="230" rx="6" ry="3" fill="#c4572d" transform="rotate(30 345 230)"/>
+          <ellipse cx="318" cy="236" rx="6" ry="3" fill="#e0a73a" transform="rotate(10 318 236)"/>
+          <!-- mower -->
+          <g transform="translate(205 228)">
+            <rect x="0" y="12" width="54" height="22" rx="6" fill="#2f5d34"/>
+            <rect x="8" y="4" width="30" height="12" rx="4" fill="#3d7343"/>
+            <path d="M50 14 L78 -22" stroke="#22261f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M72 -24 L84 -20" stroke="#22261f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="10" cy="36" r="8" fill="#22261f"/>
+            <circle cx="46" cy="36" r="8" fill="#22261f"/>
+            <circle cx="10" cy="36" r="3" fill="#bbb"/>
+            <circle cx="46" cy="36" r="3" fill="#bbb"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <svg class="grass-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 V30 L20 10 L35 32 L55 6 L70 30 L92 12 L108 34 L130 4 L148 30 L170 14 L186 34 L210 8 L228 30 L250 12 L266 32 L290 6 L306 30 L330 14 L346 34 L370 8 L388 30 L410 12 L426 32 L450 4 L468 30 L490 14 L506 34 L530 8 L548 30 L570 12 L586 32 L610 6 L626 30 L650 14 L666 34 L690 8 L708 30 L730 12 L746 32 L770 4 L788 30 L810 14 L826 34 L850 8 L868 30 L890 12 L906 32 L930 6 L946 30 L970 14 L986 34 L1010 8 L1028 30 L1050 12 L1066 32 L1090 4 L1108 30 L1130 14 L1146 34 L1170 8 L1186 30 L1200 16 V60 Z" fill="#e6f0e2"/>
+    </svg>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services" style="background: var(--green-100);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we do</h2>
+        <p>Three simple services, done well. Book one, or bundle them for a yard that looks sharp all season.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="4" y="15" width="18" height="8" rx="2" fill="#2f5d34"/><path d="M20 16 L28 6" stroke="#22261f" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="25" r="3" fill="#22261f"/><circle cx="19" cy="25" r="3" fill="#22261f"/></svg>
+          </div>
+          <h3>Mowing</h3>
+          <p>A clean, even cut on a schedule that fits your lawn.</p>
+          <ul>
+            <li>Weekly or every-other-week visits</li>
+            <li>Cut at a healthy height for the season</li>
+            <li>Clippings blown off walks and drives</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 22 H28" stroke="#5b4632" stroke-width="3" stroke-linecap="round"/><path d="M6 20 l2-6 2 6 M12 20 l2-8 2 8 M18 20 l2-6 2 6" fill="none" stroke="#4a8a4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 26 H28" stroke="#c9cfc2" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Edging</h3>
+          <p>Crisp lines that make the whole yard look finished.</p>
+          <ul>
+            <li>Sidewalks, driveways and curbs</li>
+            <li>Garden bed and patio borders</li>
+            <li>Trimming around fences and trees</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M22 4 L12 20" stroke="#6b4f35" stroke-width="2.5" stroke-linecap="round"/><path d="M6 20 H18 M7 20 L5 25 M10 20 L9 25 M13 20 L13 25 M16 20 L17 25" stroke="#22261f" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="24" rx="4" ry="2" fill="#d98b2b" transform="rotate(-25 24 24)"/><ellipse cx="27" cy="18" rx="3.5" ry="1.8" fill="#c4572d" transform="rotate(20 27 18)"/></svg>
+          </div>
+          <h3>Leaf raking</h3>
+          <p>Fall cleanup that keeps your grass healthy through winter.</p>
+          <ul>
+            <li>Raking lawns, beds and corners</li>
+            <li>Bagged or piled curbside for pickup</li>
+            <li>One-time or repeat fall visits</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-green" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Getting started is easy</h2>
+        <p>No phone tag, no pushy sales pitch. Just a fair price for your yard.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Request a quote</h3>
+          <p>Fill out the short form below with your address and the services you want.</p>
+        </li>
+        <li>
+          <h3>We take a look</h3>
+          <p>We'll swing by to see your yard and get back to you with a clear, free quote.</p>
+        </li>
+        <li>
+          <h3>Enjoy your lawn</h3>
+          <p>Pick a schedule that works for you. We'll handle the rest and leave it tidy.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-art" aria-hidden="true">
+        <svg viewBox="0 0 360 260">
+          <rect width="360" height="260" rx="16" fill="#f3ead4"/>
+          <path d="M0 200 H360 V244 a16 16 0 0 1 -16 16 H16 a16 16 0 0 1 -16 -16 Z" fill="#5c9e5c"/>
+          <!-- three figures -->
+          <g fill="#2f5d34">
+            <circle cx="110" cy="92" r="20" fill="#c99b74"/>
+            <path d="M80 200 V138 a30 30 0 0 1 60 0 V200 Z"/>
+            <circle cx="250" cy="92" r="20" fill="#8d6748"/>
+            <path d="M220 200 V138 a30 30 0 0 1 60 0 V200 Z" fill="#4a8a4f"/>
+            <circle cx="180" cy="128" r="15" fill="#b88a63"/>
+            <path d="M158 200 V164 a22 22 0 0 1 44 0 V200 Z" fill="#a8553a"/>
+          </g>
+          <!-- caps -->
+          <path d="M90 84 a20 14 0 0 1 40 0 Z M84 84 H122" fill="#e9dfc4" stroke="#e9dfc4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M230 84 a20 14 0 0 1 40 0 Z M224 84 H262" fill="#e9dfc4" stroke="#e9dfc4" stroke-width="4" stroke-linecap="round"/>
+          <!-- rake -->
+          <path d="M300 200 L318 60" stroke="#6b4f35" stroke-width="5" stroke-linecap="round"/>
+          <path d="M304 64 H334 M306 64 L304 52 M314 64 L313 50 M322 64 L322 50 M330 64 L332 52" stroke="#22261f" stroke-width="3" stroke-linecap="round"/>
+          <!-- leaves -->
+          <ellipse cx="60" cy="214" rx="7" ry="3.5" fill="#d98b2b" transform="rotate(-20 60 214)"/>
+          <ellipse cx="40" cy="226" rx="7" ry="3.5" fill="#c4572d" transform="rotate(25 40 226)"/>
+          <ellipse cx="74" cy="232" rx="7" ry="3.5" fill="#e0a73a" transform="rotate(5 74 232)"/>
+        </svg>
+      </div>
+      <div>
+        <h2>A family business, right here in town</h2>
+        <p>Green Acre Mowing is run by our family, and we treat every yard like it's the one next door, because it often is. When you hire us, you get the same people showing up each time, people who know your yard and take pride in getting it right.</p>
+        <p>We keep things simple: honest prices, clear communication, and work we'd be happy to put our name on.</p>
+        <ul class="promise">
+          <li><span class="dot" aria-hidden="true">✓</span><span><strong>Reliable.</strong> We show up when we say we will, and let you know if the weather changes plans.</span></li>
+          <li><span class="dot" aria-hidden="true">✓</span><span><strong>Respectful.</strong> We close the gates, mind the flower beds and clean up before we leave.</span></li>
+          <li><span class="dot" aria-hidden="true">✓</span><span><strong>Fair.</strong> Your quote is based on your yard, with no surprise charges.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="section quote-section" id="quote">
+    <div class="wrap quote-grid">
+      <div class="quote-info">
+        <h2>Get your free quote</h2>
+        <p>Tell us a little about your yard and what you need. We'll get back to you within one business day, and there's never any obligation.</p>
+        <ul class="contact-list">
+          <li><strong>Call or text</strong><a href="tel:+15555550123">(555) 555-0123</a></li>
+          <li><strong>Email</strong><a href="mailto:hello@greenacremowing.example">hello@greenacremowing.example</a></li>
+          <li><strong>Hours</strong>Mon–Sat, 8am–6pm</li>
+          <li><strong>Service area</strong>Homes in town and nearby neighborhoods</li>
+        </ul>
+      </div>
+
+      <form class="quote-form" id="quoteForm" novalidate>
+        <div class="form-body">
+          <div class="field-row">
+            <div class="field" data-field="name">
+              <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+              <p class="error-msg" id="name-err">Please enter your name.</p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err">
+              <p class="error-msg" id="phone-err">Please enter a phone number we can reach you at.</p>
+            </div>
+          </div>
+
+          <div class="field" data-field="email">
+            <label for="email">Email <span class="hint">(optional)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-err">
+            <p class="error-msg" id="email-err">That email doesn't look quite right.</p>
+          </div>
+
+          <div class="field" data-field="address">
+            <label for="address">Street address <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="address" name="address" autocomplete="street-address" required aria-describedby="address-err">
+            <p class="error-msg" id="address-err">Please enter the address of the yard.</p>
+          </div>
+
+          <fieldset class="field" data-field="services" aria-describedby="services-err">
+            <legend>Services you're interested in <span class="req" aria-hidden="true">*</span></legend>
+            <div class="checks">
+              <div class="check">
+                <input type="checkbox" id="svc-mow" name="services" value="Mowing">
+                <label for="svc-mow">Mowing</label>
+              </div>
+              <div class="check">
+                <input type="checkbox" id="svc-edge" name="services" value="Edging">
+                <label for="svc-edge">Edging</label>
+              </div>
+              <div class="check">
+                <input type="checkbox" id="svc-leaves" name="services" value="Leaf raking">
+                <label for="svc-leaves">Leaf raking</label>
+              </div>
+            </div>
+            <p class="error-msg" id="services-err">Please choose at least one service.</p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="size">Yard size</label>
+              <select id="size" name="size">
+                <option value="">Not sure</option>
+                <option>Small (townhouse or small lot)</option>
+                <option>Medium (typical house lot)</option>
+                <option>Large (corner or big lot)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="frequency">How often?</label>
+              <select id="frequency" name="frequency">
+                <option>Weekly</option>
+                <option>Every other week</option>
+                <option>One-time visit</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything else we should know? <span class="hint">(optional)</span></label>
+            <textarea id="notes" name="notes" placeholder="Gate codes, dogs in the yard, best time to stop by…"></textarea>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary">Request my free quote</button>
+            <small>We'll only use your info to send your quote.</small>
+          </div>
+        </div>
+
+        <div class="form-success" role="status" aria-live="polite" tabindex="-1">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6f0e2"/><path d="M19 33l9 9 17-19" fill="none" stroke="#2f5d34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Thanks<span id="successName"></span>! Your request is in.</h3>
+          <p>We'll be in touch within one business day to set up your free quote.</p>
+          <button type="button" class="btn btn-ghost" id="anotherBtn">Send another request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is the quote really free?</summary>
+          <p>Yes. We'll look at your yard and give you a price with no cost and no obligation to book.</p>
+        </details>
+        <details>
+          <summary>Do I need to sign a contract?</summary>
+          <p>No contracts. You can pause or cancel any time. Just give us a heads-up before your next visit.</p>
+        </details>
+        <details>
+          <summary>Do I need to be home when you come?</summary>
+          <p>Not at all. As long as we can get into the yard, we'll take care of everything. Let us know about gates, pets or anything we should watch for.</p>
+        </details>
+        <details>
+          <summary>What happens if it rains?</summary>
+          <p>We'll shift your visit to the next good day and let you know about the change.</p>
+        </details>
+        <details>
+          <summary>What do you do with the leaves?</summary>
+          <p>We can bag them or pile them at the curb for town pickup. Just tell us what you prefer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="#top">Green Acre Mowing</a>
+      <p style="margin-top:0.5rem;">Family-run lawn care: mowing, edging and leaf raking.</p>
+    </div>
+    <div>
+      <p style="margin:0;"><a href="tel:+15555550123">(555) 555-0123</a><br>
+      <a href="mailto:hello@greenacremowing.example">hello@greenacremowing.example</a></p>
+    </div>
+    <p style="margin:0; width:100%;">&copy; <span id="year"></span> Green Acre Mowing. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+15555550123">Call us</a>
+  <a class="btn btn-primary" href="#quote">Free quote</a>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  (function () {
+    const form = document.getElementById("quoteForm");
+    const success = form.querySelector(".form-success");
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setInvalid(name, bad) {
+      const wrap = form.querySelector('[data-field="' + name + '"]');
+      wrap.classList.toggle("invalid", bad);
+      const input = wrap.querySelector("input");
+      if (input && input.type !== "checkbox") input.setAttribute("aria-invalid", bad ? "true" : "false");
+      return !bad;
+    }
+
+    function validate() {
+      const v = (id) => form.elements[id].value.trim();
+      const checks = [
+        setInvalid("name", v("name") === ""),
+        setInvalid("phone", v("phone").replace(/\D/g, "").length < 7),
+        setInvalid("email", v("email") !== "" && !emailRe.test(v("email"))),
+        setInvalid("address", v("address") === ""),
+        setInvalid("services", form.querySelectorAll('input[name="services"]:checked').length === 0)
+      ];
+      return checks.every(Boolean);
+    }
+
+    form.addEventListener("input", function (e) {
+      const wrap = e.target.closest(".invalid");
+      if (wrap) validate();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate()) {
+        const first = form.querySelector(".invalid input, .invalid select, .invalid textarea");
+        if (first) first.focus();
+        return;
+      }
+
+      // Collect the request. Connect this to your email or form service to receive quotes.
+      const data = Object.fromEntries(new FormData(form));
+      data.services = [...form.querySelectorAll('input[name="services"]:checked')].map(c => c.value);
+      console.log("Quote request:", data);
+
+      const firstName = data.name.trim().split(" ")[0];
+      document.getElementById("successName").textContent = firstName ? ", " + firstName : "";
+      form.classList.add("sent");
+      success.focus();
+    });
+
+    document.getElementById("anotherBtn").addEventListener("click", function () {
+      form.reset();
+      form.classList.remove("sent");
+      form.elements.name.focus();
+    });
+  })();
+</script>
+</body>
+</html>

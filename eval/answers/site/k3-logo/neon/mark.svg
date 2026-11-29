@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Keystone Land Surveying mark">
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="#2F6356"/>
+  <path d="M24 22 L58 22 L58 41 L41 58 L30 58 Z" fill="#F4F1EA"/>
+  <path d="M104 22 L70 22 L70 41 L87 58 L98 58 Z" fill="#F4F1EA"/>
+  <path d="M32 70 L41 70 L58 87 L58 106 L38 106 Z" fill="#F4F1EA"/>
+  <path d="M96 70 L87 70 L70 87 L70 106 L90 106 Z" fill="#F4F1EA"/>
+  <path d="M64 51 L77 64 L64 77 L51 64 Z" fill="#EE6B34"/>
+</svg>

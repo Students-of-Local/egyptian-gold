@@ -1,0 +1,15 @@
+Design a logo system for Dial 90, a fictional open software reliability benchmark whose symbol shows a 90 percent dial.
+
+Constraints:
+- The central visual must clearly depict a 90 percent dial (nine-tenths of a full turn or gauge sweep, accurate in geometry rather than an arbitrary half-circle).
+- The mark must work in one color on documentation badges, on both light and dark scoreboards, and stay recognizable as a 16px favicon.
+- Do not invent scores, model names, sponsors, or release dates that are not in this brief.
+
+Deliverables:
+Reply with one self-contained HTML file inside a single ```html code block, with no external assets or remote fonts. Include four inline `<svg>` marks with these exact element IDs:
+- `id="logo-primary"`: full-color primary mark
+- `id="logo-mono"`: single-color monochrome mark
+- `id="logo-favicon"`: optical-size favicon mark for 16px and 32px
+- `id="logo-apple-touch"`: 180 by 180 full-bleed square Apple touch icon
+
+Also include a size strip in the HTML page showing the marks rendered at 16, 32, 48, 64, and 180 px on both light (`#ffffff`) and dark (`#111111`) backgrounds.

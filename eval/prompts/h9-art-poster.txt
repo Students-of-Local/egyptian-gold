@@ -1,0 +1,6 @@
+Write an image-generation prompt for a printed autumn seed-swap festival poster (3:4 vertical aspect ratio).
+
+Requirements:
+- Show a weathered wooden greenhouse table holding glass seed jars, terracotta pots, heirloom squash, and a single red-breasted robin perched on the rim of a watering can.
+- Clear autumn late-afternoon light and foliage visible through misty greenhouse panes.
+- Leave an uncluttered top third for the poster title and a quiet strip at the bottom for event details, with no text, letters, or signs rendered inside the image itself.

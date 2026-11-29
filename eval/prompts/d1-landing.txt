@@ -1,0 +1,1 @@
+Build a landing page for a small neighborhood bakery called Rise & Crumb. They bake sourdough, rye and seasonal pastries, and customers pre-order online for Saturday pickup. It should work on phones. Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.

@@ -1,0 +1,7 @@
+**Short answer:** Kierkegaard meant that a person's direct relationship to God can override universal ethical duty. For Kierkegaard (following Hegel), ethics is "the universal": duties that apply to everyone and can be explained and justified to others. Abraham's willingness to sacrifice Isaac at God's command breaks that standard. Judged by ethics alone, he would be a murderer.
+
+The ethical isn't abolished. It is *suspended*, set aside for a higher *telos* (end or purpose), which is obedience to God. In faith, "the single individual is higher than the universal." The individual stands in an "absolute relation to the absolute" and is no longer bound only through shared ethical norms.
+
+This is what separates Abraham from a "tragic hero" like Agamemnon. Agamemnon sacrifices his daughter for a higher *ethical* goal, the good of the state, so others can understand him and weep with him. Abraham can't justify himself in ethical terms at all. He acts "by virtue of the absurd," he must stay silent, and his position brings "anxiety" and "distress." The book's point is that either this kind of suspension is possible, or Abraham is lost and faith is no more than ethics.
+
+**Source:** Søren Kierkegaard (writing as Johannes de Silentio), *Fear and Trembling* (1843), "Problema I: Is There a Teleological Suspension of the Ethical?" In the Hong & Hong translation (Princeton University Press, 1983), it starts on p. 54. I'm quoting from memory, so check the exact wording and page numbers against your edition.

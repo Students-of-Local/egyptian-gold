@@ -1,0 +1,27 @@
+<svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="164" height="164" role="img" aria-labelledby="title-primary">
+            <title id="title-primary">Hearth and Rye primary full-color mark</title>
+            <g id="sym-primary">
+              <!-- Hearth firebox cavity (tucked 1px under arch to prevent seams) -->
+              <path fill="#231A15" d="M 53,152 L 53,92 A 47,47 0 0 1 147,92 L 147,152 Z"/>
+              <!-- Masonry hearth arch -->
+              <path fill="#C6532D" d="M 32,152 L 32,92 A 68,68 0 0 1 168,92 L 168,152 L 146,152 L 146,92 A 46,46 0 0 0 54,92 L 54,152 Z"/>
+              <!-- Hearthstone sill -->
+              <rect fill="#C6532D" x="22" y="159.5" width="156" height="16.5" rx="3.5"/>
+              <!-- Sculpted rye ear / hearth flame -->
+              <g fill="#EBB34C">
+                <!-- Central tapered stem -->
+                <path d="M 96.8,152 L 98.4,91 Q 100,87.5 101.6,91 L 103.2,152 Z"/>
+                <!-- Crown kernel -->
+                <path d="M 100,54 C 106,62.5 108,71 105.5,78.5 C 104,82.5 102,84.5 100,85.5 C 98,84.5 96,82.5 94.5,78.5 C 92,71 94,62.5 100,54 Z"/>
+                <!-- Upper rye pair -->
+                <path d="M 105,95 C 105,82 111,72 121,66 C 122,78 116,90 105,95 Z"/>
+                <path d="M 95,95 C 95,82 89,72 79,66 C 78,78 84,90 95,95 Z"/>
+                <!-- Middle rye pair -->
+                <path d="M 105.5,118 C 105.5,103 114,92 127,87 C 126,101 118,113 105.5,118 Z"/>
+                <path d="M 94.5,118 C 94.5,103 86,92 73,87 C 74,101 82,113 94.5,118 Z"/>
+                <!-- Lower rye pair -->
+                <path d="M 106,141 C 106,127 114,116 126,111 C 125,125 117,136 106,141 Z"/>
+                <path d="M 94,141 C 94,127 86,116 74,111 C 75,125 83,136 94,141 Z"/>
+              </g>
+            </g>
+          </svg>

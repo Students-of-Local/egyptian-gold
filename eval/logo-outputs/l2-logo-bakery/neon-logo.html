@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Rye: Logo System Specification</title>
+<style>
+  :root {
+    --bg: #f6f3ed;
+    --paper: #ffffff;
+    --ink: #1b1714;
+    --muted: #5c534b;
+    --rule: #dfd8cd;
+    --terracotta: #c4512b;
+    --rye-gold: #b57c1c;
+    --cream: #fbf7f0;
+    --kraft: #cbb08a;
+    --kraft-ink: #241b15;
+    --wood: #c59b67;
+    --wood-brand: #3a2010;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+  }
+  header.sheet-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 640px;
+  }
+  .meta-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  section {
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+  p { margin: 0 0 12px; font-size: 14.5px; }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .ref-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+  }
+  .ref-card strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .ref-card span {
+    font-size: 13px;
+    color: var(--muted);
+    display: block;
+  }
+  .trait-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .trait-item strong {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+  }
+  .trait-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .borrow-list {
+    background: var(--paper);
+    border-left: 4px solid var(--terracotta);
+    border-top: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 18px 14px 32px;
+    margin: 0 0 22px;
+  }
+  .borrow-list li {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .borrow-list li:last-child { margin-bottom: 0; }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .dir-tile {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 10px 12px;
+    text-align: center;
+  }
+  .dir-tile.selected {
+    border: 2px solid var(--terracotta);
+    background: #fffcf8;
+  }
+  .dir-tile svg {
+    width: 60px;
+    height: 60px;
+    color: #111111;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .dir-tile .dir-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+  }
+  .dir-tile .dir-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+  }
+  .dir-tile.selected .dir-num {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .decision-box {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 16px;
+  }
+  .mark-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mark-stage {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #ece7df;
+    margin-bottom: 14px;
+  }
+  .mark-stage svg {
+    display: block;
+  }
+  #logo-primary, #logo-mono { width: 148px; height: 148px; }
+  #logo-mono { color: #111111; }
+  #logo-favicon { width: 96px; height: 96px; }
+  #logo-apple-touch { width: 160px; height: 160px; }
+  .mark-label {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .mark-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+  .mark-spec {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .strip-wrap {
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .strip-row {
+    padding: 24px 24px 20px;
+    min-width: 780px;
+  }
+  .strip-light {
+    background: #ffffff;
+    color: #111111;
+    border-bottom: 1px solid var(--rule);
+  }
+  .strip-dark {
+    background: #111111;
+    color: #ffffff;
+  }
+  .strip-head {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.78;
+  }
+  .size-items {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: nowrap;
+  }
+  .size-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .size-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .size-cell svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  .sz-16 { width: 16px; height: 16px; }
+  .sz-32 { width: 32px; height: 32px; }
+  .sz-48 { width: 48px; height: 48px; }
+  .sz-64 { width: 64px; height: 64px; }
+  .sz-180 { width: 180px; height: 180px; }
+  .size-caption {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+  .mono-light { color: #111111; }
+  .mono-dark { color: #ffffff; }
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .app-card {
+    border: 1px solid var(--rule);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 210px;
+  }
+  .app-kraft {
+    background: var(--kraft);
+    color: var(--kraft-ink);
+  }
+  .app-wood {
+    background: var(--wood);
+    color: var(--wood-brand);
+  }
+  .app-web {
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .app-web-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .web-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .web-lockup svg { width: 34px; height: 34px; }
+  .web-wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .web-nav {
+    display: flex;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .stamp-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .stamp-center svg { width: 84px; height: 84px; }
+  .stamp-word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .app-note {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 8px;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-table th {
+    background: #faf7f2;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="sheet-header">
+    <div>
+      <div class="meta-tag">Identity System &amp; Vector Spec Sheet</div>
+      <h1 class="brand-title">Hearth &amp; Rye</h1>
+      <p class="subtitle">Small neighborhood bakery crafting wood-fired sourdough, rye loaves, and seasonal pastries for weekend morning pickup.</p>
+    </div>
+    <div class="meta-tag">Flat Vector SVG / Dual-Ground Verified</div>
+  </header>
+
+  <section id="references">
+    <h2>1. Visual References &amp; Exploration</h2>
+
+    <h3>Named References (8)</h3>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <strong>Poilane (Paris)</strong>
+        <span>Single bold emblem scored into wood-fired miche crusts and stamped onto bags, showing how one simple silhouette survives flour dust and oven spring.</span>
+      </div>
+      <div class="ref-card">
+        <strong>Tartine Bakery (San Francisco)</strong>
+        <span>Architectural woodcut arch discipline that stamps crisply onto kraft pastry boxes and holds weight in one color.</span>
+      </div>
+      <div class="ref-card">
+        <strong>European Bakers' Guild Seals (Zunftzeichen)</strong>
+        <span>Historic metal and wax guild stamps pairing symmetrical oven arches with loaves, cut with wide negative channels so impressions stay open.</span>
+      </div>
+      <div class="ref-card">
+        <strong>Japanese Kamon Grain &amp; Hearth Crests</strong>
+        <span>Single-ink geometric crests built from strict bilateral symmetry and flat positive/negative balance with zero shading.</span>
+      </div>
+      <div class="ref-card">
+        <strong>Nordic Carved Rye Bread Stamps</strong>
+        <span>Hardwood docking and branding stamps for rugbrod and kavring using heavy ribs and generous channels so dough and charred wood never bridge across thin cuts.</span>
+      </div>
+      <div class="ref-card">
+        <strong>Alsatian &amp; Bavarian Wrought-Iron Bakery Signs</strong>
+        <span>Hanging iron Ausleger silhouettes built to read instantaneously against bright daylight or dark evening streets by contour alone.</span>
+      </div>
+      <div class="ref-card">
+        <strong>Otl Aicher 1972 Munich Pictograms</strong>
+        <span>Modular grid discipline, uniform weight hierarchy, and 45-degree geometry engineered for instant clarity at tiny icon sizes.</span>
+      </div>
+      <div class="ref-card">
+        <strong>St. John Bakery (London)</strong>
+        <span>Unshaded single-ink rubber stamp emblem proving one strong flat mark carries warmth on plain kraft bags without ornament.</span>
+      </div>
+    </div>
+
+    <h3>Reference Contact Sheet: Recurring Structural Traits</h3>
+    <div class="trait-grid">
+      <div class="trait-item">
+        <strong>Silhouette Shape</strong>
+        <p>Grounded semicircular oven arches and domed boules anchored by a stable horizontal hearth baseline.</p>
+      </div>
+      <div class="trait-item">
+        <strong>Positive / Negative Balance</strong>
+        <p>Near 50/50 ink-to-paper mass with wide open counters that resist ink bleed on kraft bags and scorching on wood.</p>
+      </div>
+      <div class="trait-item">
+        <strong>Stroke Weight</strong>
+        <p>Authoritative outer walls (12% to 18% of grid width) paired with crisp, tapered interior botanical or scored-crust cuts.</p>
+      </div>
+      <div class="trait-item">
+        <strong>Geometry</strong>
+        <p>Bilateral symmetry along a vertical spine, clean circular arcs, and consistent ~42-degree grain angles.</p>
+      </div>
+    </div>
+
+    <h3>What to Borrow (3 Lines)</h3>
+    <ol class="borrow-list">
+      <li>Borrow the thick-walled arched silhouette and stepped horizontal hearth base of brick-oven guild seals so the mark sits solidly on kraft bags, bread boards, and square app icons.</li>
+      <li>Borrow the wide negative-space channels and single-ink discipline of carved Nordic bread stamps and kamon crests so ink bleeding and hot wood branding never close internal counters.</li>
+      <li>Avoid fragile thin-line wheat wreaths, cartoon chef hats, and cluttered pastry-plus-rolling-pin clipart that collapse into gray smudges at 16px.</li>
+    </ol>
+
+    <h3>Direction Contact Sheet (8 Distinct Monochrome Directions)</h3>
+    <div class="dir-grid">
+      <div class="dir-tile selected">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg>
+        <span class="dir-num">01 / SELECTED</span>
+        <span class="dir-name">Hearth Arch + Rye Ear</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 78 A 40 40 0 0 1 90 78 L 90 88 L 10 88 Z M 22 72 L 78 72 A 28 28 0 0 0 22 72 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 32 62 C 42 46 58 46 68 62 L 61 66 C 54 55 46 55 39 66 Z" fill="currentColor"/>
+  <path d="M 47 22 L 53 22 L 53 34 L 47 34 Z" fill="currentColor"/>
+</svg>
+        <span class="dir-num">02</span>
+        <span class="dir-name">Scored Boule Dome</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 14 14 L 28 14 L 28 44 L 44 44 L 44 14 L 58 14 L 58 86 L 44 86 L 44 56 L 28 56 L 28 86 L 14 86 Z" fill="currentColor"/>
+  <path d="M 58 14 L 72 14 A 20 20 0 0 1 72 54 L 58 54 L 58 42 L 70 42 A 8 8 0 0 0 70 26 L 58 26 Z" fill="currentColor"/>
+  <path d="M 62 52 L 76 52 L 88 86 L 73 86 Z" fill="currentColor"/>
+</svg>
+        <span class="dir-num">03</span>
+        <span class="dir-name">H + R Hearth Monogram</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 44 68 L 56 68 L 56 90 L 44 90 Z" fill="currentColor"/>
+  <path d="M 20 34 A 30 24 0 0 1 80 34 L 74 68 L 26 68 Z M 50 24 C 60 36 62 48 50 56 C 38 48 40 36 50 24 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
+        <span class="dir-num">04</span>
+        <span class="dir-name">Oven Peel + Flame</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 12 12 L 88 12 L 88 88 L 12 88 Z M 24 24 L 24 76 L 76 76 L 76 24 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 46 30 L 32 44 L 46 44 Z M 54 30 L 68 44 L 54 44 Z M 46 48 L 32 62 L 46 62 Z M 54 48 L 68 62 L 54 62 Z" fill="currentColor"/>
+  <rect x="46" y="64" width="8" height="12" fill="currentColor"/>
+</svg>
+        <span class="dir-num">05</span>
+        <span class="dir-name">Rye Grain Pillar Seal</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 86 L 10 50 A 40 40 0 0 1 90 50 L 90 86 L 78 86 L 78 50 A 28 28 0 0 0 22 50 L 22 86 Z" fill="currentColor"/>
+  <path d="M 30 86 L 30 56 A 20 20 0 0 1 70 56 L 70 86 L 60 86 L 60 56 A 10 10 0 0 0 40 56 L 40 86 Z" fill="currentColor"/>
+  <circle cx="50" cy="68" r="7" fill="currentColor"/>
+</svg>
+        <span class="dir-num">06</span>
+        <span class="dir-name">Twin Arches &amp; Sun</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 12 14 L 88 14 L 78 86 L 22 86 Z M 26 26 L 32 74 L 68 74 L 74 26 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 32 66 A 18 18 0 0 1 68 66 Z" fill="currentColor"/>
+</svg>
+        <span class="dir-num">07</span>
+        <span class="dir-name">Keystone &amp; Loaf</span>
+      </div>
+      <div class="dir-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 50 10 L 90 50 L 50 90 L 10 50 Z M 50 26 L 26 50 L 50 74 L 74 50 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 50 32 L 58 46 L 50 60 L 42 46 Z" fill="currentColor"/>
+  <path d="M 46 58 L 54 58 L 54 70 L 46 70 Z" fill="currentColor"/>
+</svg>
+        <span class="dir-num">08</span>
+        <span class="dir-name">Sheaf &amp; Ember Lozenge</span>
+      </div>
+    </div>
+
+    <div class="decision-box">
+      <strong>Selected Direction: 01 Hearth Arch + Rye Ear.</strong>
+      It wins on <strong>silhouette clarity</strong> (a heavy stepped brick-oven dome with an open hearth portal that reads cleanly on kraft bags and charred wood), <strong>originality</strong> (one unified emblem where the central rye ear doubles as a traditional epi-de-ble sourdough score inside a wood-fired oven mouth), and <strong>16px legibility</strong> (the bold arch wall and open base portal allow a dedicated 5-path optical favicon to preserve the exact silhouette without filling in).
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <h2>2. Vector Mark Deliverables</h2>
+    <div class="deliverables-grid">
+      <div class="mark-card">
+        <div class="mark-stage">
+          <svg id="logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg>
+        </div>
+        <div>
+          <div class="mark-label">Primary Mark</div>
+          <div class="mark-id">#logo-primary</div>
+          <p class="mark-spec">100x100 viewBox, 9 flat paths, 2 dual-ground brand colors (#c4512b and #b57c1c), 80% keyline fill, 12.5% arch wall.</p>
+        </div>
+      </div>
+
+      <div class="mark-card">
+        <div class="mark-stage">
+          <svg id="logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg>
+        </div>
+        <div>
+          <div class="mark-label">Monochrome Mark</div>
+          <div class="mark-id">#logo-mono</div>
+          <p class="mark-spec">Single-ink currentColor geometry with zero overlapping color layers. Ready for kraft bag ink stamps and heated wood brands.</p>
+        </div>
+      </div>
+
+      <div class="mark-card">
+        <div class="mark-stage">
+          <svg id="logo-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 8 92 L 8 76 L 10 76 L 10 48 A 40 40 0 0 1 90 48 L 90 76 L 92 76 L 92 92 L 67 92 L 67 76 L 74 76 L 74 48 A 24 24 0 0 0 26 48 L 26 76 L 33 76 L 33 92 Z" fill="#c4512b"/>
+  <path d="M 46.0 92 L 46.6 46 L 53.4 46 L 54.0 92 Z" fill="#b57c1c"/>
+  <path d="M 50.00 51.00 C 56.37 46.82 54.43 38.46 50.00 32.00 C 45.57 38.46 43.63 46.82 50.00 51.00 Z" fill="#b57c1c"/>
+  <path d="M 48.50 72.00 C 49.54 63.97 41.11 56.53 32.50 52.50 C 35.02 61.52 40.78 71.15 48.50 72.00 Z" fill="#b57c1c"/>
+  <path d="M 51.50 72.00 C 59.22 71.15 64.98 61.52 67.50 52.50 C 58.89 56.53 50.46 63.97 51.50 72.00 Z" fill="#b57c1c"/>
+</svg>
+        </div>
+        <div>
+          <div class="mark-label">Optical-Size Favicon</div>
+          <div class="mark-id">#logo-favicon</div>
+          <p class="mark-spec">Tuned for 16px and 32px: 5 bold paths, 16% structural arch wall, 34-unit portal opening, simplified single-pair rye head.</p>
+        </div>
+      </div>
+
+      <div class="mark-card">
+        <div class="mark-stage">
+          <svg id="logo-apple-touch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#c4512b"/>
+  <g transform="translate(15 15) scale(1.5)">
+    <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#fbf7f0"/>
+    <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#fbf7f0"/>
+    <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#fbf7f0"/>
+  </g>
+</svg>
+        </div>
+        <div>
+          <div class="mark-label">Apple Touch Icon</div>
+          <div class="mark-id">#logo-apple-touch</div>
+          <p class="mark-spec">180x180 full-bleed Kiln Terracotta square with zero pre-baked rounded corners; Flour Cream mark centered in 66.7% safe zone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="size-strip">
+    <h2>3. Size &amp; Surface Verification Strip (16, 32, 48, 64, 180 px)</h2>
+    <div class="strip-wrap">
+      <div class="strip-row strip-light">
+        <div class="strip-head">Light Ground (#ffffff) / Favicon at 16 &amp; 32 px / Primary &amp; Mono at 48 &amp; 64 px / Apple Touch at 180 px</div>
+        <div class="size-items">
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-16" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16">
+  <path d="M 8 92 L 8 76 L 10 76 L 10 48 A 40 40 0 0 1 90 48 L 90 76 L 92 76 L 92 92 L 67 92 L 67 76 L 74 76 L 74 48 A 24 24 0 0 0 26 48 L 26 76 L 33 76 L 33 92 Z" fill="#c4512b"/>
+  <path d="M 46.0 92 L 46.6 46 L 53.4 46 L 54.0 92 Z" fill="#b57c1c"/>
+  <path d="M 50.00 51.00 C 56.37 46.82 54.43 38.46 50.00 32.00 C 45.57 38.46 43.63 46.82 50.00 51.00 Z" fill="#b57c1c"/>
+  <path d="M 48.50 72.00 C 49.54 63.97 41.11 56.53 32.50 52.50 C 35.02 61.52 40.78 71.15 48.50 72.00 Z" fill="#b57c1c"/>
+  <path d="M 51.50 72.00 C 59.22 71.15 64.98 61.52 67.50 52.50 C 58.89 56.53 50.46 63.97 51.50 72.00 Z" fill="#b57c1c"/>
+</svg></span>
+            </div>
+            <div class="size-caption">16 px (Favicon)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-32" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
+  <path d="M 8 92 L 8 76 L 10 76 L 10 48 A 40 40 0 0 1 90 48 L 90 76 L 92 76 L 92 92 L 67 92 L 67 76 L 74 76 L 74 48 A 24 24 0 0 0 26 48 L 26 76 L 33 76 L 33 92 Z" fill="#c4512b"/>
+  <path d="M 46.0 92 L 46.6 46 L 53.4 46 L 54.0 92 Z" fill="#b57c1c"/>
+  <path d="M 50.00 51.00 C 56.37 46.82 54.43 38.46 50.00 32.00 C 45.57 38.46 43.63 46.82 50.00 51.00 Z" fill="#b57c1c"/>
+  <path d="M 48.50 72.00 C 49.54 63.97 41.11 56.53 32.50 52.50 C 35.02 61.52 40.78 71.15 48.50 72.00 Z" fill="#b57c1c"/>
+  <path d="M 51.50 72.00 C 59.22 71.15 64.98 61.52 67.50 52.50 C 58.89 56.53 50.46 63.97 51.50 72.00 Z" fill="#b57c1c"/>
+</svg></span>
+            </div>
+            <div class="size-caption">32 px (Favicon)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-48" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg></span>
+              <span class="sz-48 mono-light" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg></span>
+            </div>
+            <div class="size-caption">48 px (Primary + Mono)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-64" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg></span>
+              <span class="sz-64 mono-light" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg></span>
+            </div>
+            <div class="size-caption">64 px (Primary + Mono)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-180" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <rect width="180" height="180" fill="#c4512b"/>
+  <g transform="translate(15 15) scale(1.5)">
+    <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#fbf7f0"/>
+    <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#fbf7f0"/>
+    <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#fbf7f0"/>
+  </g>
+</svg></span>
+            </div>
+            <div class="size-caption">180 px (Apple Touch)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-row strip-dark">
+        <div class="strip-head">Dark Ground (#111111) / Favicon at 16 &amp; 32 px / Primary &amp; Mono at 48 &amp; 64 px / Apple Touch at 180 px</div>
+        <div class="size-items">
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-16" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16">
+  <path d="M 8 92 L 8 76 L 10 76 L 10 48 A 40 40 0 0 1 90 48 L 90 76 L 92 76 L 92 92 L 67 92 L 67 76 L 74 76 L 74 48 A 24 24 0 0 0 26 48 L 26 76 L 33 76 L 33 92 Z" fill="#c4512b"/>
+  <path d="M 46.0 92 L 46.6 46 L 53.4 46 L 54.0 92 Z" fill="#b57c1c"/>
+  <path d="M 50.00 51.00 C 56.37 46.82 54.43 38.46 50.00 32.00 C 45.57 38.46 43.63 46.82 50.00 51.00 Z" fill="#b57c1c"/>
+  <path d="M 48.50 72.00 C 49.54 63.97 41.11 56.53 32.50 52.50 C 35.02 61.52 40.78 71.15 48.50 72.00 Z" fill="#b57c1c"/>
+  <path d="M 51.50 72.00 C 59.22 71.15 64.98 61.52 67.50 52.50 C 58.89 56.53 50.46 63.97 51.50 72.00 Z" fill="#b57c1c"/>
+</svg></span>
+            </div>
+            <div class="size-caption">16 px (Favicon)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-32" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
+  <path d="M 8 92 L 8 76 L 10 76 L 10 48 A 40 40 0 0 1 90 48 L 90 76 L 92 76 L 92 92 L 67 92 L 67 76 L 74 76 L 74 48 A 24 24 0 0 0 26 48 L 26 76 L 33 76 L 33 92 Z" fill="#c4512b"/>
+  <path d="M 46.0 92 L 46.6 46 L 53.4 46 L 54.0 92 Z" fill="#b57c1c"/>
+  <path d="M 50.00 51.00 C 56.37 46.82 54.43 38.46 50.00 32.00 C 45.57 38.46 43.63 46.82 50.00 51.00 Z" fill="#b57c1c"/>
+  <path d="M 48.50 72.00 C 49.54 63.97 41.11 56.53 32.50 52.50 C 35.02 61.52 40.78 71.15 48.50 72.00 Z" fill="#b57c1c"/>
+  <path d="M 51.50 72.00 C 59.22 71.15 64.98 61.52 67.50 52.50 C 58.89 56.53 50.46 63.97 51.50 72.00 Z" fill="#b57c1c"/>
+</svg></span>
+            </div>
+            <div class="size-caption">32 px (Favicon)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-48" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg></span>
+              <span class="sz-48 mono-dark" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg></span>
+            </div>
+            <div class="size-caption">48 px (Primary + Mono)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-64" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg></span>
+              <span class="sz-64 mono-dark" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg></span>
+            </div>
+            <div class="size-caption">64 px (Primary + Mono)</div>
+          </div>
+          <div class="size-cell">
+            <div class="size-pair">
+              <span class="sz-180" style="display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <rect width="180" height="180" fill="#c4512b"/>
+  <g transform="translate(15 15) scale(1.5)">
+    <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#fbf7f0"/>
+    <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#fbf7f0"/>
+    <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#fbf7f0"/>
+    <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#fbf7f0"/>
+    <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#fbf7f0"/>
+  </g>
+</svg></span>
+            </div>
+            <div class="size-caption">180 px (Apple Touch)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="applications">
+    <h2>4. Target Production Contexts</h2>
+    <div class="apps-grid">
+      <div class="app-card app-kraft">
+        <div class="meta-tag" style="color:inherit;opacity:0.75">Kraft Paper Bag / Rubber Ink Stamp</div>
+        <div class="stamp-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg>
+          <div class="stamp-word">Hearth &amp; Rye</div>
+        </div>
+        <div class="app-note">Single dark ink on unbleached kraft stock. Wide counters resist blot and ink spread.</div>
+      </div>
+
+      <div class="app-card app-wood">
+        <div class="meta-tag" style="color:inherit;opacity:0.75">Wooden Bread Board / Heated Brass Brand</div>
+        <div class="stamp-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="currentColor"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="currentColor"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="currentColor"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="currentColor"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="currentColor"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="currentColor"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="currentColor"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="currentColor"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="currentColor"/>
+</svg>
+          <div class="stamp-word">Hearth &amp; Rye</div>
+        </div>
+        <div class="app-note">Single-color recessed burn. Bold 12.5% arch walls and open channels prevent char bridging across grain.</div>
+      </div>
+
+      <div class="app-card app-web">
+        <div>
+          <div class="meta-tag" style="margin-bottom:12px">Website Header &amp; Browser Tab</div>
+          <div class="app-web-bar">
+            <div class="web-lockup">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M 10 90 L 10 77.5 L 13 77.5 L 13 47 A 37 37 0 0 1 87 47 L 87 77.5 L 90 77.5 L 90 90 L 64 90 L 64 77.5 L 74.5 77.5 L 74.5 47 A 24.5 24.5 0 0 0 25.5 47 L 25.5 77.5 L 36 77.5 L 36 90 Z" fill="#c4512b"/>
+  <path d="M 47.5 90 L 48.6 40 L 51.4 40 L 52.5 90 Z" fill="#b57c1c"/>
+  <path d="M 50.00 42.50 C 53.42 39.53 52.38 33.59 50.00 29.00 C 47.62 33.59 46.58 39.53 50.00 42.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 51.00 C 49.45 45.91 43.65 40.97 38.00 38.20 C 40.28 43.97 44.60 50.22 49.40 51.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 51.00 C 55.40 50.22 59.72 43.97 62.00 38.20 C 56.35 40.97 50.55 45.91 50.60 51.00 Z" fill="#b57c1c"/>
+  <path d="M 49.40 64.50 C 49.11 59.05 42.60 53.76 36.40 50.80 C 39.21 56.98 44.23 63.68 49.40 64.50 Z" fill="#b57c1c"/>
+  <path d="M 50.60 64.50 C 55.77 63.68 60.79 56.98 63.60 50.80 C 57.40 53.76 50.89 59.05 50.60 64.50 Z" fill="#b57c1c"/>
+  <path d="M 49.40 78.00 C 49.22 72.61 42.88 67.41 36.80 64.50 C 39.47 70.60 44.30 77.20 49.40 78.00 Z" fill="#b57c1c"/>
+  <path d="M 50.60 78.00 C 55.70 77.20 60.53 70.60 63.20 64.50 C 57.12 67.41 50.78 72.61 50.60 78.00 Z" fill="#b57c1c"/>
+</svg>
+              <span class="web-wordmark">Hearth &amp; Rye</span>
+            </div>
+            <div class="web-nav">
+              <span>Loaves</span>
+              <span>Pastries</span>
+              <span>Weekend Pickup</span>
+            </div>
+          </div>
+        </div>
+        <div class="app-note">Primary mark pairs with a clean serif wordmark at 34px while the 5-path favicon holds the 16px tab slot.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <h2>5. Color &amp; Contrast Specification</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Hex</th>
+          <th>Role</th>
+          <th>Contrast vs #ffffff</th>
+          <th>Contrast vs #111111</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="swatch" style="background:#c4512b"></span>Kiln Terracotta</td>
+          <td><code>#c4512b</code></td>
+          <td>Hearth arch (Primary, Favicon) &amp; Apple touch ground</td>
+          <td>4.61 : 1 (Pass &gt;= 3:1)</td>
+          <td>4.10 : 1 (Pass &gt;= 3:1)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#b57c1c"></span>Toasted Rye Gold</td>
+          <td><code>#b57c1c</code></td>
+          <td>Rye ear &amp; stem (Primary, Favicon)</td>
+          <td>3.58 : 1 (Pass &gt;= 3:1)</td>
+          <td>5.27 : 1 (Pass &gt;= 3:1)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#fbf7f0"></span>Flour Cream</td>
+          <td><code>#fbf7f0</code></td>
+          <td>Emblem ink on Kiln Terracotta Apple touch icon</td>
+          <td>4.31 : 1 vs #c4512b</td>
+          <td>17.68 : 1 vs #111111</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#111111"></span>Mono Ink</td>
+          <td><code>currentColor</code></td>
+          <td>#111111 on light, #ffffff on dark, single-ink stamp &amp; wood brand</td>
+          <td>18.88 : 1 (#111111)</td>
+          <td>18.88 : 1 (#ffffff)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>
