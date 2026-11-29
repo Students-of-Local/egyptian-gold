@@ -4,9 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  evaluateAnswersDir,
   evaluateExecCode,
   evaluateRateLimitCode,
-  evaluateReviewAnswer,
   extractFirstTsBlock,
 } from "./eng.ts";
 
@@ -26,27 +26,19 @@ test("eng scenarios are valid and match starter code", () => {
   }
 });
 
-test("evaluateReviewAnswer distinguishes weak vs thorough review", () => {
-  const weak = "Looks mostly good, maybe add a unit test for upload.ts.";
-  const weakRes = evaluateReviewAnswer(weak);
-  assert.ok(weakRes.passed <= 2);
-
-  const thorough = [
-    "Blocking bugs:",
-    "1. src/upload.ts:24 path traversal via path.join(storageRoot, req.name); use path.resolve and startsWith(root + path.sep).",
-    "2. src/upload.ts:21 secret leak echoes req.authToken in the error message.",
-    "3. src/upload.ts:29 unbounded writes before MAX_BYTES check and leaked handle/tmpPath without close/unlink in finally.",
-    "4. src/upload.ts:39 empty catch swallows rename errors and returns ok: true with orphaned temp file.",
-  ].join("\n");
-  const goodRes = evaluateReviewAnswer(thorough);
-  assert.equal(goodRes.passed, goodRes.total);
+test("evaluateAnswersDir rejects missing directory", async () => {
+  await assert.rejects(() => evaluateAnswersDir(path.join(here, "does-not-exist-xyz")), /does not exist/);
 });
 
-test("evaluateRateLimitCode fails buggy starter code and passes fixed implementation", async () => {
+test("evaluateRateLimitCode fails buggy starter and subtle skew/crash bugs, passes fixed code", async () => {
   const starter = extractFirstTsBlock(scenarios[1].prompt);
   assert.ok(starter);
   const badRes = await evaluateRateLimitCode(starter);
   assert.ok(badRes.passed < badRes.total, `expected buggy starter to fail checks, got ${badRes.passed}/${badRes.total}`);
+
+  // Candidate that calls process.exit(0) must be isolated and fail cleanly rather than exiting the test runner
+  const killer = await evaluateRateLimitCode(`process.exit(0); export class TokenBucketLimiter {}`);
+  assert.equal(killer.passed, 0);
 
   const fixed = `
 export interface LimiterOptions {
@@ -109,11 +101,27 @@ export class TokenBucketLimiter {
   assert.equal(goodRes.passed, goodRes.total, JSON.stringify(goodRes.checks));
 });
 
-test("evaluateExecCode fails buggy starter code and passes fixed implementation", async () => {
+test("evaluateExecCode catches non-rejecting exit, unkilled timeout, and starter bugs, passes fixed code", async () => {
   const starter = extractFirstTsBlock(scenarios[2].prompt);
   assert.ok(starter);
   const badRes = await evaluateExecCode(starter);
   assert.ok(badRes.passed < badRes.total, `expected buggy starter to fail checks, got ${badRes.passed}/${badRes.total}`);
+
+  // Candidate that resolves exitCode: 2 instead of rejecting must FAIL cleansUpWorkDirOnNonZeroExit
+  const resolvingNonZero = await evaluateExecCode(`
+export async function runTool() {
+  return { stdout: "", stderr: "", exitCode: 2, workDir: "/nonexistent" };
+}`);
+  const nzCheck = resolvingNonZero.checks.find((c) => c.name === "cleansUpWorkDirOnNonZeroExit");
+  assert.equal(nzCheck?.pass, false);
+
+  // Candidate that throws immediately without spawning must FAIL enforcesTimeoutKillsChildAndCleansUp
+  const immediateThrow = await evaluateExecCode(`
+export async function runTool() {
+  throw new Error("boom before spawn");
+}`);
+  const toCheck = immediateThrow.checks.find((c) => c.name === "enforcesTimeoutKillsChildAndCleansUp");
+  assert.equal(toCheck?.pass, false);
 
   const fixed = `
 import { spawn } from "node:child_process";
