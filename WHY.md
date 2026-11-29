@@ -81,7 +81,8 @@ win.
 ## Fixing Gemini's quirks with skills
 
 Egyptian Gold targets Gemini 4 Neon's measured failure modes with concise,
-testable skills. Both blind judges (Opus and Grok) are reported separately in
-[EVIDENCE.md](EVIDENCE.md); because Opus is also one of the models compared,
-read both judge columns, check the sources above yourself, and rerun the evals
-on your own prompts.
+testable skills. [EVIDENCE.md](EVIDENCE.md) reports each blind judge separately
+for every run (Opus and Grok on the 18 fresh and tuned prompts; Opus and Neon
+on Set K and the 7 logo and craft briefs). Because compared models also served
+as judges, read both judge columns, check the sources above yourself, and rerun
+the evals on your own prompts.

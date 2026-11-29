@@ -258,13 +258,18 @@ Rerun the judge on your own prompts before you rely on a number here.
 ## Fixing Gemini's quirks with skills
 
 Egyptian Gold exists to fix Gemini 4 Neon's measured quirks with portable,
-testable skills. Every comparison against Opus 5.5 was graded blind in both
-answer orders by two judges (Opus and Grok), with each judge's count listed
-separately in [EVIDENCE.md](EVIDENCE.md). Every verdict on the new prompts,
-with the judge's reason, is in
-[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json), and
-both answers they judged are in [`eval/answers/`](eval/answers) so you can read
-both sides yourself.
+testable skills. Each judge's count is reported separately in
+[EVIDENCE.md](EVIDENCE.md): Opus 5.5 and Grok graded the 18 fresh prompts
+(and earlier tuned runs) blind in both answer orders
+([`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json)), while
+Opus 5.5 and Gemini 4 Neon graded Set K in both orders
+([`eval/results/site-verdicts.json`](eval/results/site-verdicts.json)) and the
+7 logo and craft briefs in single seeded shuffled order
+([`eval/results/logo-verdicts.json`](eval/results/logo-verdicts.json)), with
+Opus-only verdicts listed separately. Every verdict and the answers they judged
+are published in [`eval/answers/`](eval/answers) and
+[`eval/logo-outputs/`](eval/logo-outputs/) so you can inspect both sides
+yourself.
 
 ## License
 
