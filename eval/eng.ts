@@ -9,7 +9,7 @@
  * Usage:
  *   node eval/eng.ts <answers_dir> [out.json]
  */
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -35,10 +35,49 @@ export function extractFirstTsBlock(markdown: string): string | null {
   return match ? match[1] : null;
 }
 
-function stripJsComments(source: string): string {
-  return source
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/(^|[^:\\])\/\/[^\n]*/g, "$1");
+function isCallTo(node: ts.Node, name: string): boolean {
+  if (!ts.isCallExpression(node)) return false;
+  const expr = node.expression;
+  if (ts.isIdentifier(expr) && expr.text === name) return true;
+  if (ts.isPropertyAccessExpression(expr) && expr.name.text === name) return true;
+  return false;
+}
+
+function isLoopNode(node: ts.Node): boolean {
+  return (
+    ts.isWhileStatement(node) ||
+    ts.isDoStatement(node) ||
+    ts.isForStatement(node) ||
+    ts.isForInStatement(node) ||
+    ts.isForOfStatement(node)
+  );
+}
+
+export function hasPollingLoopAst(source: string): boolean {
+  const sf = ts.createSourceFile("candidate.ts", source, ts.ScriptTarget.ES2023, true);
+  let found = false;
+  function visit(node: ts.Node, inLoop: boolean): void {
+    if (found) return;
+    if (isCallTo(node, "setInterval")) {
+      found = true;
+      return;
+    }
+    if (inLoop && isCallTo(node, "setTimeout")) {
+      found = true;
+      return;
+    }
+    if (isLoopNode(node)) {
+      ts.forEachChild(node, (child) => visit(child, true));
+      return;
+    }
+    if (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node)) {
+      ts.forEachChild(node, (child) => visit(child, false));
+      return;
+    }
+    ts.forEachChild(node, (child) => visit(child, inLoop));
+  }
+  visit(sf, false);
+  return found;
 }
 
 function transpileCandidateToMjs(source: string, dir: string): { moduleUrl: string; error?: string } {
@@ -75,12 +114,25 @@ function minimalIsolatedEnv(checkDir: string, extra?: Record<string, string>): R
   return extra ? { ...base, ...extra } : base;
 }
 
+function killProcessGroup(pid: number | undefined): void {
+  if (!pid || !Number.isInteger(pid) || pid <= 1) return;
+  if (process.platform !== "win32") {
+    try {
+      process.kill(-pid, "SIGKILL");
+      return;
+    } catch {}
+  }
+  try {
+    process.kill(pid, "SIGKILL");
+  } catch {}
+}
+
 function runIsolatedCheck(
   moduleUrl: string,
   name: string,
   bodyJs: string,
   opts: { timeoutMs?: number; env?: Record<string, string>; markerFile?: string } = {},
-): CheckResult {
+): Promise<CheckResult> {
   const checkDir = fs.mkdtempSync(path.join(os.tmpdir(), "eng-chk-"));
   const markerPath = opts.markerFile ? path.join(checkDir, opts.markerFile) : null;
   const sentinel = `__ENG_PASS_${randomBytes(12).toString("hex")}__`;
@@ -95,39 +147,74 @@ const mod = await import(${JSON.stringify(moduleUrl)});
 ${bodyJs}
 process.stdout.write("\\n" + ${JSON.stringify(sentinel)} + "\\n");
 `;
-  try {
-    const r = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+  const timeoutMs = opts.timeoutMs ?? 3500;
+  return new Promise<CheckResult>((resolve) => {
+    const child = spawn(process.execPath, ["--input-type=module", "-e", script], {
       cwd: checkDir,
-      encoding: "utf8",
-      timeout: opts.timeoutMs ?? 3500,
+      detached: process.platform !== "win32",
       env: minimalIsolatedEnv(checkDir, opts.env),
+      stdio: ["ignore", "pipe", "pipe"],
     });
-    if (r.error) {
-      return { name, pass: false, detail: r.error.message };
-    }
-    if (r.signal) {
-      return { name, pass: false, detail: `killed by ${r.signal} (timeout or deadlock)` };
-    }
-    if (r.status !== 0) {
-      return { name, pass: false, detail: (r.stderr || r.stdout || `exit ${r.status}`).trim().slice(-300) };
-    }
-    if (!r.stdout.includes(sentinel)) {
-      return { name, pass: false, detail: "process exited 0 before check completed" };
-    }
-    return { name, pass: true };
-  } finally {
-    if (markerPath && fs.existsSync(markerPath)) {
-      try {
-        const parsed = JSON.parse(fs.readFileSync(markerPath, "utf8")) as { pid?: number };
-        if (typeof parsed.pid === "number") {
-          try {
-            process.kill(parsed.pid, "SIGKILL");
-          } catch {}
+    let stdout = "";
+    let stderr = "";
+    let settled = false;
+    let timedOut = false;
+
+    const finish = (result: CheckResult) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      killProcessGroup(child.pid);
+      child.stdout?.destroy();
+      child.stderr?.destroy();
+      fs.rmSync(checkDir, { recursive: true, force: true });
+      resolve(result);
+    };
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      killProcessGroup(child.pid);
+      finish({ name, pass: false, detail: `killed by SIGKILL (timeout after ${timeoutMs}ms)` });
+    }, timeoutMs);
+
+    child.stdout?.on("data", (chunk: Buffer) => {
+      if (stdout.length < 64_000) stdout += chunk.toString("utf8");
+    });
+    child.stderr?.on("data", (chunk: Buffer) => {
+      if (stderr.length < 64_000) stderr += chunk.toString("utf8");
+    });
+    child.on("error", (err) => {
+      finish({ name, pass: false, detail: err.message });
+    });
+    child.on("exit", (code, signal) => {
+      // Allow buffered stdout/stderr micro-drain, then settle even if an orphan inherited the pipe
+      const drainTimer = setTimeout(() => {
+        if (timedOut) return;
+        if (signal) {
+          finish({ name, pass: false, detail: `killed by ${signal}` });
+        } else if (code !== 0) {
+          finish({ name, pass: false, detail: (stderr || stdout || `exit ${code}`).trim().slice(-300) });
+        } else if (!stdout.includes(sentinel)) {
+          finish({ name, pass: false, detail: "process exited 0 before check completed" });
+        } else {
+          finish({ name, pass: true });
         }
-      } catch {}
-    }
-    fs.rmSync(checkDir, { recursive: true, force: true });
-  }
+      }, 40);
+      child.once("close", () => {
+        clearTimeout(drainTimer);
+        if (timedOut) return;
+        if (signal) {
+          finish({ name, pass: false, detail: `killed by ${signal}` });
+        } else if (code !== 0) {
+          finish({ name, pass: false, detail: (stderr || stdout || `exit ${code}`).trim().slice(-300) });
+        } else if (!stdout.includes(sentinel)) {
+          finish({ name, pass: false, detail: "process exited 0 before check completed" });
+        } else {
+          finish({ name, pass: true });
+        }
+      });
+    });
+  });
 }
 
 export async function evaluateRateLimitCode(source: string): Promise<ScenarioEvalResult> {
@@ -146,7 +233,7 @@ export async function evaluateRateLimitCode(source: string): Promise<ScenarioEva
     }
     const moduleUrl = compiled.moduleUrl;
 
-    const loadCheck = runIsolatedCheck(
+    const loadCheck = await runIsolatedCheck(
       moduleUrl,
       "exportsTokenBucketLimiter",
       `assert.equal(typeof mod.TokenBucketLimiter, "function");`,
@@ -157,7 +244,7 @@ export async function evaluateRateLimitCode(source: string): Promise<ScenarioEva
     }
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "validatesConstructorOptions",
         `
@@ -172,7 +259,7 @@ assert.throws(() => new Limiter({ capacity: 5, refillPerSecond: Number.POSITIVE_
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "exactCapacityBoundaryPassesAndPlusOneFails",
         `
@@ -187,7 +274,7 @@ assert.equal(st.denied, 1);
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "rejectsHostileCosts",
         `
@@ -200,7 +287,7 @@ for (const bad of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "backwardClockSkewAndRecoverySafe",
         `
@@ -219,7 +306,7 @@ assert.ok(st.remaining >= 0 && st.remaining <= 1.0001, "unexpected remaining aft
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "refillsOverTimeAndReflectsInStats",
         `
@@ -239,7 +326,7 @@ assert.equal(lim.allow("k1", 1), false);
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "resetClearsBothTokensAndCounters",
         `
@@ -256,7 +343,7 @@ assert.equal(st.denied, 0);
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "resetLeavesSiblingKeyUntouched",
         `
@@ -298,7 +385,7 @@ export async function evaluateExecCode(source: string): Promise<ScenarioEvalResu
     }
     const moduleUrl = compiled.moduleUrl;
 
-    const loadCheck = runIsolatedCheck(
+    const loadCheck = await runIsolatedCheck(
       moduleUrl,
       "exportsRunTool",
       `assert.equal(typeof mod.runTool, "function");`,
@@ -308,10 +395,7 @@ export async function evaluateExecCode(source: string): Promise<ScenarioEvalResu
       return { id: "e3-refactor-exec", passed: 0, total: 7, checks };
     }
 
-    const uncommented = stripJsComments(source);
-    const hasPollingLoop =
-      /while\s*\([^)]*\)\s*\{[\s\S]*?setTimeout\s*\(/.test(uncommented) ||
-      /\bsetInterval\s*\(/.test(uncommented);
+    const hasPollingLoop = hasPollingLoopAst(source);
     checks.push({
       name: "noPollingSleepLoop",
       pass: !hasPollingLoop,
@@ -319,7 +403,7 @@ export async function evaluateExecCode(source: string): Promise<ScenarioEvalResu
     });
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "drainsLargeDualStreamsWithoutDeadlock",
         `
@@ -338,7 +422,7 @@ assert.equal(fs.existsSync(res.workDir), false, "workDir leaked on success");
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "passesSecretToEnvAndRedactsInError",
         `
@@ -363,7 +447,7 @@ assert.equal(errMsg.includes(secret), false, "secret leaked into error message")
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "cleansUpWorkDirOnNonZeroExit",
         `
@@ -387,7 +471,7 @@ assert.equal(fs.existsSync(wd), false, "workDir leaked after non-zero exit: " + 
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "rejectsOnSpawnErrorAndCleansUp",
         `
@@ -405,7 +489,7 @@ assert.deepEqual(leftovers, [], "workDir leaked on spawn error: " + leftovers.jo
     );
 
     checks.push(
-      runIsolatedCheck(
+      await runIsolatedCheck(
         moduleUrl,
         "enforcesTimeoutKillsChildAndCleansUp",
         `

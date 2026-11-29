@@ -9,6 +9,7 @@ import {
   evaluateExecCode,
   evaluateRateLimitCode,
   extractFirstTsBlock,
+  hasPollingLoopAst,
 } from "./eng.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -48,6 +49,33 @@ test("evaluateAnswersDir rejects missing directory and reports missing or fence-
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("hasPollingLoopAst allows non-polling while loops before setTimeout and catches polling loops", () => {
+  const validWithWhile = `
+function redact(msg: string, secret: string) {
+  while (msg.includes(secret)) { msg = msg.replace(secret, "[REDACTED]"); }
+  return msg;
+}
+export function runTool() {
+  const t = setTimeout(() => {}, 100);
+  return { t, redact };
+}`;
+  assert.equal(hasPollingLoopAst(validWithWhile), false);
+  assert.equal(hasPollingLoopAst(`while (!done) { await new Promise((r) => setTimeout(r, 50)); }`), true);
+  assert.equal(hasPollingLoopAst(`do { await new Promise((r) => setTimeout(r, 10)); } while (!done);`), true);
+  assert.equal(hasPollingLoopAst(`const iv = setInterval(() => {}, 50);`), true);
+});
+
+test("evaluateRateLimitCode terminates SIGTERM-trapping hanging candidate cleanly via SIGKILL", async () => {
+  const start = Date.now();
+  const res = await evaluateRateLimitCode(`
+process.on("SIGTERM", () => {});
+setTimeout(() => {}, 60000);
+export class TokenBucketLimiter {}
+`);
+  assert.equal(res.passed, 0);
+  assert.ok(Date.now() - start < 8000, "SIGTERM-trapping candidate should be SIGKILLed promptly");
 });
 
 test("evaluateRateLimitCode fails starter, process.exit(0), and skew regressions; passes idiomatic TS", async () => {
