@@ -37,45 +37,20 @@ export function extractFirstTsBlock(markdown: string): string | null {
 
 function isCallTo(node: ts.Node, name: string): boolean {
   if (!ts.isCallExpression(node)) return false;
-  const expr = node.expression;
-  if (ts.isIdentifier(expr) && expr.text === name) return true;
-  if (ts.isPropertyAccessExpression(expr) && expr.name.text === name) return true;
-  return false;
-}
-
-function isLoopNode(node: ts.Node): boolean {
-  return (
-    ts.isWhileStatement(node) ||
-    ts.isDoStatement(node) ||
-    ts.isForStatement(node) ||
-    ts.isForInStatement(node) ||
-    ts.isForOfStatement(node)
-  );
+  const e = node.expression;
+  return (ts.isIdentifier(e) && e.text === name) || (ts.isPropertyAccessExpression(e) && e.name.text === name);
 }
 
 export function hasPollingLoopAst(source: string): boolean {
   const sf = ts.createSourceFile("candidate.ts", source, ts.ScriptTarget.ES2023, true);
   let found = false;
-  function visit(node: ts.Node, inLoop: boolean): void {
+  const visit = (node: ts.Node, inLoop: boolean): void => {
     if (found) return;
-    if (isCallTo(node, "setInterval")) {
-      found = true;
-      return;
-    }
-    if (inLoop && isCallTo(node, "setTimeout")) {
-      found = true;
-      return;
-    }
-    if (isLoopNode(node)) {
-      ts.forEachChild(node, (child) => visit(child, true));
-      return;
-    }
-    if (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node)) {
-      ts.forEachChild(node, (child) => visit(child, false));
-      return;
-    }
-    ts.forEachChild(node, (child) => visit(child, inLoop));
-  }
+    if (isCallTo(node, "setInterval") || (inLoop && isCallTo(node, "setTimeout"))) { found = true; return; }
+    const loop = ts.isWhileStatement(node) || ts.isDoStatement(node) || ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node);
+    const nextInLoop = loop ? true : (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node)) ? false : inLoop;
+    ts.forEachChild(node, (child) => visit(child, nextInLoop));
+  };
   visit(sf, false);
   return found;
 }
@@ -183,36 +158,17 @@ process.stdout.write("\\n" + ${JSON.stringify(sentinel)} + "\\n");
     child.stderr?.on("data", (chunk: Buffer) => {
       if (stderr.length < 64_000) stderr += chunk.toString("utf8");
     });
-    child.on("error", (err) => {
-      finish({ name, pass: false, detail: err.message });
-    });
+    child.on("error", (err) => finish({ name, pass: false, detail: err.message }));
     child.on("exit", (code, signal) => {
-      // Allow buffered stdout/stderr micro-drain, then settle even if an orphan inherited the pipe
-      const drainTimer = setTimeout(() => {
+      const done = () => {
         if (timedOut) return;
-        if (signal) {
-          finish({ name, pass: false, detail: `killed by ${signal}` });
-        } else if (code !== 0) {
-          finish({ name, pass: false, detail: (stderr || stdout || `exit ${code}`).trim().slice(-300) });
-        } else if (!stdout.includes(sentinel)) {
-          finish({ name, pass: false, detail: "process exited 0 before check completed" });
-        } else {
-          finish({ name, pass: true });
-        }
-      }, 40);
-      child.once("close", () => {
-        clearTimeout(drainTimer);
-        if (timedOut) return;
-        if (signal) {
-          finish({ name, pass: false, detail: `killed by ${signal}` });
-        } else if (code !== 0) {
-          finish({ name, pass: false, detail: (stderr || stdout || `exit ${code}`).trim().slice(-300) });
-        } else if (!stdout.includes(sentinel)) {
-          finish({ name, pass: false, detail: "process exited 0 before check completed" });
-        } else {
-          finish({ name, pass: true });
-        }
-      });
+        if (signal) finish({ name, pass: false, detail: `killed by ${signal}` });
+        else if (code !== 0) finish({ name, pass: false, detail: (stderr || stdout || `exit ${code}`).trim().slice(-300) });
+        else if (!stdout.includes(sentinel)) finish({ name, pass: false, detail: "process exited 0 before check completed" });
+        else finish({ name, pass: true });
+      };
+      const drain = setTimeout(done, 40);
+      child.once("close", () => { clearTimeout(drain); done(); });
     });
   });
 }
