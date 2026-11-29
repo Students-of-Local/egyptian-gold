@@ -23,10 +23,10 @@ into every run.
   asked.
 - When a command or edit fails, read the error and change approach instead of
   retrying identically.
-- Before engineering, design, video, art, writing or research work, read the
-  matching skill in `~/.gemini/config/skills/` (`neon-engineering`,
-  `neon-design`, `neon-video`, `neon-art`, `neon-writing`, `neon-research`) and
-  follow its checklist.
+- Before engineering, design, logo, video, art, writing or research work, read
+  the matching skill in `~/.gemini/config/skills/` (`neon-engineering`,
+  `neon-design`, `neon-logo`, `neon-video`, `neon-art`, `neon-writing`,
+  `neon-research`) and follow its checklist.
 - When you can run code, verify after your last edit: run the real tests,
   lint, typecheck, render pages or video frames, and inspect `git diff`. When
   you can't, say so.

@@ -72,8 +72,11 @@ Then pick from the character, not from habit:
 10. **Everything fits at 390px, with nothing cut off.** Set `min-width:0` on
     grid and flex children and `max-width:100%` on images and SVG. A table the
     visitor must read never hides behind a sideways scroller on a phone: below
-    640px, turn a comparison table into one stacked card per plan (each card
-    lists every row), and a before-and-after table into one card per row. Tabs
+    640px, turn a multi-column comparison table into one stacked card per plan
+    (each card lists every row), and a before-and-after table into one card per
+    row. Keep compact schedules, timetables, and short value lists (such as 4 to
+    12 departure times, hours, or price rows) in a tight 2- or 3-column grid on
+    phone rather than inflating each item into a tall stacked card. Tabs
     wrap onto a second line rather than scroll. A decorative element must
     never widen the page: `overflow:hidden` on its section.
 11. **No emoji** as icons or decoration. Draw a simple SVG icon or use none.
