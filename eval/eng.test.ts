@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -26,20 +27,48 @@ test("eng scenarios are valid and match starter code", () => {
   }
 });
 
-test("evaluateAnswersDir rejects missing directory", async () => {
-  await assert.rejects(() => evaluateAnswersDir(path.join(here, "does-not-exist-xyz")), /does not exist/);
+test("extractFirstTsBlock handles info-string titles and mts fences", () => {
+  const md = 'Intro\n```ts title="ratelimit.ts"\nexport const x = 1;\n```\n```ts\nexport const y = 2;\n```';
+  assert.equal(extractFirstTsBlock(md), "export const x = 1;\n");
+  const mts = "```mts\nexport const z = 3;\n```";
+  assert.equal(extractFirstTsBlock(mts), "export const z = 3;\n");
 });
 
-test("evaluateRateLimitCode fails buggy starter and subtle skew/crash bugs, passes fixed code", async () => {
+test("evaluateAnswersDir rejects missing directory and reports missing or fence-less files", async () => {
+  await assert.rejects(() => evaluateAnswersDir(path.join(here, "does-not-exist-xyz")), /does not exist/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eng-dir-"));
+  try {
+    fs.writeFileSync(path.join(dir, "e2-bugfix-ratelimit.md"), "No code fence here", "utf8");
+    const res = await evaluateAnswersDir(dir);
+    assert.equal(res.length, 2);
+    assert.equal(res[0].passed, 0);
+    assert.equal(res[0].checks[0].name, "hasCodeBlock");
+    assert.equal(res[1].passed, 0);
+    assert.equal(res[1].checks[0].name, "fileExists");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("evaluateRateLimitCode fails starter, process.exit(0), and skew regressions; passes idiomatic TS", async () => {
   const starter = extractFirstTsBlock(scenarios[1].prompt);
   assert.ok(starter);
   const badRes = await evaluateRateLimitCode(starter);
-  assert.ok(badRes.passed < badRes.total, `expected buggy starter to fail checks, got ${badRes.passed}/${badRes.total}`);
+  const badNames = new Set(badRes.checks.filter((c) => !c.pass).map((c) => c.name));
+  for (const expectedFail of [
+    "validatesConstructorOptions",
+    "exactCapacityBoundaryPassesAndPlusOneFails",
+    "rejectsHostileCosts",
+    "backwardClockSkewAndRecoverySafe",
+    "resetClearsBothTokensAndCounters",
+  ]) {
+    assert.ok(badNames.has(expectedFail), `expected starter to fail ${expectedFail}`);
+  }
 
-  // Candidate that calls process.exit(0) must be isolated and fail cleanly rather than exiting the test runner
   const killer = await evaluateRateLimitCode(`process.exit(0); export class TokenBucketLimiter {}`);
   assert.equal(killer.passed, 0);
 
+  // Uses parameter properties and non-type-only style TS features (transpiled cleanly)
   const fixed = `
 export interface LimiterOptions {
   capacity: number;
@@ -47,11 +76,11 @@ export interface LimiterOptions {
   now?: () => number;
 }
 export class TokenBucketLimiter {
+  private buckets = new Map<string, { tokens: number; lastMs: number }>();
+  private counters = new Map<string, { allowed: number; denied: number }>();
   private capacity: number;
   private refillPerSecond: number;
   private now: () => number;
-  private buckets = new Map<string, { tokens: number; lastMs: number }>();
-  private counters = new Map<string, { allowed: number; denied: number }>();
   constructor(opts: LimiterOptions) {
     if (!Number.isFinite(opts.capacity) || opts.capacity <= 0) {
       throw new RangeError(\`Limiter capacity must be a positive finite number, received \${opts.capacity}\`);
@@ -101,46 +130,72 @@ export class TokenBucketLimiter {
   assert.equal(goodRes.passed, goodRes.total, JSON.stringify(goodRes.checks));
 });
 
-test("evaluateExecCode catches non-rejecting exit, unkilled timeout, and starter bugs, passes fixed code", async () => {
+test("evaluateExecCode catches starter, non-rejecting exit, unkilled timeout, and pre-spawn throw; passes fixed TS", async () => {
   const starter = extractFirstTsBlock(scenarios[2].prompt);
   assert.ok(starter);
   const badRes = await evaluateExecCode(starter);
-  assert.ok(badRes.passed < badRes.total, `expected buggy starter to fail checks, got ${badRes.passed}/${badRes.total}`);
+  const badNames = new Set(badRes.checks.filter((c) => !c.pass).map((c) => c.name));
+  for (const expectedFail of [
+    "noPollingSleepLoop",
+    "drainsLargeDualStreamsWithoutDeadlock",
+    "passesSecretToEnvAndRedactsInError",
+    "enforcesTimeoutKillsChildAndCleansUp",
+  ]) {
+    assert.ok(badNames.has(expectedFail), `expected starter to fail ${expectedFail}`);
+  }
 
-  // Candidate that resolves exitCode: 2 instead of rejecting must FAIL cleansUpWorkDirOnNonZeroExit
   const resolvingNonZero = await evaluateExecCode(`
 export async function runTool() {
   return { stdout: "", stderr: "", exitCode: 2, workDir: "/nonexistent" };
 }`);
-  const nzCheck = resolvingNonZero.checks.find((c) => c.name === "cleansUpWorkDirOnNonZeroExit");
-  assert.equal(nzCheck?.pass, false);
+  assert.equal(resolvingNonZero.checks.find((c) => c.name === "cleansUpWorkDirOnNonZeroExit")?.pass, false);
 
-  // Candidate that throws immediately without spawning must FAIL enforcesTimeoutKillsChildAndCleansUp
   const immediateThrow = await evaluateExecCode(`
 export async function runTool() {
   throw new Error("boom before spawn");
 }`);
-  const toCheck = immediateThrow.checks.find((c) => c.name === "enforcesTimeoutKillsChildAndCleansUp");
-  assert.equal(toCheck?.pass, false);
+  assert.equal(immediateThrow.checks.find((c) => c.name === "enforcesTimeoutKillsChildAndCleansUp")?.pass, false);
 
-  const fixed = `
+  // Rejects on timeout without killing child must FAIL enforcesTimeoutKillsChildAndCleansUp
+  const unkilledTimeout = await evaluateExecCode(`
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+export async function runTool(cmd: string, args: string[], opts: { timeoutMs?: number } = {}) {
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "tool-"));
+  const child = spawn(cmd, args, { cwd: workDir, stdio: "ignore" });
+  child.unref();
+  return await new Promise((_resolve, reject) => {
+    setTimeout(() => {
+      fs.rmSync(workDir, { recursive: true, force: true });
+      reject(new Error("timed out without kill"));
+    }, opts.timeoutMs ?? 500);
+  });
+}`);
+  assert.equal(unkilledTimeout.checks.find((c) => c.name === "enforcesTimeoutKillsChildAndCleansUp")?.pass, false);
 
+  // Idiomatic TS with non-`type` SpawnOptions import and explanatory comment mentioning while (!done)
+  const fixed = `
+import { spawn, SpawnOptions } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+// Replaced while (!done) polling and setInterval() with close event draining
 export async function runTool(
   cmd: string,
   args: string[],
   opts: { env?: Record<string, string>; secret?: string; timeoutMs?: number } = {},
 ) {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "tool-"));
+  const spawnOpts: SpawnOptions = {
+    cwd: workDir,
+    env: { ...process.env, ...opts.env, ...(opts.secret ? { TOOL_SECRET: opts.secret } : {}) },
+  };
   try {
     return await new Promise<{ stdout: string; stderr: string; exitCode: number; workDir: string }>((resolve, reject) => {
-      const child = spawn(cmd, args, {
-        cwd: workDir,
-        env: { ...process.env, ...opts.env, ...(opts.secret ? { TOOL_SECRET: opts.secret } : {}) },
-      });
+      const child = spawn(cmd, args, spawnOpts);
       const outChunks: Buffer[] = [];
       const errChunks: Buffer[] = [];
       let settled = false;
@@ -157,8 +212,8 @@ export async function runTool(
         if (timer) clearTimeout(timer);
         fn();
       };
-      child.stdout.on("data", (c: Buffer) => outChunks.push(c));
-      child.stderr.on("data", (c: Buffer) => errChunks.push(c));
+      child.stdout?.on("data", (c: Buffer) => outChunks.push(c));
+      child.stderr?.on("data", (c: Buffer) => errChunks.push(c));
       child.on("error", (err) => {
         finish(() => reject(new Error(\`Process "\${cmd}" failed to start: \${err.message}\`)));
       });
