@@ -10,6 +10,7 @@
  *   node eval/eng.ts <answers_dir> [out.json]
  */
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -39,6 +40,7 @@ function runIsolatedCheck(
   bodyJs: string,
   opts: { timeoutMs?: number; env?: Record<string, string> } = {},
 ): CheckResult {
+  const sentinel = `__ENG_PASS_${randomBytes(12).toString("hex")}__`;
   const script = `
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -46,6 +48,7 @@ import os from "node:os";
 import path from "node:path";
 const mod = await import(${JSON.stringify(moduleUrl)});
 ${bodyJs}
+process.stdout.write("\\n" + ${JSON.stringify(sentinel)} + "\\n");
 `;
   const r = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
     encoding: "utf8",
@@ -60,6 +63,9 @@ ${bodyJs}
   }
   if (r.status !== 0) {
     return { name, pass: false, detail: (r.stderr || r.stdout || `exit ${r.status}`).trim().slice(-300) };
+  }
+  if (!r.stdout.includes(sentinel)) {
+    return { name, pass: false, detail: "process exited 0 before check completed" };
   }
   return { name, pass: true };
 }
