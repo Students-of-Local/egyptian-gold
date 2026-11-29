@@ -15,6 +15,7 @@
     "check": "node eval/check.ts",
     "logo": "node eval/logo.ts",
     "site": "node eval/site.ts",
+    "eng": "node eval/eng.ts",
     "judge": "node eval/judge.ts"
   },
   "devDependencies": {
