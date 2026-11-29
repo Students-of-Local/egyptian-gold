@@ -6,10 +6,10 @@
 
 ![Egyptian Gold. Blind-tested skills for Gemini 4 Neon against Claude Opus 5.5: 76 to 40 across 18 unseen prompts, 12 to 0 on Set K sites and logos, and 6 of 7 on the logo and craft sweep.](assets/hero.png)
 
-Skills and rules for Gemini 4 Neon's design, logo, video, art, writing,
-research and engineering work, judged blind against Claude Opus 5.5 on prompts
-written after the skills were frozen. Every verdict and both answers it judged
-are published, losses included.
+Skills and rules for Gemini 4 Neon's design, logos, video, art, writing and
+research, judged blind against Claude Opus 5.5 on prompts written after the
+skills were frozen (plus a new `neon-engineering` skill). Every verdict and
+both answers it judged are published, losses included.
 
 **[Set up in 60 seconds](#set-up-in-60-seconds)** ·
 **[The evidence](EVIDENCE.md)** · **[Every answer](eval/answers)** ·
