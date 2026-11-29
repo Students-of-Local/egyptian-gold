@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Egyptian Gold app icon">
+  <rect x="0" y="0" width="180" height="180" fill="#12110f"/>
+  <g transform="translate(29,29) scale(1.90625)">
+    <path fill="#e5b856" d="M32,6 L6,48 H32 V43 Q32,32 22,32 Q32,32 32,21 Z"/>
+    <path fill="#c59124" d="M32,6 L58,48 H32 V43 Q32,32 42,32 Q32,32 32,21 Z"/>
+    <path fill="#e5b856" d="M6,52 H32 V58 H8 Z"/>
+    <path fill="#c59124" d="M32,52 H58 L56,58 H32 Z"/>
+  </g>
+</svg>

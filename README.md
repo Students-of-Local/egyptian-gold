@@ -4,13 +4,12 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-d9ab4f.svg)](LICENSE)
 [![Verdicts published](https://img.shields.io/badge/verdicts-120%20published-d9ab4f.svg)](eval/results/fresh-verdicts.json)
 
-![Egyptian Gold. Judged blind against Claude Opus 5.5 on prompts it had never seen, Neon with the skills as shipped won 35 verdicts to 23, and 76 to 40 over both rounds. It leads on chat and web pages and trails on code video and art.](assets/hero.png)
+![Egyptian Gold. Blind-tested skills for Gemini 4 Neon against Claude Opus 5.5: 76 to 40 across 18 unseen prompts, 12 to 0 on Set K sites and logos, and 6 of 7 on the logo and craft sweep.](assets/hero.png)
 
-Skills and rules for Gemini 4 Neon's design, video, art, writing and
+Skills and rules for Gemini 4 Neon's design, logos, video, art, writing and
 research, judged blind against Claude Opus 5.5 on prompts written after the
-skills were frozen. With them Neon leads on chat and web pages and still
-trails on code video and image prompts. Every verdict and both answers it
-judged are published, losses included.
+skills were frozen (plus a new `neon-engineering` skill). Every verdict and
+both answers it judged are published, losses included.
 
 **[Set up in 60 seconds](#set-up-in-60-seconds)** ·
 **[The evidence](EVIDENCE.md)** · **[Every answer](eval/answers)** ·
@@ -174,6 +173,7 @@ claims that remain unverified: [WHY.md](WHY.md).
 | [`EVIDENCE.md`](EVIDENCE.md) | Method and every result |
 | [`WHY.md`](WHY.md) | Documented Claude limits, developer reports, benchmarks |
 | [`eval/`](eval) | Prompts, the render-and-measure checker, the text linter and the blind judge, in TypeScript with tests |
+| [`assets/logo/`](assets/logo) | Egyptian Gold brand identity system: primary, reversed, monochrome, optical favicon, and Apple touch SVGs |
 
 ## Set up in 60 seconds
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" width="360" height="68" role="img" aria-label="Egyptian Gold reversed logo">
+  <g transform="translate(4,2)">
+    <path fill="#e5b856" d="M32,6 L6,48 H32 V43 Q32,32 22,32 Q32,32 32,21 Z"/>
+    <path fill="#c59124" d="M32,6 L58,48 H32 V43 Q32,32 42,32 Q32,32 32,21 Z"/>
+    <path fill="#e5b856" d="M6,52 H32 V58 H8 Z"/>
+    <path fill="#c59124" d="M32,52 H58 L56,58 H32 Z"/>
+  </g>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(76.0,23.0) scale(1.12)" d="M0,0 H16 V4 H4.2 V10 H14 V14 H4.2 V20 H16 V24 H0 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(97.1,23.0) scale(1.12)" d="M11.5,0 C15.2,0 18.2,1.6 19.8,4.4 L16.2,6.6 C15.2,4.9 13.6,4 11.4,4 C7.1,4 4.3,7.3 4.3,12 C4.3,16.7 7.1,20 11.6,20 C14.6,20 16.4,18.6 16.8,15.5 H11.2 V11.7 H20.8 V13.6 C20.8,20.2 17.2,24 11.4,24 C4.6,24 0,19.1 0,12 C0,4.9 4.7,0 11.5,0 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(121.7,23.0) scale(1.12)" d="M0,0 H4.8 L9.5,9.8 L14.2,0 H19 L11.7,14 V24 H7.3 V14 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(145.4,23.0) scale(1.12)" d="M0,0 H10.2 C14.6,0 17.4,2.8 17.4,7.2 C17.4,11.6 14.6,14.4 10.2,14.4 H4.2 V24 H0 Z M4.2,3.9 V10.5 H9.8 C11.9,10.5 13.1,9.3 13.1,7.2 C13.1,5.1 11.9,3.9 9.8,3.9 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(166.7,23.0) scale(1.12)" d="M0,0 H17 V4 H10.6 V24 H6.4 V4 H0 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(188.9,23.0) scale(1.12)" d="M0,0 H4.4 V24 H0 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(196.5,23.0) scale(1.12)" d="M7.8,0 H12.2 L20,24 H15.4 L13.8,18.8 H6.2 L4.6,24 H0 Z M7.4,14.9 H12.6 L10,6.1 Z"/>
+  <path fill="#f5f1e6" fill-rule="evenodd" transform="translate(221.6,23.0) scale(1.12)" d="M0,0 H4.2 L14.8,16.4 V0 H19 V24 H14.8 L4.2,7.6 V24 H0 Z"/>
+  <path fill="#e5b856" fill-rule="evenodd" transform="translate(256.9,23.0) scale(1.12)" d="M11.5,0 C15.2,0 18.2,1.6 19.8,4.4 L16.2,6.6 C15.2,4.9 13.6,4 11.4,4 C7.1,4 4.3,7.3 4.3,12 C4.3,16.7 7.1,20 11.6,20 C14.6,20 16.4,18.6 16.8,15.5 H11.2 V11.7 H20.8 V13.6 C20.8,20.2 17.2,24 11.4,24 C4.6,24 0,19.1 0,12 C0,4.9 4.7,0 11.5,0 Z"/>
+  <path fill="#e5b856" fill-rule="evenodd" transform="translate(282.4,23.0) scale(1.12)" d="M10.5,0 C16.9,0 21,5 21,12 C21,19 16.9,24 10.5,24 C4.1,24 0,19 0,12 C0,5 4.1,0 10.5,0 Z M10.5,4 C6.6,4 4.3,7.3 4.3,12 C4.3,16.7 6.6,20 10.5,20 C14.4,20 16.7,16.7 16.7,12 C16.7,7.3 14.4,4 10.5,4 Z"/>
+  <path fill="#e5b856" fill-rule="evenodd" transform="translate(309.1,23.0) scale(1.12)" d="M0,0 H4.2 V20 H15 V24 H0 Z"/>
+  <path fill="#e5b856" fill-rule="evenodd" transform="translate(328.4,23.0) scale(1.12)" d="M0,0 H8.6 C15.2,0 19.2,4.7 19.2,12 C19.2,19.3 15.2,24 8.6,24 H0 Z M4.2,4 V20 H8.4 C12.6,20 14.9,17 14.9,12 C14.9,7 12.6,4 8.4,4 Z"/>
+</svg>
