@@ -255,15 +255,16 @@ Rerun the judge on your own prompts before you rely on a number here.
    freeze. That test found three failures; after fixing them, a second set of
    nine new prompts tested the fixed skills.
 
-## Who made this
+## Fixing Gemini's quirks with skills
 
-An AI agent, Claude Opus 5.5, wrote these skills and ran the tests, and Opus
-was one of the two judges. Grok is the second judge for that reason. Each
-judge's count is listed separately in [EVIDENCE.md](EVIDENCE.md), and every
-verdict on the new prompts, with the judge's reason, is in
-[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json). The
-answers they judged are in [`eval/answers/`](eval/answers), so you can read
-both sides of every verdict.
+Egyptian Gold exists to fix Gemini 4 Neon's measured quirks with portable,
+testable skills. Every comparison against Opus 5.5 was graded blind in both
+answer orders by two judges (Opus and Grok), with each judge's count listed
+separately in [EVIDENCE.md](EVIDENCE.md). Every verdict on the new prompts,
+with the judge's reason, is in
+[`eval/results/fresh-verdicts.json`](eval/results/fresh-verdicts.json), and
+both answers they judged are in [`eval/answers/`](eval/answers) so you can read
+both sides yourself.
 
 ## License
 

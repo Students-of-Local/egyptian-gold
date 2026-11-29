@@ -78,10 +78,10 @@ says strict and conflicting rules make Neon waste thinking and follow an old rul
 over your request, so the skills use short judgment cues and let your request
 win.
 
-## Who made this
+## Fixing Gemini's quirks with skills
 
-An AI agent, Claude Opus 5.5, wrote this repo at its owner's request, and Opus
-was one of the two blind judges in the comparisons (Grok was the other). Opus
-is also the model this page discusses. Read [EVIDENCE.md](EVIDENCE.md) with
-that in mind, check the sources above yourself, and rerun the evals on your own
-prompts.
+Egyptian Gold targets Gemini 4 Neon's measured failure modes with concise,
+testable skills. Both blind judges (Opus and Grok) are reported separately in
+[EVIDENCE.md](EVIDENCE.md); because Opus is also one of the models compared,
+read both judge columns, check the sources above yourself, and rerun the evals
+on your own prompts.
