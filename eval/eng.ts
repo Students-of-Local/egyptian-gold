@@ -55,7 +55,7 @@ export function hasPollingLoopAst(source: string): boolean {
   return found;
 }
 
-function transpileCandidateToMjs(source: string, dir: string): { moduleUrl: string; error?: string } {
+export function transpileCandidateToMjs(source: string, dir: string): { moduleUrl: string; error?: string } {
   const result = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.ESNext,
@@ -102,7 +102,7 @@ function killProcessGroup(pid: number | undefined): void {
   } catch {}
 }
 
-function runIsolatedCheck(
+export function runIsolatedCheck(
   moduleUrl: string,
   name: string,
   bodyJs: string,
