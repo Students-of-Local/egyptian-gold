@@ -1,0 +1,1 @@
+Make a 20-second animated explainer video showing how a four-stroke gasoline engine works, following one cylinder through one full cycle, built in code as one self-contained HTML file at 1920x1080 that plays automatically when opened so I can screen-record it to MP4. Reply with the complete file in a single ```html code block.
