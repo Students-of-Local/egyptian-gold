@@ -17,9 +17,11 @@ default here.
 2. **Three lines before the code:** who visits, on what device, for which one
    action; three character words from the subject (never "modern, clean");
    one signature visual drawn from the subject in inline SVG.
-3. **First screen** answers the visitor's main question (the hours, the
-   price, the date: whatever they came for) and shows the signature visual. One filled
-   button.
+3. **First screen, in this order on a phone:** the headline, the facts the
+   visitor came for (the hours, the date, the place, the price), then the one
+   filled button. The signature visual sits beside or behind them on desktop;
+   on a phone it is a band 120 to 200px tall right below them, still in the
+   first screen, never above the headline.
 4. **Numbers:** body 17px (16px or more on phone), nothing under 13px, line
    height 1.5, main action 44px tall, contrast 4.5:1, spacing on a 4px grid,
    at most 2 fonts and 3 radii, no box inside a box.
