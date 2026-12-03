@@ -1,8 +1,8 @@
 # Evidence
 
 What was measured, how, and what came out, including where Opus wins.
-All runs are from November 2026. Neon means Gemini 4 Neon; Opus means Claude
-Opus 5.5.
+Runs are from November 2026 except section 8 (December 3, 2026). Neon means
+Gemini 4 Neon; Opus means Claude Opus 5.5.
 
 ## Result
 
@@ -495,3 +495,61 @@ ferry page, Move-37 did improve mobile compactness with a 2x3 departure strip,
 suggesting a narrower future rule for compact timetable grids rather than a
 general divergence step. Per our rule to keep only additions that improve the
 numbers, Move-37 is not adopted in the shipped skills.
+
+## 8. Smaller models: quick paths on Claude Haiku 5.5 (December 3, 2026)
+
+Each skill gained a Quick path of at most seven steps so a smaller model that
+reads only the top of the file still meets the measured rules, and
+`neon-video` gained free narration and sound effects. We measured the change
+on the smaller-model tier: Claude Haiku 5.5 answered with the old skill text
+(`origin/main` at `71fb5ed`) and with the new text, and Gemini 4 Neon judged
+the pairs blind.
+
+- **Prompts.** Six new prompts with answer keys, one per skill area, committed
+  in [`eval/prompts/lesser-models.json`](eval/prompts/lesser-models.json)
+  (`ea096c2`) before any run and before the skill edits. The same agent wrote
+  the prompts and the skill edits, so the edits could still lean toward them.
+- **Responder.** `claude -p --model claude-haiku-5-5` with no tools, settings,
+  MCP servers or skills, inside `unshare -rpf --mount-proc setpriv
+  --no-new-privs`, in an empty folder with an empty `HOME`. Its whole input
+  was "Follow this skill:", the skill text and the task.
+- **Judge.** `gemini-4-neon-high` in `agy`, shown the request, the key and
+  two answers labeled 1 and 2, never which was old or new, once in each order.
+  Its reply was a JSON verdict: winner 1, 2 or tie, and a reason. Pages and
+  logos were judged as code; nothing was rendered.
+- **Files.** Both answers for every prompt, every raw verdict and the harness
+  are in [`eval/results/lesser-models/`](eval/results/lesser-models).
+
+| Prompt | Run 1 (`c91e612`), old first | Run 1, new first | Run 2 (`3b04b83`), old first | Run 2, new first |
+| --- | --- | --- | --- | --- |
+| `lm1-video-audio` | new | new | | |
+| `lm2-page` | old | old | new | new |
+| `lm3-logo` | new | new | | |
+| `lm4-art` | old | old | new | new |
+| `lm5-research` | old | old | new | new |
+| `lm6-writing` | new | new | | |
+| **Verdicts** | **new 6, old 6, tie 0** | | **new 6, old 0, tie 0** | |
+
+The first run split 6 to 6, and each loss had one cause in the quick path:
+
+- `lm5-research`: the step "leave the uncheckable detail out" made Haiku drop
+  the evidence that settles the question (Yang Liwei's 2003 report) from the
+  answer and cite Snopes over NASA. The step now says to name who saw,
+  measured or recorded what, and when, and to lead Sources with the primary
+  source.
+- `lm4-art`: the weak-spot step sat apart from the constraint line the model
+  rereads, so the owl's count and size and the woman's hands never reached the
+  prompt. Counts, sizes and hand tasks now go on the constraint line.
+- `lm2-page`: the page put its drawing above the headline on a phone and
+  pushed the hours and place below the fold. The quick path now orders the
+  phone's first screen: headline, facts, button, then the drawing.
+
+Run 2 reran only those three prompts once, with fresh answers from both arms;
+the fixed text won all six verdicts. On the final text (`3b04b83`) that makes
+12 to 0 across the six prompts, counting run 1 for the three skills the fix
+did not touch. One answer per arm per prompt and one judge family make this a
+check that the quick paths do not hurt and fix what they target, not a
+precise effect size. The repo's text linter found 6 dashes in one old answer
+and nothing in any new one. These runs did not retest Neon at high thinking
+with the new text.
+

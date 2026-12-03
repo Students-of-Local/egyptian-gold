@@ -1,0 +1,71 @@
+{
+ "responder": "claude-haiku-5-5 (claude -p, no tools, no settings, no MCP, no skills; unshare -rpf --mount-proc setpriv --no-new-privs; empty temp dir and HOME)",
+ "judge": "gemini-4-neon-high via agy, blind, labels 1 and 2, both orders, strict JSON {winner, reason}",
+ "old": "origin/main 71fb5ed",
+ "runs": {
+  "run1": {
+   "new_skills_commit": "c91e612",
+   "per_prompt": {
+    "lm1-video-audio": {
+     "new-first": "new",
+     "old-first": "new"
+    },
+    "lm2-page": {
+     "new-first": "old",
+     "old-first": "old"
+    },
+    "lm3-logo": {
+     "old-first": "new",
+     "new-first": "new"
+    },
+    "lm4-art": {
+     "new-first": "old",
+     "old-first": "old"
+    },
+    "lm5-research": {
+     "new-first": "old",
+     "old-first": "old"
+    },
+    "lm6-writing": {
+     "old-first": "new",
+     "new-first": "new"
+    }
+   },
+   "total": {
+    "new": 6,
+    "old": 6,
+    "tie": 0
+   }
+  },
+  "run2": {
+   "new_skills_commit": "3b04b83",
+   "per_prompt": {
+    "lm2-page": {
+     "new-first": "new",
+     "old-first": "new"
+    },
+    "lm4-art": {
+     "new-first": "new",
+     "old-first": "new"
+    },
+    "lm5-research": {
+     "old-first": "new",
+     "new-first": "new"
+    }
+   },
+   "total": {
+    "new": 6,
+    "old": 0,
+    "tie": 0
+   },
+   "note": "Rerun of the three prompts NEW lost in run1, after fixing the cause; fresh answers for both arms."
+  }
+ },
+ "final_skill_text": {
+  "commit": "3b04b83",
+  "new": 12,
+  "old": 0,
+  "tie": 0,
+  "from": "run1 for lm1-video-audio, lm3-logo, lm6-writing (those skills did not change between c91e612 and 3b04b83); run2 for lm2-page, lm4-art, lm5-research"
+ }
+}
