@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harlow Street Pottery: classes in a fire station</title>
+<meta name="description" content="Member-run pottery studio at 14 Harlow Street. See the weekly class timetable and prices, then book your place by email.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harlow Street Pottery">
+<meta property="og:title" content="Harlow Street Pottery: classes in a fire station">
+<meta property="og:description" content="Six-week term starts January 11, 2027. At most 8 students per class.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8efe9">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23a8261b'/%3E%3Cpath fill='%23f6f1e4' d='M18 4h28v8l-5 4v4c11 5 19 12 19 22 0 8-5 14-12 18H16C9 56 4 50 4 42c0-10 8-17 19-22v-4l-5-4z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#e8efe9; --ink:#17251f; --muted:#43544b; --rule:#b4c4ba; --red:#a8261b;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 16px}
+  a{color:var(--red);text-underline-offset:4px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .tap{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:24px;padding-top:8px;padding-bottom:8px}
+  .brand{font-weight:700;color:var(--ink);text-decoration:none}
+  nav{display:flex;flex-wrap:wrap;column-gap:24px}
+  nav a{color:var(--ink)}
+
+  h1,h2{font-family:var(--serif);font-weight:700;line-height:1.08;text-wrap:balance}
+  h1{font-size:clamp(48px,7vw,80px);letter-spacing:-.01em;max-width:18ch;padding-top:16px}
+  h2{font-size:48px;max-width:20ch}
+  .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:16px;padding-bottom:24px}
+  .intro p{max-width:40ch}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+  .button{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+  .button:hover{background:#861c13}
+
+  .station{display:block;width:100%;max-width:100%;height:clamp(240px,30vw,360px)}
+
+  section{padding-top:96px;scroll-margin-top:0}
+  .lead{max-width:60ch;margin-top:16px;color:var(--muted)}
+
+  .week{margin-top:32px;border-top:2px solid var(--ink)}
+  .day{border-bottom:1px solid var(--ink);padding:16px 0}
+  .day h3{font-size:17px;font-weight:800;line-height:1.5;padding:8px 0}
+  ul,ol{list-style:none}
+  .day li{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:16px;padding:12px 0}
+  .day li + li{border-top:1px solid var(--rule)}
+  .time{font-weight:700}
+  .time span{display:block;font-weight:400;color:var(--muted)}
+  .what strong{display:block}
+  .what span{display:block;color:var(--muted)}
+  .act{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}
+  .act b{min-width:48px}
+
+  .prices{margin-top:32px;border-top:2px solid var(--ink)}
+  .prices li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
+  .amount{font:700 32px/1.2 var(--serif)}
+  .prices strong{display:block}
+  .prices p{max-width:60ch;color:var(--muted)}
+
+  .steps{margin-top:32px;counter-reset:s;max-width:65ch}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule)}
+  .steps li::before{content:counter(s);font:700 32px/1 var(--serif);color:var(--red)}
+  .email{font-weight:700;overflow-wrap:anywhere}
+
+  footer{margin-top:96px;background:var(--ink);color:#e8efe9;padding:48px 0}
+  footer a{color:#e8efe9;overflow-wrap:anywhere}
+  footer a:focus-visible{outline-color:#e8efe9}
+
+  @media (min-width:800px){
+    .wrap{padding:0 48px}
+    .day{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:24px}
+    .day h3{padding:12px 0}
+    .day li{grid-template-columns:128px minmax(0,1fr) auto;column-gap:24px;align-items:start}
+    .act{grid-column:3;display:grid;grid-template-columns:96px 128px;align-items:baseline;column-gap:16px}
+    .act .tap{min-height:24px}
+    .prices li{grid-template-columns:176px minmax(0,1fr);column-gap:24px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="brand tap" href="#top">Harlow Street Pottery</a>
+  <nav aria-label="Page">
+    <a class="tap" href="#timetable">Timetable</a>
+    <a class="tap" href="#prices">Prices</a>
+    <a class="tap" href="#book">Booking</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <h1>Make pots in the old Harlow Street fire station</h1>
+    <div class="intro">
+      <p>A member-run studio with at most 8 students per class. Next six-week term starts Monday, January 11, 2027.</p>
+      <div class="actions">
+        <a class="button" href="#timetable">Find your class</a>
+        <a class="tap" href="#book">How to book</a>
+      </div>
+    </div>
+  </div>
+
+  <svg class="station" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a brick fire station with three arched doors open onto shelves of pots, a potter's wheel and a kiln">
+    <defs>
+      <pattern id="brick" width="64" height="32" patternUnits="userSpaceOnUse">
+        <rect width="64" height="32" fill="#9c4434"/>
+        <path d="M0 1H64M0 17H64M16 1V17M48 17V33" stroke="#c9826c" stroke-width="2" fill="none"/>
+      </pattern>
+      <path id="vase" d="M-10-64H10V-54C10-48 26-40 26-22C26-8 18 0 12 0H-12C-18 0-26-8-26-22C-26-40-10-48-10-54Z"/>
+      <path id="bowl" d="M-30-26H30C28-8 16 0 0 0S-28-8-30-26Z"/>
+      <path id="jar" d="M-14-46H14V-38C22-36 22-30 22-24V-8Q22 0 14 0H-14Q-22 0-22-8V-24C-22-30-22-36-14-38Z"/>
+      <path id="arch" d="M-140 400V180A140 140 0 0 1 140 180V400Z"/>
+      <g id="doors">
+        <path d="M-140 400V180L-104 196V388ZM140 400V180L104 196V388Z" fill="#a8261b"/>
+        <path d="M-132 208L-112 214V262L-132 260ZM132 208L112 214V262L132 260Z" fill="#f3d58c"/>
+      </g>
+    </defs>
+    <rect width="1200" height="400" fill="url(#brick)"/>
+    <rect y="8" width="1200" height="16" fill="#d9d3c3"/>
+
+    <g transform="translate(240 0)">
+      <use href="#arch" fill="#2d2320" stroke="#d9d3c3" stroke-width="24"/>
+      <path d="M-96 190H96M-96 280H96M-96 370H96" stroke="#b98a58" stroke-width="10"/>
+      <use href="#vase" x="-56" y="185" fill="#9dc2b0"/>
+      <use href="#bowl" x="12" y="185" fill="#e9ddc2"/>
+      <use href="#jar" x="68" y="185" fill="#c8825a"/>
+      <use href="#jar" x="-60" y="275" fill="#5d7f9b"/>
+      <use href="#vase" x="0" y="275" fill="#c8825a"/>
+      <use href="#bowl" x="60" y="275" fill="#9dc2b0"/>
+      <use href="#bowl" x="-52" y="365" fill="#c8825a"/>
+      <use href="#jar" x="12" y="365" fill="#e9ddc2"/>
+      <use href="#vase" x="64" y="365" fill="#5d7f9b"/>
+      <use href="#doors"/>
+    </g>
+
+    <g transform="translate(600 0)">
+      <use href="#arch" fill="#2d2320" stroke="#d9d3c3" stroke-width="24"/>
+      <path d="M0 40V100" stroke="#d6a640" stroke-width="4"/>
+      <path d="M-32 128Q-28 96 0 96T32 128Z" fill="#d6a640"/>
+      <circle cx="0" cy="132" r="10" fill="#f9e7ae"/>
+      <path d="M-34 286C-54 258-52 232-30 214C-18 204-22 194-30 180H30C22 194 18 204 30 214C52 232 54 258 34 286Z" fill="#c8825a"/>
+      <path d="M-45 246Q0 258 45 246M-43 260Q0 272 43 260" stroke="#e9ddc2" stroke-width="5" fill="none"/>
+      <ellipse cx="0" cy="180" rx="30" ry="6" fill="#7e4a32"/>
+      <ellipse cx="0" cy="290" rx="72" ry="12" fill="#c3ccc8"/>
+      <path d="M-84 298H84L72 340H-72Z" fill="#5d7f9b"/>
+      <path d="M-60 340L-76 400M60 340L76 400" stroke="#c3ccc8" stroke-width="12"/>
+      <use href="#doors"/>
+    </g>
+
+    <g transform="translate(960 0)">
+      <use href="#arch" fill="#2d2320" stroke="#d9d3c3" stroke-width="24"/>
+      <rect x="-80" y="180" width="124" height="196" rx="8" fill="#c3ccc8"/>
+      <rect x="-64" y="204" width="92" height="132" rx="8" fill="#8d9a95"/>
+      <circle cx="-18" cy="244" r="16" fill="#f39a3d"/>
+      <circle cx="-18" cy="244" r="7" fill="#ffe3a1"/>
+      <path d="M14 262V298" stroke="#2d2320" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-68 376V400M32 376V400" stroke="#8d9a95" stroke-width="12"/>
+      <path d="M76 40V400" stroke="#d6a640" stroke-width="14"/>
+      <use href="#doors"/>
+    </g>
+  </svg>
+
+  <section class="wrap" id="timetable">
+    <h2>Find a time that fits your week</h2>
+    <p class="lead">Courses run for six weeks, starting the week of January 11, 2027. Try the Wheel is a single Friday night. Times use the 24-hour clock.</p>
+
+    <div class="week">
+      <div class="day">
+        <h3>Monday</h3>
+        <ul>
+          <li><div class="time">10:00<span>to 12:30</span></div><div class="what"><strong>Wheel Throwing 1</strong><span>Beginner, with Ana</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Wheel%20Throwing%201%2C%20Monday%2010%3A00" aria-label="Email to book Wheel Throwing 1, Monday 10:00">Email to book</a></div></li>
+          <li><div class="time">18:30<span>to 21:00</span></div><div class="what"><strong>Wheel Throwing 2</strong><span>Intermediate, with Ana</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Wheel%20Throwing%202%2C%20Monday%2018%3A30" aria-label="Email to book Wheel Throwing 2, Monday 18:30">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Tuesday</h3>
+        <ul>
+          <li><div class="time">10:00<span>to 12:30</span></div><div class="what"><strong>Handbuilding</strong><span>All levels, with Josef</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Handbuilding%2C%20Tuesday%2010%3A00" aria-label="Email to book Handbuilding, Tuesday 10:00">Email to book</a></div></li>
+          <li><div class="time">18:30<span>to 21:00</span></div><div class="what"><strong>Wheel Throwing 1</strong><span>Beginner, with Priya</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Wheel%20Throwing%201%2C%20Tuesday%2018%3A30" aria-label="Email to book Wheel Throwing 1, Tuesday 18:30">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Wednesday</h3>
+        <ul>
+          <li><div class="time">16:00<span>to 17:30</span></div><div class="what"><strong>Kids Clay</strong><span>Ages 8 to 12, with Josef</span></div><div class="act"><b>$120</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Kids%20Clay%2C%20Wednesday%2016%3A00" aria-label="Email to book Kids Clay, Wednesday 16:00">Email to book</a></div></li>
+          <li><div class="time">18:30<span>to 21:00</span></div><div class="what"><strong>Glazing and Surface</strong><span>Intermediate, with Ana</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Glazing%20and%20Surface%2C%20Wednesday%2018%3A30" aria-label="Email to book Glazing and Surface, Wednesday 18:30">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Thursday</h3>
+        <ul>
+          <li><div class="time">10:00<span>to 12:30</span></div><div class="what"><strong>Wheel Throwing 2</strong><span>Intermediate, with Priya</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Wheel%20Throwing%202%2C%20Thursday%2010%3A00" aria-label="Email to book Wheel Throwing 2, Thursday 10:00">Email to book</a></div></li>
+          <li><div class="time">18:30<span>to 21:00</span></div><div class="what"><strong>Handbuilding</strong><span>All levels, with Josef</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Handbuilding%2C%20Thursday%2018%3A30" aria-label="Email to book Handbuilding, Thursday 18:30">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Friday</h3>
+        <ul>
+          <li><div class="time">18:00<span>to 20:00</span></div><div class="what"><strong>Try the Wheel</strong><span>One-night taster, beginner, with Priya</span></div><div class="act"><b>$45</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Try%20the%20Wheel%2C%20Friday%2018%3A00" aria-label="Email to book Try the Wheel, Friday 18:00">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Saturday</h3>
+        <ul>
+          <li><div class="time">09:30<span>to 12:00</span></div><div class="what"><strong>Wheel Throwing 1</strong><span>Beginner, with Ana</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Wheel%20Throwing%201%2C%20Saturday%2009%3A30" aria-label="Email to book Wheel Throwing 1, Saturday 09:30">Email to book</a></div></li>
+          <li><div class="time">13:00<span>to 15:30</span></div><div class="what"><strong>Sculpture</strong><span>All levels, with Josef</span></div><div class="act"><b>$210</b><a class="tap" href="mailto:classes@harlowstreetpottery.example?subject=Booking%3A%20Sculpture%2C%20Saturday%2013%3A00" aria-label="Email to book Sculpture, Saturday 13:00">Email to book</a></div></li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>Sunday</h3>
+        <ul>
+          <li><div class="time">13:00<span>to 17:00</span></div><div class="what"><strong>Open Studio</strong><span>Members only, no teacher</span></div><div class="act"><b>Members</b><a class="tap" href="#prices" aria-label="Membership price">Membership</a></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="prices">
+    <h2>Know the cost before you book</h2>
+    <ul class="prices">
+      <li><span class="amount">$210</span><div><strong>Six-week course</strong><p>Includes 25 lb of clay, glazes and firing.</p></div></li>
+      <li><span class="amount">$120</span><div><strong>Kids Clay six-week course</strong><p>For ages 8 to 12, Wednesday afternoons.</p></div></li>
+      <li><span class="amount">$45</span><div><strong>Try the Wheel</strong><p>Per person, for one Friday night. A good first go for beginners.</p></div></li>
+      <li><span class="amount">$95</span><div><strong>Membership, per month</strong><p>Includes Open Studio, Sundays 13:00 to 17:00.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="book">
+    <h2>Save your place with one email</h2>
+    <p class="lead">Booking is by email only. Each class takes at most 8 students.</p>
+    <ol class="steps">
+      <li><div><strong>Choose from the timetable.</strong><br>Note the class name, day and start time.</div></li>
+      <li><div><strong>Email the studio.</strong><br><a class="tap email" href="mailto:classes@harlowstreetpottery.example?subject=Class%20booking">classes@harlowstreetpottery.example</a></div></li>
+      <li><div><strong>Add the details.</strong><br>Give your name and the number of places. For Try the Wheel, say which Friday. For Kids Clay, include the child's age.</div></li>
+    </ol>
+    <p class="lead">To ask about membership, write to the same address.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Harlow Street Pottery</strong></p>
+    <address style="font-style:normal">14 Harlow Street</address>
+    <a class="tap" href="mailto:classes@harlowstreetpottery.example">classes@harlowstreetpottery.example</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four-Stroke Gasoline Engine</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0B0F15;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #0F141B;
+    color: #F4F7FB;
+    overflow: hidden;
+    transform-origin: center center;
+    flex-shrink: 0;
+  }
+
+  /* Subtle continuous studio backdrop divider */
+  #stage-panel-bg {
+    position: absolute;
+    left: 840px;
+    top: 96px;
+    width: 984px;
+    height: 862px;
+    background: #141B24;
+    border: 2px solid #232F40;
+    border-radius: 24px;
+  }
+
+  /* Left editorial column (strictly inside 96px safe margin) */
+  #left-column {
+    position: absolute;
+    left: 96px;
+    top: 96px;
+    width: 704px;
+    height: 856px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Step tracker: numbers only, 32px (>= 28px rule) */
+  #step-tracker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+  }
+
+  .step-pill {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #2A384B;
+    background: #141B24;
+    color: #8A9BB0;
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-connector {
+    width: 44px;
+    height: 4px;
+    background: #243041;
+    border-radius: 2px;
+  }
+
+  /* Beat text container (flat solid background, zero overlap with engine) */
+  #text-zone {
+    position: relative;
+    height: 430px;
+    width: 704px;
+  }
+
+  .beat-copy {
+    position: absolute;
+    left: 0;
+    top: 32px;
+    width: 704px;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .beat-headline-title {
+    font-size: 120px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #F4F7FB;
+    margin-bottom: 32px;
+  }
+
+  .beat-headline {
+    font-size: 92px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #F4F7FB;
+    margin-bottom: 28px;
+  }
+
+  .beat-support {
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #CBD6E4;
+    max-width: 670px;
+  }
+
+  .accent-bar {
+    width: 84px;
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    background: #38BDF8;
+  }
+
+  /* Telemetry readout box at bottom-left */
+  #telemetry {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    width: 704px;
+    height: 184px;
+  }
+
+  .metric-box {
+    flex: 1;
+    background: #141B24;
+    border: 2px solid #232F40;
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .metric-label {
+    font-size: 36px;
+    font-weight: 600;
+    color: #9FB0C4;
+    line-height: 1.1;
+  }
+
+  .metric-value {
+    font-size: 56px;
+    font-weight: 800;
+    color: #F4F7FB;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bottom linear progress bar inside 96px safe margin */
+  #progress-track {
+    position: absolute;
+    left: 96px;
+    top: 974px;
+    width: 1728px;
+    height: 10px;
+    background: #1C2532;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #38BDF8;
+    border-radius: 5px;
+  }
+
+  /* Engine SVG fills the stage seamlessly */
+  #engine-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+  }
+
+  .svg-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="stage-panel-bg"></div>
+
+    <div id="left-column">
+      <div id="step-tracker">
+        <div class="step-pill" id="pill-1">1</div>
+        <div class="step-connector" id="conn-1"></div>
+        <div class="step-pill" id="pill-2">2</div>
+        <div class="step-connector" id="conn-2"></div>
+        <div class="step-pill" id="pill-3">3</div>
+        <div class="step-connector" id="conn-3"></div>
+        <div class="step-pill" id="pill-4">4</div>
+      </div>
+
+      <div id="text-zone">
+        <div class="beat-copy" id="beat-0">
+          <div class="accent-bar" style="background:#38BDF8;"></div>
+          <div class="beat-headline-title">Four-Stroke<br>Engine</div>
+          <div class="beat-support">Four strokes, two crank turns.</div>
+        </div>
+
+        <div class="beat-copy" id="beat-1">
+          <div class="accent-bar" style="background:#38BDF8;"></div>
+          <div class="beat-headline">1. Intake</div>
+          <div class="beat-support">Intake valve opens; piston drops.</div>
+        </div>
+
+        <div class="beat-copy" id="beat-2">
+          <div class="accent-bar" style="background:#F59E0B;"></div>
+          <div class="beat-headline">2. Compression</div>
+          <div class="beat-support">Both valves close; piston compresses gas.</div>
+        </div>
+
+        <div class="beat-copy" id="beat-3">
+          <div class="accent-bar" style="background:#FF6B2B;"></div>
+          <div class="beat-headline">3. Power</div>
+          <div class="beat-support">Spark ignites mixture; drives crankshaft.</div>
+        </div>
+
+        <div class="beat-copy" id="beat-4">
+          <div class="accent-bar" style="background:#94A3B8;"></div>
+          <div class="beat-headline">4. Exhaust</div>
+          <div class="beat-support">Exhaust opens; 720° cycle completes.</div>
+        </div>
+      </div>
+
+      <div id="telemetry">
+        <div class="metric-box">
+          <div class="metric-label">Crank</div>
+          <div class="metric-value" id="crank-deg">0°</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Turns</div>
+          <div class="metric-value" id="crank-turns">0.0/2</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="progress-track">
+      <div id="progress-fill"></div>
+    </div>
+
+    <svg id="engine-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Subtle machined hatching pattern for cutaway block -->
+        <pattern id="metal-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="14" stroke="#2D3B4E" stroke-width="2" />
+        </pattern>
+
+        <!-- Metallic gradients -->
+        <linearGradient id="piston-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8C9CB0" />
+          <stop offset="28%" stop-color="#D4DEE9" />
+          <stop offset="55%" stop-color="#B9C7D8" />
+          <stop offset="85%" stop-color="#7B8BA0" />
+          <stop offset="100%" stop-color="#5E6E82" />
+        </linearGradient>
+
+        <linearGradient id="rod-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6B7C91" />
+          <stop offset="50%" stop-color="#BAC7D6" />
+          <stop offset="100%" stop-color="#5A6A7E" />
+        </linearGradient>
+
+        <linearGradient id="crank-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9EB0C4" />
+          <stop offset="50%" stop-color="#64758A" />
+          <stop offset="100%" stop-color="#455365" />
+        </linearGradient>
+
+        <linearGradient id="valve-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="50%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#64748B" />
+        </linearGradient>
+
+        <linearGradient id="bore-bg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0E141C" />
+          <stop offset="20%" stop-color="#17202C" />
+          <stop offset="80%" stop-color="#17202C" />
+          <stop offset="100%" stop-color="#0E141C" />
+        </linearGradient>
+
+        <radialGradient id="flame-grad" cx="50%" cy="15%" r="85%">
+          <stop offset="0%" stop-color="#FFF7D6" />
+          <stop offset="28%" stop-color="#FBBF24" />
+          <stop offset="65%" stop-color="#FF6B2B" />
+          <stop offset="100%" stop-color="#B91C1C" stop-opacity="0.7" />
+        </radialGradient>
+
+        <!-- Clip for combustion chamber interior -->
+        <clipPath id="chamber-clip">
+          <path id="chamber-clip-path" d="M 1222 356 L 1330 338 L 1438 356 L 1438 568 L 1222 568 Z" />
+        </clipPath>
+
+        <!-- Clip for intake runner interior -->
+        <clipPath id="intake-port-clip">
+          <path d="M 960 264 L 1168 264 Q 1244 264 1244 334 L 1244 358 L 1292 358 L 1292 314 Q 1292 222 1180 222 L 960 222 Z" />
+        </clipPath>
+
+        <!-- Clip for exhaust runner interior -->
+        <clipPath id="exhaust-port-clip">
+          <path d="M 1700 264 L 1492 264 Q 1416 264 1416 334 L 1416 358 L 1368 358 L 1368 314 Q 1368 222 1480 222 L 1700 222 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- ENGINE MECHANISM GROUP (shifted +20px vertically for generous top cam clearance) -->
+      <g id="engine-world" transform="translate(0, 20)">
+      <!-- Subtle technical axis lines in right panel -->
+      <g opacity="0.22">
+        <line x1="1330" y1="120" x2="1330" y2="928" stroke="#475569" stroke-width="2" stroke-dasharray="8 8" />
+        <line x1="1150" y1="775" x2="1510" y2="775" stroke="#475569" stroke-width="2" stroke-dasharray="8 8" />
+      </g>
+
+      <!-- ENGINE CUTAWAY HOUSING (Crankcase + Cylinder Block + Cylinder Head) -->
+      <g id="engine-housing">
+        <!-- Crankcase outer casting -->
+        <circle cx="1330" cy="775" r="146" fill="#1D2736" stroke="#485B73" stroke-width="4" />
+        <circle cx="1330" cy="775" r="146" fill="url(#metal-hatch)" opacity="0.55" />
+
+        <!-- Cylinder block cutaway walls (left and right of bore) -->
+        <rect x="1146" y="346" width="368" height="330" rx="12" fill="#1D2736" stroke="#485B73" stroke-width="4" />
+        <rect x="1146" y="346" width="368" height="330" rx="12" fill="url(#metal-hatch)" opacity="0.6" />
+
+        <!-- Cooling water jacket passages in block walls -->
+        <rect x="1166" y="378" width="34" height="236" rx="10" fill="#101824" stroke="#36485E" stroke-width="2" />
+        <rect x="1460" y="378" width="34" height="236" rx="10" fill="#101824" stroke="#36485E" stroke-width="2" />
+
+        <!-- Cylinder head casting -->
+        <path d="M 1110 346 L 1110 214 Q 1110 198 1126 198 L 1534 198 Q 1550 198 1550 214 L 1550 346 Z"
+              fill="#222E40" stroke="#4F637D" stroke-width="4" />
+        <path d="M 1110 346 L 1110 214 Q 1110 198 1126 198 L 1534 198 Q 1550 198 1550 214 L 1550 346 Z"
+              fill="url(#metal-hatch)" opacity="0.5" />
+
+        <!-- Head gasket seam -->
+        <line x1="1144" y1="348" x2="1222" y2="348" stroke="#64748B" stroke-width="5" />
+        <line x1="1438" y1="348" x2="1516" y2="348" stroke="#64748B" stroke-width="5" />
+
+        <!-- Intake manifold outer pipe (left) -->
+        <path d="M 960 210 L 1180 210 Q 1304 210 1304 314 L 1304 358 L 1232 358 L 1232 334 Q 1232 276 1168 276 L 960 276 Z"
+              fill="#1E293B" stroke="#4F637D" stroke-width="4" />
+        <!-- Intake manifold inner passage -->
+        <path d="M 960 222 L 1180 222 Q 1292 222 1292 314 L 1292 358 L 1244 358 L 1244 334 Q 1244 264 1168 264 L 960 264 Z"
+              fill="#0E151F" />
+        <!-- Intake flange -->
+        <rect x="954" y="198" width="16" height="90" rx="4" fill="#334459" stroke="#5B708B" stroke-width="2" />
+
+        <!-- Exhaust manifold outer pipe (right) -->
+        <path d="M 1700 210 L 1480 210 Q 1356 210 1356 314 L 1356 358 L 1428 358 L 1428 334 Q 1428 276 1492 276 L 1700 276 Z"
+              fill="#1E293B" stroke="#4F637D" stroke-width="4" />
+        <!-- Exhaust manifold inner passage -->
+        <path d="M 1700 222 L 1480 222 Q 1368 222 1368 314 L 1368 358 L 1416 358 L 1416 334 Q 1416 264 1492 264 L 1700 264 Z"
+              fill="#0E151F" />
+        <!-- Exhaust flange -->
+        <rect x="1690" y="198" width="16" height="90" rx="4" fill="#334459" stroke="#5B708B" stroke-width="2" />
+
+        <!-- Crankcase interior cavity -->
+        <circle cx="1330" cy="775" r="122" fill="#0D121A" stroke="#36465C" stroke-width="3" />
+
+        <!-- Cylinder bore cavity + pent-roof combustion dome -->
+        <path d="M 1222 680 L 1222 356 L 1330 338 L 1438 356 L 1438 680 Z"
+              fill="url(#bore-bg)" />
+
+        <!-- Honed cylinder liner edges -->
+        <line x1="1222" y1="356" x2="1222" y2="668" stroke="#94A3B8" stroke-width="4" />
+        <line x1="1438" y1="356" x2="1438" y2="668" stroke="#94A3B8" stroke-width="4" />
+        <path d="M 1222 356 L 1330 338 L 1438 356" fill="none" stroke="#94A3B8" stroke-width="4" />
+      </g>
+
+      <!-- GAS & COMBUSTION LAYER (inside chamber and ports) -->
+      <g id="gas-layer">
+        <!-- Intake port gas glow & flow arrows -->
+        <g id="intake-flow-group" clip-path="url(#intake-port-clip)" opacity="0">
+          <rect x="955" y="218" width="345" height="145" fill="#38BDF8" opacity="0.22" />
+          <g id="intake-chevrons" fill="none" stroke="#7DD3FC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path id="in-arr-0" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="in-arr-1" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="in-arr-2" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="in-arr-3" d="M -12 -10 L 4 0 L -12 10" />
+          </g>
+        </g>
+
+        <!-- Exhaust port gas glow & flow arrows -->
+        <g id="exhaust-flow-group" clip-path="url(#exhaust-port-clip)" opacity="0">
+          <rect x="1360" y="218" width="345" height="145" fill="#94A3B8" opacity="0.25" />
+          <g id="exhaust-chevrons" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path id="ex-arr-0" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="ex-arr-1" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="ex-arr-2" d="M -12 -10 L 4 0 L -12 10" />
+            <path id="ex-arr-3" d="M -12 -10 L 4 0 L -12 10" />
+          </g>
+        </g>
+
+        <!-- Chamber gas volume (dynamically clipped between roof and piston crown) -->
+        <g clip-path="url(#chamber-clip)">
+          <rect id="chamber-gas-rect" x="1220" y="336" width="220" height="260" fill="#38BDF8" opacity="0" />
+          <ellipse id="chamber-flame" cx="1330" cy="365" rx="30" ry="20" fill="url(#flame-grad)" opacity="0" />
+          <!-- Chamber density dots (fuel-air mixture particles positioned deterministically from t) -->
+          <g id="mixture-dots" opacity="0"></g>
+        </g>
+      </g>
+
+      <!-- VALVES, SPRINGS, AND OVERHEAD CAMSHAFTS -->
+      <g id="valvetrain">
+        <!-- Valve spring housing guides -->
+        <rect x="1256" y="294" width="24" height="20" rx="2" fill="#334155" />
+        <rect x="1380" y="294" width="24" height="20" rx="2" fill="#334155" />
+
+        <!-- Intake Valve Spring (dynamically updated path) -->
+        <path id="intake-spring" d="" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Exhaust Valve Spring -->
+        <path id="exhaust-spring" d="" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Intake Poppet Valve (slightly larger head, 64px wide) -->
+        <g id="intake-valve" transform="translate(0, 0)">
+          <!-- Tappet bucket -->
+          <rect x="1248" y="214" width="40" height="22" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="2" />
+          <!-- Retainer -->
+          <rect x="1252" y="238" width="32" height="8" rx="2" fill="#64748B" />
+          <!-- Stem -->
+          <rect x="1263" y="236" width="10" height="114" fill="url(#valve-grad)" />
+          <!-- Beveled mushroom head -->
+          <path d="M 1263 346 L 1236 356 L 1236 364 L 1300 364 L 1300 356 L 1273 346 Z"
+                fill="url(#valve-grad)" stroke="#334155" stroke-width="2" />
+        </g>
+
+        <!-- Exhaust Poppet Valve (56px wide) -->
+        <g id="exhaust-valve" transform="translate(0, 0)">
+          <!-- Tappet bucket -->
+          <rect x="1372" y="214" width="40" height="22" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="2" />
+          <!-- Retainer -->
+          <rect x="1376" y="238" width="32" height="8" rx="2" fill="#64748B" />
+          <!-- Stem -->
+          <rect x="1387" y="236" width="10" height="114" fill="url(#valve-grad)" />
+          <!-- Beveled mushroom head -->
+          <path d="M 1387 346 L 1364 356 L 1364 364 L 1420 364 L 1420 356 L 1397 346 Z"
+                fill="url(#valve-grad)" stroke="#334155" stroke-width="2" />
+        </g>
+
+        <!-- Intake Camshaft (centered at 1268, 192; rotates at 1/2 crank speed) -->
+        <g id="intake-cam" transform="translate(1268, 192) rotate(45)">
+          <path id="intake-cam-lobe" d="" fill="#94A3B8" stroke="#E2E8F0" stroke-width="3" />
+          <circle cx="0" cy="0" r="10" fill="#1E293B" stroke="#CBD5E1" stroke-width="2.5" />
+          <circle cx="14" cy="0" r="3" fill="#38BDF8" />
+        </g>
+
+        <!-- Exhaust Camshaft (centered at 1392, 192; rotates at 1/2 crank speed) -->
+        <g id="exhaust-cam" transform="translate(1392, 192) rotate(135)">
+          <path id="exhaust-cam-lobe" d="" fill="#94A3B8" stroke="#E2E8F0" stroke-width="3" />
+          <circle cx="0" cy="0" r="10" fill="#1E293B" stroke="#CBD5E1" stroke-width="2.5" />
+          <circle cx="14" cy="0" r="3" fill="#94A3B8" />
+        </g>
+      </g>
+
+      <!-- SPARK PLUG (centered at x=1330) -->
+      <g id="spark-plug">
+        <!-- Terminal nut -->
+        <rect x="1324" y="168" width="12" height="16" rx="3" fill="#CBD5E1" />
+        <!-- Ceramic insulator with ribs -->
+        <rect x="1319" y="184" width="22" height="74" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2" />
+        <line x1="1319" y1="202" x2="1341" y2="202" stroke="#CBD5E1" stroke-width="3" />
+        <line x1="1319" y1="216" x2="1341" y2="216" stroke="#CBD5E1" stroke-width="3" />
+        <line x1="1319" y1="230" x2="1341" y2="230" stroke="#CBD5E1" stroke-width="3" />
+        <!-- Hex nut -->
+        <rect x="1313" y="258" width="34" height="20" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="2" />
+        <!-- Threaded steel body -->
+        <rect x="1319" y="278" width="22" height="66" fill="#64748B" stroke="#334155" stroke-width="2" />
+        <line x1="1319" y1="292" x2="1341" y2="292" stroke="#334155" stroke-width="2" />
+        <line x1="1319" y1="304" x2="1341" y2="304" stroke="#334155" stroke-width="2" />
+        <line x1="1319" y1="316" x2="1341" y2="316" stroke="#334155" stroke-width="2" />
+        <line x1="1319" y1="328" x2="1341" y2="328" stroke="#334155" stroke-width="2" />
+        <!-- Center electrode & J ground strap -->
+        <rect x="1327" y="344" width="6" height="12" fill="#E2E8F0" />
+        <path d="M 1337 344 L 1337 363 L 1327 363" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Electric Spark Arc (active at TDC Power ignition) -->
+        <g id="spark-arc" opacity="0">
+          <circle cx="1330" cy="360" r="24" fill="#60A5FA" opacity="0.45" />
+          <circle cx="1330" cy="360" r="12" fill="#FFFFFF" opacity="0.95" />
+          <path d="M 1330 354 L 1323 360 L 1335 362 L 1328 369" fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 1312 355 L 1322 359 M 1348 355 L 1338 359 M 1318 372 L 1325 364 M 1342 372 L 1335 364" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- CRANKSHAFT, CONNECTING ROD, AND PISTON ASSEMBLY -->
+      <g id="crank-assembly">
+        <!-- Crankshaft rotation group (centered at 1330, 775) -->
+        <g id="crankshaft" transform="translate(1330, 775) rotate(0)">
+          <!-- Counterweight lobe centered at (0,0), radius 94 (stays 100% inside r=122 crankcase) -->
+          <path d="M -81.4 47.0 A 94 94 0 0 0 81.4 47.0 L 34 -18 L 22 -86 A 22 22 0 0 0 -22 -86 L -34 -18 Z"
+                fill="url(#crank-grad)" stroke="#B0C0D4" stroke-width="3" />
+          <!-- Main journal hub -->
+          <circle cx="0" cy="0" r="32" fill="#334155" stroke="#94A3B8" stroke-width="3" />
+          <circle cx="0" cy="0" r="14" fill="#1E293B" />
+          <!-- Angle reference marker on crank arm -->
+          <line x1="0" y1="-32" x2="0" y2="-66" stroke="#F4F7FB" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+        </g>
+
+        <!-- Connecting Rod (positioned & rotated by exact slider-crank kinematics) -->
+        <g id="connecting-rod">
+          <!-- Drawn from wrist pin (0, 0) down to crankpin (0, L=235) -->
+          <path d="M -18 0 L -14 36 L -22 200 L -30 235 L 30 235 L 22 200 L 14 36 L 18 0 Z"
+                fill="url(#rod-grad)" stroke="#334155" stroke-width="2.5" />
+          <!-- Recessed I-beam web -->
+          <path d="M -6 46 L -10 190 L 10 190 L 6 46 Z" fill="#475569" opacity="0.7" />
+          <!-- Big-end journal ring -->
+          <circle cx="0" cy="235" r="28" fill="#64748B" stroke="#CBD5E1" stroke-width="3" />
+          <circle cx="0" cy="235" r="14" fill="#E2E8F0" stroke="#334155" stroke-width="2" />
+        </g>
+
+        <!-- Piston (moves strictly vertically along x=1330; origin at wrist pin y_w) -->
+        <g id="piston" transform="translate(1330, 454)">
+          <!-- Main aluminum body: width 212 (-106..106), crown at -58, skirt at +46 -->
+          <path d="M -105 -58 L 105 -58 L 105 46 L 62 46 L 44 26 L -44 26 L -62 46 L -105 46 Z"
+                fill="url(#piston-grad)" stroke="#334155" stroke-width="3" />
+          <!-- Piston crown bevel highlight -->
+          <line x1="-103" y1="-55" x2="103" y2="-55" stroke="#F8FAFC" stroke-width="3" opacity="0.7" />
+          <!-- 3 Piston Rings (2 compression + 1 oil control) -->
+          <rect x="-107" y="-44" width="214" height="6" rx="2" fill="#334155" />
+          <rect x="-107" y="-32" width="214" height="6" rx="2" fill="#334155" />
+          <rect x="-107" y="-20" width="214" height="6" rx="2" fill="#475569" />
+          <!-- Wrist pin boss & pin -->
+          <circle cx="0" cy="0" r="26" fill="#475569" stroke="#CBD5E1" stroke-width="3" />
+          <circle cx="0" cy="0" r="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+        </g>
+
+        <!-- Crankshaft clockwise torque / rotation arc (shown clearly on Power & Exhaust) -->
+        <g id="crank-torque-arc" opacity="0">
+          <path d="M 1435 675 A 145 145 0 0 1 1465 828" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round" />
+          <path d="M 1446 818 L 1466 836 L 1482 812" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      <!-- DIRECTIONAL PISTON ARROW (beside cylinder during strokes) -->
+      <g id="piston-arrow-down" opacity="0">
+        <line x1="1548" y1="432" x2="1548" y2="544" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" />
+        <path d="M 1528 522 L 1548 548 L 1568 522" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g id="piston-arrow-up" opacity="0">
+        <line x1="1548" y1="544" x2="1548" y2="432" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" />
+        <path d="M 1528 454 L 1548 428 L 1568 454" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      </g><!-- end engine-world -->
+
+      <!-- CONTEXTUAL DIAGRAM LABELS (all 36px, clean placement, never over moving parts) -->
+      <!-- Beat 0 (Title): 4 anatomy callouts -->
+      <g id="labels-0" opacity="0">
+        <text x="954" y="196" class="svg-label" fill="#7DD3FC">Intake</text>
+        <text x="1330" y="142" class="svg-label" text-anchor="middle" fill="#FDE68A">Spark</text>
+        <text x="1706" y="196" class="svg-label" text-anchor="end" fill="#CBD5E1">Exhaust</text>
+        <text x="1096" y="488" class="svg-label" text-anchor="end" fill="#E6EEF8">Piston</text>
+        <line x1="1108" y1="476" x2="1212" y2="476" stroke="#94A3B8" stroke-width="3" />
+      </g>
+
+      <!-- Beat 1 (Intake) -->
+      <g id="labels-1" opacity="0">
+        <text x="954" y="196" class="svg-label" fill="#7DD3FC">Air + fuel</text>
+        <text x="1584" y="518" class="svg-label" fill="#E6EEF8">Piston down</text>
+      </g>
+
+      <!-- Beat 2 (Compression) -->
+      <g id="labels-2" opacity="0">
+        <text x="1786" y="196" class="svg-label" text-anchor="end" fill="#FCD34D">Valves sealed</text>
+        <text x="1584" y="518" class="svg-label" fill="#E6EEF8">Piston up</text>
+      </g>
+
+      <!-- Beat 3 (Power) -->
+      <g id="labels-3" opacity="0">
+        <text x="1330" y="142" class="svg-label" text-anchor="middle" fill="#FDE68A">Spark ignites</text>
+        <text x="1520" y="806" class="svg-label" fill="#FBBF24">Power output</text>
+      </g>
+
+      <!-- Beat 4 (Exhaust) -->
+      <g id="labels-4" opacity="0">
+        <text x="1786" y="196" class="svg-label" text-anchor="end" fill="#CBD5E1">Exhaust out</text>
+        <text x="1520" y="806" class="svg-label" fill="#7DD3FC">2 full turns</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DUR = 20;
+  const CX = 1330;
+  const CY = 775;
+  const R = 86;
+  const L = 235;
+
+  // Stage responsive 1920x1080 scaling
+  const stage = document.getElementById('stage');
+  function fitStage() {
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    const s = Math.min(sx, sy);
+    stage.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  // Exact cubic-bezier evaluator (0 <= x <= 1)
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(u) {
+      return ((1 - 3 * x2 + 3 * x1) * u + (3 * x2 - 6 * x1)) * u * u + 3 * x1 * u;
+    }
+    function sampleY(u) {
+      return ((1 - 3 * y2 + 3 * y1) * u + (3 * y2 - 6 * y1)) * u * u + 3 * y1 * u;
+    }
+    function sampleDX(u) {
+      return (3 * (1 - 3 * x2 + 3 * x1) * u + 2 * (3 * x2 - 6 * x1)) * u + 3 * x1;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let u = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(u) - x;
+        const d = sampleDX(u);
+        if (Math.abs(dx) < 1e-6) break;
+        if (Math.abs(d) < 1e-6) break;
+        u -= dx / d;
+      }
+      u = Math.max(0, Math.min(1, u));
+      return sampleY(u);
+    };
+  }
+
+  const easeOut = cubicBezier(0.2, 0.8, 0.2, 1);
+  const easeIn = cubicBezier(0.4, 0.0, 1.0, 1.0);
+  const easeInOut = cubicBezier(0.42, 0.0, 0.58, 1.0);
+
+  function clamp01(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function lerp(a, b, u) {
+    return a + (b - a) * u;
+  }
+
+  function lerpColor(c1, c2, u) {
+    const r = Math.round(lerp(c1[0], c2[0], u));
+    const g = Math.round(lerp(c1[1], c2[1], u));
+    const b = Math.round(lerp(c1[2], c2[2], u));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // Generate exact cam lobe path matching valve lift curve (base r=22, max lobe r=50 at angle 0)
+  function buildCamPath() {
+    const pts = [];
+    const N = 72;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      // Normalized angle in [-PI, PI]
+      const d = a > Math.PI ? a - Math.PI * 2 : a;
+      let lift = 0;
+      if (Math.abs(d) < Math.PI / 4) {
+        const c = Math.cos(d * 2);
+        lift = 28 * c * c;
+      }
+      const rad = 22 + lift;
+      const x = rad * Math.cos(a);
+      const y = rad * Math.sin(a);
+      pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(2)} ${y.toFixed(2)}`);
+    }
+    return pts.join(' ') + ' Z';
+  }
+
+  const camD = buildCamPath();
+  document.getElementById('intake-cam-lobe').setAttribute('d', camD);
+  document.getElementById('exhaust-cam-lobe').setAttribute('d', camD);
+
+  // Build helical coil spring path between topY and botY around centerX
+  function buildSpringPath(cx, topY, botY) {
+    const coils = 5;
+    const w = 13;
+    const h = botY - topY;
+    let d = `M ${cx - w} ${topY.toFixed(1)}`;
+    for (let i = 0; i < coils; i++) {
+      const y1 = topY + ((i + 0.5) / coils) * h;
+      const y2 = topY + ((i + 1.0) / coils) * h;
+      d += ` L ${cx + w} ${y1.toFixed(1)} L ${cx - w} ${y2.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  // Deterministic fuel-air mixture particles inside the chamber
+  const mixtureGroup = document.getElementById('mixture-dots');
+  const dotSeeds = [
+    { u: 0.14, v: 0.18, r: 5 }, { u: 0.32, v: 0.28, r: 4.5 }, { u: 0.52, v: 0.22, r: 5.5 },
+    { u: 0.72, v: 0.30, r: 4.5 }, { u: 0.86, v: 0.20, r: 5 }, { u: 0.22, v: 0.52, r: 5 },
+    { u: 0.44, v: 0.48, r: 4.5 }, { u: 0.64, v: 0.55, r: 5.5 }, { u: 0.82, v: 0.50, r: 4.5 },
+    { u: 0.18, v: 0.78, r: 4.5 }, { u: 0.38, v: 0.82, r: 5 }, { u: 0.58, v: 0.76, r: 4.5 },
+    { u: 0.78, v: 0.84, r: 5 }
+  ];
+  const dotEls = dotSeeds.map((s) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', String(s.r));
+    mixtureGroup.appendChild(c);
+    return c;
+  });
+
+  // Beat timeline (20.0 seconds total; continuous stage stays on screen while beat text cleanly transitions with >= 1s still holds and 2s final hold)
+  const beats = [
+    { id: 'beat-0', labels: 'labels-0', enterStart: 0.00, enterEnd: 0.45, exitStart: 3.30, exitEnd: 3.60, lIn: 0.20, lOut: 3.25, accent: '#38BDF8', step: 0 },
+    { id: 'beat-1', labels: 'labels-1', enterStart: 3.60, enterEnd: 4.05, exitStart: 7.30, exitEnd: 7.60, lIn: 3.75, lOut: 7.25, accent: '#38BDF8', step: 1 },
+    { id: 'beat-2', labels: 'labels-2', enterStart: 7.60, enterEnd: 8.05, exitStart: 11.30, exitEnd: 11.60, lIn: 7.75, lOut: 11.25, accent: '#F59E0B', step: 2 },
+    { id: 'beat-3', labels: 'labels-3', enterStart: 11.60, enterEnd: 12.05, exitStart: 15.30, exitEnd: 15.60, lIn: 11.75, lOut: 15.25, accent: '#FF6B2B', step: 3 },
+    { id: 'beat-4', labels: 'labels-4', enterStart: 15.60, enterEnd: 16.05, exitStart: 99.0, exitEnd: 99.5, lIn: 15.75, lOut: 99.0, accent: '#94A3B8', step: 4 }
+  ];
+
+  // Cache DOM elements
+  const beatEls = beats.map((b) => document.getElementById(b.id));
+  const labelEls = beats.map((b) => document.getElementById(b.labels));
+  const pills = [1, 2, 3, 4].map((n) => document.getElementById(`pill-${n}`));
+  const conns = [1, 2, 3].map((n) => document.getElementById(`conn-${n}`));
+  const crankDegEl = document.getElementById('crank-deg');
+  const crankTurnsEl = document.getElementById('crank-turns');
+  const progressFillEl = document.getElementById('progress-fill');
+
+  const crankshaftEl = document.getElementById('crankshaft');
+  const conRodEl = document.getElementById('connecting-rod');
+  const pistonEl = document.getElementById('piston');
+  const intakeValveEl = document.getElementById('intake-valve');
+  const exhaustValveEl = document.getElementById('exhaust-valve');
+  const intakeSpringEl = document.getElementById('intake-spring');
+  const exhaustSpringEl = document.getElementById('exhaust-spring');
+  const intakeCamEl = document.getElementById('intake-cam');
+  const exhaustCamEl = document.getElementById('exhaust-cam');
+
+  const chamberClipPathEl = document.getElementById('chamber-clip-path');
+  const chamberGasEl = document.getElementById('chamber-gas-rect');
+  const chamberFlameEl = document.getElementById('chamber-flame');
+  const sparkArcEl = document.getElementById('spark-arc');
+  const intakeFlowEl = document.getElementById('intake-flow-group');
+  const exhaustFlowEl = document.getElementById('exhaust-flow-group');
+  const crankTorqueEl = document.getElementById('crank-torque-arc');
+  const arrowDownEl = document.getElementById('piston-arrow-down');
+  const arrowUpEl = document.getElementById('piston-arrow-up');
+
+  const inArrEls = [0, 1, 2, 3].map((i) => document.getElementById(`in-arr-${i}`));
+  const exArrEls = [0, 1, 2, 3].map((i) => document.getElementById(`ex-arr-${i}`));
+
+  // Compute crankshaft angle theta (0..720 degrees) from t alone
+  // Each stroke moves smoothly across its active motion window and holds rock-steady for >= 1.2s (2.1s on final beat)
+  function getCrankAngle(t) {
+    if (t < 3.80) return 0;
+    if (t < 6.00) return 180 * easeInOut((t - 3.80) / 2.20);
+    if (t < 7.80) return 180;
+    if (t < 10.00) return 180 + 180 * easeInOut((t - 7.80) / 2.20);
+    if (t < 11.85) return 360;
+    if (t < 14.00) return 360 + 180 * easeInOut((t - 11.85) / 2.15);
+    if (t < 15.80) return 540;
+    if (t < 17.90) return 540 + 180 * easeInOut((t - 15.80) / 2.10);
+    return 720;
+  }
+
+  // Helper to position flow chevron along curved intake runner (u in 0..1)
+  function intakePortPoint(u) {
+    // Straight horizontal segment 960..1180 at y=243, then quarter-circle down into (1268, 338)
+    if (u < 0.62) {
+      const k = u / 0.62;
+      return { x: lerp(975, 1185, k), y: 243, deg: 0 };
+    }
+    const k = (u - 0.62) / 0.38;
+    const ang = k * (Math.PI / 2);
+    const rx = 83;
+    const ry = 83;
+    const x = 1185 + rx * Math.sin(ang);
+    const y = 326 - ry * Math.cos(ang);
+    return { x, y, deg: k * 90 };
+  }
+
+  // Helper to position flow chevron along curved exhaust runner (u in 0..1, going out right)
+  function exhaustPortPoint(u) {
+    if (u < 0.38) {
+      const k = u / 0.38;
+      const ang = (1 - k) * (Math.PI / 2);
+      const rx = 83;
+      const ry = 83;
+      const x = 1475 - rx * Math.sin(ang);
+      const y = 326 - ry * Math.cos(ang);
+      return { x, y, deg: -90 + k * 90 };
+    }
+    const k = (u - 0.38) / 0.62;
+    return { x: lerp(1475, 1685, k), y: 243, deg: 0 };
+  }
+
+  function render(rawT) {
+    const t = Math.max(0, Math.min(DUR, Number.isFinite(rawT) ? rawT : 0));
+
+    // 1. Progress bar (linear)
+    const activeBeatIdx = t < 3.60 ? 0 : t < 7.60 ? 1 : t < 11.60 ? 2 : t < 15.60 ? 3 : 4;
+    progressFillEl.style.width = `${(t / DUR) * 100}%`;
+    progressFillEl.style.background = beats[activeBeatIdx].accent;
+
+    // 2. Beat copy & diagram callout visibility
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      let op = 0;
+      let dy = 0;
+      if (t >= b.enterStart && t < b.enterEnd) {
+        const u = easeOut((t - b.enterStart) / (b.enterEnd - b.enterStart));
+        op = u;
+        dy = lerp(36, 0, u);
+      } else if (t >= b.enterEnd && t <= b.exitStart) {
+        op = 1;
+        dy = 0;
+      } else if (t > b.exitStart && t < b.exitEnd) {
+        const u = easeIn((t - b.exitStart) / (b.exitEnd - b.exitStart));
+        op = 1 - u;
+        dy = lerp(0, -24, u);
+      }
+      beatEls[i].style.opacity = op.toFixed(4);
+      beatEls[i].style.transform = `translateY(${dy.toFixed(2)}px)`;
+
+      // Diagram labels (strictly non-overlapping across beats)
+      let lop = 0;
+      if (t >= b.lIn && t < b.lIn + 0.40) {
+        lop = easeOut((t - b.lIn) / 0.40);
+      } else if (t >= b.lIn + 0.40 && t <= b.lOut) {
+        lop = 1;
+      } else if (t > b.lOut && t < b.lOut + 0.30) {
+        lop = 1 - easeIn((t - b.lOut) / 0.30);
+      }
+      labelEls[i].setAttribute('opacity', lop.toFixed(4));
+    }
+
+    // 3. Step tracker highlights
+    const currentStep = beats[activeBeatIdx].step;
+    const stepColors = ['#38BDF8', '#F59E0B', '#FF6B2B', '#94A3B8'];
+    for (let i = 0; i < 4; i++) {
+      const sNum = i + 1;
+      const pill = pills[i];
+      if (currentStep === sNum) {
+        pill.style.background = stepColors[i];
+        pill.style.borderColor = stepColors[i];
+        pill.style.color = '#0B0F15';
+      } else if (currentStep > sNum) {
+        pill.style.background = '#1C2838';
+        pill.style.borderColor = stepColors[i];
+        pill.style.color = '#E6EEF8';
+      } else {
+        pill.style.background = '#141B24';
+        pill.style.borderColor = '#2A384B';
+        pill.style.color = '#8A9BB0';
+      }
+      if (i < 3) {
+        conns[i].style.background = currentStep > sNum ? stepColors[i] : '#243041';
+      }
+    }
+
+    // 4. Exact slider-crank kinematics
+    const thetaDeg = getCrankAngle(t);
+    const thetaRad = (thetaDeg * Math.PI) / 180;
+
+    // Telemetry numbers
+    crankDegEl.textContent = `${Math.round(thetaDeg)}°`;
+    crankTurnsEl.textContent = `${(thetaDeg / 360).toFixed(1)}/2`;
+
+    // Crankpin (xp, yp) and wrist pin (CX, yw)
+    const xp = CX + R * Math.sin(thetaRad);
+    const yp = CY - R * Math.cos(thetaRad);
+    const dx = xp - CX;
+    const yw = yp - Math.sqrt(L * L - dx * dx);
+    const crownY = yw - 58;
+
+    // Update crankshaft, piston, and connecting rod
+    crankshaftEl.setAttribute('transform', `translate(${CX}, ${CY}) rotate(${thetaDeg.toFixed(2)})`);
+    pistonEl.setAttribute('transform', `translate(${CX}, ${yw.toFixed(2)})`);
+
+    // Connecting rod angle from vertical (0 when crankpin directly below wrist pin)
+    const rodAngleDeg = (Math.atan2(xp - CX, yp - yw) * -180) / Math.PI;
+    conRodEl.setAttribute('transform', `translate(${CX}, ${yw.toFixed(2)}) rotate(${rodAngleDeg.toFixed(2)})`);
+
+    // 5. Camshafts (1/2 crank speed) and exact poppet valve lifts
+    const intakeCamDeg = 45 + thetaDeg / 2;
+    const exhaustCamDeg = -225 + thetaDeg / 2;
+    intakeCamEl.setAttribute('transform', `translate(1268, 192) rotate(${intakeCamDeg.toFixed(2)})`);
+    exhaustCamEl.setAttribute('transform', `translate(1392, 192) rotate(${exhaustCamDeg.toFixed(2)})`);
+
+    let intakeLift = 0;
+    if (thetaDeg > 0 && thetaDeg < 180) {
+      const s = Math.sin((thetaDeg * Math.PI) / 180);
+      intakeLift = 28 * s * s;
+    }
+    let exhaustLift = 0;
+    if (thetaDeg > 540 && thetaDeg < 720) {
+      const s = Math.sin(((thetaDeg - 540) * Math.PI) / 180);
+      exhaustLift = 28 * s * s;
+    }
+
+    intakeValveEl.setAttribute('transform', `translate(0, ${intakeLift.toFixed(2)})`);
+    exhaustValveEl.setAttribute('transform', `translate(0, ${exhaustLift.toFixed(2)})`);
+
+    // Update helical valve springs
+    intakeSpringEl.setAttribute('d', buildSpringPath(1268, 246 + intakeLift, 294));
+    exhaustSpringEl.setAttribute('d', buildSpringPath(1392, 246 + exhaustLift, 294));
+
+    // 6. Combustion chamber clip & thermodynamic gas visuals
+    chamberClipPathEl.setAttribute(
+      'd',
+      `M 1222 356 L 1330 338 L 1438 356 L 1438 ${crownY.toFixed(2)} L 1222 ${crownY.toFixed(2)} Z`
+    );
+
+    const colCool = [56, 189, 248];     // Sky cyan (intake air-fuel)
+    const colComp = [245, 158, 11];     // Warm amber (compressed mixture)
+    const colHot = [255, 107, 43];      // Combustion orange
+    const colExh = [130, 145, 165];     // Spent exhaust gas
+
+    let gasColor = 'rgb(56,189,248)';
+    let gasOp = 0;
+    let dotOp = 0;
+    let dotColor = '#7DD3FC';
+    let flameOp = 0;
+    let flameRx = 20;
+    let flameRy = 14;
+
+    if (t < 3.80) {
+      // Title beat: clean cutaway, very faint neutral chamber
+      gasOp = 0.08;
+      gasColor = 'rgb(56,189,248)';
+      dotOp = 0;
+    } else if (thetaDeg <= 180 && t < 7.80) {
+      // Intake stroke: cool cyan fills chamber as piston drops
+      const p = thetaDeg / 180;
+      gasColor = 'rgb(56,189,248)';
+      gasOp = lerp(0.12, 0.44, p);
+      dotOp = lerp(0.0, 0.85, clamp01(p * 1.4));
+      dotColor = '#BAE6FD';
+    } else if (thetaDeg <= 360 && t < 11.60) {
+      // Compression stroke: cyan warms cleanly through warm peach-gold to rich amber
+      const p = (thetaDeg - 180) / 180;
+      const colMid = [228, 184, 152];
+      gasColor = p < 0.5 ? lerpColor(colCool, colMid, p * 2) : lerpColor(colMid, colComp, (p - 0.5) * 2);
+      gasOp = lerp(0.44, 0.84, p);
+      dotOp = 0.9;
+      dotColor = lerpColor([186, 230, 253], [254, 240, 138], p);
+    } else if (t >= 11.60 && t < 15.80) {
+      // Power stroke: spark ignites at TDC, flame blooms and pushes piston down
+      const p = clamp01((thetaDeg - 360) / 180);
+      const ign = clamp01((t - 11.70) / 0.45);
+      gasColor = lerpColor(colComp, colHot, ign * (1 - p * 0.35));
+      if (p > 0.65) {
+        gasColor = lerpColor(colHot, [190, 95, 65], (p - 0.65) / 0.35);
+      }
+      gasOp = lerp(0.82, 0.52, p);
+      flameOp = ign * lerp(0.95, 0.25, p);
+      flameRx = lerp(32, 128, easeOut(Math.min(1, ign * 0.5 + p * 0.8)));
+      flameRy = lerp(18, Math.max(30, (crownY - 344) * 0.85), easeOut(Math.min(1, ign * 0.4 + p * 0.9)));
+      dotOp = lerp(0.7, 0.15, p);
+      dotColor = '#FEF08A';
+    } else {
+      // Exhaust stroke: spent smoky gas pushed out as piston rises
+      const p = clamp01((thetaDeg - 540) / 180);
+      gasColor = lerpColor([165, 120, 105], colExh, clamp01(p * 1.3));
+      gasOp = lerp(0.50, 0.14, p);
+      dotOp = lerp(0.55, 0.08, p);
+      dotColor = '#CBD5E1';
+    }
+
+    chamberGasEl.setAttribute('fill', gasColor);
+    chamberGasEl.setAttribute('opacity', gasOp.toFixed(3));
+    chamberFlameEl.setAttribute('opacity', flameOp.toFixed(3));
+    chamberFlameEl.setAttribute('rx', flameRx.toFixed(1));
+    chamberFlameEl.setAttribute('ry', flameRy.toFixed(1));
+    chamberFlameEl.setAttribute('cy', (356 + flameRy * 0.38).toFixed(1));
+
+    // Update fuel-air mixture particles scaled cleanly inside chamber height
+    mixtureGroup.setAttribute('opacity', dotOp.toFixed(3));
+    const chamTop = 358;
+    const chamH = Math.max(24, crownY - chamTop - 8);
+    for (let i = 0; i < dotSeeds.length; i++) {
+      const s = dotSeeds[i];
+      const px = 1236 + s.u * 188;
+      const py = chamTop + 6 + s.v * chamH;
+      dotEls[i].setAttribute('cx', px.toFixed(1));
+      dotEls[i].setAttribute('cy', py.toFixed(1));
+      dotEls[i].setAttribute('fill', dotColor);
+    }
+
+    // 7. Spark Arc flash right at Power ignition (11.68s .. 12.15s)
+    let sparkOp = 0;
+    if (t >= 11.68 && t <= 12.15) {
+      if (t < 11.78) sparkOp = easeOut((t - 11.68) / 0.10);
+      else if (t < 11.98) sparkOp = 1;
+      else sparkOp = 1 - easeIn((t - 11.98) / 0.17);
+    }
+    sparkArcEl.setAttribute('opacity', sparkOp.toFixed(3));
+
+    // 8. Intake & Exhaust Port Flow Chevrons (move strictly during piston motion, stop cleanly on hold)
+    if (intakeLift > 0.5) {
+      const flowOp = clamp01(intakeLift / 10);
+      intakeFlowEl.setAttribute('opacity', flowOp.toFixed(3));
+      const phase = (thetaDeg / 180) * 1.6;
+      for (let i = 0; i < 4; i++) {
+        const u = (phase + i * 0.25) % 1;
+        const pt = intakePortPoint(u);
+        inArrEls[i].setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${pt.deg.toFixed(1)})`);
+      }
+    } else {
+      intakeFlowEl.setAttribute('opacity', '0');
+    }
+
+    if (exhaustLift > 0.5) {
+      const flowOp = clamp01(exhaustLift / 10);
+      exhaustFlowEl.setAttribute('opacity', flowOp.toFixed(3));
+      const phase = ((thetaDeg - 540) / 180) * 1.6;
+      for (let i = 0; i < 4; i++) {
+        const u = (phase + i * 0.25) % 1;
+        const pt = exhaustPortPoint(u);
+        exArrEls[i].setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${pt.deg.toFixed(1)})`);
+      }
+    } else {
+      exhaustFlowEl.setAttribute('opacity', '0');
+    }
+
+    // 9. Directional Piston Arrows & Power Torque Arc
+    // Down arrow on Intake (Beat 1)
+    let downOp = 0;
+    if (t >= 3.80 && t < 4.20) downOp = easeOut((t - 3.80) / 0.40);
+    else if (t >= 4.20 && t <= 7.20) downOp = 1;
+    else if (t > 7.20 && t < 7.50) downOp = 1 - easeIn((t - 7.20) / 0.30);
+    arrowDownEl.setAttribute('opacity', downOp.toFixed(3));
+
+    // Up arrow on Compression (Beat 2)
+    let upOp = 0;
+    if (t >= 7.80 && t < 8.20) upOp = easeOut((t - 7.80) / 0.40);
+    else if (t >= 8.20 && t <= 11.20) upOp = 1;
+    else if (t > 11.20 && t < 11.50) upOp = 1 - easeIn((t - 11.20) / 0.30);
+    arrowUpEl.setAttribute('opacity', upOp.toFixed(3));
+
+    // Power torque arc around crankshaft on Power (Beat 3)
+    let torqueOp = 0;
+    if (t >= 11.85 && t < 12.25) torqueOp = easeOut((t - 11.85) / 0.40);
+    else if (t >= 12.25 && t <= 15.20) torqueOp = 1;
+    else if (t > 15.20 && t < 15.50) torqueOp = 1 - easeIn((t - 15.20) / 0.30);
+    crankTorqueEl.setAttribute('opacity', torqueOp.toFixed(3));
+  }
+
+  // Single seekable clock
+  let t0 = performance.now();
+  function frame(now) {
+    const t = Math.min((now - t0) / 1000, DUR);
+    render(t);
+    if (t < DUR) requestAnimationFrame(frame);
+  }
+  window.seek = (t) => { render(t); };
+
+  const q = new URLSearchParams(location.search).get('t');
+  if (q !== null) {
+    render(+q);
+  } else {
+    render(0);
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

@@ -37,3 +37,19 @@ No answer was edited after the judges saw it. [`SHA256SUMS`](SHA256SUMS) locks e
 | `site/<id>/neon-judged.jpg`, `opus-judged.jpg` | A JPEG copy of the contact sheet `eval/site.ts` rendered and the judges graded |
 
 Each `site/<id>/neon/` folder holds the exact output from Gemini 4 Neon on the frozen `neon-design` and `neon-art` skills, and `site/<id>/opus/` holds bare Claude Opus 5.5. Re-render and measure any folder with `node eval/site.ts site eval/answers/site/k1-site/neon out/` (or `logo` for `k3-logo`). Verdicts are in [`../results/site-verdicts.json`](../results/site-verdicts.json): Gemini 4 Neon and Claude Opus 5.5 judged each pair blind in both orders with recorded seeds (random tiebreak on disagreement; none were needed). `final_winner` includes Neon's self-judgments; `opus_only_outcome` and `decisive_without_neon` give the non-self Opus-only results.
+
+## Set M: 12 prompts, one run per arm
+
+| File | What it is |
+| --- | --- |
+| `setm/<arm>/<id>.md` | The arm's answer to a text prompt, or to one of the two code tasks graded by hidden checks (`m11-fix`, `m12-build`) |
+| `setm/<arm>/<id>.html` | The page (`m7-page`) or code video (`m8-video`) the arm built. Open it in a browser. |
+
+An arm is a model, a harness and a skills version: `neon-pass1` is Gemini 4 Neon with the first pass of this release's skills, `neon-before` is Neon with the release before it, and `sonnet-plain` is Claude Sonnet 5.5 with no skill. [`../results/setm-verdicts.json`](../results/setm-verdicts.json) describes every arm and holds every verdict and hidden-check result. The prompts and keys are in [`../chat/setm.json`](../chat/setm.json), [`../eng/setm.json`](../eng/setm.json) and [`../prompts/`](../prompts/).
+
+For a page or a video the judges read a set of JPEGs, not the HTML. They are not stored here. To build the same set from an answer:
+
+```sh
+node eval/check.ts page eval/answers/setm/opus/m7-page.html work/
+python3 eval/judge-images.py page work/ out/m7-page
+```

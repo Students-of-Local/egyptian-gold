@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a Four-Stroke Engine Works</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+  canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+         width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh;display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+/* ============================================================
+   Four-Stroke Engine Explainer — 20 s, 1920x1080, autoplay
+   Click or press R to restart.
+   ============================================================ */
+const W=1920,H=1080,DUR=20,T0=2,TC=16;           // intro 0-2s, cycle 2-18s, outro 18-20s
+const F='"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let lastT=0;
+function resize(){const d=Math.max(1,Math.min(window.devicePixelRatio||1,2));
+  cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw(lastT);}
+
+/* ---------- geometry ---------- */
+const CX=640,BL=490,BW=300,ROOF=270,BORE_BOT=720,CY=830,R=110,L=300,PIN=70,PH=125;
+const LIFT=30,IVX=560,EVX=720,CAM_Y=52,CAM_B=18,STEM_TOP=70;
+
+const STROKES=[
+ {name:'INTAKE',color:'#4fc3f7',dir:'Piston moves DOWN',up:false,
+  desc:'The intake valve opens and the falling piston draws a fresh mix of air and fuel into the cylinder.'},
+ {name:'COMPRESSION',color:'#b388ff',dir:'Piston moves UP',up:true,
+  desc:'Both valves close. The rising piston squeezes the mixture into a tiny space, making it hot and ready to burn.'},
+ {name:'POWER',color:'#ff8a3d',dir:'Piston is forced DOWN',up:false,
+  desc:'The spark plug ignites the mixture. The burning gas expands violently and drives the piston down \u2014 the only stroke that makes power.'},
+ {name:'EXHAUST',color:'#c9b79c',dir:'Piston moves UP',up:true,
+  desc:'The exhaust valve opens and the rising piston pushes the burned gases out, clearing the cylinder for the next cycle.'}
+];
+
+/* ---------- helpers ---------- */
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=t=>{t=clamp(t);return t*t*(3-2*t);};
+const easeOut=t=>{t=clamp(t);return 1-Math.pow(1-t,3);};
+const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const mix=(a,b,t)=>{t=clamp(t);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];};
+const normDeg=d=>((d+180)%360+360)%360-180;
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`;}
+function rr(x,y,w,h,r){if(!Array.isArray(r))r=[r,r,r,r];const[a,b,c,d]=r;
+  ctx.beginPath();ctx.moveTo(x+a,y);ctx.lineTo(x+w-b,y);ctx.arcTo(x+w,y,x+w,y+b,b);
+  ctx.lineTo(x+w,y+h-c);ctx.arcTo(x+w,y+h,x+w-c,y+h,c);ctx.lineTo(x+d,y+h);
+  ctx.arcTo(x,y+h,x,y+h-d,d);ctx.lineTo(x,y+a);ctx.arcTo(x,y,x+a,y,a);ctx.closePath();}
+function setLS(v){if('letterSpacing' in ctx)ctx.letterSpacing=v;}
+
+function pistonTop(th){const a=th*Math.PI/180;
+  const s=R*Math.cos(a)+Math.sqrt(L*L-R*R*Math.sin(a)**2);return CY-s-PIN;}
+const liftI=m=>(m>0&&m<180)?LIFT*Math.sin(Math.PI*m/180)**2:0;
+const liftE=m=>(m>540&&m<720)?LIFT*Math.sin(Math.PI*(m-540)/180)**2:0;
+
+/* ---------- gas particles ---------- */
+const BLUE=[110,200,255],YEL=[255,238,150],ORA=[255,120,40],GRY=[150,140,132];
+function partColor(m){if(m<352)return BLUE;if(m<364)return mix(BLUE,YEL,(m-352)/12);
+  if(m<420)return mix(YEL,ORA,(m-364)/56);if(m<540)return mix(ORA,GRY,(m-420)/120);return GRY;}
+function chamberAlpha(m){if(m<180)return .10*m/180;if(m<352)return .10+.16*(m-180)/172;
+  if(m<540)return .26-.10*(m-352)/188;return .16*(1-(m-540)/180);}
+
+const N=80,parts=[];let seed=12345;
+const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let i=0;i<N;i++)parts.push({i,hu:.04+.92*rnd(),hv:.04+.92*rnd(),ph:rnd()*6.283,jy:(rnd()-.5)*34,side:i%2?1:-1});
+[...parts].sort((a,b)=>b.hu-a.hu).forEach((p,r)=>p.ex=545+r/N*115);
+
+function partState(p,m,pt,t,li,le){
+  const hx=BL+8+p.hu*(BW-16)+Math.sin(t*2.3+p.ph)*3;
+  const hy=ROOF+6+p.hv*Math.max(0,pt-ROOF-12)+Math.cos(t*2.9+p.ph)*2;
+  if(m<180){
+    const q=(m-p.i/N*100)/75; if(q<=0)return null; if(q>=1)return[hx,hy,1];
+    const P0=[238,220+p.jy*.6],P1=[IVX+p.side*20,220+p.jy*.25],P2=[IVX+p.side*24,ROOF+li*.5];
+    let s; if(q<.45)s=lp(P0,P1,q/.45); else if(q<.6)s=lp(P1,P2,(q-.45)/.15); else s=lp(P2,[hx,hy],ease((q-.6)/.4));
+    return[s[0],s[1],clamp(q/.08)];
+  }
+  if(m<p.ex)return[hx,hy,1];
+  const q=(m-p.ex)/60; if(q>=1)return null;
+  const P1=[EVX+p.side*24,ROOF+le*.5],P2=[EVX+p.side*20,220+p.jy*.25],P3=[1050,220+p.jy*.6];
+  let s; if(q<.3)s=lp([hx,hy],P1,ease(q/.3)); else if(q<.45)s=lp(P1,P2,(q-.3)/.15); else s=lp(P2,P3,(q-.45)/.55);
+  return[s[0],s[1],1-clamp((q-.85)/.15)];
+}
+
+/* ---------- drawing primitives ---------- */
+function drawBG(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a111e');g.addColorStop(1,'#0e1726');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const r=ctx.createRadialGradient(640,560,50,640,560,700);
+  r.addColorStop(0,'rgba(70,120,190,.16)');r.addColorStop(1,'rgba(70,120,190,0)');
+  ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.025)';ctx.lineWidth=1;ctx.beginPath();
+  for(let x=0;x<=W;x+=60){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);}
+  for(let y=0;y<=H;y+=60){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);}
+  ctx.stroke();
+}
+function portPath(which){ctx.beginPath();
+  if(which!=='e'){ctx.rect(236,195,359,50);ctx.rect(525,195,70,75);}
+  if(which!=='i'){ctx.rect(685,195,359,50);ctx.rect(685,195,70,75);}}
+function spring(x,y0,y1){const n=7;ctx.beginPath();ctx.moveTo(x-14,y0);
+  for(let i=1;i<=n*2;i++)ctx.lineTo(i%2?x+14:x-14,y0+(y1-y0)*i/(n*2));
+  ctx.strokeStyle='#c9a44c';ctx.lineWidth=4;ctx.lineJoin='round';ctx.stroke();}
+function drawValve(x,lift){
+  const y=ROOF+lift;
+  ctx.fillStyle='#b9c2cf';ctx.fillRect(x-5,STEM_TOP+lift+12,10,ROOF-16-STEM_TOP-12);
+  spring(x,STEM_TOP+lift+19,140);
+  ctx.fillStyle='#d8dee6';rr(x-20,STEM_TOP+lift+12,40,7,2);ctx.fill();
+  ctx.fillStyle='#9aa5b5';rr(x-17,STEM_TOP+lift,34,12,3);ctx.fill();
+  ctx.beginPath();ctx.moveTo(x-12,y-16);ctx.lineTo(x+12,y-16);ctx.lineTo(x+37,y-4);ctx.lineTo(x+37,y);
+  ctx.lineTo(x-37,y);ctx.lineTo(x-37,y-4);ctx.closePath();
+  ctx.fillStyle='#c7ced8';ctx.fill();ctx.strokeStyle='#5a6474';ctx.lineWidth=1.5;ctx.stroke();
+}
+function drawCam(cx,cy,phi){
+  ctx.beginPath();
+  for(let s=-180;s<=180;s+=2){let r=CAM_B;if(Math.abs(s)<45)r+=LIFT*Math.cos(Math.PI*s/90)**2;
+    const d=Math.PI/2-(s-phi)*Math.PI/180;const x=cx+r*Math.cos(d),y=cy+r*Math.sin(d);
+    s===-180?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.closePath();
+  const g=ctx.createRadialGradient(cx-8,cy-8,4,cx,cy,50);g.addColorStop(0,'#c3ccd8');g.addColorStop(1,'#6d798b');
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#323a48';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#2a3240';ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();
+}
+function drawPlug(){
+  const x=640;
+  ctx.fillStyle='#c0c6cf';rr(x-6,78,12,16,3);ctx.fill();
+  ctx.fillStyle='#ece9e0';rr(x-12,92,24,52,6);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=2;ctx.beginPath();
+  for(let y=102;y<140;y+=9){ctx.moveTo(x-12,y);ctx.lineTo(x+12,y);}ctx.stroke();
+  ctx.fillStyle='#9aa4b2';rr(x-19,142,38,24,3);ctx.fill();
+  ctx.fillStyle='#7c8697';ctx.fillRect(x-12,166,24,96);
+  ctx.strokeStyle='rgba(0,0,0,.3)';ctx.beginPath();
+  for(let y=170;y<262;y+=8){ctx.moveTo(x-12,y);ctx.lineTo(x+12,y+3);}ctx.stroke();
+  ctx.fillStyle='#d0d5dc';ctx.fillRect(x-3,262,6,12);
+  ctx.strokeStyle='#d0d5dc';ctx.lineWidth=4;ctx.beginPath();
+  ctx.moveTo(x+12,262);ctx.lineTo(x+12,284);ctx.lineTo(x-4,284);ctx.stroke();
+}
+function label(txt,tx,ty,px,py,align,color='#a9bbd0'){
+  ctx.font='500 22px '+F;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.fillStyle=color;ctx.fillText(txt,tx,ty);
+  const sx=align==='right'?tx+10:tx-10;
+  ctx.strokeStyle='rgba(169,187,208,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx,ty);ctx.lineTo(px,py);ctx.stroke();
+  ctx.fillStyle='#e6eef8';ctx.beginPath();ctx.arc(px,py,4,0,7);ctx.fill();
+}
+function bigArrow(x,y0,y1,color,w){
+  const d=Math.sign(y1-y0),hl=38;
+  ctx.beginPath();ctx.moveTo(x-w/2,y0);ctx.lineTo(x+w/2,y0);ctx.lineTo(x+w/2,y1-d*hl);
+  ctx.lineTo(x+w*1.7,y1-d*hl);ctx.lineTo(x,y1);ctx.lineTo(x-w*1.7,y1-d*hl);ctx.lineTo(x-w/2,y1-d*hl);
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+/* ---------- engine ---------- */
+function drawEngine(th,m,t,k,sp,fade){
+  const a=th*Math.PI/180,pt=pistonTop(th),wy=pt+PIN;
+  const cpx=CX+R*Math.sin(a),cpy=CY-R*Math.cos(a);
+  const li=liftI(m),le=liftE(m),S=STROKES[k],pc=partColor(m);
+
+  // intake / exhaust pipes
+  const pg=ctx.createLinearGradient(0,180,0,260);pg.addColorStop(0,'#7b889c');pg.addColorStop(.5,'#56637a');pg.addColorStop(1,'#3d4757');
+  ctx.fillStyle=pg;rr(236,180,214,80,10);ctx.fill();rr(830,180,214,80,10);ctx.fill();
+
+  // crankcase
+  rr(440,690,400,320,[0,0,150,150]);ctx.fillStyle='#0c121c';ctx.fill();
+  ctx.lineWidth=18;ctx.strokeStyle='#566377';ctx.stroke();
+
+  // block + head
+  const g=ctx.createLinearGradient(430,0,850,0);
+  g.addColorStop(0,'#465265');g.addColorStop(.5,'#6f7e94');g.addColorStop(1,'#465265');
+  ctx.fillStyle=g;ctx.fillRect(430,140,420,130);ctx.fillRect(430,270,60,450);ctx.fillRect(790,270,60,450);
+  ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(430,140,420,3);
+  ctx.fillStyle='rgba(20,45,75,.75)';rr(446,300,28,390,14);ctx.fill();rr(806,300,28,390,14);ctx.fill();
+
+  // bore
+  const bg=ctx.createLinearGradient(BL,0,BL+BW,0);
+  bg.addColorStop(0,'#0b1019');bg.addColorStop(.5,'#151d2b');bg.addColorStop(1,'#0b1019');
+  ctx.fillStyle=bg;ctx.fillRect(BL,ROOF,BW,BORE_BOT-ROOF);
+
+  // ports
+  portPath();ctx.fillStyle='#0d131d';ctx.fill();
+  if(m<180){portPath('i');ctx.fillStyle=`rgba(110,200,255,${.2*Math.sin(Math.PI*m/180)})`;ctx.fill();}
+  if(m>540){portPath('e');ctx.fillStyle=`rgba(150,140,132,${.25*Math.sin(Math.PI*(m-540)/180)})`;ctx.fill();}
+
+  // chamber gas tint + combustion flash
+  ctx.save();ctx.beginPath();ctx.rect(BL,ROOF,BW,pt-ROOF);ctx.clip();
+  ctx.fillStyle=`rgba(${pc.map(Math.round).join(',')},${chamberAlpha(m)})`;ctx.fillRect(BL,ROOF,BW,pt-ROOF);
+  if(m>354&&m<480){const f=m-354,rad=40+620*easeOut(f/28),al=Math.pow(1-f/126,2);
+    const gr=ctx.createRadialGradient(640,278,0,640,278,rad);
+    gr.addColorStop(0,`rgba(255,250,210,${.95*al})`);gr.addColorStop(.45,`rgba(255,160,50,${.7*al})`);gr.addColorStop(1,'rgba(255,80,20,0)');
+    ctx.fillStyle=gr;ctx.fillRect(BL,ROOF,BW,pt-ROOF);}
+  ctx.restore();
+
+  // bore wall glow in stroke colour
+  ctx.save();ctx.shadowColor=S.color;ctx.shadowBlur=16;ctx.strokeStyle=rgba(S.color,.6);ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(BL+1.5,ROOF);ctx.lineTo(BL+1.5,BORE_BOT);ctx.moveTo(BL+BW-1.5,ROOF);ctx.lineTo(BL+BW-1.5,BORE_BOT);ctx.stroke();ctx.restore();
+
+  // crankshaft web
+  ctx.save();ctx.translate(CX,CY);ctx.rotate(a);
+  ctx.fillStyle='#4f5c70';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,100,Math.PI*.15,Math.PI*.85);ctx.closePath();ctx.fill();
+  rr(-42,-R-10,84,R+50,30);ctx.fill();
+  ctx.fillStyle='#8b97aa';ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();
+  ctx.fillStyle='#2a3240';ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();
+  ctx.restore();
+
+  // piston
+  const pg2=ctx.createLinearGradient(494,0,786,0);
+  pg2.addColorStop(0,'#7d8899');pg2.addColorStop(.45,'#d5dde8');pg2.addColorStop(1,'#77828f');
+  ctx.fillStyle=pg2;rr(494,pt,292,PH,8);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(498,pt+1,284,2);
+  ctx.fillStyle='#3a4250';for(const o of[16,30,44])ctx.fillRect(494,pt+o,292,4);
+  ctx.fillStyle='rgba(0,0,0,.22)';rr(540,pt+56,200,PH-56,[14,14,0,0]);ctx.fill();
+
+  // connecting rod
+  ctx.lineCap='round';ctx.strokeStyle='#8e9bb0';ctx.lineWidth=36;
+  ctx.beginPath();ctx.moveTo(CX,wy);ctx.lineTo(cpx,cpy);ctx.stroke();
+  ctx.strokeStyle='rgba(220,228,238,.35)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(CX,wy);ctx.lineTo(cpx,cpy);ctx.stroke();
+  ctx.lineCap='butt';
+  ctx.fillStyle='#8e9bb0';ctx.beginPath();ctx.arc(cpx,cpy,38,0,7);ctx.fill();
+  ctx.fillStyle='#5f6c80';ctx.beginPath();ctx.arc(cpx,cpy,22,0,7);ctx.fill();
+  ctx.fillStyle='#8e9bb0';ctx.beginPath();ctx.arc(CX,wy,26,0,7);ctx.fill();
+  ctx.fillStyle='#2f3745';ctx.beginPath();ctx.arc(CX,wy,12,0,7);ctx.fill();
+
+  // valves, cams, plug
+  drawValve(IVX,li);drawValve(EVX,le);
+  drawCam(IVX,CAM_Y,normDeg(m/2-45));drawCam(EVX,CAM_Y,normDeg(m/2-315));
+  drawPlug();
+
+  // gas particles
+  ctx.save();ctx.beginPath();ctx.rect(BL,ROOF,BW,pt-ROOF);ctx.rect(236,195,359,50);ctx.rect(525,195,70,80);
+  ctx.rect(685,195,359,50);ctx.rect(685,195,70,80);ctx.clip();
+  const col=pc.map(Math.round).join(','),glow=m>352&&m<470;
+  for(const p of parts){const s=partState(p,m,pt,t,li,le);if(!s)continue;
+    ctx.globalAlpha=s[2];
+    ctx.fillStyle=`rgba(${col},.25)`;ctx.beginPath();ctx.arc(s[0],s[1],glow?13:10,0,7);ctx.fill();
+    ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(s[0],s[1],5.5,0,7);ctx.fill();}
+  ctx.globalAlpha=1;ctx.restore();
+
+  // spark
+  const sparking=m>343&&m<362;
+  if(sparking){const fl=.6+.4*Math.random();
+    const gr=ctx.createRadialGradient(640,278,0,640,278,80);
+    gr.addColorStop(0,`rgba(225,240,255,${.95*fl})`);gr.addColorStop(1,'rgba(120,170,255,0)');
+    ctx.fillStyle=gr;ctx.fillRect(560,198,160,160);
+    ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();
+    for(let j=0;j<6;j++){const an=Math.random()*Math.PI*2,ln=14+Math.random()*26;
+      ctx.moveTo(640,279);ctx.lineTo(640+Math.cos(an)*ln*.5+(Math.random()-.5)*8,279+Math.sin(an)*ln*.5);
+      ctx.lineTo(640+Math.cos(an)*ln,279+Math.sin(an)*ln);}
+    ctx.stroke();}
+
+  // flow captions
+  ctx.textBaseline='alphabetic';ctx.font='700 22px '+F;
+  ctx.textAlign='left';ctx.fillStyle=m<180?'#4fc3f7':'rgba(79,195,247,.4)';ctx.fillText('AIR + FUEL IN  \u2192',240,168);
+  ctx.textAlign='right';ctx.fillStyle=m>540?'#c9b79c':'rgba(201,183,156,.4)';ctx.fillText('\u2192  EXHAUST OUT',1044,168);
+
+  // part labels
+  label('Camshafts (\u00bd crank speed)',800,40,768,48,'left');
+  label(sparking?'Spark plug \u2014 SPARK!':'Spark plug',880,108,655,112,'left',sparking?'#ffe680':'#a9bbd0');
+  label('Intake valve',410,330,528,ROOF+li-8,'right',li>1?'#4fc3f7':'#a9bbd0');
+  label('Exhaust valve',880,330,752,ROOF+le-8,'left',le>1?'#c9b79c':'#a9bbd0');
+  label('Piston',410,pt+62,500,pt+62,'right');
+  label('Connecting rod',410,790,(CX+cpx)/2,(wy+cpy)/2,'right');
+  label('Crankshaft',410,935,CX-26,CY+22,'right');
+
+  // TDC / BDC marks
+  ctx.font='600 18px '+F;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='rgba(169,187,208,.6)';
+  ctx.strokeStyle='rgba(169,187,208,.6)';ctx.lineWidth=2;
+  for(const[y,tx]of[[350,'TDC'],[570,'BDC']]){ctx.beginPath();ctx.moveTo(850,y);ctx.lineTo(862,y);ctx.stroke();ctx.fillText(tx,868,y);}
+
+  // crank rotation arrow
+  ctx.strokeStyle='rgba(169,187,208,.55)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(CX,CY,222,-.35,.6);ctx.stroke();
+  {const e=.6,px=CX+222*Math.cos(e),py=CY+222*Math.sin(e),tx=-Math.sin(e),ty=Math.cos(e),nx=Math.cos(e),ny=Math.sin(e);
+   ctx.fillStyle='rgba(169,187,208,.7)';ctx.beginPath();ctx.moveTo(px+tx*18,py+ty*18);
+   ctx.lineTo(px+nx*11,py+ny*11);ctx.lineTo(px-nx*11,py-ny*11);ctx.closePath();ctx.fill();}
+
+  // piston motion arrow
+  if(fade>0){ctx.globalAlpha=fade;const b=Math.sin(t*7)*7,w=k===2?22:14;
+    if(S.up)bigArrow(960,600-b,420-b,S.color,w);else bigArrow(960,420+b,600+b,S.color,w);
+    ctx.font='800 24px '+F;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=S.color;
+    ctx.fillText(S.up?'UP':'DOWN',960,S.up?640:385);ctx.globalAlpha=1;}
+}
+
+/* ---------- right-hand panel ---------- */
+function wrap(text,x,y,maxW,lh){const words=text.split(' ');let line='';
+  for(const w of words){const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh;}else line=test;}
+  if(line)ctx.fillText(line,x,y);}
+function chip(x,y,lab,val,on,color){
+  rr(x,y,215,96,14);ctx.fillStyle=on?rgba(color,.18):'rgba(255,255,255,.04)';ctx.fill();
+  ctx.strokeStyle=on?color:'rgba(255,255,255,.12)';ctx.lineWidth=2;ctx.stroke();
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font='600 18px '+F;ctx.fillStyle='#8da0b8';ctx.fillText(lab,x+18,y+34);
+  ctx.font='800 34px '+F;ctx.fillStyle=on?color:'#66758a';ctx.fillText(val,x+18,y+78);
+}
+function drawTimeline(m){
+  const x0=1130,y=815,h=44;ctx.textBaseline='alphabetic';
+  ctx.font='600 26px '+F;ctx.textAlign='left';ctx.fillStyle='#8fa3ba';ctx.fillText('Crankshaft angle',x0,780);
+  const w=ctx.measureText('Crankshaft angle').width;ctx.font='800 26px '+F;ctx.fillStyle='#fff';
+  ctx.fillText(`${Math.round(m)}\u00b0`,x0+w+14,780);
+  ctx.font='600 26px '+F;ctx.textAlign='right';ctx.fillStyle='#8fa3ba';ctx.fillText(`Crank turn ${m<360?1:2} of 2`,x0+720,780);
+  for(let k=0;k<4;k++){const sx=x0+k*180,c=STROKES[k].color;
+    rr(sx+2,y,176,h,10);ctx.fillStyle=rgba(c,.15);ctx.fill();
+    const pw=clamp((m-k*180)/180)*176;
+    if(pw>0){ctx.save();rr(sx+2,y,176,h,10);ctx.clip();ctx.fillStyle=rgba(c,.6);ctx.fillRect(sx+2,y,pw,h);ctx.restore();}
+    ctx.font='800 17px '+F;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+    ctx.fillText(STROKES[k].name,sx+90,y+h/2+1);}
+  const px=x0+m;ctx.fillStyle='#fff';ctx.fillRect(px-1.5,y-12,3,h+24);
+  ctx.beginPath();ctx.moveTo(px-9,y-20);ctx.lineTo(px+9,y-20);ctx.lineTo(px,y-8);ctx.closePath();ctx.fill();
+  const y2=y+h+22;ctx.strokeStyle='rgba(169,187,208,.5)';ctx.lineWidth=2;
+  ctx.font='500 20px '+F;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle='#8fa3ba';
+  for(const[s,txt]of[[0,'1st turn of crankshaft (360\u00b0)'],[360,'2nd turn of crankshaft (360\u00b0)']]){
+    ctx.beginPath();ctx.moveTo(x0+s+4,y2-8);ctx.lineTo(x0+s+4,y2);ctx.lineTo(x0+s+356,y2);ctx.lineTo(x0+s+356,y2-8);ctx.stroke();
+    ctx.fillText(txt,x0+s+180,y2+30);}
+}
+function drawPanel(t,m,k,sp,fade){
+  const pin=clamp((t-1.9)/.5);if(pin<=0)return;
+  const out=clamp((t-18)/.45),S=STROKES[k],x0=1130;
+  ctx.save();ctx.globalAlpha=pin;
+  rr(1090,110,770,890,28);ctx.fillStyle='rgba(255,255,255,.035)';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=2;ctx.stroke();
+
+  const ca=pin*(1-out)*fade;
+  if(ca>.001){ctx.globalAlpha=ca;const sl=(1-ease(clamp(sp/.06)))*30,x=x0+sl;
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.font='700 28px '+F;setLS('5px');ctx.fillStyle=S.color;ctx.fillText(`STROKE ${k+1} OF 4`,x,190);setLS('0px');
+    let fs=108;ctx.font=`800 ${fs}px ${F}`;while(ctx.measureText(S.name).width>700){fs-=4;ctx.font=`800 ${fs}px ${F}`;}
+    ctx.save();ctx.shadowColor=S.color;ctx.shadowBlur=28;ctx.fillStyle=S.color;ctx.fillText(S.name,x,298);ctx.restore();
+    ctx.font='600 38px '+F;ctx.fillStyle='#e8eef6';ctx.fillText(S.dir+(S.up?'  \u2191':'  \u2193'),x,370);
+    ctx.font='400 32px '+F;ctx.fillStyle='#b4c3d6';wrap(S.desc,x,438,690,46);}
+
+  const chA=pin*(1-out);
+  if(chA>.001){ctx.globalAlpha=chA;
+    const io=m>0&&m<180,eo=m>540,sf=m>338&&m<372;
+    chip(x0,635,'INTAKE VALVE',io?'OPEN':'CLOSED',io,'#4fc3f7');
+    chip(x0+232,635,'EXHAUST VALVE',eo?'OPEN':'CLOSED',eo,'#c9b79c');
+    chip(x0+464,635,'SPARK PLUG',sf?'FIRE!':'OFF',sf,'#ffd54f');}
+
+  if(out>0){ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.globalAlpha=pin*out;ctx.font='700 28px '+F;setLS('5px');ctx.fillStyle='#ffd27a';
+    ctx.fillText('ONE COMPLETE CYCLE',x0,190);setLS('0px');
+    const nick=['suck','squeeze','bang','blow'];
+    STROKES.forEach((s,i)=>{const ra=clamp((t-18.1-i*.15)/.3);ctx.globalAlpha=pin*ra;const y=285+i*85,dx=(1-ease(ra))*30;
+      ctx.fillStyle=rgba(s.color,.2);ctx.beginPath();ctx.arc(x0+28+dx,y-20,28,0,7);ctx.fill();
+      ctx.font='800 30px '+F;ctx.textAlign='center';ctx.fillStyle=s.color;ctx.fillText(i+1,x0+28+dx,y-9);
+      ctx.textAlign='left';ctx.font='800 58px '+F;ctx.fillText(s.name.charAt(0)+s.name.slice(1).toLowerCase(),x0+80+dx,y);
+      ctx.font='italic 400 34px '+F;ctx.fillStyle='#8fa3ba';ctx.fillText(nick[i],x0+560+dx,y);});
+    const fa=clamp((t-18.8)/.4);ctx.globalAlpha=pin*fa;
+    ctx.font='600 34px '+F;ctx.fillStyle='#e8eef6';ctx.fillText('2 crankshaft turns  =  1 power stroke',x0,650);
+    ctx.font='400 29px '+F;ctx.fillStyle='#b4c3d6';ctx.fillText('\u2026then it repeats, thousands of times per minute.',x0,702);}
+
+  ctx.globalAlpha=pin;drawTimeline(m);ctx.restore();
+}
+
+/* ---------- intro overlay ---------- */
+function drawIntro(t){
+  const a=t<1.5?1:1-ease((t-1.5)/.6);
+  if(a>0){ctx.fillStyle=`rgba(6,10,18,${.84*a})`;ctx.fillRect(0,0,W,H);
+    const ta=a*ease(t/.6),dy=(1-ease(t/.6))*20;ctx.globalAlpha=ta;
+    ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.font='800 92px '+F;ctx.fillStyle='#fff';ctx.fillText('How a Four-Stroke Engine Works',W/2,470+dy);
+    ctx.font='400 38px '+F;ctx.fillStyle='#9fb3c8';
+    ctx.fillText('One cylinder \u00b7 one complete cycle \u00b7 two turns of the crankshaft',W/2,540+dy);
+    ctx.font='700 34px '+F;const words=STROKES.map(s=>s.name),sep='   \u2192   ';
+    let total=0;words.forEach((w,i)=>{total+=ctx.measureText(w).width+(i<3?ctx.measureText(sep).width:0);});
+    let x=W/2-total/2;ctx.textAlign='left';
+    words.forEach((w,i)=>{ctx.fillStyle=STROKES[i].color;ctx.fillText(w,x,625+dy);x+=ctx.measureText(w).width;
+      if(i<3){ctx.fillStyle='#5d6f86';ctx.fillText(sep,x,625+dy);x+=ctx.measureText(sep).width;}});
+    ctx.globalAlpha=1;}
+  if(t<.4){ctx.fillStyle=`rgba(0,0,0,${1-t/.4})`;ctx.fillRect(0,0,W,H);}
+}
+
+/* ---------- main draw ---------- */
+function draw(t){
+  const th=t<T0?0:(t-T0)/TC*720,m=((th%720)+720)%720;
+  const k=Math.min(3,Math.floor(m/180)),sp=(m-k*180)/180;
+  const fade=Math.min(clamp(sp/.06),clamp((1-sp)/.035))*clamp((t-T0)/.3);
+  drawBG();
+  ctx.font='400 18px '+F;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#4f6178';
+  ctx.fillText('Simplified diagram \u2014 valve timing and ignition shown idealized',40,1055);
+  let dx=0,dy=0;if(m>356&&m<392){const A=4*(1-(m-356)/36);dx=A*Math.sin(t*95);dy=A*Math.cos(t*83);}
+  ctx.save();ctx.translate(dx,dy);drawEngine(th,m,t,k,sp,fade);ctx.restore();
+  drawPanel(t,m,k,sp,fade);
+  drawIntro(t);
+}
+
+/* ---------- playback ---------- */
+let start=null,running=false;
+function frame(now){if(start===null)start=now;let t=(now-start)/1000;
+  if(t>=DUR){t=DUR;running=false;}lastT=t;draw(t);if(running)requestAnimationFrame(frame);}
+function play(){start=null;if(!running){running=true;requestAnimationFrame(frame);}}
+addEventListener('resize',resize);
+addEventListener('click',play);
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')play();});
+resize();play();
+</script>
+</body>
+</html>

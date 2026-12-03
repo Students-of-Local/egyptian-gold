@@ -1,8 +1,8 @@
 # Evidence
 
 What was measured, how, and what came out, including where Opus wins.
-All runs are from November 2026. Neon means Gemini 4 Neon; Opus means Claude
-Opus 5.5.
+Runs are from November 2026 unless a section gives another date. Neon means
+Gemini 4 Neon; Opus means Claude Opus 5.5.
 
 ## Result
 
@@ -122,7 +122,80 @@ Section 1 lists every prompt.
   domain for the owner instead of shipping `example.com`). Both Set K site
   prompts named their domains explicitly, so that edit did not affect Set K.
 
+- **Set M: judges, harnesses and one sample.** The second judge on Set M is
+  Grok 4.7 run through the Cursor CLI. Each arm ran each prompt once, so one
+  prompt's result is one sample. The harness differs by model: Opus and
+  Sonnet ran in Claude Code with web search and fetch and nothing else, and
+  Neon and Hydrogen ran in the `agy` sandbox with the matching skill pasted
+  into the prompt (`gemini-4-neon-xhigh` for the fact-check, `-high` for the
+  rest). The `plain` arms got the bare prompt.
+- **Set M: one judge reply, run again.** Grok's reply for one of the 280
+  verdicts (the page, `neon-pass1` against `opus`, Opus shown first) was not
+  valid JSON. That one verdict was judged again; it went to Opus, 9 to 8.
+- **Set M: local paths, removed.** Before judging, a script cut the run
+  folder's own path out of each answer and kept the file name, so no answer
+  names the machine it ran on. Nothing else was changed.
+- **Set M: the judged images are not in the repo.** For the page and the
+  video the judges read a set of JPEGs: the 1280px and 390px screenshots cut
+  into parts, or eight frames of the video. Those sets are about 2 MB an arm,
+  so the repo holds each arm's HTML and the script that builds the same
+  images from it, [`eval/judge-images.py`](eval/judge-images.py).
+
 ## 1. New prompts, written after the skills were frozen
+
+### Set M: the first pass, 10 judged prompts
+
+Set M asks two things the earlier sets did not: do the skills help models
+other than Neon, and did the first pass of this release's skill edits beat
+the release before it. Twelve prompts were written and frozen, with their
+answer keys, before any arm saw them: eight text prompts (tutor, fact-check,
+humanities, Veo prompts, pull request description, study plan, art prompt,
+code review), one page, one code video, and two code tasks graded by hidden
+checks. The prompts and keys are in [`eval/chat/setm.json`](eval/chat/setm.json),
+[`eval/eng/setm.json`](eval/eng/setm.json) and [`eval/prompts/`](eval/prompts).
+
+An arm is a model, the harness it ran in and a skills version; each arm ran
+every prompt once, on December 3, 2026. `pass1` is the first pass of this release's skills,
+`before` is the release before it, and `plain` is no skill at all. Every
+answer is in [`eval/answers/setm/`](eval/answers/setm) and every verdict with
+the judge's reason is in
+[`eval/results/setm-verdicts.json`](eval/results/setm-verdicts.json). The
+counts are verdicts won, lost and tied by the first arm: 32 text verdicts and
+8 rendered verdicts (page and video) per pair.
+
+| Pair | Text won | Text lost | Text tied | Rendered won | Rendered lost | Rendered tied |
+| --- | --- | --- | --- | --- | --- | --- |
+| `neon-pass1` vs `opus` | 24 | 8 | 0 | 0 | 8 | 0 |
+| `neon-before` vs `opus` | 22 | 8 | 2 | 0 | 8 | 0 |
+| `neon-pass1` vs `neon-before` | 14 | 11 | 7 | 6 | 1 | 1 |
+| `sonnet-pass1` vs `opus` | 22 | 10 | 0 | 0 | 8 | 0 |
+| `sonnet-plain` vs `opus` | 26 | 4 | 2 | 0 | 8 | 0 |
+| `hydrogen-pass1` vs `opus` | 16 | 15 | 1 | 0 | 8 | 0 |
+| `hydrogen-plain` vs `opus` | 17 | 15 | 0 | 2 | 6 | 0 |
+
+- **Rendered work lost everywhere.** No arm with a skill won one verdict on
+  the page or the video against bare Opus: 0 of 32. The only rendered wins
+  against Opus were two video verdicts for Hydrogen with no skill. Judges
+  preferred Opus's fuller pages and its video, which labeled every part and
+  kept a readable explanation beside the drawing.
+- **The first pass beat the release before it on Neon,** 20 verdicts to 12
+  with 8 ties. It won the pull request description, the code review and the
+  video 4 to 0 each, and lost the Veo prompts 1 to 3.
+- **The first pass hurt the other models on art and code review.** Sonnet
+  with no skill won the art prompt 3 to 0 with 1 tie and the code review 3 to
+  0 with 1 tie; with the first-pass skills it lost them 1 to 3 and 0 to 4.
+  Hydrogen with no skill won the art prompt 4 to 0; with the skills it lost
+  0 to 4. Neon lost the art prompt 0 to 4 as well.
+- **The fact-check lost on the smaller models.** Hydrogen lost it 0 to 4 with
+  and without the skill and Sonnet 1 to 3; Neon split it 2 to 2.
+- **The hidden checks did not separate the arms.** 9 of 9 arms passed every
+  hidden check: 12 of 12 on the cache fix and 12 of 12 on the duration parser.
+  Two of those arms ran only these tasks: Opus inside `agy`, to compare the
+  harnesses, and Neon with no skill.
+
+Set M then became a tuning set. The art, design, video, research and
+engineering skills were edited for the losses above, so Set M says nothing
+about the skills as shipped.
 
 ### Sites, link previews and logos: 3 new prompts (Set K)
 

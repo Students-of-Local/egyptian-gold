@@ -1,0 +1,5 @@
+Hobbes meant that without a common government to enforce laws and maintain peace, human life falls into a state of nature marked by constant insecurity, mutual distrust, and deprivation.
+
+In this stateless condition, he argued that rough equality among people, combined with competition for scarce resources, mutual distrust (which he called diffidence), and the pursuit of glory, produces a "war of every man against every man." Because no one can count on keeping the fruits of their labor, people have no incentive to farm, build, trade, or pursue arts and sciences. Without shared security or cooperative society, individuals live in constant fear of violent death, leaving life isolated (solitary), impoverished (poor), miserable and degraded (nasty), driven by survival and violence rather than reason (brutish), and cut short by conflict and hardship (short). Hobbes used this grim baseline to argue that people must enter a social contract and accept a strong sovereign authority in exchange for order and safety.
+
+Source: Thomas Hobbes, *Leviathan* (1651), Part I ("Of Man"), Chapter XIII ("Of the Natural Condition of Mankind as Concerning Their Felicity and Misery").
