@@ -186,7 +186,11 @@ export function resolvePairWithCoinFlip(
   };
 }
 
-function runJudgeCommand(command: string, promptText: string): Promise<RawVerdict | { error: string }> {
+export function runJudgeCommand(
+  command: string,
+  promptText: string,
+  cwd?: string,
+): Promise<RawVerdict | { error: string }> {
   return new Promise((resolve) => {
     const argv = splitCommand(command);
     if (argv.length === 0) {
@@ -197,6 +201,7 @@ function runJudgeCommand(command: string, promptText: string): Promise<RawVerdic
     const bin = argv[0];
     const args = passAsArg ? [...argv.slice(1, -1), promptText] : argv.slice(1);
     const child = spawn(bin, args, {
+      cwd,
       stdio: [passAsArg ? "ignore" : "pipe", "pipe", "pipe"],
     });
     let stdout = "";
@@ -229,7 +234,7 @@ function runJudgeCommand(command: string, promptText: string): Promise<RawVerdic
   });
 }
 
-async function runPool<T, R>(
+export async function runPool<T, R>(
   items: readonly T[],
   limit: number,
   worker: (item: T) => Promise<R>,
