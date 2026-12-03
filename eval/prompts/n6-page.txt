@@ -1,0 +1,18 @@
+Build a single-page site for the autumn open evening at Fernhill Community Observatory. A visitor should come away knowing when to arrive, what happens during the evening, whether they need a ticket and whether they can get around the building.
+
+Given facts (use only these; do not invent a phone number, a map, sponsors, speaker biographies, a weather forecast or extra sessions):
+- Saturday, October 16, 2027. Doors open at 18:30 and the evening ends at 22:30. Address: Fernhill Lane, at the top of the hill past the reservoir.
+- Entry and the talk are free and need no ticket. Dome tours are free but need a place reserved by email: tours@fernhillobservatory.example. Each tour takes at most 12 people.
+- Programme:
+  - 18:30 Doors open, telescopes set up on the lawn
+  - 19:00 Talk in the lecture room: "Saturn at opposition", 40 minutes
+  - 20:00 Dome tour 1
+  - 20:45 Dome tour 2
+  - 21:30 Dome tour 3
+  - 20:00 to 22:30 Open viewing through the lawn telescopes, no booking
+- If the sky is cloudy the talk and the dome tours still run. Lawn viewing happens only if the sky is clear.
+- Access: the lecture room, the lawn and the toilets are step free. The dome is up 14 steps and has no lift.
+- Parking: 30 spaces on site, free. When they are full, park at the reservoir car park, a 10 minute walk up an unlit lane. Bring a torch, a red one if you have it, and warm clothes.
+- Children are welcome with an adult.
+
+It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.
