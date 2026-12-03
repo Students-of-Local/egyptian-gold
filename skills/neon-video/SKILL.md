@@ -1,9 +1,36 @@
 ---
 name: neon-video
-description: Use when asked to make a video, animation, animated explainer, motion graphic, lyric video, title sequence or slideshow in code (HTML, Canvas, SVG, CSS, GSAP, Remotion, FFmpeg), or to plan a generated video with Veo or another video model, even a 10-second one.
+description: Use when asked to make or plan a video, animation, animated explainer, motion graphic, lyric video, title sequence or slideshow in code (HTML, Canvas, SVG, CSS, GSAP, Remotion, fframes, FFmpeg), to add narration, a voiceover, music or sound effects to a video, or to plan a generated video with Veo or another video model, even a 10-second one. For a still image use neon-art; for a web page use neon-design.
 ---
 
 # Video with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these seven steps. The person's request (length,
+size, tool, format) wins over every default here.
+
+1. **Route.** A generated video (Veo, Sora, Kling) goes to section 5. Anything
+   else is built in code: one HTML file at 1920 by 1080, 30 fps, 20 seconds,
+   unless the request says otherwise.
+2. **Plan first, in the answer.** One sentence on what the viewer knows at the
+   end, then a beat table: time range, headline, at most one supporting line,
+   the picture, one true fact. Each beat at least 3 seconds; a 20 second video
+   has at most 6 beats.
+3. **Text sizes.** Headline 88px or more, every other word 28px or more, at
+   most 20 words on screen at once, each line visible for words / 3 + 1
+   seconds, 96px clear at every edge. No dashes or emoji on screen.
+4. **Motion.** Entrances 400 to 700 ms ease-out, never an empty frame, each
+   beat holds still for 1 second before it changes, the last beat for 2.
+5. **Sound, when asked or when the video has a narrator.** Write the narration
+   per beat at 2.5 words per second of the beat, make the voice with
+   kokoro-js (free, local), take effects from Freesound's CC0 clips, and mix
+   with the section 7 command to -14 LUFS. Never clone a voice without its
+   owner's written consent.
+6. **Build** on one clock, `render(t)`, seekable with `?t=` (section 4). Use
+   fframes or Remotion only when section 4's route table says so.
+7. **Check** every number on screen against its definition, then the sizes
+   and timings above; say which checks you ran and which you only read for.
 
 Neon builds handsome scenes and then fills them with small text nobody can read
 while it moves. A video is read once, at the speed it plays, often on a phone.
@@ -101,6 +128,34 @@ q ? render(+q) : requestAnimationFrame(frame);
   `extrapolateRight: 'clamp'`, `fps` 30, sizes in the table above.
 - FFmpeg captions: `fontsize` 48 or more at 1080p, `borderw=3`, bottom margin 96.
 
+**Pick the route.** Every route follows the same legibility and motion rules.
+
+| Route | Choose it when |
+| --- | --- |
+| One HTML file (default) | The person wants to watch it in a browser now, or nothing can be installed. Record frames with a headless browser through `?t=`. |
+| Remotion | The project is already React and Node. |
+| fframes (Rust, MIT) | Rust is available and the video needs fast, repeatable renders, many variants (one per talk, per product), or its audio built into the project. |
+| FFmpeg alone | Captions or a slideshow over footage that already exists. |
+
+fframes draws every frame as an SVG tree: implement its `Video` trait (`FPS`,
+`WIDTH`, `HEIGHT`, `duration()`, `audio()` returning an `AudioMap`, and
+`render_frame(frame, ctx)` returning `svgr!` markup). The commands, from the
+fframes repository:
+
+```sh
+cargo install --locked cargo-fframes
+cargo fframes new my-video --format landscape   # add --backend cpu on a machine with no GPU
+cd my-video
+cargo run --release -- frame 1s,50%,end   # PNGs in frames/ plus problems found in them
+cargo run --release -- inspect            # missing media or fonts, clipped text, panics
+cargo run --release -- audio analyze      # loudness (LUFS), peaks, silence per scene
+cargo run --release -- render             # the final video, out.mp4
+```
+
+The first build downloads prebuilt Skia and ffmpeg on macOS and Linux; other
+systems compile them from source, which can take 20 minutes. fframes also
+ships an agent skill: `npx skills add https://fframes.studio`.
+
 ## 5. Generated video (Veo and other models)
 
 Open with the shot list itself; a generated-video plan needs no goal statement
@@ -169,3 +224,62 @@ for these:
 
 For a video in code, say in your answer which checks you ran and which you
 could only read for.
+
+## 7. Narration and sound effects (free sources)
+
+When the person asks for a narrator, a voiceover or sound, plan it with the
+beats and show it in the plan.
+
+**Script.** Write the narration beat by beat, at most 2.5 words per second of
+the beat (a 5 second beat holds 12 words). The narrator says the idea in a
+full sentence; the screen shows its keyword, not the same sentence. Start each
+line about 0.3 seconds after its picture enters and leave 0.5 seconds of quiet
+before the next beat. Make one clip per beat, measure it (`ffprobe`), and
+stretch the beat to fit the clip; never speed up the voice.
+
+**Voice, free.** Check each model's license before commercial use.
+
+| Source | Use it for |
+| --- | --- |
+| kokoro-js (Apache-2.0, default) | Local, no account, Node or browser. `KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {dtype: "q8", device: "cpu"})`, then `generate(text, {voice: "af_heart"})` and `.save("beat1.wav")`. |
+| Puter.js `puter.ai.txt2speech` | ElevenLabs or OpenAI voices in a web page, paid by each user's own Puter account, free to you and with no API key. Browser only, from `https://js.puter.com/v2/`; 3,000 characters per call. |
+| Hugging Face Spaces via `@gradio/client` | ResembleAI/chatterbox `/generate_tts_audio` (MIT), nari-labs/Dia-1.6B `/generate_audio` for two speakers (Apache-2.0). Run `view_api()` first: Spaces rename endpoints and sleep. |
+| Voice cloning | mrfakename/E2-F5-TTS `/predict` (weights CC-BY-NC-4.0, non-commercial), only with consent (below). |
+| Piper (GPL-3.0), edge-tts | Piper runs locally. edge-tts calls Microsoft's online service; name that terms risk if you suggest it. |
+
+**Sound effects, free.** Freesound clips filtered to CC0 (free API key:
+`/apiv2/search/?query=whoosh&filter=license:"Creative Commons 0"`) are safe
+for any use. Generated effects: the declare-lab/TangoFlux Space `/predict`
+(prompt, steps, guidance, duration; non-commercial research only) and the
+hkchengrex/MMAudio Space, which makes foley to match a clip with
+`/video_to_audio` or from text with `/text_to_audio` (weights CC-BY-NC-4.0).
+Use few effects, each tied to a moment on screen (a stamp lands, a door
+shuts), with its time in the plan.
+
+**Levels.** Online video: -14 LUFS integrated, true peak -1.5 dBTP (podcast
+audio: -16 LUFS). Music sits about 18 dB under the voice and ducks further
+while the narrator speaks; effects peak below the voice. One command mixes,
+ducks, places effects (`adelay` in ms) and normalizes:
+
+```sh
+ffmpeg -i voice.wav -i music.wav -i whoosh.wav -i click.wav -filter_complex "\
+[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][key];\
+[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-18dB[bed];\
+[bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=300[ducked];\
+[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-8dB,adelay=4200:all=1[sfx1];\
+[3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-10dB,adelay=9000:all=1[sfx2];\
+[vo][ducked][sfx1][sfx2]amix=inputs=4:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[mix]" \
+  -map "[mix]" mix.wav
+ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+```
+
+Join the per-beat voice clips into `voice.wav` first (each padded to its
+beat's start with `adelay`, or with the `concat` demuxer). With no music,
+replace `-i music.wav` with `-f lavfi -t 1 -i anullsrc=r=48000:cl=stereo` and
+keep the rest.
+
+**Consent and labels.** Clone only the person's own voice or a voice whose
+owner gave written consent; never a public figure. Say in the credits or
+description that the narration is an AI voice, and keep a credits file with
+each clip's source and license. Code and API examples for every source are in
+`audio.md` beside this file.

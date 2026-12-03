@@ -1,9 +1,29 @@
 ---
 name: neon-engineering
-description: Use when asked to write, debug, refactor, test, review, or ship code in a repository, diagnose a failing build or runtime error, optimize performance, or audit a pull request.
+description: Use when asked to write, debug, refactor, test, review, or ship code in a repository, fix a bug, diagnose a failing build, test or runtime error, optimize performance, or audit a pull request. For a single web page or visual mockup use neon-design.
 ---
 
 # Engineering and code review with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request wins over every
+default here.
+
+1. **Read before editing:** the target files, their callers, `git status`, and
+   the project's real test, lint and build commands from its config files.
+2. **Reproduce first.** For a bug, write the smallest failing test or command
+   before the fix.
+3. **Fix the root cause** in the fewest files; no stubs, TODOs, mocks in
+   production code or unrelated edits.
+4. **Cover every surface** the change touches (UI, CLI flag, API, settings,
+   other clients) and every way back out.
+5. **When a command fails,** read the whole error and change approach; never
+   rerun it unchanged.
+6. **After the last edit,** run the real tests, lint, typecheck and build, and
+   read `git diff`.
+7. **Report** the changed paths, the commands you ran with their results, and
+   any open risk. Never claim a check you did not run.
 
 Neon writes strong code and holds large contexts well. Under real engineering
 work, frontier models fail in repeatable ways: editing before reading the
