@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fillVisualRubric, findImages } from "./visual.ts";
+import { fillVisualRubric, findImages, missingImageRows } from "./visual.ts";
 
 test("findImages takes the image named for the scenario, or its numbered parts in order", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "visual-test-"));
@@ -18,6 +18,20 @@ test("findImages takes the image named for the scenario, or its numbered parts i
     assert.deepEqual(findImages(path.join(dir, "missing"), "m7-page"), []);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a scenario with no image on one side becomes an error row", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "visual-test-"));
+  try {
+    const [x, y] = ["x", "y"].map((n) => path.join(root, n));
+    for (const dir of [x, y]) fs.mkdirSync(dir);
+    for (const f of [path.join(x, "m7-page.jpg"), path.join(y, "m7-page-1.jpg"), path.join(x, "m8-video.jpg")]) fs.writeFileSync(f, "x");
+    assert.deepEqual(missingImageRows(["m7-page", "m8-video"], x, y), [
+      { id: "m8-video", judge: "none", order: "xy", error: `no image for m8-video in ${y}` },
+    ]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
 

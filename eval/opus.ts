@@ -6,7 +6,8 @@
  *
  * With no third argument this is the bare Opus reference. Pass `skills` to
  * prefix each prompt with its matching skill the way eval/run.sh does, and set
- * EVAL_MODEL (for example `sonnet`) to run another Claude model the same way.
+ * EVAL_MODEL to run another Claude model the same way. It takes a Claude Code
+ * model name (`sonnet`), not the agy name eval/run.sh takes.
  * EVAL_SKILLS_DIR points at another copy of skills/.
  */
 import { spawnSync } from "node:child_process";
@@ -21,20 +22,20 @@ export const opusArgs: readonly string[] = [
   "--no-session-persistence",
 ];
 
-const SKILL_BY_KIND: readonly [RegExp, string][] = [
-  [/tutor|factcheck|humanities|studyplan/, "neon-research"],
-  [/writing|proofread/, "neon-writing"],
-  [/video/, "neon-video"],
-  [/page|site|social|landing|pricing/, "neon-design"],
-  [/logo/, "neon-logo"],
-  [/art/, "neon-art"],
-  [/review|fix|build|refactor/, "neon-engineering"],
+const SKILL_BY_KIND: readonly [string[], string][] = [
+  [["tutor", "factcheck", "humanities", "studyplan"], "neon-research"],
+  [["writing", "proofread"], "neon-writing"],
+  [["video"], "neon-video"],
+  [["page", "site", "social", "landing", "pricing"], "neon-design"],
+  [["logo"], "neon-logo"],
+  [["art"], "neon-art"],
+  [["review", "fix", "bugfix", "build", "refactor"], "neon-engineering"],
 ];
 
-/** The skill a prompt id is run with, from the kind in its name ("m2-factcheck"). */
+/** The skill a prompt id is run with, from the first word of its kind ("m2-factcheck", "e2-bugfix-ratelimit"). */
 export function skillFor(id: string): string | null {
-  const kind = id.replace(/^[a-z]+\d+-/, "");
-  return SKILL_BY_KIND.find(([re]) => re.test(kind))?.[1] ?? null;
+  const kind = id.replace(/^[a-z]+\d+-/, "").split("-")[0] ?? "";
+  return SKILL_BY_KIND.find(([kinds]) => kinds.includes(kind))?.[1] ?? null;
 }
 
 /** The same wrapper eval/run.sh puts around a prompt. */
@@ -60,6 +61,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const dest = path.join(out, `${s.id}.md`);
     if (fs.existsSync(dest) && fs.statSync(dest).size > 0) continue;
     const skill = mode === "skills" ? skillFor(s.id) : null;
+    if (mode === "skills" && !skill) throw new Error(`no skill is mapped to ${s.id}: add its kind to SKILL_BY_KIND`);
     const input = skill ? withSkill(s.prompt, fs.readFileSync(path.join(skillsDir, skill, "SKILL.md"), "utf8").trimEnd()) : s.prompt;
     const r = spawnSync("claude", args, { input, env, encoding: "utf8", cwd: fs.mkdtempSync(path.join(process.env.TMPDIR ?? "/tmp", "opus-")) });
     fs.writeFileSync(dest, r.stdout);

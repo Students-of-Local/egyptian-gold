@@ -13,7 +13,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 id=$1; skill=${2:-}
-skills_dir=${EVAL_SKILLS_DIR:-$here/../skills}
+skills_dir=$(cd "${EVAL_SKILLS_DIR:-$here/../skills}" && pwd)
 if [ -f "$here/prompts/$id.txt" ]; then
   prompt=$(cat "$here/prompts/$id.txt")
 else

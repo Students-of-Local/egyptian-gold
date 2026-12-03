@@ -44,6 +44,15 @@ export function findImages(dir: string, id: string): string[] {
     .map((f) => path.join(dir, f.name));
 }
 
+/** One error row per scenario that has no image on one side, so a failed render is counted, never dropped. */
+export function missingImageRows(ids: readonly string[], dirX: string, dirY: string): JudgeResult[] {
+  return ids.flatMap((id) =>
+    [dirX, dirY]
+      .filter((dir) => findImages(dir, id).length === 0)
+      .map((dir): JudgeResult => ({ id, judge: "none", order: "xy", error: `no image for ${id} in ${dir}` })),
+  );
+}
+
 export function fillVisualRubric(slots: Record<"prompt" | "key" | "a" | "b", string>): string {
   return RUBRIC.replace(/\{(prompt|key|a|b)\}/g, (_, name: keyof typeof slots) => slots[name]);
 }
@@ -82,7 +91,7 @@ async function main(argv: string[]): Promise<number> {
     }
   }
 
-  const out = await runPool(jobs, Math.max(1, Number(process.env.THREADS ?? "4")), async (job): Promise<JudgeResult> => {
+  const judged = await runPool(jobs, Math.max(1, Number(process.env.THREADS ?? "4")), async (job): Promise<JudgeResult> => {
     const res = await runJudgeCommand(job.judgeCmd, job.promptText, job.dir);
     const judge = splitCommand(job.judgeCmd)[0] ?? "judge";
     return "error" in res
@@ -90,6 +99,7 @@ async function main(argv: string[]): Promise<number> {
       : { id: job.id, judge, order: job.order, ...mapSwappedVerdict(res, job.order) };
   });
   fs.rmSync(scratch, { recursive: true, force: true });
+  const out = [...missingImageRows(keys.map((k) => k.id), dirX, dirY), ...judged];
   out.sort((p, q) => `${p.id}:${p.judge}:${p.order}`.localeCompare(`${q.id}:${q.judge}:${q.order}`));
 
   const outPath = path.join(
@@ -100,7 +110,7 @@ async function main(argv: string[]): Promise<number> {
   const count = (w: string) => out.filter((r) => r.winner === w).length;
   console.log(`${dirY} wins ${count("after")}, ${dirX} wins ${count("before")}, ties ${count("tie")}, errors ${out.filter((r) => r.error).length}`);
   console.log(`wrote ${outPath}`);
-  return 0;
+  return out.some((r) => r.error) ? 1 : 0;
 }
 
 if (process.argv[1] !== undefined && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

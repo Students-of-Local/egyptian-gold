@@ -29,6 +29,8 @@ test("each prompt id maps to the skill it is run with", () => {
     ["e2-bugfix-ratelimit", "neon-engineering"],
     ["e3-refactor-exec", "neon-engineering"],
     ["x1-unknown", null],
+    ["e4-restart-worker", null],
+    ["e5-fix-chart", "neon-engineering"],
   ];
   for (const [id, skill] of cases) assert.equal(skillFor(id), skill, id);
 });
