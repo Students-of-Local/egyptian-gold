@@ -155,8 +155,9 @@ checks. The prompts and keys are in [`eval/chat/setm.json`](eval/chat/setm.json)
 [`eval/eng/setm.json`](eval/eng/setm.json) and [`eval/prompts/`](eval/prompts).
 
 An arm is a model, the harness it ran in and a skills version; each arm ran
-every prompt once, on December 3, 2026. `pass1` is the first pass of this release's skills,
-`before` is the release before it, and `plain` is no skill at all. Every
+every prompt once, on December 3, 2026. `pass1` is the first pass of this
+release's skills, which changed the engineering, research and video skills;
+`before` is the release before it; `plain` is no skill at all. Every
 answer is in [`eval/answers/setm/`](eval/answers/setm) and every verdict with
 the judge's reason is in
 [`eval/results/setm-verdicts.json`](eval/results/setm-verdicts.json). The
@@ -181,11 +182,13 @@ counts are verdicts won, lost and tied by the first arm: 32 text verdicts and
 - **The first pass beat the release before it on Neon,** 20 verdicts to 12
   with 8 ties. It won the pull request description, the code review and the
   video 4 to 0 each, and lost the Veo prompts 1 to 3.
-- **The first pass hurt the other models on art and code review.** Sonnet
-  with no skill won the art prompt 3 to 0 with 1 tie and the code review 3 to
-  0 with 1 tie; with the first-pass skills it lost them 1 to 3 and 0 to 4.
-  Hydrogen with no skill won the art prompt 4 to 0; with the skills it lost
-  0 to 4. Neon lost the art prompt 0 to 4 as well.
+- **The skills hurt the other models on art and code review.** Sonnet with
+  no skill won the art prompt 3 to 0 with 1 tie and the code review 3 to 0
+  with 1 tie; with the skills it lost them 1 to 3 and 0 to 4. Hydrogen with
+  no skill won the art prompt 4 to 0; with the skill it lost 0 to 4, and
+  Neon lost it 0 to 4 as well. The art skill was the same in both releases,
+  so that loss is older than the first pass. The code review rules were
+  new: they took Neon from 0 to 4 to 4 to 0 and cost Sonnet the prompt.
 - **The fact-check lost on the smaller models.** Hydrogen lost it 0 to 4 with
   and without the skill and Sonnet 1 to 3; Neon split it 2 to 2.
 - **The hidden checks did not separate the arms.** 9 of 9 arms passed every
