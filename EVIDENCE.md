@@ -545,11 +545,12 @@ The first run split 6 to 6, and each loss had one cause in the quick path:
   phone's first screen: headline, facts, button, then the drawing.
 
 Run 2 reran only those three prompts once, with fresh answers from both arms;
-the fixed text won all six verdicts. On the final text (`3b04b83`) that makes
+the fixed text won all six verdicts. On the measured text (`3b04b83`) that makes
 12 to 0 across the six prompts, counting run 1 for the three skills the fix
 did not touch. One answer per arm per prompt and one judge family make this a
 check that the quick paths do not hurt and fix what they target, not a
 precise effect size. The repo's text linter found 6 dashes in one old answer
 and nothing in any new one. These runs did not retest Neon at high thinking
-with the new text.
+with the new text, nor the review fixes and the other skill rewrites merged
+after `3b04b83`.
 
