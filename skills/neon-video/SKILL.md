@@ -15,15 +15,17 @@ read clearly at speed and while paused.
    3. Code-built videos default to one self-contained HTML file at `1920x1080`,
    30 fps, 20 seconds, driven by one pure `render(t)` clock seekable with `?t=`.
    Use Remotion or fframes only when the project or request calls for them.
-2. **Plan beats before code.** Define one takeaway sentence and up to 6 beats
-   (each at least 3 seconds): opening title beat, each conceptual step in exact
-   order, and a closing payoff frame held for at least 2 seconds with the key
-   numbers visible. When asked for the HTML file only, keep the plan silent.
+2. **Plan beats before code.** Define one takeaway sentence and 4 to 5 beats by
+   default for a 20-second explainer (up to 6 on longer runtimes, each held at
+   least `max(3, words / 3 + 1)` seconds): opening title beat, each conceptual
+   step in exact order, and a closing payoff frame held for at least 2 seconds
+   with the key numbers visible. When asked for the HTML file only, keep the
+   plan silent.
 3. **Hold one unified legibility standard (1920x1080):**
    - Title headline: `>= 110px`
-   - Beat caption (one clear 8 to 16 word sentence in a dedicated bottom band
-     with `>= 4.5:1` contrast): `>= 52px`, at most 20 words visible at once,
-     held for `words / 3 + 1` seconds
+   - Beat caption (one clear 6 to 14 word sentence in a dedicated bottom band
+     with `>= 4.5:1` contrast): `>= 52px`, at most 20 words in the caption band
+     (short scene labels, axis units, and state readouts counted separately)
    - Scene labels, data readouts, and axis titles: `>= 38px`
    - Minimum text anywhere on screen: `>= 34px` (scale by `0.67` at `1280x720`;
      keep full sizes at `1080x1920` vertical)

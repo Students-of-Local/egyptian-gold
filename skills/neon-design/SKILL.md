@@ -1,6 +1,6 @@
 ---
 name: neon-design
-description: Use when asked to design or build anything a person looks at in a browser or app, such as a web page, landing page, product site, link preview or Open Graph image, site favicon, dashboard, form, app screen, slide, poster or social media graphic built in code, even a quick one-file mockup. For a logo or brand mark use neon-logo; for a prompt to an image model use neon-art.
+description: Use when asked to design or build anything a person looks at in a browser or app, such as a web page, landing page, product site, link preview or Open Graph image, dashboard, form, app screen, slide, poster or social media graphic built in code, even a quick one-file mockup. For a logo, brand mark, or favicon use neon-logo; for a prompt to an image model use neon-art.
 ---
 
 # Design with Gemini Neon
@@ -57,11 +57,11 @@ craft cue rather than rigid boilerplate.
    fill sections evenly (use two-column grids or paired neighbors so no section
    leaves half its width empty) and end the page on real content.
 6. **Zero slop or clutter.** No em or en dashes (U+2014 / U+2013), no emoji, no
-   `ALL CAPS` eyebrow kickers, no decorative non-interactive pills, no `<br><em>`
-   headline splits, and no redundant overview tables repeating the same list.
-   Informational tags visitors sort by (dietary marks like V/VG/GF, access notes
-   like "14 steps, no lift") are real content and belong directly beside the
-   items they qualify.
+   `ALL CAPS` eyebrow kickers, no decorative non-interactive pills, no vanity
+   stat counters or generic KPI strips, no `<br><em>` headline splits, and no
+   redundant overview tables repeating the same list. Informational tags
+   visitors sort by (dietary marks like V/VG/GF, access notes like "14 steps,
+   no lift") are real content and belong directly beside the items they qualify.
 7. **Verify silently before returning.** Check semantic HTML (`<!doctype html>`,
    `<html lang="en">`, one `<h1>`, `<main>`, `<label for>`, `:focus-visible`,
    `prefers-reduced-motion`, zero external requests for self-contained HTML),
@@ -79,17 +79,20 @@ craft cue rather than rigid boilerplate.
   CSS, never put render-blocking `<script src>` in `<head>` (use `defer` or
   `type="module"`), keep `fetchpriority="high"` on hero LCP images and
   `loading="lazy"` strictly below the fold.
-- **Open Graph & security on shipped multi-page sites:** include page-specific
-  `og:title`, `og:description`, `og:type`, `og:url`, `og:image` (`1200x630` PNG
-  under 300 KB with `>= 60px` safe margin and `>= 52px` headline),
-  `twitter:card="summary_large_image"`, and a `_headers` CSP that allows the
-  page's own inline assets when deploying a static site. Omit domain-bound URLs
-  when the brief gave no domain.
+- **Open Graph & security on shipped sites:** include page-specific `og:title`,
+  `og:description`, `og:type`, `og:url`, `og:image` (`1200x630` PNG under
+  300 KB with `>= 60px` safe margin, `>= 52px` headline, and `>= 32px`
+  supporting text so it stays readable at ~500px in chat previews),
+  `twitter:card="summary_large_image"`, and a strict `_headers` CSP
+  (`default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:`;
+  keep scripts in external `.js` files or hash inline scripts rather than using
+  `script-src 'unsafe-inline'`). Omit domain-bound URLs when the brief gave no
+  domain.
 
 ## 2. Social graphics (1600x900 or 1080x1080)
 
 - One concrete headline at least 64px (hero number 120px+ only when it is the
-  headline), every word at least 28px (SVG labels included), 40 to 60 words max,
+  headline), every word at least 28px (SVG labels included), at most 50 words,
   7:1 contrast on supporting text, 80px safe margin on all sides, two colors
   plus neutrals, zero gradients/emoji/placeholders, exact counts drawn.
 

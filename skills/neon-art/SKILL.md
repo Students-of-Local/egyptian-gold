@@ -19,8 +19,9 @@ plain concrete sentences, and check every constraint before answering.
 2. **Write one cohesive prompt (90 to 150 words).** Use plain sentences in the
    order the eye reads the image: subject and action, setting and light source,
    concrete texture and color palette, spatial composition, and medium. Put
-   every requirement inside the prompt itself because the image model sees only
-   the prompt.
+   every positive scene requirement inside the prompt itself (expressing
+   exclusions positively where possible, such as "empty clear sky" or "deserted
+   road") because the image model sees only the prompt.
 3. **Keep text space genuinely clear.** Explicitly place the subject in its zone
    and describe the reserved text area as a calm, uniform surface that belongs
    to the scene (soft plain sky, dark empty table surface, smooth paper wash).
@@ -36,7 +37,9 @@ plain concrete sentences, and check every constraint before answering.
    short **Negative prompt** line underneath using only items to block, never
    repeating a sentence from the main prompt and never listing a word that names
    a required subject or detail (for example, do not ban `wheat` when the loaf
-   has wheat-stalk scoring).
+   has wheat-stalk scoring). When the target tool has no separate negative
+   prompt field (such as Imagen or Flux), keep critical exclusions phrased
+   cleanly inside the main prompt (or as `--no` flags for Midjourney).
 6. **Verify item by item before answering.** Check every subject count, scale,
    hand task, tone, aspect ratio, empty text zone, and exclusion against the
    request. Deliver the prompt in one copyable block, followed by a concise
