@@ -16,7 +16,7 @@ motif, name) wins over every default here.
 2. **One idea** that only this business has (its craft, its name, its place),
    not the category's clip art. Say it in one sentence.
 3. **Draw it as SVG paths** on a square `viewBox="0 0 64 64"`: 4 to 14 crisp
-   paths for the primary mark, 2 to 6 bold shapes for `mark.svg`, nothing thinner than 6 units, gaps at least twice the stroke, the
+   paths for the primary mark, 2 to 6 bold shapes for `mark.svg`, nothing thinner than 8 units (2px at 16px), gaps at least twice the stroke, the
    mark filling about 80 percent of the square. No `<text>`, gradient,
    filter, `<image>` or external link in the mark.
 4. **Colors that work on both grounds:** mid-value brand colors with 3:1
