@@ -1,9 +1,37 @@
 ---
 name: neon-art
-description: Use when asked to make or plan an image, illustration, cover, poster, logo, favicon or app icon, mood board or music, to write a prompt for an image or music model, or to fix a generation that looks generic, glossy or wrong.
+description: Use when asked to make or plan an image, illustration, book cover, poster, album art, mood board or music, to write a prompt for an image or music model (Imagen, Midjourney, Flux, Suno), or to fix a generation that looks generic, glossy or wrong. For a vector logo, favicon or app icon drawn as SVG use neon-logo; for a web page or social graphic built in code use neon-design.
 ---
 
 # Art with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request wins over every
+default here.
+
+1. **Constraint line.** Copy every requirement from the request into one line:
+   each named subject with its count and its size in the frame ("two herons,
+   each a quarter of the frame tall"), what any person's hands are doing
+   ("both hands grip an oar"), setting, season and weather, time of day,
+   aspect ratio, where the title and any name strip go, and "no lettering".
+2. **Brief**, three to five lines: who sees it and where, what it is, three
+   specific details nobody would guess, the look in plain qualities (light
+   source, palette of two to four named colors, one medium).
+3. **Prompt**: one paragraph of 80 to 130 words, in plain sentences, in the
+   order a viewer reads the picture: subject, action, setting, light, one
+   telling detail, medium. Every item on the constraint line appears inside
+   this paragraph in words, because the image model never sees your brief.
+   Describe title space as a calm, low-contrast area (soft sky, quiet water),
+   and end with "No text, letters or signs anywhere in the image."
+4. **Plan around weak spots** (section 3) inside the prompt: the counts,
+   sizes and hand tasks from step 1, faces in a crowd kept small, children
+   given an age in years.
+5. **No quality words** (8k, masterpiece, cinematic, hyperrealistic), no
+   camera terms for painted media, no living artist's name, no dashes.
+6. **Reread the prompt against the constraint line, item by item,** and add
+   anything missing, counts, sizes and hands included, before you answer. Then give the prompt in one copyable block and two short
+   variations that each change one thing.
 
 Generic art comes from leaving the choices to the model. Make the choices
 yourself, write them as plain sentences, and check the result before you hand

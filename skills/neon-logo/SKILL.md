@@ -1,9 +1,34 @@
 ---
 name: neon-logo
-description: Use when asked to design a logo, brand mark, monogram, emblem, app icon, favicon, or visual identity mark in vector SVG, or to explore logo directions and build a logo spec sheet.
+description: Use when asked to design a logo, brand mark, wordmark, monogram, emblem, badge, app icon or favicon, usually as SVG files, or to explore logo directions and build a logo spec sheet. For a prompt to an image model use neon-art; for a whole web page use neon-design.
 ---
 
 # Logo design with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request (colors, files,
+motif, name) wins over every default here.
+
+1. **Brief line.** Copy the exact name, spelling and capitalization, the
+   colors asked for, and the files asked for. Every file you deliver uses
+   them; no invented tagline, founding year or slogan, no placeholder text.
+2. **One idea** that only this business has (its craft, its name, its place),
+   not the category's clip art. Say it in one sentence.
+3. **Draw it as SVG paths** on a square `viewBox="0 0 64 64"`: 4 to 14 crisp
+   paths for the primary mark, 2 to 6 bold shapes for `mark.svg`, nothing thinner than 8 units (2px at 16px), gaps at least twice the stroke, the
+   mark filling about 80 percent of the square. No `<text>`, gradient,
+   filter, `<image>` or external link in the mark.
+4. **Colors that work on both grounds:** mid-value brand colors with 3:1
+   contrast on `#ffffff` and on `#111111`, or `currentColor`.
+5. **Files**, each in its own code block with its name on the line before:
+   `logo.svg` (mark plus name, light ground), `logo-reversed.svg` (light ink
+   for dark ground), `logo-mono.svg` (one solid color) and `mark.svg` (the
+   symbol alone, simplified for 16px), plus the favicon and 180px Apple
+   touch icon from section 3 when the brief asks for an icon set. The name is drawn as paths or set
+   with a full font stack and spelled exactly as given.
+6. **Check** each file: valid SVG with a viewBox, the brief line's name and
+   colors present, nothing under 2px at 16px, no dashes or placeholders.
 
 Left alone, Neon builds busy clipart marks with thin strokes, gradients, glow
 filters, and embedded `<text>` tags that collapse into gray smudges at 16px.

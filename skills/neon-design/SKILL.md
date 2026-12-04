@@ -1,9 +1,35 @@
 ---
 name: neon-design
-description: Use when asked to design or build anything a person looks at, such as a web page, landing page, product site, link preview or Open Graph image, favicon, dashboard, form, app screen, slide, poster or social media graphic, even a quick one-file mockup.
+description: Use when asked to design or build anything a person looks at in a browser or app, such as a web page, landing page, product site, link preview or Open Graph image, site favicon, dashboard, form, app screen, slide, poster or social media graphic built in code, even a quick one-file mockup. For a logo or brand mark use neon-logo; for a prompt to an image model use neon-art.
 ---
 
 # Design with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request wins over every
+default here.
+
+1. **Fact list.** List the facts the request gives (names, hours, dates,
+   prices, places, counts). Use every one of them on the page, in the words
+   given, and add no fact they did not give: no address, phone, email,
+   handle, price, name or domain you made up, and no bracket placeholder.
+2. **Three lines before the code:** who visits, on what device, for which one
+   action; three character words from the subject (never "modern, clean");
+   one signature visual drawn from the subject in inline SVG.
+3. **First screen, in this order on a phone:** the headline, the facts the
+   visitor came for (the hours, the date, the place, the price), then the one
+   filled button. The signature visual sits beside or behind them on desktop;
+   on a phone it is a band 120 to 200px tall right below them, still in the
+   first screen, never above the headline.
+4. **Numbers:** body 17px (16px or more on phone), nothing under 13px, line
+   height 1.5, main action 44px tall, contrast 4.5:1, spacing on a 4px grid,
+   at most 2 fonts and 3 radii, no box inside a box.
+5. **Phone first:** fits 390px with no sideways scroll (`min-width:0` on grid
+   and flex children, `max-width:100%` on images and SVG).
+6. **No em or en dashes, no emoji, no lorem ipsum** in anything visible.
+7. **After the code**, list what the owner should add (facts the page needed
+   but the request did not give), then check the page against steps 1 to 6.
 
 Neon's layouts are tidy and its hierarchy is sound. Left alone it loses on
 three fronts: details a careful designer catches (dashes, nested boxes, tiny

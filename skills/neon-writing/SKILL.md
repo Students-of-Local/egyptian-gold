@@ -1,9 +1,30 @@
 ---
 name: neon-writing
-description: Use when asked to write or edit prose others will read, such as a report, guide, README, email, announcement, pull request description or commit message, or when asked to check, proofread or give feedback on someone's own writing.
+description: Use when asked to write, edit, tighten, shorten or rewrite prose others will read, such as a report, guide, README, email, newsletter item, announcement, pull request description or commit message, or when asked to check, proofread or give feedback on someone's own writing without rewriting it.
 ---
 
 # Writing with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request (length, tone,
+format) wins over every default here.
+
+1. **Which job?** "Check", "proofread" or "feedback" means a list of problems
+   and no rewrite (section 2). "Write", "edit", "tighten" or "shorten" means
+   you deliver the text.
+2. **List the facts first** (names, dates, times, places, numbers) and keep
+   every one in your version, in the source's words. Add none.
+3. **Point first.** The first sentence carries what, when and where, or the
+   ask.
+4. **Cut filler:** stock phrases ("it's worth noting", "we are excited to
+   announce"), stacked adjectives, restatements. Hit the requested
+   length within 10 percent; with no length given, cut about a third.
+5. **When two facts disagree or one looks wrong,** keep the text as given and
+   flag it in one line after the piece; never change a fact silently.
+6. **No em or en dashes, no emoji, no closing recap,** no commentary beyond
+   the flag.
+7. **Pull requests** follow the template in section 3, 100 to 250 words.
 
 Neon writes accurate prose that runs long, tours details in place of
 explaining them, and leans on stock phrases. Write for a reader who will read

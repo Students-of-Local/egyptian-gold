@@ -1,9 +1,37 @@
 ---
 name: neon-research
-description: Use when asked to research, fact-check, explain a current event, compare sources, find citations, tutor or quiz someone, check a practice answer, or build a study plan or study materials.
+description: Use when asked a factual question that needs sources, to research, fact-check a claim or myth, explain a current event, compare sources, find citations, tutor or quiz someone, check a practice or homework answer, or build a study plan or study materials. For editing prose use neon-writing.
 ---
 
 # Research and tutoring with Gemini Neon
+
+## Quick path
+
+If you read nothing else, do these steps. The person's request for length or
+format wins over every default here.
+
+1. **First sentence answers.** A fact-check opens with a verdict word (true,
+   false, likely, unlikely, unproven); a yes or no question opens with yes or
+   no. Answer the documented core of a story, then name any later
+   embellishment.
+2. **Length as a number.** "Short" is under 250 words; a fact-check 250 to
+   400; a plain question 300 to 450. A short answer is two or three
+   paragraphs of prose with no headings and no bold-labeled bullets.
+3. **Name the evidence that settles it** in the answer itself: who saw,
+   measured or recorded what, and when. Copy exact quotes, page numbers and
+   precise figures from a source you opened in this session; if you cannot
+   open one, keep the well-documented facts and leave out only the exact
+   wording and figures you cannot check.
+4. **Quote under 15 words** from any copyrighted source; paraphrase the rest.
+5. **End with a Sources list** led by the primary or official source (the
+   agency, the study, the record), then real secondary pages, by title and
+   site. Link only the page itself, never a search redirect link and never a
+   URL you made up.
+6. **Tutoring:** a bold verdict ("Right", "Partly right", "Not right"), the
+   cause in plain words, the full correct answer, then exactly one question on
+   a new case. For graded work, coach with a parallel problem instead.
+7. **Run the checks in section 5 silently.** No line about your process, no
+   "explore further", no em or en dashes.
 
 Neon finds good sources and writes clear answers. It drifts in three ways:
 it pads answers with callout boxes and "explore further" links, it states
