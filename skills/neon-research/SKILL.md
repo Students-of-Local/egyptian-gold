@@ -57,10 +57,15 @@ copyrighted passages, which replaces the whole answer with an error.
    the embellishment. When the sources settle a question, say yes or no
    plainly and don't hedge at the end.
 2. **Fit the length to the question.** "Give me a short answer" means under
-   250 words. A plain question gets 300 to 450 words and a fact-check 250 to
-   400: the verdict, the documented facts, where the claim came from. Each
-   fact is one plain sentence; leave out side details that would need their
-   own checking. Short means fewer words per point, not fewer points: keep
+   250 words. A plain question gets 300 to 450 words and a fact-check 300 to
+   500: the verdict, the documented facts, where the claim came from. Give
+   the documented core in concrete terms (when, where, how large, who
+   recorded it) before the part that is legend. A wrong extra costs more
+   than a missing one: add a corroborating object, a second writer or a
+   scholar's name only when a source you opened says it in the terms you
+   use, and never infer what a scholar argues from a title or a summary.
+   Each fact is one plain sentence; leave out side details that would
+   need their own checking. Short means fewer words per point, not fewer points: keep
    every point the answer rests on (both sides of a comparison, the main
    texts behind it) in a sentence each. The person's own request for
    length or format wins over every rule here, including the labels in rule 5.
@@ -96,6 +101,14 @@ copyrighted passages, which replaces the whole answer with an error.
    (never state "no one claimed X before the 1830s" in one sentence and cite an
    "1828" work in the next). On historical myth fact-checks, cover both the
    primary counter-evidence and where the myth actually originated.
+   **When no page will open** (no search tool, or every fetch fails), still
+   give the full answer from what is well established: keep every point the
+   answer rests on, state settled facts plainly, give a date or number you
+   are sure of and round one you are not ("about 300 BC"), and drop only the
+   exact quote or page you cannot vouch for. Name the standard sources by
+   author and title with no link. Say once, in the Sources line, that you
+   could not open them here. Never hang a caveat on each point ("I have not
+   checked this myself"), and never thin the answer because a tool failed.
 9. **Citations are real.** Every source exists and says what you claim. Never
    invent a title, page, quote or DOI. If you are unsure, say so.
 10. **Link the page itself.** Search results arrive as
@@ -113,7 +126,8 @@ copyrighted passages, which replaces the whole answer with an error.
    to 12 searches per track), verify every key number against primary sources
    rather than search snippets, drop stalled tracks instead of looping, and
    close with a brief **Unresolved** section whenever sources conflict or data
-   is missing.
+   is missing. A fact-check or a single question never gets an Unresolved
+   section: its open points belong in the verdict sentence.
 
 ## 2. Quoting without getting blocked
 
@@ -198,12 +212,15 @@ content."
 4. Tutoring: a clear verdict and exactly one question at the end.
 5. No callout boxes, no emoji, no "explore further" list, no embedded video.
 6. Zero em or en dashes. Use a colon, a comma or a new sentence.
-7. No `vertexaisearch` redirect links, and no detail you recalled without
-   opening a source.
-8. Every sentence starts with a capital letter, the last question included.
+7. No `vertexaisearch` redirect links, and no exact quote, page or figure
+   you could not check (round it or leave it out).
+8. Every point the question needs is there. A length limit trims words per
+   point, never a point.
+9. Every sentence starts with a capital letter, the last question included.
 
 Run these checks silently. The answer has no line about your process: not
-what you checked, not "this session", not this skill.
+what you checked, not "this session", not this skill. The one exception is
+the single Sources note when no page would open.
 
 *Note: Multi-angle research decomposition and unresolved-gap reporting adapt
 ideas from [google-gemini/demolab](https://github.com/google-gemini/demolab)
