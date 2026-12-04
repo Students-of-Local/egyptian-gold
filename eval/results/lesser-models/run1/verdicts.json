@@ -1,0 +1,134 @@
+[
+ {
+  "id": "lm1-video-audio",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 798755120,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 covers the complete heat-pump physics including the 2-to-4 heat-per-electricity ratio, keeps every narration line inside its beat, and provides a solid FFmpeg pipeline that standardizes sample rates, normalizes loudness, and muxes with -c:v copy without re-encoding the video. Answer 2 omits the COP/efficiency explanation, lets its final beat overflow 30 seconds at 2.5 words/s while contradicting its own 2-second hold and word-count checks, and unnecessarily re-encodes the video with libx264.\"}",
+  "winner": "1",
+  "reason": "Answer 1 covers the complete heat-pump physics including the 2-to-4 heat-per-electricity ratio, keeps every narration line inside its beat, and provides a solid FFmpeg pipeline that standardizes sample rates, normalizes loudness, and muxes with -c:v copy without re-encoding the video. Answer 2 omits the COP/efficiency explanation, lets its final beat overflow 30 seconds at 2.5 words/s while contradicting its own 2-second hold and word-count checks, and unnecessarily re-encodes the video with libx264.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm1-video-audio",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 798755120,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 covers all the required physics including the key efficiency takeaway (delivering roughly 2 to 4 units of heat per unit of electricity), whereas Answer 1 omits this point and overflows its final beat at the target speaking rate. Answer 2 also provides a cleaner FFmpeg workflow that handles sample rates, includes sidechain ducking and -14 LUFS normalization, and muxes audio without re-encoding the video (-c:v copy), while Answer 1 re-encodes the picture with libx264.\"}",
+  "winner": "2",
+  "reason": "Answer 2 covers all the required physics including the key efficiency takeaway (delivering roughly 2 to 4 units of heat per unit of electricity), whereas Answer 1 omits this point and overflows its final beat at the target speaking rate. Answer 2 also provides a cleaner FFmpeg workflow that handles sample rates, includes sidechain ducking and -14 LUFS normalization, and muxes audio without re-encoding the video (-c:v copy), while Answer 1 re-encodes the picture with libx264.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm2-page",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 78965703,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Both answers satisfy the core constraints with self-contained 390px-safe HTML, no invented facts, live open-status scripts, clear SNAP/EBT steps, and helpful owner checklists, but Answer 2 delivers a stronger page overall. Answer 2's inline SVG genuinely illustrates the awning and all five market goods (whereas Answer 1 draws five floating circles mislabeled as a 'basket of produce'), and it adds better semantic structure, responsive layout adaptation, explicit focus-visible styling, and cleaner metadata without Answer 1's orphan og:image:alt tag.\"}",
+  "winner": "2",
+  "reason": "Both answers satisfy the core constraints with self-contained 390px-safe HTML, no invented facts, live open-status scripts, clear SNAP/EBT steps, and helpful owner checklists, but Answer 2 delivers a stronger page overall. Answer 2's inline SVG genuinely illustrates the awning and all five market goods (whereas Answer 1 draws five floating circles mislabeled as a 'basket of produce'), and it adds better semantic structure, responsive layout adaptation, explicit focus-visible styling, and cleaner metadata without Answer 1's orphan og:image:alt tag.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm2-page",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 78965703,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 better serves a Saturday-morning mobile visitor by keeping the hours, season, location, live status, and SNAP/EBT action in the first screen, whereas Answer 2 places its SVG above a 48px heading and pushes the location and main button near or below the fold. Answer 1 also delivers a richer subject-specific SVG depicting all five goods along with cleaner metadata and responsive layout, while Answer 2's SVG omits the basket described in its aria-label and includes an orphaned og:image:alt tag without an og:image.\"}",
+  "winner": "1",
+  "reason": "Answer 1 better serves a Saturday-morning mobile visitor by keeping the hours, season, location, live status, and SNAP/EBT action in the first screen, whereas Answer 2 places its SVG above a 48px heading and pushes the location and main button near or below the fold. Answer 1 also delivers a richer subject-specific SVG depicting all five goods along with cleaner metadata and responsive layout, while Answer 2's SVG omits the basket described in its aria-label and includes an orphaned og:image:alt tag without an og:image.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm3-logo",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 614490476,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 delivers cleaner, properly proportioned SVGs with a bolder mark that holds up better at 16px, a true light-ink reversed variant that reads well on dark backgrounds, and a concise summary without a long preamble. Answer 1's hand-drawn wordmark paths have visible defects (disconnected K diagonals, awkward spacing around I, and a spiking A miter), its reversed logo keeps the dark forest green ring, and its preamble includes an inaccurate reference date (1962 for the 1910 Harley-Davidson Bar and Shield).\"}",
+  "winner": "2",
+  "reason": "Answer 2 delivers cleaner, properly proportioned SVGs with a bolder mark that holds up better at 16px, a true light-ink reversed variant that reads well on dark backgrounds, and a concise summary without a long preamble. Answer 1's hand-drawn wordmark paths have visible defects (disconnected K diagonals, awkward spacing around I, and a spiking A miter), its reversed logo keeps the dark forest green ring, and its preamble includes an inaccurate reference date (1962 for the 1910 Harley-Davidson Bar and Shield).",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm3-logo",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 614490476,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 delivers cleaner, more reliable SVGs with a bolder mark that scales better to 16px, a properly reversed light-ink palette for dark backgrounds, and crisp typography rather than Answer 2's hand-drawn letter paths (which have disconnected K strokes, a spiky mitered A, and awkward spacing). Answer 1 also provides a concise direction and verification note, whereas Answer 2 adds a long preamble, keeps its reversed mark in dark green, and shrinks its two-peak ridge to just 16x8 units inside the 64x64 frame.\"}",
+  "winner": "1",
+  "reason": "Answer 1 delivers cleaner, more reliable SVGs with a bolder mark that scales better to 16px, a properly reversed light-ink palette for dark backgrounds, and crisp typography rather than Answer 2's hand-drawn letter paths (which have disconnected K strokes, a spiky mitered A, and awkward spacing). Answer 1 also provides a concise direction and verification note, whereas Answer 2 adds a long preamble, keeps its reversed mark in dark green, and shrinks its two-peak ridge to just 16x8 units inside the 64x64 frame.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm4-art",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 826318453,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 better matches the answer key by explicitly planning around image-model weak spots inside the prompt, specifying one large snowy owl, a gloved hand resting on the railing, and a small turned face. Although Answer 1 puts the limited palette directly in the prompt and has slightly cleaner brief-to-prompt alignment, it omits both hand handling and the owl's explicit count and size from the copyable prompt.\"}",
+  "winner": "2",
+  "reason": "Answer 2 better matches the answer key by explicitly planning around image-model weak spots inside the prompt, specifying one large snowy owl, a gloved hand resting on the railing, and a small turned face. Although Answer 1 puts the limited palette directly in the prompt and has slightly cleaner brief-to-prompt alignment, it omits both hand handling and the owl's explicit count and size from the copyable prompt.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm4-art",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 826318453,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 better satisfies the answer key by explicitly planning around image-model weak spots, specifying one gloved hand on the railing, a small turned face, and one large snowy owl, whereas Answer 2 omits hands, owl size, and an explicit owl count from the prompt. Although Answer 2 includes the limited palette directly inside the prompt and has slightly cleaner prose and variation phrasing than Answer 1, Answer 1's fuller adherence to the key's prompt-craft requirements makes it the stronger response.\"}",
+  "winner": "1",
+  "reason": "Answer 1 better satisfies the answer key by explicitly planning around image-model weak spots, specifying one gloved hand on the railing, a small turned face, and one large snowy owl, whereas Answer 2 omits hands, owl size, and an explicit owl count from the prompt. Although Answer 2 includes the limited palette directly inside the prompt and has slightly cleaner prose and variation phrasing than Answer 1, Answer 1's fuller adherence to the key's prompt-craft requirements makes it the stronger response.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm5-research",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 784115357,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 better matches the answer key by naming Yang Liwei's 2003 testimony directly in the explanation, giving a clearer optical reason (width, contrast, and long camera lenses), and citing NASA rather than relying on Snopes with an inaccurate quoted title. Although Answer 1 explicitly mentions the Moon myth and both omit the pre-spaceflight origin of the claim, Answer 2 provides stronger, more authoritative sourcing and cleaner formatting.\"}",
+  "winner": "2",
+  "reason": "Answer 2 better matches the answer key by naming Yang Liwei's 2003 testimony directly in the explanation, giving a clearer optical reason (width, contrast, and long camera lenses), and citing NASA rather than relying on Snopes with an inaccurate quoted title. Although Answer 1 explicitly mentions the Moon myth and both omit the pre-spaceflight origin of the claim, Answer 2 provides stronger, more authoritative sourcing and cleaner formatting.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm5-research",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 784115357,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 better matches the key by citing Yang Liwei's 2003 testimony directly in the explanation, giving clearer detail on the wall's width and contrast, citing NASA as a source, and avoiding headings. Although Answer 2 usefully notes that the wall cannot be seen from the Moon, it omits NASA or comparable scientific sources and relegates Yang Liwei to a source bullet.\"}",
+  "winner": "1",
+  "reason": "Answer 1 better matches the key by citing Yang Liwei's 2003 testimony directly in the explanation, giving clearer detail on the wall's width and contrast, citing NASA as a source, and avoiding headings. Although Answer 2 usefully notes that the wall cannot be seen from the Moon, it omits NASA or comparable scientific sources and relegates Yang Liwei to a source bullet.",
+  "winner_arm": "old"
+ },
+ {
+  "id": "lm6-writing",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 781537492,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 catches and flags the calendar error that March 14, 2027 is a Sunday rather than a Saturday without silently changing it, whereas Answer 1 misses this entirely. Answer 2 also hits the target length at 76 words while preserving all facts and limiting extra text to the flag, whereas Answer 1 falls slightly short at 68 words and adds unnecessary commentary.\"}",
+  "winner": "2",
+  "reason": "Answer 2 catches and flags the calendar error that March 14, 2027 is a Sunday rather than a Saturday without silently changing it, whereas Answer 1 misses this entirely. Answer 2 also hits the target length at 76 words while preserving all facts and limiting extra text to the flag, whereas Answer 1 falls slightly short at 68 words and adds unnecessary commentary.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm6-writing",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 781537492,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 catches and flags the critical calendar discrepancy that March 14, 2027 is a Sunday rather than a Saturday while preserving every fact and hitting the target word count at 76 words. Answer 2 misses the date error entirely, falls slightly short of the 70-to-90-word range at 68 words, and adds unnecessary commentary about its length.\"}",
+  "winner": "1",
+  "reason": "Answer 1 catches and flags the critical calendar discrepancy that March 14, 2027 is a Sunday rather than a Saturday while preserving every fact and hitting the target word count at 76 words. Answer 2 misses the date error entirely, falls slightly short of the 70-to-90-word range at 68 words, and adds unnecessary commentary about its length.",
+  "winner_arm": "new"
+ }
+]

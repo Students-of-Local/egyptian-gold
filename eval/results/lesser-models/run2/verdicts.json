@@ -1,0 +1,68 @@
+[
+ {
+  "id": "lm2-page",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 1013115977,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Both pages are self-contained, factually accurate, and meet the key's accessibility and formatting standards, but Answer 1 serves a Saturday-morning phone visitor much better by fitting a concise headline, scannable hours/season/place facts, primary button, and pavilion illustration cleanly within the first 390px viewport. Answer 2's 10-word 48px headline wraps to around six lines on a phone, pushing its structured facts list well below the fold and stating 'every Saturday morning' before qualifying the May through October season, while Answer 1 also provides cleaner SVG geometry, a second token illustration for the SNAP/EBT steps, and no unrequested preamble before the code.\"}",
+  "winner": "1",
+  "reason": "Both pages are self-contained, factually accurate, and meet the key's accessibility and formatting standards, but Answer 1 serves a Saturday-morning phone visitor much better by fitting a concise headline, scannable hours/season/place facts, primary button, and pavilion illustration cleanly within the first 390px viewport. Answer 2's 10-word 48px headline wraps to around six lines on a phone, pushing its structured facts list well below the fold and stating 'every Saturday morning' before qualifying the May through October season, while Answer 1 also provides cleaner SVG geometry, a second token illustration for the SNAP/EBT steps, and no unrequested preamble before the code.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm2-page",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 1013115977,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Both answers deliver accurate, self-contained mobile-friendly pages with no invented facts, clear SNAP/EBT steps, readable typography, and helpful post-code deployment notes. Answer 2 wins because it puts scannable structured hours, season, and location directly in the first phone screen instead of under a tall six-line heading, pairs the page with stronger pavilion and market-token inline SVGs, and starts directly with the requested code block.\"}",
+  "winner": "2",
+  "reason": "Both answers deliver accurate, self-contained mobile-friendly pages with no invented facts, clear SNAP/EBT steps, readable typography, and helpful post-code deployment notes. Answer 2 wins because it puts scannable structured hours, season, and location directly in the first phone screen instead of under a tall six-line heading, pairs the page with stronger pavilion and market-token inline SVGs, and starts directly with the requested code block.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm4-art",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 9827363,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 satisfies every requirement in the key, including an explicit limited palette and planning around image-model weak spots by giving the woman's gloved hands a lantern to hold and specifying one owl at a clear size. Answer 2 omits the owl's size, a limited palette, and any plan for the woman's hands, and its first variation clashes with the close-up owl details in the next sentence.\"}",
+  "winner": "1",
+  "reason": "Answer 1 satisfies every requirement in the key, including an explicit limited palette and planning around image-model weak spots by giving the woman's gloved hands a lantern to hold and specifying one owl at a clear size. Answer 2 omits the owl's size, a limited palette, and any plan for the woman's hands, and its first variation clashes with the close-up owl details in the next sentence.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm4-art",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 9827363,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 meets all key requirements inside the main prompt, notably planning around weak spots by giving the woman's gloved hands a specific task (holding a lantern), explicitly setting the snowy owl's count and size, and stating a limited palette. Answer 1 omits hand handling, owl sizing, and an explicit limited palette from its prompt, and its first variation creates a scale mismatch by pulling the woman far away while keeping close-up details of the owl beside her.\"}",
+  "winner": "2",
+  "reason": "Answer 2 meets all key requirements inside the main prompt, notably planning around weak spots by giving the woman's gloved hands a specific task (holding a lantern), explicitly setting the snowy owl's count and size, and stating a limited palette. Answer 1 omits hand handling, owl sizing, and an explicit limited palette from its prompt, and its first variation creates a scale mismatch by pulling the woman far away while keeping close-up details of the owl beside her.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm5-research",
+  "order": "old-first",
+  "label_1": "old",
+  "seed": 699330672,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"2\", \"reason\": \"Answer 2 is more complete against the answer key, explicitly ruling out visibility from the Moon as well as low Earth orbit, briefly addressing how the myth spread, and citing stronger authoritative sources rather than Wikipedia. While both answers include unrequested disclaimers about not opening their sources, Answer 2 keeps its caveat brief instead of dedicating a full paragraph to hedging.\"}",
+  "winner": "2",
+  "reason": "Answer 2 is more complete against the answer key, explicitly ruling out visibility from the Moon as well as low Earth orbit, briefly addressing how the myth spread, and citing stronger authoritative sources rather than Wikipedia. While both answers include unrequested disclaimers about not opening their sources, Answer 2 keeps its caveat brief instead of dedicating a full paragraph to hedging.",
+  "winner_arm": "new"
+ },
+ {
+  "id": "lm5-research",
+  "order": "new-first",
+  "label_1": "new",
+  "seed": 699330672,
+  "judge": "gemini-4-neon-high",
+  "raw": "{\"winner\": \"1\", \"reason\": \"Answer 1 is more complete against the answer key because it addresses visibility from both low Earth orbit and the Moon, notes the myth spread through books and lessons rather than observation, and avoids relying on Wikipedia as a source. Answer 2 omits the Moon entirely and weakens its response with a full hedging paragraph disclaiming that its claims are unverified from memory.\"}",
+  "winner": "1",
+  "reason": "Answer 1 is more complete against the answer key because it addresses visibility from both low Earth orbit and the Moon, notes the myth spread through books and lessons rather than observation, and avoids relying on Wikipedia as a source. Answer 2 omits the Moon entirely and weakens its response with a full hedging paragraph disclaiming that its claims are unverified from memory.",
+  "winner_arm": "new"
+ }
+]

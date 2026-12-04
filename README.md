@@ -101,6 +101,11 @@ did not improve overall scores and was left out; full numbers and every SVG
 output are in [EVIDENCE.md](EVIDENCE.md#7-logo-design-and-craft-refresh-november-28-2026)
 and [`eval/logo-outputs/`](eval/logo-outputs/).
 
+**Smaller models.** Claude Haiku 5.5 with the new quick paths against the old
+skill text, judged blind by Neon in both orders on 6 new prompts: 6 to 6 on the
+first run, then 6 to 0 when the three lost prompts were rerun after a fix
+([EVIDENCE.md section 8](EVIDENCE.md#8-smaller-models-quick-paths-on-claude-haiku-55-december-3-2026)).
+
 ### See for yourself
 
 Each image puts Neon with the skills on the left or top and Opus 5.5 on the
