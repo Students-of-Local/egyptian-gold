@@ -7,7 +7,7 @@ const root = new URL("../", import.meta.url);
 const evidence = fs.readFileSync(new URL("EVIDENCE.md", root), "utf8");
 const readme = fs.readFileSync(new URL("README.md", root), "utf8");
 
-const SETS = { setm: { prompts: 10, pairs: 7 } } as const;
+const SETS = { setm: { prompts: 10, pairs: 7 }, setn: { prompts: 8, pairs: 7 } } as const;
 
 for (const [set, shape] of Object.entries(SETS) as [keyof typeof SETS, { prompts: number; pairs: number }][]) {
   const file = readSet(set);
@@ -51,6 +51,8 @@ function tableRows(doc: string, docName: string, heading: string): Map<string, n
 
 // Every row of the Set M and Set N tables must equal the count from the published verdicts.
 for (const [set, docName, doc, heading] of [
+  ["setn", "EVIDENCE.md", evidence, "### Set N: the skills as shipped, 8 new prompts"],
+  ["setn", "README.md", readme, "### Any model: 8 new prompts (Set N)"],
   ["setm", "EVIDENCE.md", evidence, "### Set M: the first pass, 10 judged prompts"],
 ] as const) {
   test(`${docName} "${heading}" matches ${set}-verdicts.json`, () => {

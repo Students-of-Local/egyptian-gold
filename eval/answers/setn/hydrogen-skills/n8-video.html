@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple vs. Compound Interest ($1,000 at 7% for 30 Years)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #050811;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+  }
+  #viewport {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    background: radial-gradient(ellipse at 65% 35%, #111C33 0%, #090F1E 60%, #060A14 100%);
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  svg#scene {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+
+  /* Top Step Strip: y=96..168 inside 96px margin */
+  #step-strip {
+    position: absolute;
+    left: 96px;
+    top: 96px;
+    width: 1728px;
+    height: 72px;
+    display: flex;
+    gap: 20px;
+    pointer-events: none;
+  }
+  .step-cell {
+    flex: 1;
+    height: 72px;
+    border-radius: 12px;
+    border: 2px solid #1E293B;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #94A3B8;
+  }
+
+  /* Bottom Caption Band: full-bleed dark backdrop, text strictly inside 96px safe zone */
+  #caption-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    background: linear-gradient(180deg, rgba(6, 10, 20, 0) 0%, rgba(6, 10, 20, 0.94) 18%, #060A14 100%);
+    pointer-events: none;
+  }
+  .caption-slot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 2px;
+    height: 202px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .cap-step-tag {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 46px;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .cap-main {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 64px;
+    color: #F8FAFC;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+  }
+  .cap-detail {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 44px;
+    color: #CBD5E1;
+  }
+
+  /* Title Overlay */
+  #title-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(11, 18, 34, 0.82) 0%, rgba(6, 10, 20, 0.94) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px;
+    text-align: center;
+    pointer-events: none;
+  }
+  #title-headline {
+    font-size: 124px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #F8FAFC;
+    margin-bottom: 28px;
+  }
+  #title-promise {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #E2E8F0;
+    margin-bottom: 56px;
+  }
+  #title-steps {
+    display: flex;
+    gap: 24px;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .title-pill {
+    font-size: 40px;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 14px;
+    border: 2px solid currentColor;
+    background: rgba(15, 23, 42, 0.9);
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06"/>
+        </linearGradient>
+        <linearGradient id="simpleBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60A5FA"/>
+          <stop offset="100%" stop-color="#2563EB"/>
+        </linearGradient>
+        <linearGradient id="bonusBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FCD34D"/>
+          <stop offset="100%" stop-color="#D97706"/>
+        </linearGradient>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Subtle background grid (visible continuously across the whole world) -->
+      <g id="grid-lines">
+        <!-- Dollar gridlines spanning chart + columns: x=246 to x=1824 -->
+        <line x1="246" y1="240" x2="1824" y2="240" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="246" y1="355" x2="1824" y2="355" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="246" y1="470" x2="1824" y2="470" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="246" y1="585" x2="1824" y2="585" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="246" y1="700" x2="1824" y2="700" stroke="#475569" stroke-width="3"/>
+        <!-- Vertical year guides inside chart (x=246..1086, 28px/yr) -->
+        <line x1="246" y1="220" x2="246" y2="700" stroke="#475569" stroke-width="3"/>
+        <line x1="526" y1="240" x2="526" y2="700" stroke="#1E293B" stroke-width="2"/>
+        <line x1="806" y1="240" x2="806" y2="700" stroke="#1E293B" stroke-width="2"/>
+        <line x1="1086" y1="240" x2="1086" y2="700" stroke="#1E293B" stroke-width="2"/>
+      </g>
+
+      <!-- Decorative dimmed ghost curves during title only (no labels) -->
+      <g id="title-ghost-curves" opacity="0.25">
+        <path id="ghost-simple" fill="none" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+        <path id="ghost-compound" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Main Scene Labels & Data (hidden during Title beat) -->
+      <g id="world-data" opacity="0">
+        <!-- Y-Axis Labels (40px) -->
+        <g id="y-labels" fill="#94A3B8" font-size="40" font-weight="600" text-anchor="end">
+          <text x="230" y="253">$8,000</text>
+          <text x="230" y="368">$6,000</text>
+          <text x="230" y="483">$4,000</text>
+          <text x="230" y="598">$2,000</text>
+          <text x="230" y="713">$0</text>
+        </g>
+
+        <!-- X-Axis Labels (40px) -->
+        <g id="x-labels" fill="#94A3B8" font-size="40" font-weight="600" text-anchor="middle">
+          <text x="246" y="756">Yr 0</text>
+          <text x="526" y="756">Yr 10</text>
+          <text x="806" y="756">Yr 20</text>
+          <text x="1086" y="756">Yr 30</text>
+          <text x="1250" y="756" fill="#60A5FA" font-weight="700">Simple</text>
+          <text x="1695" y="756" fill="#FBBF24" font-weight="700">Compound</text>
+        </g>
+
+        <!-- Running Readout in upper-left open plot space (Beats 2-4) -->
+        <g id="running-readout">
+          <text id="readout-year" x="276" y="248" fill="#F8FAFC" font-size="44" font-weight="800">Year 0 of 30  ·  7% / yr</text>
+          <text id="readout-lead" x="276" y="304" fill="#FBBF24" font-size="40" font-weight="700" opacity="0">Compound lead: +$0</text>
+        </g>
+
+        <!-- Payoff & Recap block in upper-left open plot space (Beat 5) -->
+        <g id="payoff-recap" opacity="0">
+          <text x="276" y="248" fill="#F8FAFC" font-size="46" font-weight="800">$7,612 vs $3,100 (+$4,512)</text>
+          <g id="recap-row-1" font-size="36" font-weight="700">
+            <rect x="276" y="274" width="268" height="54" rx="10" fill="rgba(34,211,238,0.14)" stroke="#22D3EE" stroke-width="2"/>
+            <text x="410" y="313" fill="#22D3EE" text-anchor="middle">1. Equal Start</text>
+            <rect x="562" y="274" width="292" height="54" rx="10" fill="rgba(168,85,247,0.14)" stroke="#A855F7" stroke-width="2"/>
+            <text x="708" y="313" fill="#C084FC" text-anchor="middle">2. Year 2 Split</text>
+          </g>
+          <g id="recap-row-2" font-size="36" font-weight="700">
+            <rect x="276" y="342" width="268" height="54" rx="10" fill="rgba(244,63,94,0.14)" stroke="#F43F5E" stroke-width="2"/>
+            <text x="410" y="381" fill="#FB7185" text-anchor="middle">3. Snowball</text>
+            <rect x="562" y="342" width="292" height="54" rx="10" fill="rgba(34,197,94,0.14)" stroke="#22C55E" stroke-width="2"/>
+            <text x="708" y="381" fill="#4ADE80" text-anchor="middle">4. +$4,512 Gap</text>
+          </g>
+        </g>
+
+        <!-- Shaded area between curves -->
+        <path id="gap-area" fill="url(#gapGrad)"/>
+
+        <!-- Scan line at current year -->
+        <line id="scan-line" x1="246" y1="240" x2="246" y2="700" stroke="#64748B" stroke-width="2" stroke-dasharray="6 6"/>
+
+        <!-- Simple & Compound Curves -->
+        <path id="curve-simple" fill="none" stroke="#60A5FA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="curve-compound" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Active Curve Endpoints -->
+        <circle id="dot-simple" cx="246" cy="642.5" r="11" fill="#60A5FA" stroke="#0B1120" stroke-width="4"/>
+        <circle id="dot-compound" cx="246" cy="642.5" r="11" fill="#FBBF24" stroke="#0B1120" stroke-width="4" filter="url(#softGlow)"/>
+
+        <!-- Side-by-Side Columns (share exact $0..$8,000 scale) -->
+        <!-- Simple Column: x=1185..1315 (center 1250) -->
+        <g id="col-simple">
+          <rect id="bar-simple-int" x="1185" y="642.5" width="130" height="0" fill="url(#simpleBarGrad)" rx="4"/>
+          <rect x="1185" y="642.5" width="130" height="57.5" fill="#334155" stroke="#94A3B8" stroke-width="2" rx="3"/>
+          <line x1="1185" y1="642.5" x2="1315" y2="642.5" stroke="#CBD5E1" stroke-width="2"/>
+          <text id="val-simple" x="1250" y="624" fill="#93C5FD" font-size="44" font-weight="800" text-anchor="middle">$1,000</text>
+          <text id="arrow-simple" x="1137" y="655" fill="#60A5FA" font-size="40" font-weight="800" opacity="0">▲</text>
+        </g>
+
+        <!-- Compound Column: x=1630..1760 (center 1695) -->
+        <g id="col-compound">
+          <rect id="bar-comp-bonus" x="1630" y="642.5" width="130" height="0" fill="url(#bonusBarGrad)" rx="4"/>
+          <rect id="bar-comp-base" x="1630" y="642.5" width="130" height="0" fill="url(#simpleBarGrad)" rx="2"/>
+          <rect x="1630" y="642.5" width="130" height="57.5" fill="#334155" stroke="#94A3B8" stroke-width="2" rx="3"/>
+          <line x1="1630" y1="642.5" x2="1760" y2="642.5" stroke="#CBD5E1" stroke-width="2"/>
+          <text id="val-compound" x="1695" y="624" fill="#FDE68A" font-size="44" font-weight="800" text-anchor="middle">$1,000</text>
+          <text id="arrow-compound" x="1776" y="655" fill="#FBBF24" font-size="40" font-weight="800" opacity="0">▲</text>
+        </g>
+
+        <!-- Reinvest Mechanism Switch (centered at x=1466, y=565..690): puck moves 64px (>=40px) -->
+        <g id="reinvest-gate">
+          <text x="1466" y="592" fill="#CBD5E1" font-size="40" font-weight="700" text-anchor="middle">REINVEST</text>
+          <rect id="switch-track" x="1376" y="610" width="114" height="52" rx="26" fill="#1E293B" stroke="#64748B" stroke-width="3"/>
+          <circle id="switch-puck" cx="1402" cy="636" r="20" fill="#94A3B8"/>
+          <text id="switch-state" x="1502" y="650" fill="#94A3B8" font-size="40" font-weight="800" text-anchor="start">OFF</text>
+        </g>
+
+        <!-- Reinvest flow loop into Compound base (visible when ON, clear of REINVEST/ON) -->
+        <g id="reinvest-loop" opacity="0">
+          <path d="M 1630 536 C 1590 536, 1590 636, 1626 636" fill="none" stroke="#FBBF24" stroke-width="4" stroke-dasharray="10 8"/>
+          <polygon points="1628,636 1614,628 1614,644" fill="#FBBF24"/>
+        </g>
+
+        <!-- Beat 2 TIED Callout -->
+        <g id="beat2-tied" opacity="0">
+          <rect x="1373" y="424" width="214" height="62" rx="12" fill="rgba(34,211,238,0.16)" stroke="#22D3EE" stroke-width="3"/>
+          <text x="1480" y="469" fill="#22D3EE" font-size="40" font-weight="800" text-anchor="middle">TIED +$70</text>
+        </g>
+
+        <!-- Beat 3 Key Instant Callout: Year 2 Split (pauses cleanly for >1s) -->
+        <g id="beat3-split" opacity="0">
+          <rect x="1364" y="330" width="232" height="168" rx="14" fill="rgba(168,85,247,0.20)" stroke="#C084FC" stroke-width="3"/>
+          <text x="1480" y="382" fill="#E9D5FF" font-size="42" font-weight="800" text-anchor="middle">+$4.90</text>
+          <text x="1480" y="432" fill="#FDE68A" font-size="40" font-weight="700" text-anchor="middle">7% on $70</text>
+          <text x="1480" y="478" fill="#CBD5E1" font-size="36" font-weight="600" text-anchor="middle">Yr 2 extra</text>
+          <line x1="1596" y1="455" x2="1675" y2="572" stroke="#C084FC" stroke-width="3" stroke-dasharray="6 6"/>
+        </g>
+
+        <!-- Beat 4 & 5 Gap Bracket between Simple ($3,100) and Compound ($7,612) -->
+        <g id="gap-bracket" opacity="0">
+          <line id="bracket-vert" x1="1570" y1="262" x2="1570" y2="522" stroke="#FBBF24" stroke-width="4"/>
+          <line id="bracket-top" x1="1552" y1="262" x2="1618" y2="262" stroke="#FBBF24" stroke-width="4"/>
+          <line id="bracket-bot" x1="1328" y1="522" x2="1588" y2="522" stroke="#60A5FA" stroke-width="3" stroke-dasharray="6 6"/>
+          <text id="bracket-label" x="1550" y="388" fill="#FBBF24" font-size="44" font-weight="800" text-anchor="end">+$4,512</text>
+          <text id="bracket-sub" x="1550" y="438" fill="#E2E8F0" font-size="40" font-weight="700" text-anchor="end">extra</text>
+        </g>
+
+        <!-- Step-colored Animated Particles -->
+        <g id="particles"></g>
+      </g>
+    </svg>
+
+    <!-- Top Step Strip -->
+    <div id="step-strip" style="opacity:0">
+      <div class="step-cell" id="sc-1">1. Equal Start</div>
+      <div class="step-cell" id="sc-2">2. Year 2 Split</div>
+      <div class="step-cell" id="sc-3">3. Snowball</div>
+      <div class="step-cell" id="sc-4">4. Payoff</div>
+    </div>
+
+    <!-- Bottom Caption Band -->
+    <div id="caption-band">
+      <div class="caption-slot" id="cap-2" style="opacity:0">
+        <div class="cap-step-tag" style="color:#22D3EE">STEP 1 · EQUAL START</div>
+        <div class="cap-main">Both start at $1,000, tying at $1,070 first.</div>
+        <div class="cap-detail">Simple and compound both pay 7% of $1,000 in Year 1: $1,070 each.</div>
+      </div>
+      <div class="caption-slot" id="cap-3" style="opacity:0">
+        <div class="cap-step-tag" style="color:#C084FC">STEP 2 · YEAR 2 SPLIT</div>
+        <div class="cap-main">Compound earns 7% on interest, pulling ahead now.</div>
+        <div class="cap-detail">Year 2 pays $74.90 on $1,070 for compound versus only $70.00 for simple.</div>
+      </div>
+      <div class="caption-slot" id="cap-4" style="opacity:0">
+        <div class="cap-step-tag" style="color:#FB7185">STEP 3 · SNOWBALL GROWTH</div>
+        <div class="cap-main">Compound interest snowballs upward while simple stays linear.</div>
+        <div class="cap-detail">By Year 20, compound earns $253 that year while simple still adds $70.</div>
+      </div>
+      <div class="caption-slot" id="cap-5" style="opacity:0">
+        <div class="cap-step-tag" style="color:#4ADE80">STEP 4 · YEAR 30 PAYOFF</div>
+        <div class="cap-main">After 30 years, compound hits $7,612 versus $3,100.</div>
+        <div class="cap-detail">Same $1,000 at 7%: compound earns $6,612 interest, over triple simple's $2,100.</div>
+      </div>
+    </div>
+
+    <!-- Title Beat Overlay -->
+    <div id="title-layer">
+      <div id="title-headline">Simple vs. Compound Interest</div>
+      <div id="title-promise">$1,000 at 7% for 30 years</div>
+      <div id="title-steps">
+        <div class="title-pill" style="color:#22D3EE">1. Equal Start</div>
+        <div class="title-pill" style="color:#C084FC">2. Year 2 Split</div>
+        <div class="title-pill" style="color:#FB7185">3. Snowball</div>
+        <div class="title-pill" style="color:#4ADE80">4. Year 30 Payoff</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUR = 20;
+const P = 1000;
+const RATE = 0.07;
+
+// Unified coordinate mapping: $0 at y=700, $8,000 at y=240
+const Y_ZERO = 700;
+const PX_PER_DOLLAR = 460 / 8000; // 0.0575 px/$
+const X_START = 246;
+const PX_PER_YEAR = 28; // 30 years * 28 = 840px (x=246..1086)
+
+function valSimple(y) {
+  return P * (1 + RATE * y);
+}
+function valCompound(y) {
+  if (y <= 1) return P * (1 + RATE * y);
+  return P * Math.pow(1 + RATE, y);
+}
+function dollarToY(d) {
+  return Y_ZERO - d * PX_PER_DOLLAR;
+}
+function yearToX(y) {
+  return X_START + y * PX_PER_YEAR;
+}
+
+// Easing helpers
+function clamp01(v) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+function easeOut(u) {
+  // Approximation of cubic-bezier(.2,.8,.2,1)
+  u = clamp01(u);
+  return 1 - Math.pow(1 - u, 3);
+}
+function easeIn(u) {
+  u = clamp01(u);
+  return u * u * u;
+}
+function easeInOut(u) {
+  u = clamp01(u);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+}
+function windowFade(t, inStart, inEnd, outStart, outEnd) {
+  if (t <= inStart || t >= outEnd) return 0;
+  if (t < inEnd) return easeOut((t - inStart) / (inEnd - inStart));
+  if (t > outStart) return 1 - easeIn((t - outStart) / (outEnd - outStart));
+  return 1;
+}
+function fmtMoney(v) {
+  return "$" + Math.round(v).toLocaleString("en-US");
+}
+function fmtMoneyExact(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Prebuild ghost curves for Title beat
+(function initGhost() {
+  let dS = "";
+  let dC = "";
+  for (let i = 0; i <= 60; i++) {
+    const yr = (i / 60) * 30;
+    const x = yearToX(yr).toFixed(1);
+    const ys = dollarToY(valSimple(yr)).toFixed(1);
+    const yc = dollarToY(valCompound(yr)).toFixed(1);
+    dS += (i === 0 ? "M" : "L") + x + "," + ys;
+    dC += (i === 0 ? "M" : "L") + x + "," + yc;
+  }
+  document.getElementById("ghost-simple").setAttribute("d", dS);
+  document.getElementById("ghost-compound").setAttribute("d", dC);
+})();
+
+// Prebuild particle pool
+const particleGroup = document.getElementById("particles");
+const particleEls = [];
+for (let i = 0; i < 12; i++) {
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("r", "6");
+  c.setAttribute("opacity", "0");
+  particleGroup.appendChild(c);
+  particleEls.push(c);
+}
+
+// Scale stage cleanly to any viewport
+function fitStage() {
+  const stage = document.getElementById("stage");
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  stage.style.transform = "scale(" + scale + ")";
+}
+window.addEventListener("resize", fitStage);
+fitStage();
+
+const STEP_COLORS = ["#22D3EE", "#A855F7", "#F43F5E", "#22C55E"];
+
+function render(t) {
+  t = Math.max(0, Math.min(DUR, t));
+
+  // Beat boundaries:
+  // Beat 1 (Title): 0.00 .. 3.15
+  // Beat 2 (Step 1): 3.15 .. 7.35
+  // Beat 3 (Step 2): 7.35 .. 11.60
+  // Beat 4 (Step 3): 11.60 .. 15.85
+  // Beat 5 (Step 4): 15.85 .. 20.00
+
+  // Title visibility (fully visible 0..3.00, exits 3.00..3.30)
+  let titleOp = 1;
+  if (t >= 3.00) {
+    titleOp = 1 - easeIn((t - 3.00) / 0.30);
+  }
+  const titleEl = document.getElementById("title-layer");
+  titleEl.style.opacity = titleOp.toFixed(3);
+  document.getElementById("title-ghost-curves").setAttribute("opacity", (0.25 * titleOp).toFixed(3));
+
+  // World data & step strip appear as title exits (2.95..3.35)
+  const worldOp = t < 2.95 ? 0 : t < 3.35 ? easeOut((t - 2.95) / 0.40) : 1;
+  document.getElementById("world-data").setAttribute("opacity", worldOp.toFixed(3));
+  document.getElementById("step-strip").style.opacity = worldOp.toFixed(3);
+
+  // Caption slots (overlapping transitions so some caption is always visible after title)
+  const c2 = windowFade(t, 3.00, 3.40, 7.35, 7.60);
+  const c3 = windowFade(t, 7.25, 7.65, 11.60, 11.85);
+  const c4 = windowFade(t, 11.50, 11.90, 15.85, 16.10);
+  const c5 = t < 15.75 ? 0 : t < 16.15 ? easeOut((t - 15.75) / 0.40) : 1;
+
+  document.getElementById("cap-2").style.opacity = c2.toFixed(3);
+  document.getElementById("cap-3").style.opacity = c3.toFixed(3);
+  document.getElementById("cap-4").style.opacity = c4.toFixed(3);
+  document.getElementById("cap-5").style.opacity = c5.toFixed(3);
+
+  // Subtle 28px entrance lift on captions
+  document.getElementById("cap-2").style.transform = "translateY(" + ((1 - (t < 3.40 ? c2 : 1)) * 28).toFixed(1) + "px)";
+  document.getElementById("cap-3").style.transform = "translateY(" + ((1 - (t < 7.65 ? c3 : 1)) * 28).toFixed(1) + "px)";
+  document.getElementById("cap-4").style.transform = "translateY(" + ((1 - (t < 11.90 ? c4 : 1)) * 28).toFixed(1) + "px)";
+  document.getElementById("cap-5").style.transform = "translateY(" + ((1 - (t < 16.15 ? c5 : 1)) * 28).toFixed(1) + "px)";
+
+  // Active Step Index (0..3 for steps 1..4)
+  let activeStep = 0;
+  if (t >= 15.85) activeStep = 3;
+  else if (t >= 11.60) activeStep = 2;
+  else if (t >= 7.35) activeStep = 1;
+
+  for (let i = 0; i < 4; i++) {
+    const cell = document.getElementById("sc-" + (i + 1));
+    const col = STEP_COLORS[i];
+    if (i === activeStep && t >= 2.95) {
+      cell.style.borderColor = col;
+      cell.style.background = col + "26";
+      cell.style.color = "#F8FAFC";
+    } else if (i < activeStep) {
+      cell.style.borderColor = col + "66";
+      cell.style.background = "rgba(15, 23, 42, 0.9)";
+      cell.style.color = "#CBD5E1";
+    } else {
+      cell.style.borderColor = "#1E293B";
+      cell.style.background = "rgba(15, 23, 42, 0.7)";
+      cell.style.color = "#94A3B8";
+    }
+  }
+
+  // Year timeline mapping:
+  // 0.00 .. 3.45 : yr = 0
+  // 3.45 .. 5.25 : yr = 0 -> 1 (easeInOut)
+  // 5.25 .. 7.50 : yr = 1 (held 2.25s!)
+  // 7.50 .. 8.70 : yr = 1 -> 2 (easeInOut)
+  // 8.70 .. 11.80: yr = 2 (held 3.10s! Key instant pauses here for >1s!)
+  // 11.80 .. 14.70: yr = 2 -> 30 (easeInOut)
+  // 14.70 .. 20.00: yr = 30 (held through end of Beat 4 + all of Beat 5!)
+  let yr = 0;
+  let moving = false;
+  if (t >= 3.45 && t < 5.25) {
+    yr = easeInOut((t - 3.45) / 1.80);
+    moving = true;
+  } else if (t >= 5.25 && t < 7.50) {
+    yr = 1;
+  } else if (t >= 7.50 && t < 8.70) {
+    yr = 1 + easeInOut((t - 7.50) / 1.20);
+    moving = true;
+  } else if (t >= 8.70 && t < 11.80) {
+    yr = 2;
+  } else if (t >= 11.80 && t < 14.70) {
+    yr = 2 + 28 * easeInOut((t - 11.80) / 2.90);
+    moving = true;
+  } else if (t >= 14.70) {
+    yr = 30;
+  }
+
+  const sVal = valSimple(yr);
+  const cVal = valCompound(yr);
+  const sY = dollarToY(sVal);
+  const cY = dollarToY(cVal);
+  const curX = yearToX(yr);
+
+  // Build curve paths up to yr
+  const steps = Math.max(1, Math.ceil(yr * 3));
+  let dSimple = "M" + yearToX(0).toFixed(1) + "," + dollarToY(P).toFixed(1);
+  let dComp = dSimple;
+  let ptsTop = [];
+  let ptsBot = [];
+  for (let i = 0; i <= steps; i++) {
+    const sy = (i / steps) * yr;
+    const px = yearToX(sy).toFixed(1);
+    const pyS = dollarToY(valSimple(sy)).toFixed(1);
+    const pyC = dollarToY(valCompound(sy)).toFixed(1);
+    if (i > 0) {
+      dSimple += " L" + px + "," + pyS;
+      dComp += " L" + px + "," + pyC;
+    }
+    ptsTop.push(px + "," + pyC);
+    ptsBot.unshift(px + "," + pyS);
+  }
+  document.getElementById("curve-simple").setAttribute("d", dSimple);
+  document.getElementById("curve-compound").setAttribute("d", dComp);
+  document.getElementById("gap-area").setAttribute("d", "M" + ptsTop.concat(ptsBot).join(" L") + " Z");
+
+  // Scan line & dots
+  const scan = document.getElementById("scan-line");
+  scan.setAttribute("x1", curX.toFixed(1));
+  scan.setAttribute("x2", curX.toFixed(1));
+  document.getElementById("dot-simple").setAttribute("cx", curX.toFixed(1));
+  document.getElementById("dot-simple").setAttribute("cy", sY.toFixed(1));
+  document.getElementById("dot-compound").setAttribute("cx", curX.toFixed(1));
+  document.getElementById("dot-compound").setAttribute("cy", cY.toFixed(1));
+
+  // Side-by-side bars
+  const baseTop = dollarToY(P); // 642.5
+  const sIntH = Math.max(0, baseTop - sY);
+  const barS = document.getElementById("bar-simple-int");
+  barS.setAttribute("y", sY.toFixed(1));
+  barS.setAttribute("height", sIntH.toFixed(1));
+
+  const barCB = document.getElementById("bar-comp-base");
+  barCB.setAttribute("y", sY.toFixed(1));
+  barCB.setAttribute("height", sIntH.toFixed(1));
+
+  const cBonusH = Math.max(0, sY - cY);
+  const barCG = document.getElementById("bar-comp-bonus");
+  barCG.setAttribute("y", cY.toFixed(1));
+  barCG.setAttribute("height", cBonusH.toFixed(1));
+
+  // Live dollar values above bars
+  const vS = document.getElementById("val-simple");
+  const vC = document.getElementById("val-compound");
+  const showDecimals = yr > 1.05 && yr < 2.5;
+  vS.textContent = showDecimals ? fmtMoneyExact(sVal) : fmtMoney(sVal);
+  vC.textContent = showDecimals ? fmtMoneyExact(cVal) : fmtMoney(cVal);
+  vS.setAttribute("y", (sY - 18).toFixed(1));
+  vC.setAttribute("y", (cY - 18).toFixed(1));
+
+  // Direction arrows ONLY while moving (placed 28px below bar top so clear of dollar label above)
+  const arrowOp = moving ? 1 : 0;
+  const aS = document.getElementById("arrow-simple");
+  const aC = document.getElementById("arrow-compound");
+  aS.setAttribute("opacity", arrowOp);
+  aC.setAttribute("opacity", arrowOp);
+  aS.setAttribute("y", (sY + 34).toFixed(1));
+  aC.setAttribute("y", (cY + 34).toFixed(1));
+
+  // Running Year & Lead Readout (Beats 2-4) vs Payoff Recap (Beat 5), non-overlapping swap
+  const rReadOp = t < 15.65 ? 1 : t < 15.90 ? 1 - easeIn((t - 15.65) / 0.25) : 0;
+  const pRecapOp = t < 15.90 ? 0 : t < 16.30 ? easeOut((t - 15.90) / 0.40) : 1;
+  document.getElementById("running-readout").setAttribute("opacity", Math.max(0, rReadOp).toFixed(3));
+  document.getElementById("payoff-recap").setAttribute("opacity", pRecapOp.toFixed(3));
+
+  const yrDisp = yr >= 29.95 ? 30 : Math.floor(yr + 0.001);
+  document.getElementById("readout-year").textContent = "Year " + yrDisp + " of 30  ·  7% / yr";
+  const lead = cVal - sVal;
+  const leadEl = document.getElementById("readout-lead");
+  if (lead >= 0.5) {
+    leadEl.setAttribute("opacity", "1");
+    leadEl.textContent = "Compound lead: +" + (showDecimals ? fmtMoneyExact(lead) : fmtMoney(lead));
+  } else {
+    leadEl.setAttribute("opacity", "0");
+  }
+
+  // Reinvest gate transition at Year 2 (t = 8.60 .. 9.05): puck slides 64px (1402 -> 1466)
+  const swProg = t < 8.60 ? 0 : t < 9.05 ? easeOut((t - 8.60) / 0.45) : 1;
+  const puckX = 1402 + 64 * swProg;
+  const isOn = swProg >= 0.5;
+  document.getElementById("switch-puck").setAttribute("cx", puckX.toFixed(1));
+  document.getElementById("switch-puck").setAttribute("fill", isOn ? "#FBBF24" : "#94A3B8");
+  document.getElementById("switch-track").setAttribute("fill", isOn ? "rgba(245,158,11,0.28)" : "#1E293B");
+  document.getElementById("switch-track").setAttribute("stroke", isOn ? "#FBBF24" : "#64748B");
+  const stWord = document.getElementById("switch-state");
+  stWord.textContent = isOn ? "ON" : "OFF";
+  stWord.setAttribute("fill", isOn ? "#FBBF24" : "#94A3B8");
+  document.getElementById("reinvest-loop").setAttribute("opacity", swProg.toFixed(3));
+
+  // Beat 2 TIED callout (visible during Year 1 pause 5.25..7.40)
+  const tiedOp = windowFade(t, 5.20, 5.60, 7.20, 7.45);
+  document.getElementById("beat2-tied").setAttribute("opacity", tiedOp.toFixed(3));
+
+  // Beat 3 Year 2 Split callout (pops in at Year 2 key instant 8.70..9.10, stays visible through end of Beat 3 11.75)
+  const splitOp = windowFade(t, 8.70, 9.10, 11.55, 11.80);
+  document.getElementById("beat3-split").setAttribute("opacity", splitOp.toFixed(3));
+
+  // Gap bracket (visible once midpoint is well above REINVEST gate, i.e., midY <= 485)
+  const midY = (cY + sY) / 2;
+  if (midY <= 485 && lead >= 1800) {
+    const brOp = Math.min(1, (485 - midY) / 30);
+    const br = document.getElementById("gap-bracket");
+    br.setAttribute("opacity", brOp.toFixed(3));
+    document.getElementById("bracket-vert").setAttribute("y1", cY.toFixed(1));
+    document.getElementById("bracket-vert").setAttribute("y2", sY.toFixed(1));
+    document.getElementById("bracket-top").setAttribute("y1", cY.toFixed(1));
+    document.getElementById("bracket-top").setAttribute("y2", cY.toFixed(1));
+    document.getElementById("bracket-bot").setAttribute("y1", sY.toFixed(1));
+    document.getElementById("bracket-bot").setAttribute("y2", sY.toFixed(1));
+    document.getElementById("bracket-label").setAttribute("y", (midY - 6).toFixed(1));
+    document.getElementById("bracket-sub").setAttribute("y", (midY + 42).toFixed(1));
+    document.getElementById("bracket-label").textContent = "+" + fmtMoney(lead);
+  } else {
+    document.getElementById("gap-bracket").setAttribute("opacity", "0");
+  }
+
+  // Particles: active only while moving (stop during reading pauses!)
+  const pColor = STEP_COLORS[activeStep];
+  for (let i = 0; i < particleEls.length; i++) {
+    const el = particleEls[i];
+    if (!moving || t < 3.45) {
+      el.setAttribute("opacity", "0");
+      continue;
+    }
+    const phase = ((t * 1.4 + i / particleEls.length) % 1);
+    const isRight = i % 2 === 1;
+    const baseColX = isRight ? 1695 : 1250;
+    const targetY = isRight ? cY : sY;
+    const startY = Math.min(Y_ZERO - 10, targetY + 120);
+    const py = startY - phase * (startY - targetY);
+    const px = baseColX + Math.sin(i * 2.1 + phase * 4) * 38;
+    const pOp = Math.sin(phase * Math.PI) * 0.85;
+    el.setAttribute("cx", px.toFixed(1));
+    el.setAttribute("cy", py.toFixed(1));
+    el.setAttribute("fill", pColor);
+    el.setAttribute("opacity", pOp.toFixed(3));
+  }
+}
+
+window.seek = (t) => { render(t); };
+
+const q = new URLSearchParams(location.search).get("t");
+if (q !== null) {
+  render(+q);
+} else {
+  const t0 = performance.now();
+  function frame(now) {
+    const t = Math.min((now - t0) / 1000, DUR);
+    render(t);
+    if (t < DUR) requestAnimationFrame(frame);
+  }
+  render(0);
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

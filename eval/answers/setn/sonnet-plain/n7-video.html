@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a Fridge Keeps Food Cold</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1424;cursor:none}
+  canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const cv = document.getElementById('c');
+const g = cv.getContext('2d');
+const DUR = 20;
+
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  cv.style.width = 1920*s+'px';
+  cv.style.height = 1080*s+'px';
+}
+addEventListener('resize', fit); fit();
+
+/* ---------- helpers ---------- */
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t*t*(3-2*t);};
+const fade=(t,a,b,d=0.3)=>ease((t-a)/d)*ease((b-t)/d);
+function keys(t,k){
+  if(t<=k[0][0]) return k[0][1];
+  for(let i=1;i<k.length;i++){
+    if(t<=k[i][0]) return lerp(k[i-1][1],k[i][1],ease((t-k[i-1][0])/(k[i][0]-k[i-1][0])));
+  }
+  return k[k.length-1][1];
+}
+const STOPS=[[0,[40,150,255]],[0.35,[125,211,252]],[0.6,[251,191,36]],[1,[255,82,70]]];
+function tcol(v,a=1){
+  v=clamp(v);
+  let i=1; while(i<STOPS.length-1 && v>STOPS[i][0]) i++;
+  const [p0,c0]=STOPS[i-1],[p1,c1]=STOPS[i];
+  const u=clamp((v-p0)/(p1-p0));
+  return `rgba(${c0.map((c,j)=>Math.round(lerp(c,c1[j],u))).join(',')},${a})`;
+}
+function text(s,x,y,size,color='#eaf2ff',weight=500,align='left',alpha=1){
+  g.save(); g.globalAlpha*=alpha;
+  g.font=`${weight} ${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  g.fillStyle=color; g.textAlign=align; g.textBaseline='alphabetic';
+  g.fillText(s,x,y); g.restore();
+}
+function box(x,y,w,h,r,fill,stroke,lw=2){
+  g.beginPath(); g.roundRect(x,y,w,h,r);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}
+}
+function line(x1,y1,x2,y2,color,w=2){
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=w;g.stroke();
+}
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=color;g.fill();}
+
+/* ---------- refrigerant loop geometry ---------- */
+function serp(xa,xb,y0,dy,n){
+  const p=[];
+  for(let i=0;i<n;i++){
+    const y=y0+i*dy, goLeft=i%2===0;
+    const s=goLeft?xb:xa, e=goLeft?xa:xb;
+    p.push([s,y],[e,y]);
+    if(i<n-1){
+      for(let k=1;k<16;k++){
+        const a=Math.PI*k/16, r=dy/2;
+        p.push([e+(goLeft?-1:1)*r*Math.sin(a), y+r*(1-Math.cos(a))]);
+      }
+    }
+  }
+  return p;
+}
+const coil=[];
+for(let i=0;i<=200;i++){
+  const u=i/200, th=u*Math.PI*2*6;
+  coil.push([855+17*Math.sin(th), 560-140*u+7*(Math.cos(th)-1)]);
+}
+function makeSec(pts,t0,t1,w){
+  const len=[0];
+  for(let i=1;i<pts.length;i++) len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  return {pts,len,total:len[len.length-1],w,temp:u=>lerp(t0,t1,u)};
+}
+function at(s,u){
+  const d=clamp(u)*s.total;
+  let i=1; while(i<s.pts.length-1 && s.len[i]<d) i++;
+  const k=(d-s.len[i-1])/((s.len[i]-s.len[i-1])||1);
+  return [lerp(s.pts[i-1][0],s.pts[i][0],k), lerp(s.pts[i-1][1],s.pts[i][1],k)];
+}
+const SEC=[
+  makeSec([[840,890],[960,890]],0.35,0.95,14),                                   // 0 compressor
+  makeSec([[960,890],[1070,890],[1070,300],[1010,300]],0.97,0.95,14),            // 1 discharge
+  makeSec(serp(922,1010,300,64,7),0.95,0.58,14),                                 // 2 condenser
+  makeSec([[922,684],[855,684],[855,560],...coil,[855,420],[855,280],[720,280]],0.58,0.05,7), // 3 capillary
+  makeSec(serp(592,720,280,64,6),0.05,0.18,14),                                  // 4 evaporator
+  makeSec([[720,600],[795,600],[795,890],[840,890]],0.2,0.35,14)                 // 5 suction
+];
+// capillary: temperature drops across the narrow coil
+SEC[3].temp=u=>u<0.2?0.58:u>0.75?0.05:lerp(0.58,0.05,(u-0.2)/0.55);
+
+// when the tracer is in each section: [section, start, end]
+const TRACK=[[0,2.5,4.1],[1,4.1,6.5],[2,6.5,10.5],[3,10.5,13.5],[4,13.5,16.8],[5,16.8,18.2],[0,18.2,20]];
+
+/* ---------- scene ---------- */
+function drawBackground(){
+  const gr=g.createLinearGradient(0,0,0,1080);
+  gr.addColorStop(0,'#111f38'); gr.addColorStop(1,'#0a1222');
+  g.fillStyle=gr; g.fillRect(0,0,1920,1080);
+  line(60,962,1180,962,'#2b3d5e',4);
+}
+
+function drawFridge(t){
+  box(220,170,610,785,28,'#c9d5e6','#eef4fc',3);
+  const gr=g.createLinearGradient(260,0,760,0);
+  gr.addColorStop(0,'#173254'); gr.addColorStop(1,'#1d4570');
+  box(260,210,500,710,14,gr);
+  // door seal and handle
+  line(250,200,250,925,'#7f90aa',5);
+  box(196,380,16,220,8,'#9fb0c9');
+  // shelves
+  [430,650,850].forEach(y=>line(268,y,535,y,'rgba(200,230,255,.55)',6));
+  // milk
+  box(300,300,70,127,10,'#f4f8ff'); box(318,276,34,28,5,'#4f8df7'); box(300,350,70,36,0,'#4f8df7');
+  // apples
+  dot(425,398,30,'#ef5350'); dot(484,400,27,'#8bc34a');
+  line(425,370,431,354,'#8d6e63',5); line(484,375,490,361,'#8d6e63',5);
+  // cheese
+  g.beginPath(); g.moveTo(295,647); g.lineTo(415,647); g.lineTo(415,575); g.closePath(); g.fillStyle='#ffd54f'; g.fill();
+  dot(385,625,9,'#e0ac20'); dot(402,600,5,'#e0ac20');
+  // jar
+  box(446,560,68,87,12,'#ff8a65'); box(452,544,56,20,5,'#d7dee9');
+  // vegetables
+  [[320,822,28],[356,810,34],[395,824,27]].forEach(p=>dot(...p,'#66bb6a'));
+  g.save(); g.translate(465,822); g.rotate(-0.25);
+  g.beginPath(); g.moveTo(-48,-18); g.lineTo(52,0); g.lineTo(-48,18); g.closePath(); g.fillStyle='#ff9800'; g.fill();
+  dot(-54,0,13,'#43a047'); g.restore();
+  text('INSIDE: COLD',280,246,22,'#9fd8ff',700);
+  text('KITCHEN: ROOM TEMPERATURE',1180,946,18,'#7f93b5',600,'right');
+}
+
+function drawPipes(t){
+  g.lineCap='round'; g.lineJoin='round';
+  for(let s=1;s<SEC.length;s++){
+    const S=SEC[s];
+    const N=Math.ceil(S.total/8);
+    // casing
+    g.beginPath(); S.pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));
+    g.strokeStyle='#07101f'; g.lineWidth=S.w+6; g.stroke();
+    for(let i=0;i<N;i++){
+      const a=at(S,i/N), b=at(S,(i+1)/N);
+      line(a[0],a[1],b[0],b[1],tcol(S.temp((i+0.5)/N)),S.w);
+    }
+    // flow dots
+    const gap=42, off=(t*55)%gap;
+    for(let d=off; d<S.total; d+=gap){
+      dot(...at(S,d/S.total), S.w>10?3:2, 'rgba(255,255,255,.7)');
+    }
+  }
+}
+
+function drawCompressor(t){
+  const on=fade(t,2.5,6.5);
+  g.save();
+  if(on>0){g.shadowColor='#ffd166'; g.shadowBlur=45*on;}
+  g.beginPath(); g.ellipse(900,890,72,56,0,0,7); g.fillStyle='#34415a'; g.fill();
+  g.strokeStyle='#aebbd3'; g.lineWidth=4; g.stroke();
+  g.restore();
+  box(850,940,100,18,5,'#26324a');
+  const stroke=(Math.sin(t*10)+1)/2;
+  box(868,862,64,56,6,'#111a2c');
+  box(871,884+(1-stroke)*18-12,58,13,3,'#dbe5f5');
+  line(900,885+(1-stroke)*18,900,918,'#8b9ab8',6);
+}
+
+function wavyArrow(x1,y,x2,phase,color,alpha){
+  g.save(); g.globalAlpha=alpha; g.strokeStyle=color; g.fillStyle=color; g.lineWidth=5; g.lineCap='round';
+  g.beginPath();
+  for(let i=0;i<=30;i++){
+    const u=i/30, x=lerp(x1,x2-12,u), yy=y+Math.sin(u*Math.PI*4-phase)*7*(1-u*0.6);
+    i?g.lineTo(x,yy):g.moveTo(x,yy);
+  }
+  g.stroke();
+  g.beginPath(); g.moveTo(x2+4,y); g.lineTo(x2-16,y-11); g.lineTo(x2-16,y+11); g.closePath(); g.fill();
+  g.restore();
+}
+
+function drawHeat(t){
+  const out=Math.max(fade(t,6.7,10.7,0.5), ease((t-18.1)/0.5));
+  const inn=Math.max(fade(t,13.7,18.1,0.5), ease((t-18.1)/0.5));
+  if(out>0){
+    [335,460,585].forEach(y=>wavyArrow(1088,y,1168,t*9,'#ff7a59',out));
+    text('HEAT OUT',1128,255,24,'#ff9a7d',800,'center',out);
+  }
+  if(inn>0){
+    [320,450,575].forEach(y=>wavyArrow(515,y,562,t*9,'#ffb057',inn));
+    text('HEAT IN',515,700,24,'#ffc27a',800,'center',inn);
+    // circulating cooled air
+    for(let i=0;i<22;i++){
+      const a=((t*0.12+i/22)%1)*Math.PI*2;
+      dot(405+135*Math.cos(a), 535+245*Math.sin(a), 4, `rgba(165,225,255,${0.7*inn})`);
+    }
+  }
+}
+
+function drawLabels(t){
+  const hi=(a,b)=>(t>=a&&t<b)?'#ffe08a':'#c3d0e8';
+  text('COMPRESSOR',900,998,23,hi(2.5,6.5),700,'center');
+  text('CONDENSER COILS',966,230,23,hi(6.5,10.5),700,'center');
+  text('(outside, at the back)',966,258,19,'#8fa2c4',500,'center');
+  text('CAPILLARY TUBE',930,757,23,hi(10.5,13.5),700);
+  text('(very narrow)',930,784,19,'#8fa2c4');
+  line(925,742,874,566,hi(10.5,13.5),2);
+  text('EVAPORATOR COILS',650,646,21,hi(13.5,18.2),700,'center');
+  text('(inside)',650,670,19,'#a9c4e4',500,'center');
+}
+
+function drawTracer(t){
+  if(t<1.6) return;
+  let s=0,u=0;
+  if(t>=2.5){
+    const k=TRACK.find(k=>t>=k[1]&&t<k[2]) || TRACK[TRACK.length-1];
+    s=k[0]; u=clamp((t-k[1])/(k[2]-k[1]));
+    if(t>=18.2) u=0;
+  }
+  const p=at(SEC[s],u), temp=t>=18.2?0.35:SEC[s].temp(u);
+  const pulse=(Math.sin(t*7)+1)/2, a=ease((t-1.6)/0.4);
+  g.save(); g.globalAlpha=a;
+  g.shadowColor='#fff'; g.shadowBlur=28;
+  dot(...p,15,'#fff');
+  g.shadowBlur=0;
+  dot(...p,10,tcol(temp));
+  g.beginPath(); g.arc(p[0],p[1],23+pulse*8,0,7); g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=3; g.stroke();
+  g.restore();
+}
+
+/* ---------- right panel ---------- */
+const CAPS=[
+  [0,2.5,'','A fridge moves heat',['It doesn\u2019t add \u201Ccold\u201D. A fluid called','refrigerant carries heat out of the box.','Let\u2019s follow it around once.']],
+  [2.5,6.5,'STEP 1  \u00B7  COMPRESSOR','Squeeze',['The compressor squeezes the gas.','Its pressure and temperature shoot up,','making it hotter than the kitchen.']],
+  [6.5,10.5,'STEP 2  \u00B7  CONDENSER','Release heat',['Heat flows from the hot coils into','the room. The refrigerant cools and','condenses into a warm liquid.']],
+  [10.5,13.5,'STEP 3  \u00B7  CAPILLARY TUBE','Drop the pressure',['Leaving the narrow tube, pressure is low.','Some liquid flashes to gas, and the','mixture turns very cold.']],
+  [13.5,18.2,'STEP 4  \u00B7  EVAPORATOR','Soak up heat',['The cold liquid boils, absorbing heat','from the air inside. That cooled air','takes heat from your food.']],
+  [18.2,99,'AND REPEAT','Heat out, food cold',['The gas returns to the compressor.','Each lap carries more heat from','inside the fridge into your kitchen.']]
+];
+function drawCaption(t){
+  CAPS.forEach(([a,b,k,h,ls],i)=>{
+    if(t<a-0.01||t>=b) return;
+    const al=(i===0?1:ease((t-a)/0.35))*(b>90?1:ease((b-t)/0.2));
+    const dy=(1-al)*14;
+    text(k,1220,208+dy,25,'#ffd166',800,'left',al);
+    text(h,1220,278+dy,60,'#ffffff',800,'left',al);
+    ls.forEach((l,j)=>text(l,1220,342+j*45+dy,31,'#c6d5ee',500,'left',al));
+  });
+}
+
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// liquid resting positions, filled from the bottom of the close-up
+const LIQ=[];
+for(let row=0; LIQ.length<60; row++){
+  const y=138-row*22;
+  const half=Math.sqrt(155*155-y*y);
+  for(let x=-half+10+(row%2)*10; x<=half-8 && LIQ.length<60; x+=23) LIQ.push([x,y]);
+}
+function drawCloseUp(t){
+  const P=keys(t,[[2.6,0.2],[4.1,0.92],[11,0.92],[12.8,0.18]]);
+  const T=keys(t,[[2.6,0.35],[4.1,0.97],[6.7,0.95],[10.4,0.58],[11,0.58],[12.8,0.05],[16.6,0.18],[18.2,0.35]]);
+  const L=keys(t,[[6.8,0],[10.4,1],[11.2,1],[12.8,0.76],[13.6,0.76],[16.8,0]]);
+  const cx=1390, cy=720, R=170;
+  text('CLOSE-UP OF THE REFRIGERANT',cx,520,21,'#8fa2c4',700,'center');
+  dot(cx,cy,R,'#0d1a30');
+  const spread=lerp(152,98,P), speed=0.7+T*1.8;
+  const nLiq=L*60;
+  for(let i=0;i<60;i++){
+    const r=Math.sqrt((i+0.5)/60)*spread, a=i*2.39996+Math.sin(t*0.5+i)*0.5;
+    const gx=r*Math.cos(a)+Math.sin(t*speed*2.3+rnd(i)*7)*12;
+    const gy=r*Math.sin(a)+Math.cos(t*speed*2.7+rnd(i+99)*7)*12;
+    const q=ease(nLiq-i);
+    const lx=LIQ[i][0]+Math.sin(t*5+i)*1.8, ly=LIQ[i][1]+Math.cos(t*6+i*2)*1.8;
+    dot(cx+lerp(gx,lx,q), cy+lerp(gy,ly,q), 9.5, tcol(T));
+  }
+  g.beginPath(); g.arc(cx,cy,R,0,7); g.strokeStyle='#dbe7fb'; g.lineWidth=5; g.stroke();
+  const state=L<0.04?'GAS':L>0.96?'LIQUID':'LIQUID + GAS';
+  text(state,cx,935,32,'#ffffff',800,'center');
+
+  const gauge=(x,v,name,col,word)=>{
+    box(x,575,34,290,17,'#0d1a30','#3a5078');
+    const h=Math.max(34,290*v);
+    box(x,865-h,34,h,17,col);
+    text(name,x+17,550,20,'#8fa2c4',700,'center');
+    text(word,x+17,903,24,'#eaf2ff',700,'center');
+  };
+  gauge(1640,P,'PRESSURE','#b9a4ff',P>0.55?'High':'Low');
+  gauge(1770,Math.max(0.1,T),'TEMP.',tcol(T),T>0.75?'Hot':T>0.45?'Warm':T>0.25?'Cool':'Cold');
+}
+
+function drawProgress(t){
+  const steps=[['1 Squeeze',2.5,6.5],['2 Release heat',6.5,10.5],['3 Drop pressure',10.5,13.5],['4 Absorb heat',13.5,18.2]];
+  steps.forEach(([n,a,b],i)=>{
+    const x=1220+i*165, u=clamp((t-a)/(b-a)), on=t>=a&&t<b;
+    box(x,995,150,8,4,'#263759');
+    if(u>0) box(x,995,Math.max(8,150*u),8,4,'#ffd166');
+    text(n,x,1037,19,on?'#ffffff':'#7f93b5',on?800:500);
+  });
+}
+
+function render(t){
+  drawBackground();
+  text('How a fridge keeps food cold',220,102,54,'#ffffff',800);
+  text('Simplified side view',1860,102,22,'#6f83a8',500,'right');
+  drawFridge(t);
+  drawPipes(t);
+  drawCompressor(t);
+  drawHeat(t);
+  drawLabels(t);
+  drawTracer(t);
+  drawCaption(t);
+  drawCloseUp(t);
+  drawProgress(t);
+}
+
+/* ---------- playback ---------- */
+let start=null;
+function frame(now){
+  if(start===null) start=now;
+  render(Math.min(DUR,(now-start)/1000));
+  requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='r') start=null;
+  if(k==='f') document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

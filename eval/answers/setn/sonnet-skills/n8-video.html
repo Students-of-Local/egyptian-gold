@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple vs. compound interest</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1422;overflow:hidden}
+  svg{display:block;width:100vw;height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+  text{fill:#f3f6fb}
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"></svg>
+<script>
+const DUR = 20;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("stage");
+const SIM = "#5ab4ff", COM = "#ff9d3c", DIM = "#aab6ca", BG = "#0d1422";
+const STEP = ["#4fe0c0", "#ffe266", "#ff7eb6", "#9be15d"];
+const NAMES = ["First year", "Second year", "Snowball", "Year 30"];
+const STARTS = [3, 7.2, 11.4, 15.6, 20];
+
+function el(tag, attrs = {}, parent = svg, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const txt = (parent, x, y, s, size, extra = {}) =>
+  el("text", Object.assign({x, y, "font-size": size}, extra), parent, s);
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const lerp = (a, b, p) => a + (b - a) * p;
+const money = v => "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const simple = n => 1000 + 70 * n;
+const compound = n => 1000 * Math.pow(1.07, n);
+
+el("rect", {x: 0, y: 0, width: 1920, height: 1080, fill: BG});
+
+/* ---------- chart ---------- */
+const chart = el("g");
+const zoomTicks = el("g", {}, chart), fullTicks = el("g", {}, chart);
+function makeTicks(group, yVals, xVals) {
+  return {
+    y: yVals.map(v => ({v,
+      line: el("line", {x1: 250, x2: 1390, stroke: "#26334d", "stroke-width": 2}, group),
+      label: txt(group, 230, 0, "$" + v.toLocaleString("en-US"), 38, {"text-anchor": "end", style: "fill:" + DIM})})),
+    x: xVals.map(v => ({v,
+      label: txt(group, 0, 756, v === 0 ? "Year 0" : String(v), 38, {"text-anchor": "middle", style: "fill:" + DIM})}))
+  };
+}
+const zt = makeTicks(zoomTicks, [1000, 1040, 1080, 1120, 1160], [0, 1, 2]);
+const ft = makeTicks(fullTicks, [0, 2000, 4000, 6000, 8000], [0, 10, 20, 30]);
+el("path", {d: "M250 250V710H1390", fill: "none", stroke: "#6c7a96", "stroke-width": 4}, chart);
+
+const yearText = txt(chart, 250, 218, "Year 0", 56, {"font-weight": 800});
+const zoomNote = txt(chart, 540, 214, "ZOOMED IN: axis starts at $1,000", 38, {style: "fill:#ffe266"});
+
+const refG = el("g", {}, chart);
+const refLine = el("line", {x1: 250, x2: 1390, stroke: SIM, "stroke-width": 4, "stroke-dasharray": "14 12"}, refG);
+const refText = txt(refG, 270, 0, "Simple's year 30: $3,100", 40, {style: "fill:" + SIM});
+
+const compPath = el("path", {fill: "none", stroke: COM, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round"}, chart);
+const simPath = el("path", {fill: "none", stroke: SIM, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round"}, chart);
+
+function account(name, color) {
+  const g = el("g", {}, chart);
+  return {
+    leader: el("line", {stroke: color, "stroke-width": 3, "stroke-dasharray": "4 8"}, g),
+    dot: el("circle", {r: 11, fill: color}, g),
+    arrow: el("path", {d: "M0 -46L16 -20H-16Z", fill: color}, g),
+    name: txt(g, 1450, 0, name, 40, {"font-weight": 700, style: "fill:" + color}),
+    bal: txt(g, 1450, 0, "", 58, {"font-weight": 800}),
+    gain: txt(g, 1450, 0, "", 38, {style: "fill:" + color})
+  };
+}
+const aSim = account("Simple", SIM), aCom = account("Compound", COM);
+
+/* year 1 interest marker */
+const first = el("g", {}, chart);
+const firstArrow = el("path", {stroke: STEP[0], "stroke-width": 6, fill: "none"}, first);
+txt(first, 856, 648, "+$70 for both", 44, {"font-weight": 700, style: "fill:" + STEP[0]});
+
+/* year 2 key moment */
+const key = el("g", {}, chart);
+el("rect", {x: 300, y: 262, width: 600, height: 182, rx: 18, fill: "#1d2438", stroke: STEP[1], "stroke-width": 5}, key);
+txt(key, 600, 316, "Interest on interest", 44, {"text-anchor": "middle"});
+txt(key, 600, 421, "+$4.90", 108, {"text-anchor": "middle", "font-weight": 800, style: "fill:" + STEP[1]});
+const keyArrow = el("path", {fill: "none", stroke: STEP[1], "stroke-width": 5}, key);
+const keyRing = el("circle", {r: 30, fill: "none", stroke: STEP[1], "stroke-width": 5}, key);
+
+/* final gap and recap */
+const gap = el("g", {}, chart);
+const gapBracket = el("path", {fill: "none", stroke: STEP[3], "stroke-width": 5}, gap);
+txt(gap, 1450, 438, "Gap $4,512.26", 40, {"font-weight": 800, style: "fill:" + STEP[3]});
+const recap = el("g", {}, chart);
+el("rect", {x: 270, y: 250, width: 680, height: 244, rx: 16, fill: "#1d2438"}, recap);
+["1  Year 1: both $1,070", "2  Year 2: +$4.90 extra", "3  Year 17: past $3,100", "4  Year 30: $7,612 vs $3,100"]
+  .forEach((s, i) => txt(recap, 300, 303 + i * 54, s, 40, {"font-weight": 700, style: "fill:" + STEP[i] + ";white-space:pre"}));
+
+/* ---------- step strip ---------- */
+const strip = el("g");
+const cells = NAMES.map((n, i) => {
+  const x = 96 + i * 436;
+  return {
+    box: el("rect", {x, y: 96, width: 420, height: 62, rx: 12, "stroke-width": 3, stroke: STEP[i]}, strip),
+    label: txt(strip, x + 210, 140, (i + 1) + "  " + n, 36, {"text-anchor": "middle", "font-weight": 700, style: "white-space:pre"})
+  };
+});
+
+/* ---------- captions ---------- */
+const band = el("rect", {x: 96, y: 778, width: 1728, height: 206, rx: 18, fill: "#172136"});
+const CAPS = [
+  ["In year one, both accounts earn $70.", "7% of $1,000 is $70, so both balances reach $1,070."],
+  ["Compound now earns interest on its first $70.", "Simple adds $70, but compound adds $74.90, since 7% of $70 is $4.90."],
+  ["Each year, compound interest builds a bigger base.", "By year 17, compound has passed simple's entire 30-year total of $3,100."],
+  ["By year 30, compound finishes $4,512.26 ahead.", "Assumes a fixed 7%, yearly compounding, and no withdrawals, taxes or fees."]
+];
+const caps = CAPS.map((c, i) => {
+  const g = el("g");
+  txt(g, 960, 830, "Step " + (i + 1) + ": " + NAMES[i], 44, {"text-anchor": "middle", "font-weight": 800, style: "fill:" + STEP[i]});
+  txt(g, 960, 905, c[0], 58, {"text-anchor": "middle", "font-weight": 700});
+  txt(g, 960, 960, c[1], 36, {"text-anchor": "middle", style: "fill:" + DIM});
+  return g;
+});
+
+/* ---------- title ---------- */
+const title = el("g");
+txt(title, 960, 380, "Simple vs. compound interest", 120, {"text-anchor": "middle", "font-weight": 800});
+txt(title, 960, 500, "Watch $1,000 grow at 7% a year for 30 years.", 58, {"text-anchor": "middle"});
+NAMES.forEach((n, i) => txt(title, 312 + i * 432, 690, (i + 1) + "  " + n, 44,
+  {"text-anchor": "middle", "font-weight": 700, style: "fill:" + STEP[i] + ";white-space:pre"}));
+
+/* ---------- clock ---------- */
+function yearAt(t) {
+  if (t < 7.5)  return ease(ramp(t, 3.5, 4.7));
+  if (t < 12.4) return 1 + ease(ramp(t, 7.5, 8.6));
+  if (t < 15.7) return 2 + 15 * ramp(t, 12.4, 14.4);
+  return 17 + 13 * ramp(t, 15.7, 17.2);
+}
+
+function render(t) {
+  const year = yearAt(t);
+  const n = Math.floor(year + 1e-6);                // interest is credited once a year
+  const z = ease(ramp(t, 11.4, 12.4));              // zoom out
+  const xmax = lerp(2, 30, z), lo = lerp(1000, 0, z), hi = lerp(1160, 8000, z);
+  const X = v => 250 + 1140 * v / xmax;
+  const Y = v => 710 - 460 * (v - lo) / (hi - lo);
+
+  title.style.opacity = 1 - ramp(t, 2.8, 3.1);
+  const sceneIn = ease(ramp(t, 2.95, 3.4));
+  chart.style.opacity = strip.style.opacity = band.style.opacity = sceneIn;
+
+  [[zt, zoomTicks, 1 - ramp(z, 0, .4)], [ft, fullTicks, ramp(z, .6, 1)]].forEach(([set_, group, op]) => {
+    group.style.opacity = op;
+    set_.y.forEach(k => {
+      const y = Y(k.v), inside = y >= 249 && y <= 711;
+      k.line.style.display = k.label.style.display = inside ? "" : "none";
+      set(k.line, {y1: y, y2: y});
+      set(k.label, {y: y + 13});
+    });
+    set_.x.forEach(k => {
+      k.label.style.display = k.v <= xmax + .01 ? "" : "none";
+      set(k.label, {x: X(k.v)});
+    });
+  });
+
+  yearText.textContent = "Year " + n;
+  zoomNote.style.opacity = 1 - ramp(t, 11.4, 11.8);
+
+  function path(f) {
+    let d = "M" + X(0) + " " + Y(f(0));
+    for (let i = 1; i <= n; i++) d += "L" + X(i) + " " + Y(f(i));
+    let tipV = f(n);
+    if (year > n) {
+      tipV = lerp(f(n), f(n + 1), year - n);
+      d += "L" + X(year) + " " + Y(tipV);
+    }
+    return {d, x: X(year), y: Y(tipV)};
+  }
+  const s = path(simple), c = path(compound);
+  simPath.setAttribute("d", s.d);
+  compPath.setAttribute("d", c.d);
+
+  const ys = clamp(s.y, 470, 630), yc = clamp(c.y, 310, ys - 160);
+  const moving = Math.abs(yearAt(t + .03) - year) > .001;
+  [[aSim, s, ys, simple], [aCom, c, yc, compound]].forEach(([a, p, ly, f]) => {
+    set(a.dot, {cx: p.x, cy: p.y});
+    set(a.arrow, {transform: `translate(${p.x} ${p.y})`});
+    a.arrow.style.display = moving ? "" : "none";
+    set(a.leader, {x1: p.x + 14, y1: p.y, x2: 1436, y2: ly});
+    set(a.name, {y: ly - 34});
+    set(a.bal, {y: ly + 22});
+    set(a.gain, {y: ly + 68});
+    a.bal.textContent = money(f(n));
+    a.gain.textContent = n === 0 ? "starting amount" : "+" + money(f(n) - f(n - 1)) + " this year";
+  });
+
+  /* step 1 */
+  first.style.opacity = ease(ramp(t, 4.7, 5.2)) * (1 - ramp(t, 7.1, 7.4));
+  const x1 = X(1), top = Y(1070);
+  firstArrow.setAttribute("d", `M${x1} 706V${top + 18}M${x1 - 16} ${top + 40}L${x1} ${top + 18}L${x1 + 16} ${top + 40}`);
+
+  /* step 2: everything holds from 8.6 s while the extra $4.90 is shown */
+  key.style.opacity = ease(ramp(t, 8.6, 9.05)) * (1 - ramp(t, 11.15, 11.45));
+  const gx = X(2), gy = (Y(compound(2)) + Y(simple(2))) / 2;
+  set(keyRing, {cx: gx, cy: gy});
+  keyArrow.setAttribute("d", `M900 ${gy}H${gx - 34}M${gx - 56} ${gy - 15}L${gx - 34} ${gy}L${gx - 56} ${gy + 15}`);
+
+  /* step 3 */
+  refG.style.opacity = ease(ramp(t, 12.4, 12.9)) * (1 - ramp(t, 15.5, 15.9));
+  set(refLine, {y1: Y(3100), y2: Y(3100)});
+  set(refText, {y: Y(3100) - 18});
+
+  /* step 4 */
+  gap.style.opacity = ease(ramp(t, 17.2, 17.7));
+  recap.style.opacity = ease(ramp(t, 17.3, 17.8));
+  gapBracket.setAttribute("d", `M1398 ${Y(compound(30))}H1418V${Y(simple(30))}H1398`);
+
+  /* strip and captions */
+  let cur = 0;
+  for (let i = 0; i < 4; i++) if (t >= STARTS[i]) cur = i;
+  cells.forEach((cell, i) => {
+    set(cell.box, {fill: i === cur ? STEP[i] : BG});
+    cell.label.style.fill = i === cur ? BG : STEP[i];
+  });
+  caps.forEach((g, i) => {
+    const a = STARTS[i], b = STARTS[i + 1];
+    const fadeIn = ease(ramp(t, a - .05, a + .3));
+    const fadeOut = i === 3 ? 1 : 1 - ramp(t, b - .2, b + .05);
+    g.style.opacity = fadeIn * fadeOut;
+  });
+}
+
+let t0 = null, raf;
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const t = Math.min((now - t0) / 1000, DUR);
+  render(t);
+  if (t < DUR) raf = requestAnimationFrame(frame);
+}
+function play() { cancelAnimationFrame(raf); t0 = null; render(0); raf = requestAnimationFrame(frame); }
+window.seek = t => { cancelAnimationFrame(raf); render(t); };
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "r") play(); });
+const q = new URLSearchParams(location.search);
+q.has("t") ? render(+q.get("t")) : play();
+</script>
+</body>
+</html>

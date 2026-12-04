@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saltmarsh Tacos: weekly stops, menu, and catering</title>
+  <meta name="description" content="Weekly stops, corn-tortilla taco menu with prices, and catering details for Saltmarsh Tacos food truck. Card and cash at the window, Tuesday to Sunday.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saltmarsh Tacos">
+  <meta property="og:title" content="Saltmarsh Tacos: weekly stops, menu, and catering">
+  <meta property="og:description" content="See where Saltmarsh Tacos is parked Tuesday to Sunday, read the menu with prices, and email about catering for 30 or more.">
+  <meta property="og:image:alt" content="Saltmarsh Tacos food truck with striped serving awning by the marsh, weekly stops Tuesday to Sunday, and any three tacos for $14.00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Saltmarsh Tacos food truck with striped serving awning by the marsh, weekly stops Tuesday to Sunday, and any three tacos for $14.00">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%230E5A58'/%3E%3Cpath d='M12 40C12 24 21 14 32 14C43 14 52 24 52 40Z' fill='%23F6F2E9'/%3E%3Cpath d='M12 46C18 42 24 42 32 46C40 50 46 50 52 46V52C46 56 40 56 32 52C24 48 18 48 12 52Z' fill='%23D6A84E'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0E5A58">
+  <style>
+    :root {
+      --bg: #F6F2E9;
+      --surface: #ECE5D6;
+      --surface-sea: #E4EFEA;
+      --ink: #162426;
+      --ink-muted: #465658;
+      --accent: #0E5A58;
+      --accent-hover: #0A4442;
+      --rule: #CFC7B6;
+      --rule-sea: #B7CFC5;
+      --tag-gf-bg: #EFE2BF;
+      --tag-gf-ink: #573C06;
+      --tag-vg-bg: #D8ECE0;
+      --tag-vg-ink: #134A30;
+      --tag-v-bg: #DAEAF0;
+      --tag-v-ink: #174961;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      border-radius: 12px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+      min-width: 0;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      transition: color 160ms ease-out;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      overflow: hidden;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .hero-masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.2vw, 72px);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .today-bar {
+      min-width: 0;
+    }
+
+    .today-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .status-dot.is-open {
+      background-color: var(--accent);
+    }
+
+    .today-detail {
+      margin: 4px 0 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .today-hours {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-body {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      border-radius: 12px;
+      transition: background-color 160ms ease-out;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .link-secondary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 0;
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 160ms ease-out;
+    }
+
+    .link-secondary:hover {
+      color: var(--accent-hover);
+    }
+
+    .hero-visual {
+      min-width: 0;
+    }
+
+    .truck-frame {
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      background-color: #EFE8D8;
+    }
+
+    .truck-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      border-top: 1px solid var(--rule);
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 65ch;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Stops schedule */
+    .stops-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .stops-intro {
+      min-width: 0;
+    }
+
+    .stops-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .stop-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 16px 12px;
+      border-left: 4px solid transparent;
+      border-bottom: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .stop-row.is-today {
+      background-color: var(--surface-sea);
+      border-left-color: var(--accent);
+    }
+
+    .stop-day {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .stop-today-note {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    .stop-hours {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    .stop-hours.is-closed {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .stop-place {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .stop-weather {
+      color: var(--ink-muted);
+    }
+
+    /* Menu */
+    .menu-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .menu-head h2 {
+      margin: 0;
+    }
+
+    .filter-bar {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      width: 100%;
+      border-bottom: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .filter-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+      padding: 8px 4px;
+      min-height: 44px;
+      min-width: 44px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    .filter-count {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .menu-group {
+      min-width: 0;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .menu-item[hidden] {
+      display: none;
+    }
+
+    .item-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .item-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-gf {
+      background-color: var(--tag-gf-bg);
+      color: var(--tag-gf-ink);
+    }
+
+    .tag-vg {
+      background-color: var(--tag-vg-bg);
+      color: var(--tag-vg-ink);
+    }
+
+    .tag-v {
+      background-color: var(--tag-v-bg);
+      color: var(--tag-v-ink);
+    }
+
+    .item-price {
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deal-card {
+      margin-top: 24px;
+      padding: 16px 24px;
+      background-color: var(--surface-sea);
+      border: 1px solid var(--rule-sea);
+      border-radius: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .deal-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .deal-price {
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dietary-key {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .key-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .key-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .payment-note {
+      margin: 16px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Catering */
+    .catering-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .catering-copy {
+      min-width: 0;
+    }
+
+    .catering-action {
+      margin-top: 24px;
+    }
+
+    .catering-card {
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .fact-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .fact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fact-row:first-child {
+      padding-top: 0;
+    }
+
+    .fact-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .fact-row dt {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .fact-row dd {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .fact-row dd a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 160ms ease-out;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Responsive breakpoints */
+    @media (min-width: 640px) {
+      .wrap {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .filter-bar {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .filter-tabs {
+        width: auto;
+        border-bottom: 0;
+        gap: 4px 24px;
+      }
+
+      .filter-count {
+        padding-bottom: 4px;
+      }
+
+      .stop-row {
+        grid-template-columns: 152px 164px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 64px;
+      }
+
+      .hero-masthead {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .today-bar {
+        text-align: right;
+      }
+
+      .today-label {
+        justify-content: flex-end;
+      }
+
+      .hero-body {
+        margin-top: 32px;
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        gap: 48px;
+      }
+
+      .section {
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+
+      .stops-layout {
+        grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+        gap: 48px;
+      }
+
+      .menu-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 48px;
+      }
+
+      .catering-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 48px;
+      }
+
+      .fact-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="12" fill="#0E5A58"/>
+          <path d="M12 40C12 24 21 14 32 14C43 14 52 24 52 40Z" fill="#F6F2E9"/>
+          <path d="M12 46C18 42 24 42 32 46C40 50 46 50 52 46V52C46 56 40 56 32 52C24 48 18 48 12 52Z" fill="#D6A84E"/>
+        </svg>
+        <span>Saltmarsh Tacos</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#stops">Stops</a>
+        <a href="#menu">Menu</a>
+        <a href="#catering">Catering</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="hero-masthead">
+          <h1 id="hero-heading">Saltmarsh Tacos</h1>
+          <div class="today-bar" aria-live="polite">
+            <span class="today-label">
+              <span class="status-dot" id="today-dot" aria-hidden="true"></span>
+              <span id="today-status">This week's schedule</span>
+            </span>
+            <p class="today-detail" id="today-detail">Open Tuesday to Sunday; closed Monday.</p>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="hero-lead">Corn-tortilla tacos served from the truck window, Tuesday to Sunday across four stops. Card and cash accepted.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#stops">See this week's stops</a>
+              <a class="link-secondary" href="#menu">Read the menu</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="truck-frame">
+              <svg class="truck-svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="Illustration of the Saltmarsh Tacos food truck parked on a timber quay by the marsh with its striped serving awning open">
+                <!-- Warm salt-air sky -->
+                <rect width="680" height="340" fill="#EFE8D8"/>
+                <!-- Low sun disc -->
+                <circle cx="578" cy="70" r="32" fill="#E4C882"/>
+                <!-- Distant marsh bank -->
+                <path d="M0 232 Q120 218 240 228 T490 222 T680 230 L680 340 L0 340 Z" fill="#D8E5DF"/>
+                <!-- Distant marsh tufts -->
+                <g stroke="#9EB9B0" stroke-width="2" stroke-linecap="round" fill="none">
+                  <path d="M96 226 L92 212 M102 226 L104 210 M108 226 L114 214"/>
+                  <path d="M556 225 L552 212 M562 225 L564 210 M568 225 L574 214"/>
+                </g>
+                <!-- Harbor water band -->
+                <rect x="0" y="278" width="680" height="62" fill="#BBD1C9"/>
+                <path d="M36 300 H134 M186 314 H296 M378 298 H474 M524 318 H636 M114 328 H206 M442 328 H540" stroke="#F6F2E9" stroke-width="3" stroke-linecap="round"/>
+                <!-- Timber quay apron -->
+                <rect x="0" y="258" width="680" height="22" fill="#D5C8AE"/>
+                <line x1="0" y1="258" x2="680" y2="258" stroke="#162426" stroke-width="2.5"/>
+                <line x1="0" y1="280" x2="680" y2="280" stroke="#162426" stroke-width="2"/>
+                <line x1="92" y1="269" x2="152" y2="269" stroke="#B7A98E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="330" y1="269" x2="404" y2="269" stroke="#B7A98E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="538" y1="269" x2="610" y2="269" stroke="#B7A98E" stroke-width="2" stroke-linecap="round"/>
+                <!-- Quay pilings -->
+                <rect x="42" y="280" width="14" height="34" fill="#8C7E66"/>
+                <rect x="212" y="280" width="14" height="28" fill="#8C7E66"/>
+                <rect x="454" y="280" width="14" height="30" fill="#8C7E66"/>
+                <rect x="618" y="280" width="14" height="34" fill="#8C7E66"/>
+
+                <!-- Left marsh reeds -->
+                <g stroke="#0E5A58" stroke-width="3.5" stroke-linecap="round" fill="none">
+                  <path d="M46 258 C44 224 36 202 28 180"/>
+                  <path d="M60 258 C62 222 68 196 78 172"/>
+                  <path d="M74 258 C78 232 86 212 94 196"/>
+                  <path d="M32 258 C28 234 20 216 14 202"/>
+                </g>
+                <g fill="#573C06">
+                  <ellipse cx="28" cy="184" rx="3.5" ry="9" transform="rotate(-18 28 184)"/>
+                  <ellipse cx="77" cy="176" rx="3.5" ry="9" transform="rotate(16 77 176)"/>
+                </g>
+
+                <!-- Right marsh reeds -->
+                <g stroke="#0E5A58" stroke-width="3" stroke-linecap="round" fill="none">
+                  <path d="M624 258 C628 232 636 212 644 194"/>
+                  <path d="M640 258 C646 234 656 216 666 204"/>
+                  <path d="M610 258 C606 238 600 224 594 212"/>
+                </g>
+
+                <!-- Roof pennant -->
+                <line x1="178" y1="74" x2="178" y2="40" stroke="#162426" stroke-width="3" stroke-linecap="round"/>
+                <path d="M178 42 L230 52 L178 62 Z" fill="#D6A84E" stroke="#162426" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Truck shadow -->
+                <rect x="132" y="253" width="424" height="6" rx="3" fill="#B5A992"/>
+
+                <!-- Truck main body -->
+                <path d="M144 84 H448 Q458 84 462 94 L474 132 H524 Q540 132 542 148 L546 232 Q546 240 538 240 H144 Q134 240 134 230 V94 Q134 84 144 84 Z" fill="#FAF6EE" stroke="#162426" stroke-width="3"/>
+
+                <!-- Teal lower body stripe -->
+                <path d="M136 190 H544 L546 230 Q546 238 538 238 H144 Q136 238 136 230 Z" fill="#0E5A58"/>
+                <!-- Warm gold trim line -->
+                <rect x="136" y="182" width="407" height="8" fill="#D6A84E"/>
+                <line x1="136" y1="182" x2="543" y2="182" stroke="#162426" stroke-width="2"/>
+                <line x1="136" y1="190" x2="544" y2="190" stroke="#162426" stroke-width="2"/>
+
+                <!-- Cab windshield and door -->
+                <path d="M454 100 H500 L518 142 H454 Z" fill="#DAEAF0" stroke="#162426" stroke-width="2.5" stroke-linejoin="round"/>
+                <line x1="444" y1="84" x2="444" y2="238" stroke="#162426" stroke-width="2.5"/>
+                <rect x="456" y="158" width="18" height="6" rx="3" fill="#162426"/>
+                <!-- Headlight and bumpers -->
+                <rect x="534" y="202" width="10" height="16" rx="2" fill="#E4C882" stroke="#162426" stroke-width="2"/>
+                <rect x="538" y="226" width="16" height="12" rx="4" fill="#162426"/>
+                <rect x="126" y="226" width="14" height="12" rx="4" fill="#162426"/>
+
+                <!-- Serving window opening -->
+                <rect x="168" y="108" width="240" height="66" rx="4" fill="#162426"/>
+                <rect x="172" y="112" width="232" height="58" fill="#2A4042"/>
+                <!-- Hanging paper order tickets inside window -->
+                <rect x="190" y="118" width="18" height="24" rx="2" fill="#F6F2E9"/>
+                <rect x="214" y="118" width="18" height="28" rx="2" fill="#F6F2E9"/>
+                <rect x="238" y="118" width="18" height="22" rx="2" fill="#E4C882"/>
+                <!-- Tacos & hibiscus cup on window counter -->
+                <path d="M294 170 C294 154 304 146 316 146 C328 146 338 154 338 170 Z" fill="#D6A84E"/>
+                <path d="M301 170 C301 160 308 154 316 154 C324 154 331 160 331 170 Z" fill="#0E5A58"/>
+                <path d="M352 170 L356 148 H378 L382 170 Z" fill="#B5483A"/>
+                <line x1="367" y1="148" x2="371" y2="136" stroke="#F6F2E9" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Serving counter shelf -->
+                <rect x="160" y="170" width="256" height="10" rx="3" fill="#D5C8AE" stroke="#162426" stroke-width="2.5"/>
+
+                <!-- Striped serving awning -->
+                <g stroke="#162426" stroke-width="2.5" stroke-linejoin="round">
+                  <polygon points="160,88 416,88 428,118 148,118" fill="#F6F2E9"/>
+                  <polygon points="160,88 202,88 194,118 148,118" fill="#0E5A58"/>
+                  <polygon points="245,88 288,88 288,118 241,118" fill="#0E5A58"/>
+                  <polygon points="331,88 374,88 382,118 335,118" fill="#0E5A58"/>
+                </g>
+                <!-- Scalloped awning valance -->
+                <path d="M148 118 Q171 130 194 118 Q218 130 241 118 Q265 130 288 118 Q312 130 335 118 Q358 130 382 118 Q405 130 428 118" fill="none" stroke="#162426" stroke-width="2.5"/>
+
+                <!-- Side panel taco-and-wave stamp -->
+                <g transform="translate(296 198)">
+                  <path d="M0 24 C0 10 9 2 20 2 C31 2 40 10 40 24 Z" fill="#F6F2E9"/>
+                  <path d="M0 29 C6 25 13 25 20 29 C27 33 34 33 40 29" fill="none" stroke="#D6A84E" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Wheels -->
+                <g>
+                  <circle cx="214" cy="240" r="30" fill="#162426"/>
+                  <circle cx="214" cy="240" r="16" fill="#EFE8D8"/>
+                  <circle cx="214" cy="240" r="6" fill="#0E5A58"/>
+                  <circle cx="480" cy="240" r="30" fill="#162426"/>
+                  <circle cx="480" cy="240" r="16" fill="#EFE8D8"/>
+                  <circle cx="480" cy="240" r="6" fill="#0E5A58"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stops" aria-labelledby="stops-heading">
+      <div class="wrap stops-layout">
+        <div class="stops-intro">
+          <h2 id="stops-heading">Find the truck this week</h2>
+          <p class="section-note">Walk-up window only. There is no phone number, no online ordering, and no delivery.</p>
+        </div>
+
+        <ol class="stops-list" id="stops-list">
+          <li class="stop-row" data-day="1">
+            <div class="stop-day">Monday</div>
+            <div class="stop-hours is-closed">Closed</div>
+            <div class="stop-place" aria-hidden="true"></div>
+          </li>
+          <li class="stop-row" data-day="2">
+            <div class="stop-day">Tuesday</div>
+            <div class="stop-hours">11:00 to 14:00</div>
+            <div class="stop-place">Ferry Landing car park</div>
+          </li>
+          <li class="stop-row" data-day="3">
+            <div class="stop-day">Wednesday</div>
+            <div class="stop-hours">11:00 to 14:00</div>
+            <div class="stop-place">Ferry Landing car park</div>
+          </li>
+          <li class="stop-row" data-day="4">
+            <div class="stop-day">Thursday</div>
+            <div class="stop-hours">16:00 to 20:00</div>
+            <div class="stop-place">Harbor Street Brewing</div>
+          </li>
+          <li class="stop-row" data-day="5">
+            <div class="stop-day">Friday</div>
+            <div class="stop-hours">16:00 to 21:00</div>
+            <div class="stop-place">Harbor Street Brewing</div>
+          </li>
+          <li class="stop-row" data-day="6">
+            <div class="stop-day">Saturday</div>
+            <div class="stop-hours">09:00 to 13:00</div>
+            <div class="stop-place">Old Quay farmers market</div>
+          </li>
+          <li class="stop-row" data-day="0">
+            <div class="stop-day">Sunday</div>
+            <div class="stop-hours">12:00 to 16:00</div>
+            <div class="stop-place">Pike Beach overlook, <span class="stop-weather">weather permitting</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="menu" aria-labelledby="menu-heading">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2 id="menu-heading">Menu and prices</h2>
+          <p class="section-note">All tacos come on corn tortillas.</p>
+          <div class="filter-bar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter menu by dietary mark">
+              <button class="filter-tab" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="gf">Gluten free</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="vg">Vegan</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="v">Vegetarian</button>
+            </div>
+            <p class="filter-count" id="filter-count" aria-live="polite">Showing all 8 items</p>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-group">
+            <h3>Tacos</h3>
+            <ul class="menu-list" id="tacos-list">
+              <li class="menu-item" data-tags="">
+                <div class="item-main">
+                  <span class="item-name">Beer-battered cod taco</span>
+                </div>
+                <span class="item-price">$5.50</span>
+              </li>
+              <li class="menu-item" data-tags="gf">
+                <div class="item-main">
+                  <span class="item-name">Grilled shrimp taco</span>
+                  <span class="item-tags">
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$6.00</span>
+              </li>
+              <li class="menu-item" data-tags="gf">
+                <div class="item-main">
+                  <span class="item-name">Carnitas taco</span>
+                  <span class="item-tags">
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$5.00</span>
+              </li>
+              <li class="menu-item" data-tags="vg gf">
+                <div class="item-main">
+                  <span class="item-name">Charred cauliflower taco</span>
+                  <span class="item-tags">
+                    <span class="tag tag-vg" aria-label="Vegan">VG</span>
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$4.50</span>
+              </li>
+              <li class="menu-item" data-tags="vg gf">
+                <div class="item-main">
+                  <span class="item-name">Black bean and sweet potato taco</span>
+                  <span class="item-tags">
+                    <span class="tag tag-vg" aria-label="Vegan">VG</span>
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$4.50</span>
+              </li>
+            </ul>
+
+            <div class="deal-card">
+              <span class="deal-title">Any three tacos</span>
+              <span class="deal-price">$14.00</span>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h3>Sides and drink</h3>
+            <ul class="menu-list" id="sides-list">
+              <li class="menu-item" data-tags="v gf">
+                <div class="item-main">
+                  <span class="item-name">Street corn cup</span>
+                  <span class="item-tags">
+                    <span class="tag tag-v" aria-label="Vegetarian">V</span>
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$4.00</span>
+              </li>
+              <li class="menu-item" data-tags="vg gf">
+                <div class="item-main">
+                  <span class="item-name">Chips and salsa verde</span>
+                  <span class="item-tags">
+                    <span class="tag tag-vg" aria-label="Vegan">VG</span>
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$3.50</span>
+              </li>
+              <li class="menu-item" data-tags="vg gf">
+                <div class="item-main">
+                  <span class="item-name">Hibiscus agua fresca</span>
+                  <span class="item-tags">
+                    <span class="tag tag-vg" aria-label="Vegan">VG</span>
+                    <span class="tag tag-gf" aria-label="Gluten free">GF</span>
+                  </span>
+                </div>
+                <span class="item-price">$3.00</span>
+              </li>
+            </ul>
+
+            <div class="dietary-key">
+              <h3>Dietary marks</h3>
+              <ul class="key-list">
+                <li><span class="tag tag-v" aria-hidden="true">V</span> Vegetarian</li>
+                <li><span class="tag tag-vg" aria-hidden="true">VG</span> Vegan</li>
+                <li><span class="tag tag-gf" aria-hidden="true">GF</span> Gluten free</li>
+              </ul>
+              <p class="payment-note">Card and cash accepted at the window.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catering" aria-labelledby="catering-heading">
+      <div class="wrap catering-grid">
+        <div class="catering-copy">
+          <h2 id="catering-heading">Bring the truck to your event</h2>
+          <p class="section-note">Saltmarsh Tacos caters groups with a 30-person minimum. Email at least two weeks ahead to ask about catering.</p>
+          <div class="catering-action">
+            <a class="btn-primary" href="mailto:catering@saltmarshtacos.example?subject=Catering%20inquiry%20for%20Saltmarsh%20Tacos">Email about catering</a>
+          </div>
+        </div>
+
+        <div class="catering-card">
+          <dl class="fact-list">
+            <div class="fact-row">
+              <dt>Minimum group</dt>
+              <dd>30 people</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Advance notice</dt>
+              <dd>At least two weeks ahead</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Catering email</dt>
+              <dd><a href="mailto:catering@saltmarshtacos.example?subject=Catering%20inquiry%20for%20Saltmarsh%20Tacos">catering@saltmarshtacos.example</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="12" fill="#0E5A58"/>
+          <path d="M12 40C12 24 21 14 32 14C43 14 52 24 52 40Z" fill="#F6F2E9"/>
+          <path d="M12 46C18 42 24 42 32 46C40 50 46 50 52 46V52C46 56 40 56 32 52C24 48 18 48 12 52Z" fill="#D6A84E"/>
+        </svg>
+        <span>Saltmarsh Tacos</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Top</a>
+        <a href="#stops">Stops</a>
+        <a href="#menu">Menu</a>
+        <a href="#catering">Catering</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var stops = {
+        0: { day: "Sunday", start: 12, end: 16, hours: "12:00 to 16:00", place: "Pike Beach overlook, weather permitting" },
+        1: { day: "Monday", closed: true },
+        2: { day: "Tuesday", start: 11, end: 14, hours: "11:00 to 14:00", place: "Ferry Landing car park" },
+        3: { day: "Wednesday", start: 11, end: 14, hours: "11:00 to 14:00", place: "Ferry Landing car park" },
+        4: { day: "Thursday", start: 16, end: 20, hours: "16:00 to 20:00", place: "Harbor Street Brewing" },
+        5: { day: "Friday", start: 16, end: 21, hours: "16:00 to 21:00", place: "Harbor Street Brewing" },
+        6: { day: "Saturday", start: 9, end: 13, hours: "09:00 to 13:00", place: "Old Quay farmers market" }
+      };
+
+      var now = new Date();
+      var dayIndex = now.getDay();
+      var hourFloat = now.getHours() + now.getMinutes() / 60;
+      var today = stops[dayIndex];
+
+      var dotEl = document.getElementById("today-dot");
+      var statusEl = document.getElementById("today-status");
+      var detailEl = document.getElementById("today-detail");
+
+      if (today && statusEl && detailEl) {
+        if (today.closed) {
+          statusEl.textContent = "Today (" + today.day + "): Closed";
+          detailEl.textContent = "Next stop: Tuesday, 11:00 to 14:00 at Ferry Landing car park.";
+        } else {
+          var isOpen = hourFloat >= today.start && hourFloat < today.end;
+          var isBefore = hourFloat < today.start;
+          if (isOpen) {
+            statusEl.textContent = "Today (" + today.day + "): Open now";
+            if (dotEl) dotEl.classList.add("is-open");
+          } else if (isBefore) {
+            statusEl.textContent = "Today (" + today.day + "): Opens later";
+          } else {
+            statusEl.textContent = "Today (" + today.day + "): Closed for today";
+          }
+          detailEl.textContent = "";
+          var hoursSpan = document.createElement("span");
+          hoursSpan.className = "today-hours";
+          hoursSpan.textContent = today.hours;
+          detailEl.appendChild(hoursSpan);
+          detailEl.appendChild(document.createTextNode(" · " + today.place));
+        }
+      }
+
+      var rows = document.querySelectorAll(".stop-row");
+      for (var i = 0; i < rows.length; i++) {
+        if (Number(rows[i].getAttribute("data-day")) === dayIndex) {
+          rows[i].classList.add("is-today");
+          var dayCell = rows[i].querySelector(".stop-day");
+          if (dayCell) {
+            var note = document.createElement("span");
+            note.className = "stop-today-note";
+            note.textContent = "Today";
+            dayCell.appendChild(note);
+          }
+        }
+      }
+
+      var tabs = document.querySelectorAll(".filter-tab");
+      var items = document.querySelectorAll(".menu-item");
+      var countEl = document.getElementById("filter-count");
+
+      function selectTab(btn) {
+        for (var m = 0; m < tabs.length; m++) {
+          var active = tabs[m] === btn;
+          tabs[m].setAttribute("aria-selected", active ? "true" : "false");
+          tabs[m].setAttribute("tabindex", active ? "0" : "-1");
+        }
+        var filter = btn.getAttribute("data-filter");
+        var visible = 0;
+        for (var j = 0; j < items.length; j++) {
+          var raw = items[j].getAttribute("data-tags") || "";
+          var tags = raw ? raw.split(" ") : [];
+          var show = false;
+          if (filter === "all") {
+            show = true;
+          } else if (filter === "v") {
+            show = tags.indexOf("v") !== -1 || tags.indexOf("vg") !== -1;
+          } else {
+            show = tags.indexOf(filter) !== -1;
+          }
+          items[j].hidden = !show;
+          if (show) visible++;
+        }
+        if (countEl) {
+          countEl.textContent = filter === "all"
+            ? "Showing all " + visible + " items"
+            : "Showing " + visible + " matching items";
+        }
+      }
+
+      for (var k = 0; k < tabs.length; k++) {
+        tabs[k].setAttribute("tabindex", k === 0 ? "0" : "-1");
+        tabs[k].addEventListener("click", function (e) {
+          selectTab(e.currentTarget);
+        });
+        tabs[k].addEventListener("keydown", function (e) {
+          var idx = Array.prototype.indexOf.call(tabs, e.currentTarget);
+          var next = -1;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          if (next !== -1) {
+            e.preventDefault();
+            tabs[next].focus();
+            selectTab(tabs[next]);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

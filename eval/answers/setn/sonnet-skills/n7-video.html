@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a fridge stays cold</title>
+<style>
+  html,body{margin:0;height:100%;background:#08111c;overflow:hidden}
+  svg{display:block;width:100vw;height:100vh;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700}
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"></svg>
+<script>
+const DUR = 20;
+const svg = document.getElementById('stage');
+const COL = ['#ff6b6b', '#ffb020', '#b78cff', '#4cc9f0'];
+const PALE = '#b9d3e0';
+
+function el(tag, attrs = {}, parent = svg, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, size, fill = '#fff', anchor = 'middle') {
+  return el('text', {x, y, 'font-size': size, fill, 'text-anchor': anchor}, parent, s);
+}
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const smooth = p => p * p * (3 - 2 * p);
+
+/* ---------- the refrigerant loop ---------- */
+const P = [
+  [900,440],[1030,440],[1030,715],[1140,715],            // suction line
+  [1320,715],                                            // through compressor
+  [1500,715],[1500,230],[1400,230],                      // discharge line
+  [1140,230],[1140,300],[1400,300],[1400,370],[1140,370],[1140,440],[1400,440],[1400,510],[1140,510], // condenser
+  [1080,510],[1080,480],[1060,462],[1100,434],[1060,406],[1100,378],[1060,350],[1080,320], // capillary
+  [1080,260],[900,260],                                  // into evaporator
+  [420,260],[420,320],[900,320],[900,380],[420,380],[420,440],[900,440] // evaporator
+];
+const cum = [0];
+for (let i = 1; i < P.length; i++) cum[i] = cum[i-1] + Math.hypot(P[i][0]-P[i-1][0], P[i][1]-P[i-1][1]);
+const L = cum[cum.length-1];
+const A = cum[3], B = cum[4], C = cum[7], D = cum[16], E = cum[24], F = cum[26];
+const mod = s => ((s % L) + L) % L;
+function point(s) {
+  s = mod(s);
+  let i = 1;
+  while (cum[i] < s) i++;
+  const k = (s - cum[i-1]) / (cum[i] - cum[i-1]);
+  return [P[i-1][0] + (P[i][0]-P[i-1][0])*k, P[i-1][1] + (P[i][1]-P[i-1][1])*k];
+}
+const pathD = (i, j) => 'M' + P.slice(i, j+1).map(p => p.join(' ')).join(' L');
+
+/* ---------- scene ---------- */
+el('rect', {x:0, y:0, width:1920, height:1080, fill:'#08111c'});
+const scene = el('g');
+
+// cabinet, side view
+el('rect', {x:200, y:180, width:780, height:608, rx:36, fill:'#d6e2ea'}, scene);
+el('rect', {x:236, y:216, width:708, height:536, rx:18, fill:'#12304a'}, scene);
+el('rect', {x:180, y:300, width:20, height:220, rx:10, fill:'#8fa4b3'}, scene);
+el('path', {d:'M236 650 H944', stroke:'#7fa3bb', 'stroke-width':8}, scene);
+
+// food: milk, apple, cheese, bottle, greens
+el('path', {d:'M292 650 V568 L327 536 L362 568 V650 Z', fill:'#f4f7fa'}, scene);
+el('rect', {x:292, y:590, width:70, height:30, fill:'#3f7fd0'}, scene);
+el('path', {d:'M465 590 C420 565 410 650 450 649 L465 643 L480 649 C520 650 510 565 465 590 Z', fill:'#e8483f'}, scene);
+el('path', {d:'M465 590 q0 -22 18 -30', stroke:'#7a4a24', 'stroke-width':6, fill:'none'}, scene);
+el('path', {d:'M560 650 V600 L690 570 V650 Z', fill:'#ffd34d'}, scene);
+el('circle', {cx:610, cy:622, r:10, fill:'#d9a520'}, scene);
+el('circle', {cx:660, cy:605, r:13, fill:'#d9a520'}, scene);
+el('path', {d:'M750 650 V582 Q750 566 765 560 V532 H787 V560 Q802 566 802 582 V650 Z', fill:'#4fae78'}, scene);
+[[855,622,30],[890,605,34],[915,628,24]].forEach(c => el('circle', {cx:c[0], cy:c[1], r:c[2], fill:'#72c455'}, scene));
+
+// pipes, colored by step
+const segs = [
+  {i:0,  j:3,  c:PALE,   w:16, step:[0,3]},
+  {i:4,  j:7,  c:COL[0], w:16, step:[0]},
+  {i:7,  j:16, c:COL[1], w:18, step:[1]},
+  {i:16, j:24, c:COL[2], w:8,  step:[2]},
+  {i:24, j:33, c:COL[3], w:18, step:[3]}
+];
+segs.forEach(s => s.e = el('path', {d:pathD(s.i, s.j), fill:'none', stroke:s.c, 'stroke-width':s.w, 'stroke-linejoin':'round', 'stroke-linecap':'round'}, scene));
+
+// flow direction chevrons
+[A-150, C-330, C+130, C+700, D+30, F-80, F+250, F+1010].forEach(s => {
+  const p = point(s), q = point(s+2);
+  const a = Math.atan2(q[1]-p[1], q[0]-p[0]) * 180 / Math.PI;
+  el('path', {d:'M-12 -20 L12 0 L-12 20', fill:'none', stroke:'#fff', 'stroke-width':6, transform:`translate(${p[0]} ${p[1]}) rotate(${a})`}, scene);
+});
+
+// particles
+const N = 80;
+const dots = Array.from({length:N}, () => el('circle', {}, scene));
+
+// compressor
+el('rect', {x:1140, y:645, width:180, height:140, rx:34, fill:'#26384a', stroke:COL[0], 'stroke-width':6}, scene);
+el('path', {d:'M1205 687 H1298 V743 H1205', fill:'none', stroke:'#c9d6df', 'stroke-width':5}, scene);
+el('circle', {cx:1180, cy:715, r:28, fill:'none', stroke:'#7f95a8', 'stroke-width':5}, scene);
+const rod = el('line', {stroke:'#e8eef3', 'stroke-width':8, 'stroke-linecap':'round'}, scene);
+const pin = el('circle', {r:8, fill:'#fff'}, scene);
+const piston = el('rect', {y:690, width:20, height:50, rx:4, fill:COL[0]}, scene);
+const pArrow = el('path', {fill:'none', stroke:'#fff', 'stroke-width':6}, scene);
+
+/* heat arrows */
+function arrow(parent, color) {
+  return el('path', {d:'M0 0 H55 M37 -15 L55 0 L37 15', fill:'none', stroke:color, 'stroke-width':9, 'stroke-linecap':'round'}, parent);
+}
+const heatOut = el('g', {}, scene), heatIn = el('g', {}, scene);
+const outA = [265,335,405,475].map(y => ({y, e:arrow(heatOut, '#ff8a3d')}));
+const inA  = [290,350,410].map(y => ({y, e:arrow(heatIn, '#ff8a3d')}));
+
+// pressure drop burst
+const burst = el('g', {}, scene);
+const ring1 = el('circle', {cx:1080, cy:320, fill:'none', stroke:COL[2], 'stroke-width':10}, burst);
+const ring2 = el('circle', {cx:1080, cy:320, fill:'none', stroke:'#fff', 'stroke-width':4}, burst);
+
+// the tracked bit of refrigerant
+const tracer = el('g', {}, scene);
+const tRing = el('circle', {r:24, fill:'none', 'stroke-width':8}, tracer);
+el('circle', {r:15, fill:'#fff'}, tracer);
+
+/* ---------- labels ---------- */
+const labels = el('g');
+txt(labels, 1270, 207, 'CONDENSER COILS', 40);
+txt(labels, 660, 500, 'EVAPORATOR COILS', 40);
+txt(labels, 1090, 592, 'CAPILLARY TUBE', 40, '#fff', 'start');
+el('path', {d:'M1108 556 L1084 520', stroke:'#fff', 'stroke-width':4}, labels);
+txt(labels, 1530, 725, 'COMPRESSOR', 40, '#fff', 'start');
+txt(labels, 1530, 775, 'RUNNING', 40, COL[0], 'start');
+const foodTemp = txt(labels, 590, 718, 'FOOD: 4°C OR BELOW', 40);
+const inLabel = txt(labels, 255, 500, 'HEAT IN', 40, '#ff8a3d', 'start');
+const outLabel = txt(labels, 1540, 580, 'HEAT OUT', 40, '#ff8a3d', 'start');
+const drop = el('g', {}, labels);
+txt(drop, 1540, 572, 'PRESSURE', 48, COL[2], 'start');
+txt(drop, 1540, 632, 'DROPS ↓', 48, COL[2], 'start');
+
+// live readout
+const read = el('g', {}, labels);
+el('rect', {x:1530, y:188, width:294, height:312, rx:20, fill:'#142638', stroke:'#fff', 'stroke-width':3}, read);
+el('circle', {cx:1566, cy:228, r:13, fill:'#fff'}, read);
+txt(read, 1592, 241, 'THIS DOT', 36, '#fff', 'start');
+const rForm = txt(read, 1677, 305, '', 44);
+txt(read, 1677, 362, 'PRESSURE', 36, '#a9bccb');
+const rPress = txt(read, 1677, 414, '', 48);
+const rTemp = txt(read, 1677, 478, '', 48);
+
+// recap
+const recap = el('g', {}, labels);
+el('rect', {x:1530, y:188, width:294, height:312, rx:20, fill:'#142638', stroke:'#fff', 'stroke-width':3}, recap);
+txt(recap, 1677, 242, '1 LOOP', 48);
+['1 Squeeze', '2 Shed heat', '3 Expand', '4 Soak heat'].forEach((s, i) => txt(recap, 1552, 308 + i*56, s, 40, COL[i], 'start'));
+
+/* ---------- step strip ---------- */
+const NAMES = ['COMPRESS', 'CONDENSE', 'EXPAND', 'EVAPORATE'];
+const strip = el('g');
+const cells = NAMES.map((n, i) => {
+  const x = 96 + i*436;
+  const r = el('rect', {x, y:96, width:420, height:60, rx:14, stroke:COL[i], 'stroke-width':4}, strip);
+  const l = txt(strip, x+210, 139, `${i+1}  ${n}`, 36);
+  return {r, l};
+});
+
+/* ---------- caption band ---------- */
+const band = el('g');
+el('rect', {x:0, y:806, width:1920, height:274, fill:'#02070d'}, band);
+const CAPS = [
+  ['1  COMPRESS', 'The compressor squeezes the gas, making it hot.', 'Now it is hotter than the room, so its heat can flow out.'],
+  ['2  CONDENSE', 'The hot gas sheds heat and turns liquid.', 'These coils sit behind, beneath or inside the walls and feel warm.'],
+  ['3  EXPAND', 'A narrow tube drops pressure, chilling the refrigerant.', 'Some liquid flashes into gas, which cools the rest sharply.'],
+  ['4  EVAPORATE', 'Cold refrigerant absorbs heat from inside and boils.', 'The gas carries that heat back to the compressor, closing the loop.']
+];
+const STARTS = [3, 7, 11, 15, 20];
+const caps = CAPS.map((c, i) => {
+  const g = el('g', {}, band);
+  txt(g, 960, 856, c[0], 44, COL[i]);
+  txt(g, 960, 922, c[1], 56);
+  txt(g, 960, 976, c[2], 36, '#a9bccb');
+  return g;
+});
+
+/* ---------- title ---------- */
+const title = el('g');
+const head = txt(title, 960, 430, 'How a fridge stays cold', 120);
+const sub = txt(title, 960, 540, 'Four steps carry heat outside', 56, '#cfe3f0');
+NAMES.forEach((n, i) => txt(title, 375 + i*390, 700, `${i+1}  ${n}`, 44, COL[i]));
+
+/* ---------- timing ---------- */
+// Motion runs only inside these windows; every beat ends on a still frame.
+const MOVES = [[3,6], [7,10], [11,12.4], [15,17.2]];
+const motion = t => MOVES.reduce((m, w) => m + clamp(t - w[0], 0, w[1]-w[0]), 0);
+
+function tracerPos(t) {
+  const go = (w, a, b) => a + (b - a) * smooth(ramp(t, w[0], w[1]));
+  if (t < 7)  return go(MOVES[0], A-150, C);
+  if (t < 11) return go(MOVES[1], C, D);
+  if (t < 15) return go(MOVES[2], D, E);
+  return go(MOVES[3], E, L + A - 20);
+}
+function stateAt(s) {
+  if (s >= L || s < (A+B)/2) {
+    const cold = s >= E && s < L;
+    return ['GAS', 'LOW', cold ? 'COLD' : 'COOL'];
+  }
+  if (s < C + (D-C)*0.6) return ['GAS', 'HIGH', 'HOT'];
+  if (s < E - 1)         return ['LIQUID', 'HIGH', 'WARM'];
+  if (s < F + (L-F)*0.7) return ['LIQUID+GAS', 'LOW', 'COLD'];
+  return ['GAS', 'LOW', 'COLD'];
+}
+function look(s) { // [color, is liquid]
+  if (s < A) return [PALE, false];
+  if (s < C) return [COL[0], false];
+  if (s < D) return [COL[1], s > C + (D-C)*0.6];
+  if (s < E) return [COL[2], true];
+  return [COL[3], s < F + (L-F)*0.7];
+}
+
+function render(t) {
+  t = clamp(t, 0, DUR);
+  const m = motion(t);
+  const step = t < 7 ? 0 : t < 11 ? 1 : t < 15 ? 2 : 3;
+  const intro = ramp(t, 2.8, 3.2);
+
+  // title
+  set(title, {opacity: 1 - intro});
+  set(head, {transform: `translate(0 ${30*(1-easeOut(ramp(t,0,0.5)))})`});
+  set(sub,  {transform: `translate(0 ${30*(1-easeOut(ramp(t,0.1,0.6)))})`});
+  set(scene,  {opacity: 0.12 + 0.88*intro});
+  set(labels, {opacity: ramp(t, 3.0, 3.4)});
+  set(strip,  {opacity: ramp(t, 3.0, 3.4)});
+  set(band,   {opacity: t < 2.9 ? 0 : 1});
+
+  // captions: the new one replaces the old at once, then brightens and rises
+  caps.forEach((g, i) => {
+    const on = (t >= STARTS[i] || (i === 0 && t >= 2.9)) && (t < STARTS[i+1] || i === 3);
+    const p = easeOut(ramp(t, STARTS[i], STARTS[i] + 0.4));
+    set(g, {opacity: on ? 0.55 + 0.45*p : 0, transform: `translate(0 ${24*(1-p) * (i ? 0.5 : 1)})`});
+  });
+
+  cells.forEach((c, i) => {
+    set(c.r, {fill: i === step ? COL[i] : '#0e1c2a'});
+    set(c.l, {fill: i === step ? '#06101a' : '#fff'});
+  });
+  segs.forEach(s => set(s.e, {opacity: s.step.includes(step) ? 0.85 : 0.4}));
+
+  // particles
+  dots.forEach((d, i) => {
+    const s = mod(i * L / N + m * 120);
+    const p = point(s), [c, liquid] = look(s);
+    set(d, {cx:p[0], cy:p[1], r: liquid ? 8 : 7, fill: liquid ? c : '#08111c', stroke:c, 'stroke-width':4});
+  });
+
+  // compressor: one crank angle drives pin, rod and piston
+  const th = m * Math.PI * 2 * 1.25 + 1.2;
+  const px = 1180 + 24*Math.cos(th), py = 715 + 24*Math.sin(th);
+  const qx = px + Math.sqrt(60*60 - (py-715)*(py-715));
+  set(pin, {cx:px, cy:py});
+  set(rod, {x1:px, y1:py, x2:qx, y2:715});
+  set(piston, {x:qx});
+  const right = Math.sin(th) < 0;
+  set(pArrow, {d: right ? 'M1225 666 H1285 M1270 654 L1285 666 L1270 678'
+                        : 'M1285 666 H1225 M1240 654 L1225 666 L1240 678'});
+
+  // heat
+  const showOut = step === 1 || t >= 16.4;
+  const showIn = step === 3;
+  set(heatOut, {opacity: showOut ? 1 : 0});
+  set(outLabel, {opacity: showOut ? 1 : 0});
+  set(heatIn, {opacity: showIn ? 1 : 0});
+  set(inLabel, {opacity: showIn ? 1 : 0});
+  outA.forEach(a => set(a.e, {transform: `translate(${1415 + (m*30 % 18)} ${a.y})`}));
+  inA.forEach(a => set(a.e, {transform: `translate(${300 + (m*50 % 45)} ${a.y})`}));
+
+  // the key instant: pressure drop, everything holds still
+  const k = easeOut(ramp(t, 12.4, 12.9));
+  const dropped = t >= 12.4 && t < 15;
+  set(burst, {opacity: dropped ? 1 : 0});
+  set(ring1, {r: 24 + 34*k});
+  set(ring2, {r: 24 + 56*k});
+  set(drop, {opacity: dropped ? 1 : 0});
+
+  // tracer and readout
+  const s = tracerPos(t), p = point(s), st = stateAt(s);
+  set(tracer, {transform: `translate(${p[0]} ${p[1]})`});
+  set(tRing, {stroke: COL[step]});
+  rForm.textContent = st[0];
+  rPress.textContent = st[1];
+  rTemp.textContent = st[2];
+  set(rTemp, {fill: st[2] === 'HOT' ? COL[0] : st[2] === 'WARM' ? COL[1] : COL[3]});
+
+  // payoff and recap
+  const r = easeOut(ramp(t, 16.4, 16.9));
+  set(read, {opacity: 1 - r});
+  set(recap, {opacity: r, transform: `translate(0 ${30*(1-r)})`});
+  set(foodTemp, {fill: t >= 16.4 ? COL[3] : '#fff'});
+}
+
+/* ---------- one clock ---------- */
+let t0 = null, raf = 0;
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const t = Math.min((now - t0) / 1000, DUR);
+  render(t);
+  if (t < DUR) raf = requestAnimationFrame(frame);
+}
+function play() { cancelAnimationFrame(raf); t0 = null; raf = requestAnimationFrame(frame); }
+window.seek = t => { cancelAnimationFrame(raf); render(t); };
+addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') play(); });
+const q = new URLSearchParams(location.search).get('t');
+q !== null ? render(+q) : play();
+</script>
+</body>
+</html>

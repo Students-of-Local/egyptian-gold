@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Tacos | Food truck stops, menu and catering</title>
+<meta name="description" content="Where the Saltmarsh Tacos truck is each day this week, the menu with prices, and how to ask about catering.">
+<style>
+  :root {
+    --ink: #14302e;
+    --muted: #4a615e;
+    --marsh: #1f5c52;
+    --salt: #f6f3ea;
+    --card: #fffdf8;
+    --line: #d8d3c2;
+    --chili: #a63d1f;
+    --sun: #f4c95d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--salt);
+    color: var(--ink);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  a { color: var(--marsh); }
+  a:focus-visible { outline: 3px solid var(--chili); outline-offset: 3px; }
+
+  header { background: var(--marsh); color: #fff; padding: 2.5rem 0 2rem; border-bottom: 8px solid var(--sun); }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.1; }
+  h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); letter-spacing: -0.02em; }
+  header p { margin-top: .5rem; font-size: 1.15rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  nav a {
+    color: #fff; text-decoration: none; font-weight: 600;
+    border: 2px solid #fff; border-radius: 99px; padding: .5rem 1.1rem;
+  }
+  nav a:hover { background: #fff; color: var(--marsh); }
+  header a:focus-visible { outline-color: var(--sun); }
+  .today-note {
+    margin-top: 1.5rem; padding: .9rem 1.1rem; max-width: 36rem;
+    background: var(--sun); color: var(--ink); border-radius: .6rem; font-size: 1.05rem;
+  }
+
+  section { padding: 3rem 0 0; }
+  h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin-bottom: 1.25rem; }
+  ul { list-style: none; }
+
+  .week { background: var(--card); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
+  .week li {
+    display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem;
+    padding: .9rem 1.1rem; border-top: 1px solid var(--line);
+  }
+  .week li:first-child { border-top: 0; }
+  .day { font-weight: 700; }
+  .hours { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .place { grid-column: 1 / -1; color: var(--muted); }
+  .week li.closed { color: var(--muted); }
+  .week li.is-today { background: #fdf0c8; box-shadow: inset 6px 0 0 var(--chili); }
+  .badge {
+    display: inline-block; margin-left: .5rem; padding: 0 .5rem; border-radius: 99px;
+    background: var(--chili); color: #fff; font-size: .8rem; font-weight: 700; vertical-align: .1em;
+  }
+
+  .deal {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    background: var(--chili); color: #fff; border-radius: .8rem;
+    padding: 1rem 1.1rem; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: 700;
+  }
+  .key { color: var(--muted); margin-bottom: 1.5rem; }
+  .menu-cols { display: grid; gap: 2rem; }
+  h3 { font-size: 1.2rem; padding-bottom: .5rem; border-bottom: 3px solid var(--marsh); }
+  .items li {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: .8rem 0; border-bottom: 1px solid var(--line);
+  }
+  .price { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .marks { white-space: nowrap; }
+  abbr {
+    display: inline-block; margin-left: .3rem; padding: 0 .35rem;
+    border: 1px solid var(--marsh); border-radius: .3rem;
+    color: var(--marsh); font-size: .75rem; font-weight: 700; text-decoration: none;
+  }
+  .key abbr { margin: 0 .25rem 0 0; }
+  .key span { display: inline-block; margin-right: 1rem; }
+
+  .catering { background: var(--card); border: 1px solid var(--line); border-radius: .8rem; padding: 1.5rem; }
+  .catering ul { list-style: disc; padding-left: 1.25rem; margin: .5rem 0 1.25rem; }
+  .button {
+    display: inline-block; background: var(--marsh); color: #fff; text-decoration: none;
+    font-weight: 700; border-radius: .6rem; padding: .8rem 1.25rem;
+  }
+  .address { margin-top: .9rem; overflow-wrap: anywhere; user-select: all; }
+
+  footer { margin-top: 3rem; padding: 2rem 0; background: var(--ink); color: #fff; }
+
+  @media (min-width: 48rem) {
+    .week li { grid-template-columns: 12rem 10rem 1fr; align-items: baseline; }
+    .hours { text-align: left; }
+    .place { grid-column: auto; }
+    .menu-cols { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .catering { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Saltmarsh Tacos</h1>
+    <p>Food truck. We take card and cash.</p>
+    <p class="today-note" id="today-note" hidden></p>
+    <nav aria-label="Page sections">
+      <a href="#stops">This week</a>
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="stops" aria-labelledby="stops-title">
+    <h2 id="stops-title">Where we are this week</h2>
+    <ul class="week">
+      <li class="closed" data-day="1">
+        <span class="day">Monday</span>
+        <span class="hours">Closed</span>
+      </li>
+      <li data-day="2">
+        <span class="day">Tuesday</span>
+        <span class="hours">11:00–14:00</span>
+        <span class="place">Ferry Landing car park</span>
+      </li>
+      <li data-day="3">
+        <span class="day">Wednesday</span>
+        <span class="hours">11:00–14:00</span>
+        <span class="place">Ferry Landing car park</span>
+      </li>
+      <li data-day="4">
+        <span class="day">Thursday</span>
+        <span class="hours">16:00–20:00</span>
+        <span class="place">Harbor Street Brewing</span>
+      </li>
+      <li data-day="5">
+        <span class="day">Friday</span>
+        <span class="hours">16:00–21:00</span>
+        <span class="place">Harbor Street Brewing</span>
+      </li>
+      <li data-day="6">
+        <span class="day">Saturday</span>
+        <span class="hours">09:00–13:00</span>
+        <span class="place">Old Quay farmers market</span>
+      </li>
+      <li data-day="0">
+        <span class="day">Sunday</span>
+        <span class="hours">12:00–16:00</span>
+        <span class="place">Pike Beach overlook, weather permitting</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">Menu</h2>
+    <p class="deal"><span>Any three tacos</span> <span class="price">$14.00</span></p>
+    <p class="key">
+      <span><abbr title="Vegetarian">V</abbr> Vegetarian</span>
+      <span><abbr title="Vegan">VG</abbr> Vegan</span>
+      <span><abbr title="Gluten free">GF</abbr> Gluten free</span>
+    </p>
+    <div class="menu-cols">
+      <div>
+        <h3>Tacos</h3>
+        <p class="key" style="margin: .5rem 0 0">All tacos come on corn tortillas.</p>
+        <ul class="items">
+          <li><span>Beer-battered cod taco</span> <span class="price">$5.50</span></li>
+          <li><span>Grilled shrimp taco <span class="marks"><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$6.00</span></li>
+          <li><span>Carnitas taco <span class="marks"><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$5.00</span></li>
+          <li><span>Charred cauliflower taco <span class="marks"><abbr title="Vegan">VG</abbr><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$4.50</span></li>
+          <li><span>Black bean and sweet potato taco <span class="marks"><abbr title="Vegan">VG</abbr><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$4.50</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sides and drinks</h3>
+        <ul class="items">
+          <li><span>Street corn cup <span class="marks"><abbr title="Vegetarian">V</abbr><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$4.00</span></li>
+          <li><span>Chips and salsa verde <span class="marks"><abbr title="Vegan">VG</abbr><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$3.50</span></li>
+          <li><span>Hibiscus agua fresca <span class="marks"><abbr title="Vegan">VG</abbr><abbr title="Gluten free">GF</abbr></span></span> <span class="price">$3.00</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="catering" aria-labelledby="catering-title">
+    <div class="catering">
+      <h2 id="catering-title">Catering</h2>
+      <p>To ask about catering, email us. Please note:</p>
+      <ul>
+        <li>Email at least two weeks ahead.</li>
+        <li>There is a 30-person minimum.</li>
+      </ul>
+      <a class="button" href="mailto:catering@saltmarshtacos.example?subject=Catering%20enquiry">Email about catering</a>
+      <p class="address">catering@saltmarshtacos.example</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Saltmarsh Tacos</strong></p>
+    <p>Card and cash. No phone number, online ordering or delivery.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var day = new Date().getDay();
+    var row = document.querySelector('[data-day="' + day + '"]');
+    if (!row) return;
+
+    row.classList.add('is-today');
+    row.setAttribute('aria-current', 'date');
+
+    var badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = 'Today';
+    row.querySelector('.day').appendChild(badge);
+
+    var place = row.querySelector('.place');
+    var note = document.getElementById('today-note');
+    var label = document.createElement('strong');
+    label.textContent = 'Today: ';
+    note.appendChild(label);
+    note.appendChild(document.createTextNode(
+      place
+        ? row.querySelector('.hours').textContent + ', ' + place.textContent
+        : 'closed'
+    ));
+    note.hidden = false;
+  })();
+</script>
+</body>
+</html>

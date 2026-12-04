@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a refrigerator keeps food cold</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1020; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage {
+    position: relative; flex: none; width: 1920px; height: 1080px; overflow: hidden;
+    transform-origin: center center;
+    background: radial-gradient(ellipse at 35% 40%, #18223a 0%, #0e1527 60%, #0a0f1d 100%);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #e9eef7;
+  }
+  svg { position: absolute; left: 0; top: 0; }
+  #title { position: absolute; left: 80px; top: 34px; }
+  #title h1 { margin: 0; font-size: 50px; font-weight: 800; letter-spacing: -0.5px; }
+  #title p { margin: 4px 0 0; font-size: 24px; color: #9fb0c8; }
+
+  #panel {
+    position: absolute; left: 1320px; top: 150px; width: 540px; box-sizing: border-box;
+    padding: 38px 40px 34px; border-radius: 24px;
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  #kicker { font-size: 20px; font-weight: 800; letter-spacing: 2.5px; color: #ffb454; }
+  #ttl { font-size: 44px; font-weight: 800; line-height: 1.12; margin: 12px 0 16px; }
+  #body { font-size: 26px; line-height: 1.42; color: #c9d4e5; min-height: 190px; }
+  .swap { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  #readout { margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .rlabel { font-size: 16px; font-weight: 700; letter-spacing: 2px; color: #8293ad; margin-bottom: 14px; }
+  .trow { display: flex; align-items: center; gap: 22px; }
+  #tval { font-size: 54px; font-weight: 800; width: 170px; font-variant-numeric: tabular-nums; }
+  .tbar { position: relative; flex: 1; height: 18px; border-radius: 9px; background: rgba(255,255,255,0.10); }
+  #tfill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; width: 30%; }
+  .tick { position: absolute; top: -8px; width: 2px; height: 34px; background: rgba(255,255,255,0.55); }
+  .tick span { position: absolute; top: 38px; left: 50%; transform: translateX(-50%);
+               white-space: nowrap; font-size: 15px; color: #9fb0c8; }
+  .pills { display: flex; gap: 14px; margin-top: 44px; }
+  .pill { flex: 1; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.06); }
+  .pill span { display: block; font-size: 15px; color: #8293ad; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .pill b { display: block; font-size: 26px; margin-top: 4px; transition: color .3s; }
+
+  #steps { display: flex; gap: 8px; margin-top: 26px; }
+  .st { flex: 1; text-align: center; padding: 10px 4px; border-radius: 12px; font-size: 17px; font-weight: 700;
+        color: #6f7f98; background: rgba(255,255,255,0.04); transition: all .35s; }
+  .st.on { color: #1a1300; background: #ffd166; }
+  .st.done { color: #cfd8e6; background: rgba(255,209,102,0.16); }
+
+  #prog { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: linear-gradient(90deg,#4aa8ff,#ff6a4a); }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6ecf2"/><stop offset="1" stop-color="#c9d3de"/>
+    </linearGradient>
+    <linearGradient id="gFreezer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe5ff"/><stop offset="1" stop-color="#e4f0fc"/>
+    </linearGradient>
+    <linearGradient id="gFridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#edf4fb"/><stop offset="1" stop-color="#dbe7f2"/>
+    </linearGradient>
+    <linearGradient id="gCond" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="0" y2="230">
+      <stop offset="0" stop-color="#ff4a3a"/><stop offset="1" stop-color="#ffa040"/>
+    </linearGradient>
+    <linearGradient id="gCap" gradientUnits="userSpaceOnUse" x1="1125" y1="0" x2="975" y2="0">
+      <stop offset="0" stop-color="#ffa040"/><stop offset="0.45" stop-color="#ffa040"/><stop offset="1" stop-color="#3f9bff"/>
+    </linearGradient>
+    <linearGradient id="gRet" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="910">
+      <stop offset="0" stop-color="#6fb4ff"/><stop offset="1" stop-color="#a9b4e8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/>
+    </marker>
+  </defs>
+
+  <!-- floor -->
+  <rect x="0" y="960" width="1920" height="120" fill="#0a0f1c"/>
+  <line x1="0" y1="960" x2="1920" y2="960" stroke="#2a3550" stroke-width="3"/>
+
+  <g id="scene" transform="translate(-180 0)">
+    <!-- fridge cabinet -->
+    <rect x="360" y="150" width="700" height="810" rx="18" fill="url(#gBody)" stroke="#8a97a8" stroke-width="4"/>
+    <rect x="380" y="170" width="660" height="225" rx="8" fill="url(#gFreezer)"/>
+    <rect x="380" y="395" width="660" height="25" fill="#b6c2d0"/>
+    <g id="vents" fill="#8796a9"></g>
+    <rect x="380" y="420" width="660" height="520" rx="8" fill="url(#gFridge)"/>
+    <rect x="380" y="598" width="660" height="7" fill="#a7b9cc"/>
+    <rect x="380" y="778" width="660" height="7" fill="#a7b9cc"/>
+    <!-- door edge + handles -->
+    <rect x="340" y="150" width="30" height="810" rx="8" fill="#c3cdd9" stroke="#8a97a8" stroke-width="3"/>
+    <rect x="322" y="250" width="12" height="100" rx="6" fill="#9aa7b8"/>
+    <rect x="322" y="470" width="12" height="150" rx="6" fill="#9aa7b8"/>
+
+    <!-- food: top shelf -->
+    <polygon points="420,470 455,446 490,470" fill="#4a90e2"/>
+    <rect x="420" y="470" width="70" height="128" fill="#ffffff" stroke="#9fb0c2" stroke-width="2"/>
+    <rect x="430" y="510" width="50" height="34" fill="#4a90e2"/>
+    <rect x="549" y="448" width="22" height="10" rx="2" fill="#d23c3c"/>
+    <rect x="551" y="456" width="18" height="32" fill="#3fa46a"/>
+    <rect x="540" y="482" width="40" height="116" rx="10" fill="#3fa46a"/>
+    <rect x="636" y="520" width="78" height="14" rx="4" fill="#7a4b1c"/>
+    <rect x="640" y="532" width="70" height="66" rx="10" fill="#e8a33d"/>
+    <polygon points="790,598 900,598 900,545" fill="#ffd34d" stroke="#e0b53a" stroke-width="2"/>
+    <circle cx="860" cy="585" r="5" fill="#f0c43c"/><circle cx="880" cy="575" r="4" fill="#f0c43c"/>
+    <!-- food: middle shelf -->
+    <circle cx="450" cy="750" r="28" fill="#e0403a"/><rect x="448" y="716" width="4" height="12" fill="#6b4a2b"/>
+    <circle cx="510" cy="752" r="26" fill="#ef5a3c"/><rect x="508" y="720" width="4" height="12" fill="#6b4a2b"/>
+    <rect x="588" y="708" width="154" height="12" rx="4" fill="#5aa0d0"/>
+    <rect x="590" y="718" width="150" height="60" rx="10" fill="#9ad0f5" stroke="#5aa0d0" stroke-width="2"/>
+    <rect x="790" y="746" width="170" height="32" rx="4" fill="#d9c6a5"/>
+    <ellipse cx="820" cy="744" rx="14" ry="17" fill="#fbf3e4"/><ellipse cx="858" cy="744" rx="14" ry="17" fill="#fbf3e4"/>
+    <ellipse cx="896" cy="744" rx="14" ry="17" fill="#fbf3e4"/><ellipse cx="934" cy="744" rx="14" ry="17" fill="#fbf3e4"/>
+    <!-- crisper drawer -->
+    <circle cx="470" cy="842" r="26" fill="#5cb85c"/><circle cx="500" cy="834" r="24" fill="#6cc66c"/>
+    <polygon points="600,840 700,828 700,846" fill="#ff8c2b"/><polygon points="610,860 712,850 712,866" fill="#ff8c2b"/>
+    <circle cx="880" cy="845" r="24" fill="#d93b3b"/><circle cx="930" cy="848" r="22" fill="#d93b3b"/>
+    <rect x="400" y="842" width="620" height="90" rx="10" fill="#bfe3c9" fill-opacity="0.75" stroke="#7fbf95" stroke-width="3"/>
+
+    <!-- heat arrows inside fridge -->
+    <g id="foodHeat" opacity="0"></g>
+    <g id="foodHeatLabel" opacity="0">
+      <rect x="630" y="618" width="180" height="40" rx="20" fill="#fff4e8" stroke="#ff8a3d" stroke-width="2"/>
+      <text x="720" y="645" text-anchor="middle" font-size="20" font-weight="700" fill="#d65a12">heat from food</text>
+    </g>
+
+    <!-- refrigerant tubing (built in JS) -->
+    <g id="tubes"></g>
+    <g id="particles"></g>
+
+    <!-- compressor -->
+    <g id="compressor">
+      <ellipse cx="1180" cy="866" rx="74" ry="24" fill="#3a4560"/>
+      <rect x="1085" y="862" width="190" height="98" rx="22" fill="#2b3242" stroke="#5b6780" stroke-width="3"/>
+      <rect x="1150" y="895" width="60" height="30" rx="6" fill="#3d4863"/>
+      <circle cx="1180" cy="910" r="7" fill="#7f8ca6"/>
+    </g>
+    <g id="hum" opacity="0" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round">
+      <path d="M1100 846 q-14 -14 0 -28"/><path d="M1260 846 q14 -14 0 -28"/>
+      <path d="M1084 852 q-24 -24 0 -48"/><path d="M1276 852 q24 -24 0 -48"/>
+    </g>
+
+    <!-- heat arrows to kitchen -->
+    <g id="kitchenHeat" opacity="0"></g>
+    <g id="kitchenHeatLabel" opacity="0" font-size="22" font-weight="700" fill="#ff9a52" text-anchor="middle">
+      <text x="1380" y="250">heat out to</text><text x="1380" y="276">kitchen air</text>
+    </g>
+
+    <!-- highlight frames -->
+    <g fill="rgba(255,209,102,0.07)" stroke="#ffd166" stroke-width="3" stroke-dasharray="12 9">
+      <rect id="hComp" x="1068" y="838" width="232" height="135" rx="18" opacity="0"/>
+      <rect id="hCond" x="1082" y="196" width="230" height="632" rx="18" opacity="0"/>
+      <circle id="hValve" cx="1030" cy="190" r="44" opacity="0"/>
+      <rect id="hEvap" x="425" y="186" width="600" height="170" rx="18" opacity="0"/>
+    </g>
+
+    <!-- labels -->
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text id="lComp" class="lab" x="1180" y="1002">Compressor</text>
+      <text id="lCond" class="lab" x="1185" y="849">Condenser coils</text>
+      <text id="lValve" class="lab" x="1030" y="136">Expansion valve</text>
+      <text id="lEvap" class="lab" x="720" y="386" font-size="20">Evaporator</text>
+    </g>
+
+    <!-- the refrigerant parcel we follow -->
+    <g id="parcelG">
+      <circle id="pRing" r="20" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <circle id="parcel" r="16" stroke="#ffffff" stroke-width="4" filter="url(#glow)"/>
+      <g id="pTag" opacity="0">
+        <line x1="0" y1="-24" x2="0" y2="-62" stroke="#ffffff" stroke-width="2"/>
+        <rect x="-82" y="-104" width="164" height="40" rx="20" fill="#ffffff"/>
+        <text x="0" y="-77" text-anchor="middle" font-size="21" font-weight="800" fill="#16203a">refrigerant</text>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<div id="title">
+  <h1>How a refrigerator keeps food cold</h1>
+  <p>Following the refrigerant once around its loop</p>
+</div>
+
+<div id="panel">
+  <div id="txt"><div id="kicker"></div><div id="ttl"></div><div id="body"></div></div>
+  <div id="readout">
+    <div class="rlabel">THE REFRIGERANT RIGHT NOW</div>
+    <div class="trow">
+      <div id="tval">-5°C</div>
+      <div class="tbar">
+        <div id="tfill"></div>
+        <div class="tick" style="left:34%"><span>fridge 4°</span></div>
+        <div class="tick" style="left:52%"><span>kitchen 22°</span></div>
+      </div>
+    </div>
+    <div class="pills">
+      <div class="pill"><span>Pressure</span><b id="pval">LOW</b></div>
+      <div class="pill"><span>State</span><b id="sval">Gas</b></div>
+    </div>
+  </div>
+  <div id="steps">
+    <div class="st">1 Compress</div><div class="st">2 Condense</div><div class="st">3 Expand</div><div class="st">4 Evaporate</div>
+  </div>
+</div>
+
+<div id="prog"></div>
+</div></div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, f) => a + (b - a) * f;
+
+  /* ---------- fit 1920x1080 stage to window ---------- */
+  const stage = $('stage');
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  /* ---------- static extras ---------- */
+  for (let x = 400; x < 1030; x += 40) mk('rect', { x, y: 403, width: 24, height: 9, rx: 3 }, $('vents'));
+
+  /* ---------- refrigerant loop segments ---------- */
+  // 0 compressor, 1 discharge + condenser, 2 capillary/expansion, 3 evaporator, 4 suction return
+  const segD = [];
+  segD[0] = 'M1085 910 L1275 910';
+  (() => {
+    let d = 'M1275 910 L1295 910 L1295 800 L1245 800', x = 1245; const r = 28.5;
+    for (let k = 0; k <= 10; k++) {
+      const y = 800 - 57 * k, nx = x === 1245 ? 1125 : 1245;
+      d += ` L${nx} ${y}`;
+      if (k < 10) d += ` A${r} ${r} 0 0 ${nx === 1125 ? 1 : 0} ${nx} ${y - 57}`;
+      x = nx;
+    }
+    segD[1] = d;
+  })();
+  (() => {
+    let d = 'M1125 230 L1125 190 L1062 190';
+    for (let i = 1; i <= 10; i++) d += ` L${1062 - 6 * i} ${190 + (i % 2 ? 7 : -7)}`;
+    d += ' L1002 190 Q990 210 975 210';
+    segD[2] = d;
+  })();
+  segD[3] = 'M975 210 L460 210 A20 20 0 0 0 460 250 L980 250 A20 20 0 0 1 980 290 L460 290 A20 20 0 0 0 460 330 L975 330';
+  segD[4] = 'M975 330 L1030 330 Q1072 330 1072 372 L1072 890 Q1072 910 1085 910';
+
+  const segStroke = ['#a9b4e8', 'url(#gCond)', 'url(#gCap)', '#3f8fff', 'url(#gRet)'];
+  const tubes = $('tubes');
+  const segEls = [], segLen = [];
+  segD.forEach((d, i) => {
+    mk('path', { d, fill: 'none', stroke: '#1b2232', 'stroke-width': i === 2 ? 9 : 15, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, tubes);
+  });
+  segD.forEach((d, i) => {
+    const p = mk('path', { d, fill: 'none', stroke: segStroke[i], 'stroke-width': i === 2 ? 4 : 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9 }, tubes);
+    segEls.push(p); segLen.push(p.getTotalLength());
+  });
+  const cum = [0]; segLen.forEach((l, i) => cum.push(cum[i] + l));
+  const TOTAL = cum[5];
+
+  /* ---------- physics-ish state along the loop ---------- */
+  function tempAt(seg, f) {
+    switch (seg) {
+      case 0: return lerp(-5, 60, f);
+      case 1: return f < 0.1 ? lerp(60, 45, f / 0.1) : lerp(45, 35, (f - 0.1) / 0.9);
+      case 2: return f < 0.4 ? 35 : f < 0.9 ? lerp(35, -25, (f - 0.4) / 0.5) : -25;
+      case 3: return lerp(-25, -18, f);
+      default: return lerp(-18, -5, f);
+    }
+  }
+  function stateAt(seg, f) {
+    if (seg === 0) return 'Gas';
+    if (seg === 1) return f < 0.12 ? 'Hot gas' : f < 0.92 ? 'Condensing' : 'Liquid';
+    if (seg === 2) return f < 0.6 ? 'Liquid' : 'Icy liquid';
+    if (seg === 3) return f < 0.06 ? 'Icy liquid' : f < 0.94 ? 'Boiling' : 'Gas';
+    return 'Gas';
+  }
+  function pressureAt(seg, f) {
+    if (seg === 0) return f < 0.35 ? 'LOW' : 'HIGH';
+    if (seg === 1) return 'HIGH';
+    if (seg === 2) return f < 0.6 ? 'HIGH' : 'LOW';
+    return 'LOW';
+  }
+  const stops = [[-25, [64, 156, 255]], [10, [170, 182, 236]], [35, [255, 160, 60]], [60, [255, 70, 50]]];
+  function tempColor(T) {
+    if (T <= stops[0][0]) return `rgb(${stops[0][1]})`;
+    for (let i = 1; i < stops.length; i++) {
+      if (T <= stops[i][0]) {
+        const f = (T - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+        const a = stops[i - 1][1], b = stops[i][1];
+        return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+      }
+    }
+    return `rgb(${stops[3][1]})`;
+  }
+
+  /* ---------- ambient particles ---------- */
+  const N = 64, parts = [];
+  for (let i = 0; i < N; i++) parts.push(mk('circle', { r: 5, opacity: 0.6, filter: 'url(#soft)' }, $('particles')));
+  function locate(dist) {
+    dist = ((dist % TOTAL) + TOTAL) % TOTAL;
+    let s = 0; while (s < 4 && dist > cum[s + 1]) s++;
+    return [s, (dist - cum[s]) / segLen[s]];
+  }
+
+  /* ---------- heat arrows ---------- */
+  function wave(x1, y1, x2, y2, amp, n) {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+    let d = `M${x1} ${y1}`;
+    for (let i = 1; i <= 48; i++) {
+      const s = i / 48, w = Math.sin(s * n * Math.PI * 2) * amp * Math.min(1, (1 - s) * 4);
+      d += ` L${(x1 + dx * s + px * w).toFixed(1)} ${(y1 + dy * s + py * w).toFixed(1)}`;
+    }
+    return d;
+  }
+  const arrowAttrs = { fill: 'none', stroke: '#ff8a3d', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '18 12', 'marker-end': 'url(#arr)' };
+  const heatPaths = [];
+  [300, 420, 540, 660, 770].forEach(y =>
+    heatPaths.push(mk('path', { ...arrowAttrs, d: wave(1318, y, 1450, y, 9, 2) }, $('kitchenHeat'))));
+  [470, 590, 850, 970].forEach(x =>
+    heatPaths.push(mk('path', { ...arrowAttrs, d: wave(x, 760, x, 372, 10, 3) }, $('foodHeat'))));
+
+  /* ---------- timeline ---------- */
+  const DUR = 20;
+  const stages = [
+    { a: 0,    b: 2.5,  seg: 0, mode: 'start', step: -1,
+      k: 'THE BIG IDEA', t: 'A fridge moves heat out',
+      d: "It doesn't make cold. A refrigerant flowing in a sealed loop carries heat from inside to your kitchen. Let's follow it once around." },
+    { a: 2.5,  b: 5,    seg: 0, mode: 'move', step: 0,
+      k: 'STEP 1 · COMPRESSOR', t: 'Squeeze it hot',
+      d: 'The compressor squeezes cool, low-pressure vapor into a high-pressure gas, now much hotter than the kitchen.' },
+    { a: 5,    b: 9.5,  seg: 1, mode: 'move', step: 1,
+      k: 'STEP 2 · CONDENSER COILS', t: 'Dump the heat outside',
+      d: 'In the coils on the back, the hot gas gives its heat to the kitchen air, cools, and condenses into a liquid.' },
+    { a: 9.5,  b: 11.5, seg: 2, mode: 'move', step: 2,
+      k: 'STEP 3 · EXPANSION VALVE', t: 'Drop the pressure',
+      d: "Forced through a tiny opening, the liquid's pressure plunges and it turns icy cold." },
+    { a: 11.5, b: 16,   seg: 3, mode: 'move', step: 3,
+      k: 'STEP 4 · EVAPORATOR', t: 'Soak up heat inside',
+      d: 'Colder than the food, the refrigerant absorbs its heat and boils back into vapor. That keeps the inside cold.' },
+    { a: 16,   b: 18,   seg: 4, mode: 'move', step: 4,
+      k: 'BACK TO THE START', t: 'Carry the heat away',
+      d: "The vapor, now holding the food's heat, flows back to the compressor." },
+    { a: 18,   b: 99,   seg: 4, mode: 'end', step: 5,
+      k: 'THE WHOLE LOOP', t: 'Heat in, heat out, again and again',
+      d: 'Heat picked up inside is dumped outside. The cycle repeats whenever your fridge hums.' },
+  ];
+  const ease = p => { const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; return 0.55 * p + 0.45 * e; };
+  const win = (t, a, b, fd = 0.4) => clamp((t - a) / fd) * clamp((b - t) / fd);
+
+  const txt = $('txt'), stepEls = [...document.querySelectorAll('.st')];
+  const labels = { lComp: [2.5, 5], lCond: [5, 9.5], lValve: [9.5, 11.5], lEvap: [11.5, 16] };
+  let cur = -1, t0 = null;
+
+  function showStage(i) {
+    const s = stages[i];
+    $('kicker').textContent = s.k; $('ttl').textContent = s.t; $('body').textContent = s.d;
+    txt.classList.remove('swap'); void txt.offsetWidth; txt.classList.add('swap');
+    stepEls.forEach((el, j) => {
+      el.classList.toggle('on', j === s.step);
+      el.classList.toggle('done', s.step > j && s.step !== j);
+    });
+  }
+
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    const ta = (now - t0) / 1000;
+    const t = Math.min(ta, DUR);
+
+    let si = stages.findIndex(s => t >= s.a && t < s.b);
+    if (si < 0) si = stages.length - 1;
+    if (si !== cur) { cur = si; showStage(si); }
+    const S = stages[si];
+
+    // parcel
+    const f = S.mode === 'start' ? 0 : S.mode === 'end' ? 1 : ease(clamp((t - S.a) / (S.b - S.a)));
+    const pt = segEls[S.seg].getPointAtLength(f * segLen[S.seg]);
+    const T = tempAt(S.seg, f), col = tempColor(T);
+    $('parcelG').setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    $('parcel').setAttribute('fill', col);
+    const ph = (ta * 1.2) % 1;
+    $('pRing').setAttribute('r', (18 + ph * 28).toFixed(1));
+    $('pRing').setAttribute('opacity', (0.8 * (1 - ph)).toFixed(2));
+    $('pRing').setAttribute('stroke', col);
+    $('pTag').setAttribute('opacity', win(t, 0.3, 2.8).toFixed(2));
+
+    // readout
+    $('tval').textContent = `${Math.round(T)}°C`;
+    $('tval').style.color = col;
+    $('tfill').style.width = `${clamp((T + 30) / 100) * 100}%`;
+    $('tfill').style.background = col;
+    const P = pressureAt(S.seg, f);
+    $('pval').textContent = P;
+    $('pval').style.color = P === 'HIGH' ? '#ff7a5a' : '#6fb4ff';
+    $('sval').textContent = stateAt(S.seg, f);
+
+    // ambient flow
+    const bright = Math.max(win(t, -1, 2.5), win(t, 18, 99)) ;
+    for (let i = 0; i < N; i++) {
+      const [s, ff] = locate((i / N + ta * 0.06) * TOTAL);
+      const p = segEls[s].getPointAtLength(ff * segLen[s]);
+      const c = parts[i];
+      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1));
+      c.setAttribute('fill', tempColor(tempAt(s, ff)));
+      c.setAttribute('opacity', (0.45 + 0.4 * bright).toFixed(2));
+    }
+
+    // heat arrows
+    const kOp = Math.max(win(t, 5, 9.8), win(t, 18, 99));
+    const fOp = Math.max(win(t, 11.5, 16.3), win(t, 18, 99));
+    $('kitchenHeat').setAttribute('opacity', kOp.toFixed(2));
+    $('kitchenHeatLabel').setAttribute('opacity', kOp.toFixed(2));
+    $('foodHeat').setAttribute('opacity', fOp.toFixed(2));
+    $('foodHeatLabel').setAttribute('opacity', fOp.toFixed(2));
+    heatPaths.forEach((p, i) => p.setAttribute('stroke-dashoffset', (-ta * 70 + i * 9).toFixed(1)));
+
+    // component highlights + labels
+    $('hComp').setAttribute('opacity', win(t, 2.5, 5).toFixed(2));
+    $('hCond').setAttribute('opacity', win(t, 5, 9.5).toFixed(2));
+    $('hValve').setAttribute('opacity', win(t, 9.5, 11.5).toFixed(2));
+    $('hEvap').setAttribute('opacity', win(t, 11.5, 16).toFixed(2));
+    for (const id in labels) {
+      const [a, b] = labels[id];
+      const on = t >= a && t < b;
+      $(id).setAttribute('fill', on ? '#ffd166' : '#b8c4d6');
+    }
+
+    // compressor hum
+    const cOn = win(t, 2.5, 5, 0.25);
+    $('compressor').setAttribute('transform',
+      `translate(${(Math.sin(ta * 95) * 2.2 * cOn).toFixed(2)} ${(Math.cos(ta * 73) * 1.6 * cOn).toFixed(2)})`);
+    $('hum').setAttribute('opacity', (cOn * (0.55 + 0.45 * Math.sin(ta * 18))).toFixed(2));
+
+    $('prog').style.width = `${(t / DUR) * 100}%`;
+    requestAnimationFrame(frame);
+  }
+
+  const restart = () => { t0 = null; cur = -1; };
+  addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') restart(); });
+  addEventListener('click', restart);
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

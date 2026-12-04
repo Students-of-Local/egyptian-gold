@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simple vs. Compound Interest ($1,000 at 7% for 30 Years)</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg-deep: #070b16;
+    --bg-panel: #0f1629;
+    --bg-card: #141d35;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.26);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --compound: #10b981;
+    --compound-bright: #34d399;
+    --compound-soft: rgba(16, 185, 129, 0.16);
+    --simple: #f59e0b;
+    --simple-bright: #fbbf24;
+    --simple-soft: rgba(245, 158, 11, 0.16);
+    --principal: #64748b;
+    --principal-bar: #475569;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #04070f;
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 26% 18%, rgba(16, 185, 129, 0.08), transparent 65%),
+      radial-gradient(1000px 700px at 82% 85%, rgba(245, 158, 11, 0.06), transparent 65%),
+      linear-gradient(180deg, #090e1c 0%, #070b16 100%);
+    transform-origin: center center;
+    padding: 40px 56px 36px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Subtle blueprint grid backdrop */
+  #stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .header.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .title-block .eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--compound-bright);
+    margin-bottom: 6px;
+  }
+
+  .title-block h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--text-primary);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .params-pill {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 24px;
+    background: rgba(20, 29, 53, 0.85);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .params-pill .sep {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  .params-pill strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .year-badge {
+    min-width: 190px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 22, 41, 0.95));
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .year-badge .yr-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--compound-bright);
+    text-transform: uppercase;
+  }
+
+  .year-badge .yr-num {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+
+  /* Main Stage Grid */
+  .main-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1188px 596px;
+    gap: 24px;
+    height: 786px;
+  }
+
+  .panel {
+    background: rgba(15, 22, 41, 0.88);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Left Chart Panel */
+  .chart-panel {
+    padding: 26px 32px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .chart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+
+  .chart-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .swatch-line {
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  .swatch-line.compound { background: var(--compound-bright); }
+  .swatch-line.simple { background: var(--simple-bright); }
+  .swatch-line.principal {
+    width: 22px;
+    height: 0;
+    border-top: 2px dashed var(--principal);
+  }
+
+  .swatch-box {
+    width: 16px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+  }
+
+  .chart-wrap {
+    position: relative;
+    width: 1124px;
+    height: 682px;
+  }
+
+  svg#growthChart {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    display: block;
+  }
+
+  /* Right Side-by-Side Comparison Panel */
+  .compare-panel {
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .compare-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .compare-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .compare-header span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .cards-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .balance-card {
+    background: rgba(20, 29, 53, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 20px 18px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .balance-card.simple-card {
+    border-top: 4px solid var(--simple);
+  }
+
+  .balance-card.compound-card {
+    border-top: 4px solid var(--compound);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(20, 29, 53, 0.9) 45%);
+  }
+
+  .card-tag {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 4px;
+  }
+
+  .simple-card .card-tag { color: var(--simple-bright); }
+  .compound-card .card-tag { color: var(--compound-bright); }
+
+  .card-rule {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.3;
+    min-height: 38px;
+  }
+
+  .card-balance {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin: 8px 0 12px 0;
+    color: var(--text-primary);
+  }
+
+  /* Side-by-side vertical stacked balance meter */
+  .meter-stage {
+    position: relative;
+    height: 280px;
+    background: rgba(7, 11, 22, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    padding: 14px 18px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .meter-scale-label {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .meter-track {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    border-bottom: 2px solid rgba(148, 163, 184, 0.25);
+  }
+
+  /* Reference line on Compound meter showing Simple's current height */
+  .simple-ref-line {
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    bottom: 0;
+    border-top: 2px dashed rgba(251, 191, 36, 0.75);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .bar-segment {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .bar-principal {
+    background: var(--principal-bar);
+    color: #e2e8f0;
+    border-radius: 0 0 4px 4px;
+    height: 30px; /* $1,000 of $8,000 in 240px */
+    flex-shrink: 0;
+  }
+
+  .bar-interest-simple {
+    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    color: #1e1b18;
+    border-radius: 6px 6px 0 0;
+    height: 0px;
+  }
+
+  .bar-interest-compound {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    color: #042f2e;
+    border-radius: 6px 6px 0 0;
+    height: 0px;
+    align-items: flex-start;
+    padding-top: 7px;
+  }
+
+  .card-metrics {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .metric-row .m-label {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .metric-row .m-val {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .simple-card .m-val.accent { color: var(--simple-bright); }
+  .compound-card .m-val.accent { color: var(--compound-bright); }
+
+  /* Advantage Summary Box */
+  .advantage-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(20, 29, 53, 0.95) 70%);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .adv-left .adv-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--compound-bright);
+    margin-bottom: 4px;
+  }
+
+  .adv-left .adv-sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .adv-right {
+    text-align: right;
+  }
+
+  .adv-diff {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--compound-bright);
+  }
+
+  .adv-mult {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  /* Bottom Takeaway Bar */
+  .footer-bar {
+    position: relative;
+    z-index: 2;
+    height: 76px;
+    background: rgba(15, 22, 41, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.4s ease, background 0.4s ease;
+  }
+
+  .footer-bar.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-bar.finale {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 22, 41, 0.95) 55%);
+  }
+
+  .insight-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .insight-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--compound-bright);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    white-space: nowrap;
+  }
+
+  .insight-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .insight-text .hl-compound { color: var(--compound-bright); font-weight: 700; }
+  .insight-text .hl-simple { color: var(--simple-bright); font-weight: 700; }
+
+  .time-readout {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Sleek hairline progress bar at bottom edge */
+  .progress-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.12);
+    z-index: 10;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--simple-bright), var(--compound-bright));
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Top Header -->
+    <header class="header" id="header">
+      <div class="title-block">
+        <div class="eyebrow">Personal Finance Explainer</div>
+        <h1>Simple vs. Compound Interest</h1>
+      </div>
+      <div class="header-right">
+        <div class="params-pill tabular">
+          <span><strong>$1,000</strong> Principal</span>
+          <span class="sep"></span>
+          <span><strong>7%</strong> Annual Rate</span>
+          <span class="sep"></span>
+          <span><strong>30</strong> Years</span>
+        </div>
+        <div class="year-badge tabular">
+          <span class="yr-label">Year</span>
+          <span class="yr-num" id="yearCounter">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-grid">
+      <!-- Left: Unified Dual Growth Chart -->
+      <section class="panel chart-panel" id="chartPanel">
+        <div class="chart-top">
+          <div class="chart-title">Account Balance Over 30 Years</div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="swatch-line compound"></span>
+              <span>Compound (7% of balance)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line simple"></span>
+              <span>Simple (7% of $1,000)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line principal"></span>
+              <span>$1,000 Principal</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-box"></span>
+              <span>Extra Interest</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="growthChart" viewBox="0 0 1124 682">
+            <defs>
+              <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.07" />
+              </linearGradient>
+              <linearGradient id="simpleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02" />
+              </linearGradient>
+              <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Static Axes and Gridlines rendered by JS -->
+            <g id="gridLayer"></g>
+
+            <!-- Principal $1,000 baseline -->
+            <g id="principalLayer"></g>
+
+            <!-- Dynamic Shaded Areas -->
+            <path id="simpleAreaPath" fill="url(#simpleAreaGrad)" d="" />
+            <path id="gapAreaPath" fill="url(#gapGrad)" d="" />
+
+            <!-- Milestone Guide Lines & Callouts (Years 10, 20, 30) -->
+            <g id="milestoneLayer"></g>
+
+            <!-- Curves -->
+            <path id="simpleLinePath" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="" />
+            <path id="compoundLinePath" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowGreen)" d="" />
+
+            <!-- Leading Dots and Non-Overlapping Floating Badges -->
+            <g id="cursorLayer">
+              <line id="cursorGuide" x1="98" y1="68" x2="98" y2="594" stroke="rgba(248, 250, 252, 0.18)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0" />
+
+              <!-- Simple endpoint -->
+              <circle id="simpleDotGlow" cx="98" cy="528" r="13" fill="rgba(251, 191, 36, 0.25)" opacity="0" />
+              <circle id="simpleDot" cx="98" cy="528" r="6.5" fill="#fbbf24" stroke="#070b16" stroke-width="2.5" opacity="0" />
+
+              <!-- Compound endpoint -->
+              <circle id="compoundDotGlow" cx="98" cy="528" r="14" fill="rgba(52, 211, 153, 0.3)" opacity="0" />
+              <circle id="compoundDot" cx="98" cy="528" r="7" fill="#34d399" stroke="#070b16" stroke-width="2.5" opacity="0" />
+
+              <!-- Floating Value Pills (Compound always above dot, Simple always below dot) -->
+              <g id="compoundPill" opacity="0">
+                <rect x="-78" y="-36" width="156" height="36" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.8" />
+                <text id="compoundPillText" x="0" y="-12" text-anchor="middle" fill="#ecfdf5" font-size="19" font-weight="800" class="tabular">$1,000</text>
+              </g>
+
+              <g id="simplePill" opacity="0">
+                <rect x="-74" y="0" width="148" height="36" rx="9" fill="#451a03" stroke="#fbbf24" stroke-width="1.8" />
+                <text id="simplePillText" x="0" y="24" text-anchor="middle" fill="#fffbeb" font-size="19" font-weight="800" class="tabular">$1,000</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right: Side-by-Side Live Balances -->
+      <section class="panel compare-panel" id="comparePanel">
+        <div class="compare-header">
+          <h2>Side-by-Side Balances</h2>
+          <span class="tabular">Same $8,000 scale</span>
+        </div>
+
+        <div class="cards-pair">
+          <!-- Simple Interest Card -->
+          <div class="balance-card simple-card">
+            <div>
+              <div class="card-tag">Simple</div>
+              <div class="card-rule">7% of $1,000 = +$70 every year</div>
+              <div class="card-balance tabular" id="simpleBalance">$1,000</div>
+            </div>
+
+            <div class="meter-stage">
+              <div class="meter-scale-label tabular">$8,000 max</div>
+              <div class="meter-track">
+                <div class="bar-segment bar-principal" id="simplePrincipalBar">
+                  <span>$1,000</span>
+                </div>
+                <div class="bar-segment bar-interest-simple" id="simpleInterestBar">
+                  <span id="simpleBarLabel" style="opacity:0;"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <div class="metric-row">
+                <span class="m-label">Interest earned</span>
+                <span class="m-val accent tabular" id="simpleInterestText">+$0</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">This year's gain</span>
+                <span class="m-val tabular" id="simpleAnnualText">+$70/yr</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compound Interest Card -->
+          <div class="balance-card compound-card">
+            <div>
+              <div class="card-tag">Compound</div>
+              <div class="card-rule">7% of total balance each year</div>
+              <div class="card-balance tabular" id="compoundBalance">$1,000</div>
+            </div>
+
+            <div class="meter-stage">
+              <div class="meter-scale-label tabular">$8,000 max</div>
+              <div class="meter-track">
+                <div class="simple-ref-line" id="simpleRefLine"></div>
+                <div class="bar-segment bar-principal" id="compoundPrincipalBar">
+                  <span>$1,000</span>
+                </div>
+                <div class="bar-segment bar-interest-compound" id="compoundInterestBar">
+                  <span id="compoundBarLabel" style="opacity:0;"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <div class="metric-row">
+                <span class="m-label">Interest earned</span>
+                <span class="m-val accent tabular" id="compoundInterestText">+$0</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">This year's gain</span>
+                <span class="m-val tabular" id="compoundAnnualText">+$70/yr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compound Advantage Callout -->
+        <div class="advantage-box">
+          <div class="adv-left">
+            <div class="adv-label">Compounding Advantage</div>
+            <div class="adv-sub">Extra earned over simple interest</div>
+          </div>
+          <div class="adv-right">
+            <div class="adv-diff tabular" id="advDiff">+$0</div>
+            <div class="adv-mult tabular" id="advMult">1.00x balance</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Insight Banner -->
+    <footer class="footer-bar" id="footerBar">
+      <div class="insight-wrap">
+        <span class="insight-pill" id="insightTag">Setup</span>
+        <div class="insight-text" id="insightText">
+          Both accounts start with <span class="hl-simple">$1,000</span> at 7% annual interest. Watch how their rules diverge over 30 years.
+        </div>
+      </div>
+      <div class="time-readout tabular" id="timeReadout">00.0s / 20.0s</div>
+    </footer>
+
+    <div class="progress-rail">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Financial parameters
+  const PRINCIPAL = 1000;
+  const RATE = 0.07;
+  const MAX_YEARS = 30;
+  const MAX_VAL = 8000;
+  const DURATION_SEC = 20.0;
+
+  // Chart geometry inside SVG viewBox="0 0 1124 682"
+  const X_LEFT = 98;
+  const X_RIGHT = 1044;
+  const Y_TOP = 68;
+  const Y_BOTTOM = 594;
+  const PLOT_W = X_RIGHT - X_LEFT;
+  const PLOT_H = Y_BOTTOM - Y_TOP;
+
+  function simpleValue(yr) {
+    return PRINCIPAL * (1 + RATE * yr);
+  }
+
+  function compoundValue(yr) {
+    return PRINCIPAL * Math.pow(1 + RATE, yr);
+  }
+
+  function xPos(yr) {
+    return X_LEFT + (yr / MAX_YEARS) * PLOT_W;
+  }
+
+  function yPos(val) {
+    return Y_BOTTOM - (val / MAX_VAL) * PLOT_H;
+  }
+
+  function fmtDollars(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function fmtPlusDollars(n) {
+    return "+$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  // Responsive viewport scaling so 1920x1080 always fits cleanly
+  const stage = document.getElementById("stage");
+  function fitStage() {
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    const scale = Math.min(sx, sy);
+    stage.style.transform = "scale(" + scale + ")";
+  }
+  window.addEventListener("resize", fitStage);
+  fitStage();
+
+  // Build static gridlines, axes, and $1,000 principal line
+  const svgNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const k in attrs) {
+      node.setAttribute(k, String(attrs[k]));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  const gridLayer = document.getElementById("gridLayer");
+  const principalLayer = document.getElementById("principalLayer");
+  const milestoneLayer = document.getElementById("milestoneLayer");
+
+  // Y-axis ticks every $2,000 plus baseline $0
+  [0, 2000, 4000, 6000, 8000].forEach(function (val) {
+    const y = yPos(val);
+    el("line", {
+      x1: X_LEFT,
+      y1: y,
+      x2: X_RIGHT,
+      y2: y,
+      stroke: val === 0 ? "rgba(148, 163, 184, 0.35)" : "rgba(148, 163, 184, 0.13)",
+      "stroke-width": val === 0 ? 2 : 1
+    }, gridLayer);
+
+    const lbl = el("text", {
+      x: X_LEFT - 16,
+      y: y + 6,
+      "text-anchor": "end",
+      fill: "#94a3b8",
+      "font-size": 17,
+      "font-weight": 600,
+      class: "tabular"
+    }, gridLayer);
+    lbl.textContent = fmtDollars(val);
+  });
+
+  // X-axis ticks every 5 years
+  [0, 5, 10, 15, 20, 25, 30].forEach(function (yr) {
+    const x = xPos(yr);
+    el("line", {
+      x1: x,
+      y1: Y_TOP,
+      x2: x,
+      y2: Y_BOTTOM,
+      stroke: yr === 0 ? "rgba(148, 163, 184, 0.35)" : "rgba(148, 163, 184, 0.09)",
+      "stroke-width": yr === 0 ? 2 : 1
+    }, gridLayer);
+
+    const lbl = el("text", {
+      x: x,
+      y: Y_BOTTOM + 30,
+      "text-anchor": "middle",
+      fill: "#94a3b8",
+      "font-size": 17,
+      "font-weight": 600,
+      class: "tabular"
+    }, gridLayer);
+    lbl.textContent = yr === 0 ? "Yr 0" : String(yr);
+  });
+
+  const xAxisCaption = el("text", {
+    x: X_LEFT + PLOT_W / 2,
+    y: Y_BOTTOM + 64,
+    "text-anchor": "middle",
+    fill: "#64748b",
+    "font-size": 16,
+    "font-weight": 700,
+    "letter-spacing": "0.1em"
+  }, gridLayer);
+  xAxisCaption.textContent = "YEARS INVESTED";
+
+  // $1,000 Principal horizontal dashed reference line
+  const yPrincipal = yPos(PRINCIPAL);
+  el("line", {
+    x1: X_LEFT,
+    y1: yPrincipal,
+    x2: X_RIGHT,
+    y2: yPrincipal,
+    stroke: "#64748b",
+    "stroke-width": 2,
+    "stroke-dasharray": "7 6"
+  }, principalLayer);
+
+  const prinLabel = el("text", {
+    x: X_LEFT - 16,
+    y: yPrincipal + 5,
+    "text-anchor": "end",
+    fill: "#cbd5e1",
+    "font-size": 15,
+    "font-weight": 700,
+    class: "tabular"
+  }, principalLayer);
+  prinLabel.textContent = "$1,000";
+
+  // Milestone callout elements for Year 10, Year 20, Year 30
+  const milestones = [
+    { yr: 10, label: "Year 10", diffPlacement: "above" },
+    { yr: 20, label: "Year 20", diffPlacement: "gap" },
+    { yr: 30, label: "Year 30", diffPlacement: "gap" }
+  ];
+
+  const milestoneNodes = milestones.map(function (m) {
+    const x = xPos(m.yr);
+    const sv = simpleValue(m.yr);
+    const cv = compoundValue(m.yr);
+    const ys = yPos(sv);
+    const yc = yPos(cv);
+    const g = el("g", { opacity: 0 }, milestoneLayer);
+
+    // Vertical marker segment between curves
+    el("line", {
+      x1: x,
+      y1: yc,
+      x2: x,
+      y2: Y_BOTTOM,
+      stroke: "rgba(52, 211, 153, 0.35)",
+      "stroke-width": 1.5,
+      "stroke-dasharray": "4 4"
+    }, g);
+
+    // Dots at milestone points
+    el("circle", { cx: x, cy: ys, r: 5, fill: "#fbbf24", stroke: "#070b16", "stroke-width": 2 }, g);
+    el("circle", { cx: x, cy: yc, r: 5.5, fill: "#34d399", stroke: "#070b16", "stroke-width": 2 }, g);
+
+    // Diff chip
+    const diff = cv - sv;
+    let chipX = x;
+    let chipY = (yc + ys) / 2;
+    let chipW = 104;
+    let chipLabel = fmtPlusDollars(diff);
+    if (m.diffPlacement === "above") {
+      chipX = x;
+      chipY = yc - 46;
+    } else if (m.yr === 30) {
+      chipX = x - 86;
+      chipY = (yc + ys) / 2;
+      chipW = 148;
+      chipLabel = fmtPlusDollars(diff) + " extra";
+    }
+
+    el("rect", {
+      x: chipX - chipW / 2,
+      y: chipY - 16,
+      width: chipW,
+      height: 32,
+      rx: 8,
+      fill: "rgba(6, 78, 59, 0.96)",
+      stroke: "rgba(52, 211, 153, 0.78)",
+      "stroke-width": 1.5
+    }, g);
+
+    const chipTxt = el("text", {
+      x: chipX,
+      y: chipY + 6,
+      "text-anchor": "middle",
+      fill: "#ecfdf5",
+      "font-size": 16,
+      "font-weight": 800,
+      class: "tabular"
+    }, g);
+    chipTxt.textContent = chipLabel;
+
+    // Value labels at Year 10 & Year 20 (Year 30 uses the main floating endpoint pills)
+    if (m.yr < 30) {
+      const cTxt = el("text", {
+        x: x - 14,
+        y: yc - 14,
+        "text-anchor": "end",
+        fill: "#6ee7b7",
+        "font-size": 15,
+        "font-weight": 700,
+        class: "tabular"
+      }, g);
+      cTxt.textContent = fmtDollars(cv);
+
+      const sTxt = el("text", {
+        x: x + 12,
+        y: ys + 22,
+        "text-anchor": "start",
+        fill: "#fcd34d",
+        "font-size": 15,
+        "font-weight": 700,
+        class: "tabular"
+      }, g);
+      sTxt.textContent = fmtDollars(sv);
+    }
+
+    return { yr: m.yr, node: g };
+  });
+
+  // Easing helpers
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function easeInOut(u) {
+    return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  }
+
+  function easeOutCubic(u) {
+    return 1 - Math.pow(1 - u, 3);
+  }
+
+  // Deterministic timeline: maps t in [0, 20] -> yearFloat in [0, 30]
+  function timeToYear(t) {
+    if (t <= 3.2) return 0;
+    if (t <= 4.7) {
+      // Years 0 -> 2 slowly so Year 1 tie and Year 2 split are clear
+      const u = easeInOut((t - 3.2) / 1.5);
+      return 2 * u;
+    }
+    if (t <= 7.8) {
+      // Years 2 -> 10
+      const u = easeInOut((t - 4.7) / 3.1);
+      return 2 + 8 * u;
+    }
+    if (t <= 8.6) {
+      // Brief pause at Year 10 milestone
+      return 10;
+    }
+    if (t <= 11.7) {
+      // Years 10 -> 20
+      const u = easeInOut((t - 8.6) / 3.1);
+      return 10 + 10 * u;
+    }
+    if (t <= 12.5) {
+      // Brief pause at Year 20 milestone
+      return 20;
+    }
+    if (t <= 16.5) {
+      // Years 20 -> 30
+      const u = easeOutCubic((t - 12.5) / 4.0);
+      return 20 + 10 * u;
+    }
+    return 30;
+  }
+
+  // DOM references
+  const headerEl = document.getElementById("header");
+  const chartPanelEl = document.getElementById("chartPanel");
+  const comparePanelEl = document.getElementById("comparePanel");
+  const footerBarEl = document.getElementById("footerBar");
+
+  const yearCounterEl = document.getElementById("yearCounter");
+  const simpleLinePath = document.getElementById("simpleLinePath");
+  const compoundLinePath = document.getElementById("compoundLinePath");
+  const simpleAreaPath = document.getElementById("simpleAreaPath");
+  const gapAreaPath = document.getElementById("gapAreaPath");
+
+  const cursorGuide = document.getElementById("cursorGuide");
+  const simpleDotGlow = document.getElementById("simpleDotGlow");
+  const simpleDot = document.getElementById("simpleDot");
+  const compoundDotGlow = document.getElementById("compoundDotGlow");
+  const compoundDot = document.getElementById("compoundDot");
+  const compoundPill = document.getElementById("compoundPill");
+  const compoundPillText = document.getElementById("compoundPillText");
+  const simplePill = document.getElementById("simplePill");
+  const simplePillText = document.getElementById("simplePillText");
+
+  const simpleBalanceEl = document.getElementById("simpleBalance");
+  const compoundBalanceEl = document.getElementById("compoundBalance");
+  const simpleInterestBar = document.getElementById("simpleInterestBar");
+  const compoundInterestBar = document.getElementById("compoundInterestBar");
+  const simpleBarLabel = document.getElementById("simpleBarLabel");
+  const compoundBarLabel = document.getElementById("compoundBarLabel");
+  const simpleRefLine = document.getElementById("simpleRefLine");
+  const simpleInterestText = document.getElementById("simpleInterestText");
+  const compoundInterestText = document.getElementById("compoundInterestText");
+  const simpleAnnualText = document.getElementById("simpleAnnualText");
+  const compoundAnnualText = document.getElementById("compoundAnnualText");
+
+  const advDiffEl = document.getElementById("advDiff");
+  const advMultEl = document.getElementById("advMult");
+  const insightTagEl = document.getElementById("insightTag");
+  const insightTextEl = document.getElementById("insightText");
+  const timeReadoutEl = document.getElementById("timeReadout");
+  const progressFillEl = document.getElementById("progressFill");
+
+  // Meter height constants ($8,000 = 240px -> 0.03px per dollar, $1,000 = 30px)
+  const METER_MAX_PX = 240;
+
+  let lastInsightKey = "";
+  function updateInsight(t, yr) {
+    let key = "setup";
+    let tag = "Setup";
+    let html = 'Both accounts start with <span class="hl-simple">$1,000</span> at 7% annual interest. Simple pays only on the original $1,000.';
+    let isFinale = false;
+
+    if (t >= 3.2 && yr < 1.8) {
+      key = "year1";
+      tag = "Year 1";
+      html = 'In Year 1, both earn <span class="hl-simple">+$70</span> (7% of $1,000) and reach $1,070. Differences begin in Year 2.';
+    } else if (yr >= 1.8 && yr < 9.95) {
+      key = "early";
+      tag = "Early Years";
+      html = 'In Year 2, compound interest earns 7% on <span class="hl-compound">$1,070</span> (+$75), starting the interest-on-interest curve.';
+    } else if (yr >= 9.95 && yr < 19.95) {
+      key = "mid";
+      tag = "Year 10 to 20";
+      html = 'Compound passes <span class="hl-compound">$2,000</span> just after Year 10, while simple stays locked at +$70 every year.';
+    } else if (yr >= 19.95 && t < 16.5) {
+      key = "late";
+      tag = "Exponential Curve";
+      html = 'By Year 20 the gap hits <span class="hl-compound">+$1,470</span>, and compound interest is now adding over $250 every year.';
+    } else if (t >= 16.5) {
+      key = "finale";
+      tag = "30-Year Result";
+      html = 'Same $1,000. Same 7%. <span class="hl-compound">Compound ($7,612)</span> beats <span class="hl-simple">Simple ($3,100)</span> by <span class="hl-compound">$4,512</span> (over 3x the interest).';
+      isFinale = true;
+    }
+
+    if (key !== lastInsightKey) {
+      lastInsightKey = key;
+      insightTagEl.textContent = tag;
+      insightTextEl.innerHTML = html;
+      footerBarEl.classList.toggle("finale", isFinale);
+    }
+  }
+
+  function renderAt(tRaw) {
+    const t = clamp(tRaw, 0, DURATION_SEC);
+
+    // Entrance choreography in first 0.9s
+    if (t >= 0.05) headerEl.classList.add("visible");
+    if (t >= 0.25) chartPanelEl.classList.add("visible");
+    if (t >= 0.45) comparePanelEl.classList.add("visible");
+    if (t >= 0.65) footerBarEl.classList.add("visible");
+
+    const yr = timeToYear(t);
+    const displayYr = Math.round(yr);
+
+    const sVal = simpleValue(yr);
+    const cVal = compoundValue(yr);
+    const sInterest = sVal - PRINCIPAL;
+    const cInterest = cVal - PRINCIPAL;
+    const diff = cVal - sVal;
+    const mult = cVal / sVal;
+
+    // Year counter & progress bar
+    yearCounterEl.textContent = String(displayYr);
+    timeReadoutEl.textContent = t.toFixed(1).padStart(4, "0") + "s / 20.0s";
+    progressFillEl.style.width = ((t / DURATION_SEC) * 100).toFixed(2) + "%";
+
+    // Build curve paths up to current yr
+    const steps = Math.max(2, Math.ceil(yr * 10) + 1);
+    let sPts = [];
+    let cPts = [];
+    for (let i = 0; i < steps; i++) {
+      const sampleYr = (i === steps - 1) ? yr : (i / (steps - 1)) * yr;
+      const x = xPos(sampleYr);
+      const ys = yPos(simpleValue(sampleYr));
+      const yc = yPos(compoundValue(sampleYr));
+      sPts.push(x.toFixed(2) + "," + ys.toFixed(2));
+      cPts.push(x.toFixed(2) + "," + yc.toFixed(2));
+    }
+
+    if (yr <= 0.001) {
+      const x0 = xPos(0).toFixed(2);
+      const y0 = yPos(PRINCIPAL).toFixed(2);
+      simpleLinePath.setAttribute("d", "M" + x0 + "," + y0);
+      compoundLinePath.setAttribute("d", "M" + x0 + "," + y0);
+      simpleAreaPath.setAttribute("d", "");
+      gapAreaPath.setAttribute("d", "");
+    } else {
+      simpleLinePath.setAttribute("d", "M" + sPts.join(" L"));
+      compoundLinePath.setAttribute("d", "M" + cPts.join(" L"));
+
+      // Simple area down to $1,000 baseline
+      const xEnd = xPos(yr).toFixed(2);
+      const xStart = xPos(0).toFixed(2);
+      const yBase = yPos(PRINCIPAL).toFixed(2);
+      simpleAreaPath.setAttribute(
+        "d",
+        "M" + sPts.join(" L") + " L" + xEnd + "," + yBase + " L" + xStart + "," + yBase + " Z"
+      );
+
+      // Gap shaded region between Compound (top) and Simple (bottom)
+      const sRev = sPts.slice().reverse();
+      gapAreaPath.setAttribute(
+        "d",
+        "M" + cPts.join(" L") + " L" + sRev.join(" L") + " Z"
+      );
+    }
+
+    // Cursor dots and floating pills (always appear once intro finishes at t >= 1.0)
+    const dotOpacity = clamp((t - 0.9) / 0.5, 0, 1);
+    const tipX = xPos(yr);
+    const tipYs = yPos(sVal);
+    const tipYc = yPos(cVal);
+
+    cursorGuide.setAttribute("x1", tipX.toFixed(2));
+    cursorGuide.setAttribute("x2", tipX.toFixed(2));
+    cursorGuide.setAttribute("opacity", yr > 0.05 ? String(dotOpacity) : "0");
+
+    simpleDotGlow.setAttribute("cx", tipX.toFixed(2));
+    simpleDotGlow.setAttribute("cy", tipYs.toFixed(2));
+    simpleDotGlow.setAttribute("opacity", String(dotOpacity));
+    simpleDot.setAttribute("cx", tipX.toFixed(2));
+    simpleDot.setAttribute("cy", tipYs.toFixed(2));
+    simpleDot.setAttribute("opacity", String(dotOpacity));
+
+    compoundDotGlow.setAttribute("cx", tipX.toFixed(2));
+    compoundDotGlow.setAttribute("cy", tipYc.toFixed(2));
+    compoundDotGlow.setAttribute("opacity", String(dotOpacity));
+    compoundDot.setAttribute("cx", tipX.toFixed(2));
+    compoundDot.setAttribute("cy", tipYc.toFixed(2));
+    compoundDot.setAttribute("opacity", String(dotOpacity));
+
+    // Clamp pill horizontal centers so they never clip left or right edges
+    const cPillX = clamp(tipX, X_LEFT + 82, X_RIGHT - 74);
+    const cPillY = tipYc - 16;
+    compoundPill.setAttribute("transform", "translate(" + cPillX.toFixed(2) + "," + cPillY.toFixed(2) + ")");
+    compoundPill.setAttribute("opacity", String(dotOpacity));
+    compoundPillText.textContent = fmtDollars(cVal);
+
+    const sPillX = clamp(tipX, X_LEFT + 78, X_RIGHT - 70);
+    const sPillY = tipYs + 16;
+    simplePill.setAttribute("transform", "translate(" + sPillX.toFixed(2) + "," + sPillY.toFixed(2) + ")");
+    simplePill.setAttribute("opacity", String(dotOpacity));
+    simplePillText.textContent = fmtDollars(sVal);
+
+    // Reveal milestone markers once curve passes each milestone (delay Year 10/20 static text until cursor moves past so pills never collide)
+    milestoneNodes.forEach(function (m) {
+      let mOp;
+      if (m.yr < 30) {
+        mOp = clamp((yr - (m.yr + 1.0)) / 0.8, 0, 1);
+      } else {
+        mOp = clamp((t - 16.3) / 0.6, 0, 1);
+      }
+      m.node.setAttribute("opacity", mOp.toFixed(3));
+    });
+
+    // Update right-hand Side-by-Side Balance Cards
+    simpleBalanceEl.textContent = fmtDollars(sVal);
+    compoundBalanceEl.textContent = fmtDollars(cVal);
+
+    const sInterestPx = (sInterest / MAX_VAL) * METER_MAX_PX;
+    const cInterestPx = (cInterest / MAX_VAL) * METER_MAX_PX;
+    const sTotalPx = (sVal / MAX_VAL) * METER_MAX_PX;
+
+    simpleInterestBar.style.height = sInterestPx.toFixed(2) + "px";
+    compoundInterestBar.style.height = cInterestPx.toFixed(2) + "px";
+    simpleBarLabel.textContent = fmtPlusDollars(sInterest);
+    simpleBarLabel.style.opacity = sInterestPx >= 26 ? "1" : "0";
+    compoundBarLabel.textContent = fmtPlusDollars(cInterest);
+    compoundBarLabel.style.opacity = (cInterestPx - sInterestPx) >= 24 ? "1" : "0";
+    simpleRefLine.style.bottom = sTotalPx.toFixed(2) + "px";
+    simpleRefLine.style.opacity = yr > 1 ? "0.95" : "0";
+
+    simpleInterestText.textContent = fmtPlusDollars(sInterest);
+    compoundInterestText.textContent = fmtPlusDollars(cInterest);
+
+    // Annual gain in the current year:
+    // Simple is always +$70/yr; Compound earns 7% of balance at start of that year (approx RATE * prevYearBalance)
+    const prevYr = Math.max(0, Math.floor(Math.max(0, yr - 0.0001)));
+    const compoundYearGain = yr <= 0.01 ? 70 : compoundValue(prevYr) * RATE;
+    simpleAnnualText.textContent = "+$70/yr";
+    compoundAnnualText.textContent = fmtPlusDollars(compoundYearGain) + "/yr";
+
+    // Advantage box
+    advDiffEl.textContent = fmtPlusDollars(diff);
+    advMultEl.textContent = mult.toFixed(2) + "x total balance";
+
+    // Footer insight banner
+    updateInsight(t, yr);
+  }
+
+  // Query param ?t=seconds allows deterministic frame inspection
+  const params = new URLSearchParams(window.location.search);
+  const forcedT = params.get("t");
+
+  let playing = true;
+  let elapsed = 0;
+  let lastTs = null;
+
+  // Expose deterministic seek hook for automated frame capture or debugging
+  window.__seekTo = function (sec) {
+    playing = false;
+    elapsed = clamp(Number(sec) || 0, 0, DURATION_SEC);
+    renderAt(elapsed);
+  };
+
+  if (forcedT !== null && !isNaN(parseFloat(forcedT))) {
+    // Immediate static render at requested timestamp
+    window.__seekTo(parseFloat(forcedT));
+    return;
+  }
+
+  // Auto-play from 0.0s to 20.0s on load
+  function tick(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+
+    if (playing) {
+      elapsed += dt;
+      if (elapsed >= DURATION_SEC) {
+        elapsed = DURATION_SEC;
+        renderAt(elapsed);
+        playing = false;
+        return;
+      }
+      renderAt(elapsed);
+    }
+    if (playing) {
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Keyboard controls (Space = pause/resume, R = restart) without cluttering UI
+  window.addEventListener("keydown", function (e) {
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (elapsed >= DURATION_SEC) {
+        elapsed = 0;
+      }
+      playing = !playing;
+      lastTs = null;
+      if (playing) requestAnimationFrame(tick);
+    } else if (e.key === "r" || e.key === "R") {
+      elapsed = 0;
+      playing = true;
+      lastTs = null;
+      renderAt(0);
+      requestAnimationFrame(tick);
+    }
+  });
+
+  renderAt(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

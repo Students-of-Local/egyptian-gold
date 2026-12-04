@@ -6,7 +6,19 @@ Gemini 4 Neon; Opus means Claude Opus 5.5.
 
 ## Result
 
-On 18 prompts written after the skills were frozen, Neon with these skills
+The latest test, Set N (December 3, 2026), ran eight new prompts on three
+models, each with this release's skills and with no skill, against Opus with
+no instructions. Neon with the skills won 22 verdicts to Opus's 9, with 1
+tie. Neon with no skill won 26 to 5 with 1 tie, so on this set the skills
+did not add to what Neon already does. What they did was undo a loss: the
+first pass of this release's edits, which kept the last release's art and
+design skills, lost 11 to 21. Sonnet 5.5 beat Opus with the skills (24 to 8)
+and without them (25 to 7). Hydrogen was about even with the skills (14 to
+16, 2 ties) and behind without them (12 to 19, 1 tie). Section 1 has every
+prompt.
+
+The earlier sets tested Neon only, and only with the skills. On 18 prompts
+written after the skills were frozen, Neon with these skills
 won 76 blind verdicts to Opus's 40, with 4 ties. It won the chat prompts
 clearly (63 to 29, 4 ties) and split design, video and art about evenly (13
 to 11). The second set tested the skills as shipped, before two later edits
@@ -141,7 +153,106 @@ Section 1 lists every prompt.
   so the repo holds each arm's HTML and the script that builds the same
   images from it, [`eval/judge-images.py`](eval/judge-images.py).
 
+- **Set N: one run per arm, and what each arm loaded.** Each arm answered
+  each prompt once, on December 3, 2026, in the harness Set M used for that
+  model. A skills arm got the one `SKILL.md` for the task and nothing else, so
+  `GEMINI.md` and `saved-info.md` were not part of this test. The SHA-256 of
+  every skill file those arms loaded is in
+  [`eval/results/setn-verdicts.json`](eval/results/setn-verdicts.json) under
+  `skills_sha256`; if `skills/` no longer matches, the text has changed since.
+- **Set N: when the skills were frozen.** No skill was edited after an answer
+  to one of its Set N prompts was read. The video skill was frozen last. Neon
+  and Sonnet had already made both videos with an earlier draft of it; those
+  files were set aside and never judged, the skill was edited against Set M's
+  video only, and both videos were made again. The last of those edits, the
+  rule that a state word describes the current frame, had no check of its own.
+- **Set N: a prompt replaced.** The first fact-check asked whether Napoleon
+  was short, which an earlier set had asked. It was replaced with the Marie
+  Antoinette question before any answer to either was read.
+- **Set N: seven judge replies run again.** Seven of the 112 rendered
+  verdicts came back as text that was not valid JSON, all on the taco truck
+  page (`n5-page`), where the judges quoted an address the Opus page breaks in
+  two. Each of those seven judge calls was run again and the second reply is
+  the one counted: three for the first arm, one for Opus and one tie replaced
+  five errors on the skills arms; one win for the first arm and one tie
+  replaced two on the plain arms.
+- **Set N: one overlap.** The art skill carried a bakery logo example before
+  the bakery banner prompt (`n3-art`) was written. The prompt asks for a
+  photograph, not a logo.
+
 ## 1. New prompts, written after the skills were frozen
+
+### Set N: the skills as shipped, 8 new prompts
+
+Set N asks whether this release's skills hold up on prompts none of them was
+tuned on, on three models, and what the skills add to each model. Eight
+prompts were written and frozen, with their answer keys, before the skills
+they test were edited for the last time: a fact-check, a code review, two
+image prompts, two pages and two code videos. The prompts and keys are in
+[`eval/chat/setn.json`](eval/chat/setn.json),
+[`eval/eng/setn.json`](eval/eng/setn.json),
+[`eval/chat/setn-craft-keys.json`](eval/chat/setn-craft-keys.json) and
+[`eval/prompts/`](eval/prompts).
+
+`skills` is this release; `pass1` is the first pass that Set M tested, which
+changed the engineering, research and video skills and kept the last
+release's art and design skills; `plain` is no skill. Every answer is in
+[`eval/answers/setn/`](eval/answers/setn) and every verdict with the judge's
+reason is in
+[`eval/results/setn-verdicts.json`](eval/results/setn-verdicts.json). The
+counts are verdicts won, lost and tied by the first arm against bare Opus: 16
+text verdicts and 16 rendered verdicts (pages and videos) per pair.
+
+| Pair | Text won | Text lost | Text tied | Rendered won | Rendered lost | Rendered tied |
+| --- | --- | --- | --- | --- | --- | --- |
+| `neon-skills` vs `opus` | 10 | 5 | 1 | 12 | 4 | 0 |
+| `neon-plain` vs `opus` | 14 | 2 | 0 | 12 | 3 | 1 |
+| `neon-pass1` vs `opus` | 3 | 13 | 0 | 8 | 8 | 0 |
+| `sonnet-skills` vs `opus` | 16 | 0 | 0 | 8 | 8 | 0 |
+| `sonnet-plain` vs `opus` | 14 | 2 | 0 | 11 | 5 | 0 |
+| `hydrogen-skills` vs `opus` | 9 | 6 | 1 | 5 | 10 | 1 |
+| `hydrogen-plain` vs `opus` | 5 | 10 | 1 | 7 | 9 | 0 |
+
+Each prompt, as verdicts won, lost and tied against Opus:
+
+| Prompt | Neon, skills | Neon, plain | Neon, pass1 | Sonnet, skills | Sonnet, plain | Hydrogen, skills | Hydrogen, plain |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fact-check (`n1`) | 2-1-1 | 4-0-0 | 2-2-0 | 4-0-0 | 4-0-0 | 4-0-0 | 0-4-0 |
+| Code review (`n2`) | 2-2-0 | 2-2-0 | 1-3-0 | 4-0-0 | 4-0-0 | 3-1-0 | 0-4-0 |
+| Image prompt, bakery banner (`n3`) | 2-2-0 | 4-0-0 | 0-4-0 | 4-0-0 | 2-2-0 | 1-2-1 | 2-1-1 |
+| Image prompt, fox invitation (`n4`) | 4-0-0 | 4-0-0 | 0-4-0 | 4-0-0 | 4-0-0 | 1-3-0 | 3-1-0 |
+| Page, taco truck (`n5`) | 4-0-0 | 2-1-1 | 1-3-0 | 0-4-0 | 1-3-0 | 3-0-1 | 4-0-0 |
+| Page, observatory evening (`n6`) | 4-0-0 | 4-0-0 | 4-0-0 | 3-1-0 | 4-0-0 | 2-2-0 | 2-2-0 |
+| Video, refrigerator (`n7`) | 4-0-0 | 4-0-0 | 1-3-0 | 3-1-0 | 4-0-0 | 0-4-0 | 1-3-0 |
+| Video, compound interest (`n8`) | 0-4-0 | 2-2-0 | 2-2-0 | 2-2-0 | 2-2-0 | 0-4-0 | 0-4-0 |
+
+- **Neon with the skills beat Opus, 22 to 9 with 1 tie.** It won five
+  prompts, split two and lost one. Both judges agreed: Opus as judge 10 to
+  6, Grok 12 to 3 with 1 tie.
+- **Neon with no skill did at least as well, 26 to 5 with 1 tie.** The
+  skills arm was ahead on one prompt (the taco truck page), level on four and
+  behind on three: the fact-check, the bakery banner and the interest video.
+  The two arms were each judged against Opus, never against each other, and
+  each ran once, so a gap of that size is not a measured difference. Still,
+  nothing here shows the skills adding to Neon at high thinking.
+- **The skills as they were hurt.** The first pass lost 11 to 21 where
+  plain Neon won 26 to 5. Its art answers printed a brief and two
+  variations around the prompt and lost both image prompts 0 to 4; the art
+  skill it used is the last release's. The art, design, research and video
+  edits in this release took that back to 22 to 9.
+- **The interest video is the open loss.** Neon with the video skill lost it
+  0 to 4: a frame marked year 30 showed $7,500 beside a final balance of
+  $7,612, and callouts sat on the lines. The skill has rules for mechanisms
+  and none for a chart whose numbers change over time.
+- **Sonnet did not need the skills,** 24 to 8 with them and 25 to 7
+  without. With them it won every text verdict, 16 to 0, and it lost the taco
+  truck page 0 to 4; both judges cited a "what to send" list it added that
+  the facts did not give.
+- **Hydrogen gained on text and lost on art.** The skills turned the
+  fact-check and the code review from 0 to 4 each into 4 to 0 and 3 to 1.
+  The two image prompts went the other way, from 5 won and 2 lost to 2 won
+  and 5 lost, and it lost both videos with and without the skill. Overall 14
+  to 16 with 2 ties against 12 to 19 with 1 tie.
 
 ### Set M: the first pass, 10 judged prompts
 
@@ -418,8 +529,15 @@ tested against Opus again.
   preferences can move its answers either way.
 - Nine prompts per set and 4 to 8 verdicts per prompt catch a clear
   difference, not a close one. A 4 to 4 split is a tie.
-- It does not cover coding or ML work. The `neon-engineering` skill is new and
-  has not been measured here.
+- Coding is covered thinly: two code review prompts and two code tasks with
+  hidden checks (Sets M and N). Every arm passed every hidden check, and
+  Neon split the Set N review with Opus 2 to 2, with and without the
+  `neon-engineering` skill. ML work is not covered.
+- Set N is the only set with a no-skill arm for every model, and on it the
+  skills did not beat plain Neon or plain Sonnet. The 18 earlier prompts
+  compared Neon with the skills against Opus and say nothing about plain
+  Neon. Section 4 judged the two against each other on twelve chat prompts,
+  with earlier versions of the skills, and the skill won there.
 - The Gemini web app with the Saved Info alone lost to Opus (section 5).
 
 Rerun it yourself: [`eval/run.sh`](eval/run.sh) runs a prompt through Neon,

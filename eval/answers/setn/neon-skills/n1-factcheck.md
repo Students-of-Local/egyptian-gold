@@ -1,0 +1,18 @@
+Waiting for the archive lookup to finish before drafting the answer.
+Checking the remaining archive excerpt before writing the response.
+Confirming the second publication date before drafting the answer.
+**False**, with high certainty: no, Marie Antoinette never said "Let them eat cake" (*Qu'ils mangent de la brioche*). The line comes from Jean-Jacques Rousseau's *Confessions*, drafted years before she reached France, and reflects an older trope about oblivious rulers.
+
+No contemporary record attributes the remark to Marie Antoinette, and revolutionaries did not cite it against her. Chronology also rules her out. In Book VI of *Les Confessions*, written between 1765 and 1767 and published posthumously in 1782, Rousseau recalls a year as a tutor in Lyon. Wanting bread with stolen wine but feeling too grand to visit a bakery, he recalled "the last resort of a great princess" (*le pis-aller d'une grande princesse*) told that peasants had no bread, who answered: *"Qu'ils mangent de la brioche."* Marie Antoinette was born in Vienna on November 2, 1755, was a child in Austria when Rousseau drafted Book VI, arrived in France to marry the future Louis XVI in May 1770, and became queen in 1774. Rousseau also wrote *brioche* (a rich bread made with butter and eggs), later rendered in English as "cake."
+
+Rousseau never named the princess, and whether he repeated court gossip or invented the remark is unknown. Earlier French accounts attached a pastry-crust variant (*croûte de pâté*) to other royal women. In *Relation d'un voyage à Bruxelles et à Coblentz (1791)* (published 1823), Marie Antoinette's brother-in-law Louis XVIII credited *"Mais, mon Dieu, que ne mangent-ils de la croûte de pâté ?"* to Maria Theresa of Spain (1638 to 1683), wife of Louis XIV, without mentioning Marie Antoinette. In her *Mémoires*, the Comtesse de Boigne attributed a compassionate version of the same remark to Madame Victoire, a daughter of Louis XV. Outside Europe, the 7th-century Chinese chronicle *Book of Jin* (*Jin Shu*, vol. 4) reports that during a deadly famine, Emperor Hui of Western Jin (259 to 307 CE) asked why starving subjects did not eat minced-meat gruel (何不食肉糜).
+
+The line appeared in print under Marie Antoinette's name decades after her 1793 execution, once she had become the emblem of Versailles extravagance. The earliest known printed links come from French journalist Alphonse Karr in *Les Guêpes*. In November 1841, Karr noted the "true or false" remark reported of Marie Antoinette (*"S'il n'y a pas de pain, on mangera de la brioche"*), showing the rumor was already circulating. In April 1843, Karr wrote to debunk it, citing a 1760 book that credited the line to a duchess of Tuscany and arguing it had been recycled against the queen. Despite his rebuttal, the false attribution stuck.
+
+**Sources**
+- Jean-Jacques Rousseau, [*Les Confessions*, Book VI (Wikisource)](https://fr.wikisource.org/wiki/Les_Confessions_%28Rousseau%29/Livre_VI)
+- Louis XVIII, [*Relation d'un voyage à Bruxelles et à Coblentz (1791)* (1823, Internet Archive)](https://archive.org/details/relationdunvoyag00loui)
+- Comtesse de Boigne, [*Récits d'une tante: Mémoires*, vol. 1 (1907, Internet Archive)](https://archive.org/details/citsdunetante01boig)
+- Alphonse Karr, [*Les Guêpes*, November 1841 (Internet Archive)](https://archive.org/details/lesgupes01karrgoog) and [*Les Guêpes*, April 1843 (Internet Archive)](https://archive.org/details/lesgupes02karrgoog)
+- *Book of Jin* (*Jin Shu*), [vol. 4 (Wikisource)](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7004)
+- Richard Covington, ["Marie Antoinette," *Smithsonian Magazine* (November 2006)](https://www.smithsonianmag.com/history/marie-antoinette-134629573/)
