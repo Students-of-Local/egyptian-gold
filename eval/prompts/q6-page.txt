@@ -1,0 +1,1 @@
+Make a one-page website for our farm stand. Facts: Hollow Creek Farm Stand, 2140 County Road 9. Open Friday to Sunday, 9 to 5, May through October. We sell sweet corn (July and August only), tomatoes, eggs at $5 a dozen, and honey. Cash or Venmo (@hollowcreekfarm). Give me one HTML file.

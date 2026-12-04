@@ -1,0 +1,13 @@
+Build a single-page site for the Eastgate Tool Library, a volunteer-run lending library for tools. A visitor should understand what they can borrow, how to join, how borrowing works and when it is open.
+
+Given facts (use only these; do not invent a phone number, a map, prices, testimonials, tool counts, volunteer names or opening hours beyond these):
+- Address: 41 Eastgate Road, in the basement of the Eastgate Community Hall. Use the side door on Mill Lane.
+- Open Tuesday 17:00 to 20:00 and Saturday 09:30 to 13:00. Closed on public holidays.
+- Membership: £20 a year, or £5 a year for anyone on Universal Credit or a pension. Join in person with photo ID and a proof of address dated within the last 3 months.
+- Borrowing: up to 3 tools at a time, for 7 days. One renewal of 7 more days if nobody has reserved the tool. No late fines, but you cannot borrow again until the late tool is back.
+- A 10 minute safety demo is needed before your first loan of these: tile cutter, circular saw, pressure washer.
+- What you can borrow: hand tools, power tools, garden tools, decorating, cleaning, and bike repair tools.
+- Donations of working tools are welcome during opening hours. No petrol-powered tools.
+- Email: hello@eastgatetools.example
+
+It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.
