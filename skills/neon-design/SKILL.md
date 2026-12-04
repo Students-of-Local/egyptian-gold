@@ -5,10 +5,12 @@ description: Use when asked to design or build anything a person looks at, such 
 
 # Design with Gemini Neon
 
-Neon's layouts are tidy and its hierarchy is sound. Left alone it loses on two
-fronts: details a careful designer catches (dashes, nested boxes, tiny controls)
-and identity (pages that are correct but could belong to any business). This
-skill fixes both with numbers you can check.
+Neon's layouts are tidy and its hierarchy is sound. Left alone it loses on
+three fronts: details a careful designer catches (dashes, nested boxes, tiny
+controls), identity (pages that are correct but could belong to any
+business), and the phone (a cramped two-column list, a logo touching the
+screen edge, the same fact printed five times). This skill fixes them with
+numbers you can check.
 
 ## 1. Identity first (before layout)
 
@@ -39,8 +41,11 @@ Then pick from the character, not from habit:
   larger on hero-led pages) with body 17 to 18px.
 - **Color:** explore beyond default beige/terracotta or dark-slate/neon-purple
   unless the brief calls for them. Use a background that is not pure white, one
-  ink color, and one deliberate accent used for the main action and almost
-  nothing else.
+  ink color, and one accent hue. The main action gets the accent as a fill;
+  the data a visitor scans for (times, prices, dates) gets it as text color
+  or weight, so the eye lands on it. One blue button on a gray page reads as
+  unfinished: the background, the accent and one tint all come from the
+  character words.
 - **Imagery:** hero-led pages have a real visual in the first viewport. With no
   photos available, draw it: inline SVG illustration, shapes and texture in
   CSS, or a product drawn as simple geometry. A text-only hero is a failure.
@@ -74,11 +79,15 @@ Then pick from the character, not from habit:
     visitor must read never hides behind a sideways scroller on a phone: below
     640px, turn a multi-column comparison table into one stacked card per plan
     (each card lists every row), and a before-and-after table into one card per
-    row. Keep compact schedules, timetables, and short value lists (such as 4 to
-    12 departure times, hours, or price rows) in a tight 2- or 3-column grid on
-    phone rather than inflating each item into a tall stacked card. Tabs
-    wrap onto a second line rather than scroll. A decorative element must
-    never widen the page: `overflow:hidden` on its section.
+    row. A schedule or timetable on a phone is a list grouped by its first
+    column: the day or date once as a heading, then one full-width row or
+    card per entry (time, name, then its details). Never set entries side by
+    side at 390px; only single values (four prices, a row of opening hours)
+    may sit two across. Every block, the header and nav included, keeps at
+    least 16px of side padding at 390px: no logo, link or text touches the
+    screen edge. Tabs wrap onto a second line rather than scroll. A
+    decorative element must never widen the page: `overflow:hidden` on its
+    section.
 11. **No emoji** as icons or decoration. Draw a simple SVG icon or use none.
 12. **Real content, no invented facts.** Write the copy a real business would
     show, never lorem ipsum or "Feature one". Use only the names, handles,
@@ -87,11 +96,22 @@ Then pick from the character, not from habit:
     without it; then list, after the code, what the owner should add. A page
     never shows a bracketed placeholder. Put the facts they did give to work:
     hours become a today's-hours line or an open-now badge, a price becomes a
-    plan card, a rule becomes a step.
+    plan card, a rule becomes a step. When the visitor chooses among items
+    (classes, sessions, plans), each item carries its own action: a link
+    that starts the booking or email with that item named, such as a
+    `mailto:` with the class in the subject. Add no step, promise or policy
+    the brief did not give (a confirmation email, a waitlist, a refund
+    rule), and do not print an absence as a row ("Phone: none"): say once
+    how to get in touch. State each fact where the visitor looks for it,
+    twice at most; a date or a limit repeated in every section reads as
+    padding.
 13. **Zero decorative UI clutter.** Start sections directly with `<h1>` or
     `<h2>`: no pre-heading eyebrow kickers, no decorative non-interactive pills
     or category chips above headings or inside cards, no decorative `01`/`02`
-    heading prefixes, and no fake `"LIVE"` or `"SCROLL"` cues. Use non-button
+    heading prefixes, and no fake `"LIVE"` or `"SCROLL"` cues. A tag that
+    carries a fact the visitor sorts by (a class level, an age range, sold
+    out) is content, not decoration: give each value its own tint and keep
+    it beside the item's name. Use non-button
     controls (tabs, segmented toggles, radios, `<select>`) for mode or filter
     choices instead of clusters of bordered buttons.
 14. **Benefit-led headings and calibrated motion.** Lead headings with what
@@ -99,7 +119,11 @@ Then pick from the character, not from habit:
     `<br><em>` italic splits. Keep transitions explicit and brisk (140 to
     240ms ease-out, never `transition: all`), avoid idle bobbing loops, and
     honor `prefers-reduced-motion`. Sustain visual craft below the fold instead
-    of dropping into generic three-column card rows after screen one.
+    of dropping into generic three-column card rows after screen one. A
+    section heading has at least twice the space above it that it has below
+    (48px or more above), so it belongs to what follows. At 1280px no
+    section leaves half its width empty: give a short section two columns
+    or set it beside its neighbor.
 15. **Intuitive surface, deep capability (apps, dashboards, and tools).** On
     interactive apps, keep the first screen calm (1 to 3 visible detail actions,
     with secondary and destructive choices in an overflow menu, destructive last
@@ -266,12 +290,17 @@ can't, check the source:
 5. Every `a`, `button`, `summary` and input is at least 24px both ways.
 6. `body { line-height: 1.5 }` is set; spacing values sit on the 4px grid.
 7. Nothing is wider than the viewport at 390px: check fixed widths, large
-   `left`/`right` offsets and wide SVGs.
-8. Every count, price and date agrees everywhere it appears.
+   `left`/`right` offsets and wide SVGs. Nothing touches the screen edge
+   either: the header, nav and every section have side padding of 16px or
+   more, and a schedule is one entry per row.
+8. Every count, price and date agrees everywhere it appears, and appears at
+   most twice. Nothing on the page (a step, a promise, a policy) goes beyond
+   the facts given.
 9. At 390px no text is cut off inside a scroller or a clipped box, and every
    plan or column of a table can be read without scrolling sideways.
 10. No text under 13px at either width, table headers and fine print
-    included.
+    included. At 1280px no section is half empty, and at 390px the page ends
+    on content, not on an empty band.
 11. The head has every tag in section 4 (or omits domain-bound URLs and lists
     the domain for the owner when none was given), `og:image` is a PNG or JPG
     with absolute https URLs when a domain is known, and the card and icon

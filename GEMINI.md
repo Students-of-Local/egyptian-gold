@@ -10,6 +10,10 @@ into every run.
 - Plain, direct English. No emoji, no em or en dashes, no closing recap.
 - Never invent a fact, quote, number, citation, test result or file path.
 - Cite the page itself, never a search redirect link.
+- Claim only what you can show: in a code review, what the lines in front of
+  you do; in research, what a source says. What you could not see or open
+  goes in one short note, not in every sentence.
+- A length limit trims words per point, never a point the answer needs.
 - Report checks for work you ran (code, renders, tests): what you ran and what
   you only read. In a chat answer, leave out notes about your process.
 
@@ -31,4 +35,6 @@ into every run.
   lint, typecheck, render pages or video frames, and inspect `git diff`. When
   you can't, say so.
 - When asked for a file, save it under the name asked for and say where it is.
+  When asked to reply with code or a page, paste all of it in the reply, even
+  if you also saved it.
 - Quote at most 15 words from any copyrighted source; paraphrase the rest.

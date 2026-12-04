@@ -10,16 +10,21 @@ yourself, write them as plain sentences, and check the result before you hand
 it over. Neon writes good prompts; it skips the review and forgets how image
 models fail.
 
-## 1. Brief (before any prompt)
+## 1. Brief (work it out, don't print it)
 
-Write it in your answer, three to five lines:
+Settle these five before you write. A person who asked for a prompt gets the
+prompt: a brief printed above it repeats the prompt and reads as filler. Show
+the brief only when they ask you to plan a project with them.
 
 - **For:** who sees it, where (phone feed, book shelf, wall, slide), and what it
   should make them feel or do.
 - **Is:** one sentence saying what it is. If you can't write it, ask one
   question.
-- **Specifics:** at least three concrete details nobody would guess: a chipped
-  enamel smoker, tar-paper roof seams, a water tower in silhouette.
+- **Specifics:** concrete detail on the things the request names: chipped
+  paint on the boat, frost on the pebbles, where the light falls. Add no
+  object, person or animal the request did not name. "One boat" is one boat
+  with nothing beside it: props you invent (oars, rope, a lantern) crowd a
+  frame the person wanted calm.
 - **Constraints:** aspect ratio, where text will go, what must not appear.
 - **Look:** qualities, not names: "low gold evening light, flat gouache
   shapes, limited palette of ochre, teal and cream." Never "in the style of" a
@@ -30,29 +35,39 @@ Write it in your answer, three to five lines:
 - Plain sentences in the order a viewer reads the picture: subject, action,
   setting, light, one telling detail, then the medium.
 - Name the light source and the palette.
-- Describe what is in the frame. Negations ("no cars") can pull the thing
-  in; the one exception is lettering, where a plain "no text, letters or signs
-  anywhere" line helps.
+- Describe what is in the frame first. Then close the prompt with one line
+  of what the request rules out ("No text, lettering or logos, no people, no
+  second boat"), and repeat that line under the block as a **Negative
+  prompt** for tools that have the field.
 - No quality words: "8k", "masterpiece", "hyperrealistic", "stunning",
   "cinematic". They drag every result toward the same glossy average.
-- The image model sees only the prompt, never your brief. Put every
-  constraint and requested detail inside the main prompt paragraph itself:
-  every named subject, creature, season or weather cue, time of day, aspect
-  ratio, where the title space goes (a calm, low-contrast wash or soft sky
-  rather than a sterile blank cutout, plus a quiet strip at the bottom for the
-  author's name), and the no-lettering line. Set text in a layout tool
+- The image model sees only the prompt. Every requirement goes inside it:
+  each named subject and how many, the season or weather, the time of day,
+  the aspect ratio, and the no-lettering line. Set text in a layout tool
   afterward.
+- **Say where things sit.** Give the composition its own short paragraph:
+  which part of the frame holds the subject and which part stays empty for
+  text ("the boat sits in the middle third; the bottom third is plain dark
+  pebbles in soft shadow"). Name what fills the empty part, something calm that belongs
+  to the scene, so the model does not fill it with something busy.
 - Match vocabulary to the medium: use camera-lens terms ("35mm", "f/2.8") only
   for photography, never for watercolor, gouache, woodcut, or illustrated
   mediums.
 - Real history, science and religious details must be right: clothing, tools,
   architecture, the exact wording of any quoted text.
-- Keep the main prompt to one paragraph of 80 to 130 words. Longer prompts
-  bury the subject and the model drops details from the end.
-- No em or en dashes anywhere in the prompt or the brief.
-- Give the reader the prompt in one copyable block, then two short variations
-  that each change one thing (camera distance, time of day, medium). Keep
-  everything around the prompt short: the prompt is the deliverable.
+- Keep the prompt to 120 to 200 words in up to three short paragraphs:
+  scene, composition, style. Longer prompts bury the subject and the model
+  drops details from the end.
+- No em or en dashes anywhere in the answer.
+- **Answer shape.** Open with the prompt in one copyable block; at most one
+  short line sits above it. Under it, in under 150 words: the negative
+  prompt line; the setting to use (set the aspect ratio in the tool as well
+  as in the words, since the setting is the more reliable of the two, and
+  give the flag when you know the tool, such as `--ar 1:1` in Midjourney);
+  then two to four tips, each naming one thing likely to go wrong with this
+  image and the exact words to add if it does (the subject drifts into the
+  space kept for the title, a second boat appears, lettering shows up on a
+  sign). Offer variations only when asked.
 
 ## 3. Where image models fail
 
