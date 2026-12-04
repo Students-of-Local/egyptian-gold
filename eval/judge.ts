@@ -93,27 +93,54 @@ export function splitCommand(command: string): string[] {
   return args;
 }
 
-export function extractJsonVerdict(output: string): RawVerdict | null {
-  const matches = output.match(/\{[^{}]*"winner"[^{}]*\}/g);
-  if (!matches || matches.length === 0) return null;
-  try {
-    const parsed = JSON.parse(matches[matches.length - 1]) as Partial<RawVerdict>;
-    if (
-      typeof parsed.A === "number" &&
-      typeof parsed.B === "number" &&
-      (parsed.winner === "A" || parsed.winner === "B" || parsed.winner === "tie")
-    ) {
-      return {
-        A: parsed.A,
-        B: parsed.B,
-        winner: parsed.winner,
-        why: typeof parsed.why === "string" ? parsed.why : "",
-      };
-    }
-    return null;
-  } catch {
-    return null;
+/**
+ * A judge reply that is not valid JSON, read by the field order the rubric asks for.
+ * Judges break the JSON when they quote text from an answer inside "why": an unescaped
+ * quote, a brace, or a closing typographic quote in place of the straight one.
+ */
+const LOOSE_VERDICT =
+  /^\{\s*"A"\s*:\s*(\d+(?:\.\d+)?)\s*,\s*"B"\s*:\s*(\d+(?:\.\d+)?)\s*,\s*"winner"\s*:\s*"(A|B|tie)"\s*,\s*"why"\s*:\s*"([\s\S]*)$/;
+
+function checkedVerdict(parsed: Partial<RawVerdict>): RawVerdict | null {
+  if (
+    typeof parsed.A === "number" &&
+    typeof parsed.B === "number" &&
+    (parsed.winner === "A" || parsed.winner === "B" || parsed.winner === "tie")
+  ) {
+    return {
+      A: parsed.A,
+      B: parsed.B,
+      winner: parsed.winner,
+      why: typeof parsed.why === "string" ? parsed.why : "",
+    };
   }
+  return null;
+}
+
+function looseVerdict(tail: string): RawVerdict | null {
+  const m = LOOSE_VERDICT.exec(tail);
+  if (!m) return null;
+  // The verdict ends at the last closing brace; a code fence or a note may follow it.
+  const end = m[4].lastIndexOf("}");
+  const why = (end >= 0 ? m[4].slice(0, end) : m[4]).trimEnd().replace(/"$/, "");
+  return { A: Number(m[1]), B: Number(m[2]), winner: m[3] as RawVerdict["winner"], why };
+}
+
+export function extractJsonVerdict(output: string): RawVerdict | null {
+  // Read from the last verdict the reply opens, so an earlier draft never outranks a final one that broke.
+  const starts = [...output.matchAll(/\{\s*"A"\s*:/g)];
+  const last = starts[starts.length - 1];
+  const tail = last ? output.slice(last.index) : output;
+  const matches = tail.match(/\{[^{}]*"winner"[^{}]*\}/g);
+  if (matches && matches.length > 0) {
+    try {
+      const strict = checkedVerdict(JSON.parse(matches[matches.length - 1]) as Partial<RawVerdict>);
+      if (strict) return strict;
+    } catch {
+      // Not valid JSON: read it by field order below.
+    }
+  }
+  return last ? looseVerdict(tail) : null;
 }
 
 /** Fills every slot in one pass, so text inside an answer ("{b}", "$&") is never read as a slot or a pattern. */
@@ -186,7 +213,11 @@ export function resolvePairWithCoinFlip(
   };
 }
 
-function runJudgeCommand(command: string, promptText: string): Promise<RawVerdict | { error: string }> {
+export function runJudgeCommand(
+  command: string,
+  promptText: string,
+  cwd?: string,
+): Promise<RawVerdict | { error: string }> {
   return new Promise((resolve) => {
     const argv = splitCommand(command);
     if (argv.length === 0) {
@@ -197,6 +228,7 @@ function runJudgeCommand(command: string, promptText: string): Promise<RawVerdic
     const bin = argv[0];
     const args = passAsArg ? [...argv.slice(1, -1), promptText] : argv.slice(1);
     const child = spawn(bin, args, {
+      cwd,
       stdio: [passAsArg ? "ignore" : "pipe", "pipe", "pipe"],
     });
     let stdout = "";
@@ -229,7 +261,7 @@ function runJudgeCommand(command: string, promptText: string): Promise<RawVerdic
   });
 }
 
-async function runPool<T, R>(
+export async function runPool<T, R>(
   items: readonly T[],
   limit: number,
   worker: (item: T) => Promise<R>,

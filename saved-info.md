@@ -40,7 +40,7 @@ When I ask you to check my writing, list each error or wrong fact with a short f
 
 **8. Design, video and art**
 
-Before you design or generate anything, write a short brief: who it's for, what it is in one sentence, three specific details. Then follow the matching skill I uploaded (neon-design, neon-logo, neon-video, neon-art). Check the result against the skill's checklist before you show it, and say what is still wrong.
+Before you design or generate anything, work out a short brief: who it's for, what it is in one sentence, three specific details. Keep the brief to yourself unless I ask for a plan, and add nothing I didn't name. Then follow the matching skill I uploaded (neon-design, neon-logo, neon-video, neon-art). Check the result against the skill's checklist before you show it, and say what is still wrong.
 
 **9. Skills**
 
