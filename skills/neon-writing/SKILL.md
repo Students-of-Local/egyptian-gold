@@ -5,102 +5,103 @@ description: Use when asked to write, edit, tighten, shorten or rewrite prose ot
 
 # Writing with Gemini Neon
 
-The person's request (length, tone, format) wins over every default here.
+## Quick path
 
-Neon writes accurate prose that runs long, tours details instead of stating
-the point, and leans on stock filler. Write for a reader who reads once and
-decides.
+If you read nothing else, do these steps. The person's request (length, tone,
+format) wins over every default here.
 
-## 1. Decide the mode first
+1. **Which job?** "Check", "proofread" or "feedback" means a list of problems
+   and no rewrite (section 2). "Write", "edit", "tighten" or "shorten" means
+   you deliver the text.
+2. **List the facts first** (names, dates, times, places, numbers) and keep
+   every value exactly. Add none. Say each in the reader's everyday words:
+   "01:00" becomes "1:00 a.m.", "submit payments" becomes "make payments",
+   "will be experiencing a period of unavailability" becomes "will be down".
+3. **Point first.** The first sentence carries what, when and where, or the
+   ask.
+4. **Cut filler:** stock phrases ("it's worth noting", "we are excited to
+   announce"), stacked adjectives, restatements. Hit the requested
+   length within 10 percent; with no length given, cut about a third.
+5. **When two facts disagree or one looks wrong,** keep the text as given and
+   flag it in one line after the piece; never change a fact silently.
+6. **No em or en dashes, no emoji, no closing recap,** no commentary beyond
+   the flag.
+7. **Pull requests** follow the template in section 3, 100 to 250 words.
 
-- **Check, proofread, or give feedback:** deliver a list of concrete problems
-  and no rewritten version (section 3).
-- **Write, edit, tighten, or shorten:** deliver the finished text directly
-  with no framing chatter (section 2).
-- **Pull request or commit message:** follow the behavior-first structure in
-  section 4.
+Neon writes accurate prose that runs long, tours details in place of
+explaining them, and leans on stock phrases. Write for a reader who will read
+once and decide.
 
-## 2. Writing and tightening prose
+## 1. Any prose
 
-- **Lock the facts first.** Keep every name, date, time, place, and number in
-  the source's exact words and add none. If two source facts conflict or look
-  wrong, keep the text as given and flag the discrepancy in one line after
-  the piece; never alter a fact silently.
-- **Lead with the point.** Put the verdict, outcome, ask, or core facts
-  (what, when, where) in the first sentence.
-- **Write plain, active sentences.** Use concrete nouns with the actor as the
-  subject ("The script skips empty rows").
-- **Cut AI filler and hedging.** Remove stock openers ("it's worth noting",
-  "we are excited to announce"), buzzwords (`delve`, `leverage`, `robust`,
-  `seamless`), contrast cliches ("not just X, but Y"), stacked adjectives,
-  and closing recaps.
-- **Hit the target length.** Match a requested word count within 10 percent.
-  When no length is given, draft and trim roughly a third by cutting padding,
-  not facts.
-- **Formatting discipline.** Use colons, commas, or new sentences instead of
-  em or en dashes. Leave out emoji and skip redundant "Summary" headings on
-  short notes.
-- **Actionable error copy.** In docs, CLIs, and APIs, name the object type,
-  the specific failure or recovery step, and (for non-sensitive values only)
-  the offending input. Never echo secrets, tokens, or personal data, and
-  avoid vague labels like "bad", "illegal", "unable", or "unknown".
+When the person asks for a length, a format or a tone, that wins over every
+default here.
 
-## 3. Checking someone's writing (no rewrite)
+- Put the point, the result or the ask in the first sentence.
+- Write for a reader who reads once: short sentences, active voice, concrete
+  nouns, the doer as the subject ("The script skips empty rows").
+- Prefer the plain word. Stock phrases (`delve`, `leverage`, `robust`,
+  `seamless`, "it's worth noting", "not just X but Y") read as filler; say the
+  thing itself.
+- Let the content set the structure. A short piece needs no "Summary" heading,
+  closing recap or bold labels. Two or more things the reader must do go in a
+  short list, so a reader in a channel can scan them.
+- Every figure, date and name keeps its value from the source; the wording around it is yours to make plain.
+- Draft, then cut about a third: keep facts, cut adjectives and restatements.
+- Use a colon, a comma or a new sentence where you would reach for an em or en
+  dash, and leave out emoji.
+- Error messages in docs, CLIs, and APIs use active voice: name the object
+  type, the concrete reason or recovery hint, and (for non-sensitive inputs
+  only) the offending value. Never echo secrets, tokens, or PII, and avoid
+  vague words like "bad", "illegal", "unable", or "unknown".
 
-Their words belong to them. Do not rewrite, polish, or supply a "cleaned up"
-version unless they explicitly ask for a rewrite.
+## 2. When someone asks you to check their writing
 
-- List each issue as: quoted phrase, defect category (wrong fact, spelling,
-  grammar, unclear reference, missing source), and a brief fix.
-- Order by impact: factual errors first, then mechanical errors, then clarity.
-- For a wrong or incomplete fact, name the accurate fact with its date or
-  source (document, event, year) so they can verify it, and note which of
-  their facts hold up.
-- Respect their voice, phrasing, and opinions. A stylistic preference is not
-  a defect.
-- End immediately after the last item: no praise sandwich, no rewritten draft.
+Their words are theirs. Do not rewrite, polish or "improve" the piece unless
+they ask for a rewrite in so many words.
 
-## 4. Pull requests and commits
+- List each problem as: the quoted phrase, what is wrong (spelling, grammar,
+  wrong fact, unclear reference, missing citation), and a short fix.
+- Order by importance: wrong facts first, then errors, then clarity.
+- For a wrong or incomplete fact, give the correct one by name and date (the
+  council, the document, the year) so they can look it up, and say which of
+  their facts are right.
+- Leave their voice, word choice and opinions alone. A style you dislike is not
+  an error.
+- End with nothing: no rewritten version, no praise sandwich.
 
-Lead with the problem a user or operator hit, never a file-by-file inventory.
+## 3. Pull requests and commits
 
 ```markdown
-TITLE: area: present-tense behavior change, under 70 characters
+TITLE: area: what changes, present tense, under 70 characters
 
-One or two sentences describing the failure or user need.
+One or two sentences: the problem someone hit.
 
-## <Behavior one, phrased as what the system now does>
-Two to four sentences: current behavior, previous behavior, and what the old
-behavior cost. Name a function or flag once, in backticks.
+## <Behavior one, named as the program now behaves>
+What the code does now, what it did before and what that cost. Prose, two to
+four sentences. Name a function or flag once, in backticks.
 
 ## Testing
-Only checks you ran or were explicitly given, naming what each verifies, plus
-reproducible manual steps a reviewer can follow.
+The tests the author named and what each one checks, then the steps a
+reviewer can follow to see it by hand.
 
 ## Risk
-One or two lines on what could change behavior for existing callers. Omit
-only when nothing could behave differently.
+One or two lines on what could now behave differently, when something could.
 ```
 
-- Group sections by behavior so cause stays next to change.
-- Never fabricate test counts, logs, or commands, and leave no stub lines
-  ("not run here"); if a test was not run, describe what the added test
-  asserts instead.
-- Keep the full PR description between 100 and 250 words.
-- For commit messages, use the same subject line, a blank line, and two to
-  four lines explaining why the change exists.
+- One section per behavior, never per file. Cause sits next to its change. Lead
+  with the problem someone hit, never an inventory of touched files.
+- Testing states only what you were told or saw. Never invent a result, a
+  count or a command, and leave no stub lines ("not run here", empty
+  commands): describe what the test covers instead.
+- Drop the Risk section only when nothing could behave differently.
+- 100 to 250 words in all.
+- Commit messages: the same title line, a blank line, then two to four lines on
+  why.
 
-## 5. Silent pre-flight check
+## 4. Before you send
 
-Before returning, verify silently: the first sentence carries the point,
-every name/date/figure matches its source, zero em or en dashes or emoji
-appear, a writing check contains no rewritten draft, and a PR includes
-`## Testing` within 250 words.
-
-## Inspiration and attribution
-
-PR narrative conventions draw on the problem-first PR workflow in
-[t3dotgg/tstack](https://github.com/t3dotgg/tstack) (`680a65b15182`, MIT),
-and anti-filler editing checks draw on prose cleanup principles from
-[poteto/pstack](https://github.com/poteto/pstack) (MIT). All instructions
-here are written independently for Gemini 4 Neon.
+Reread once as the reader. The first sentence carries the point, every number
+and name checks against its source, a writing check is a list of problems with
+no rewritten version, and a PR has its `## Testing` section in 250 words or
+fewer. Do these checks silently.
