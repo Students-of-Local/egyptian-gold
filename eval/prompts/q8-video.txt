@@ -1,0 +1,1 @@
+Make a 20-second animated chart video, as one HTML file, showing world population by decade from 1950 to 2020.

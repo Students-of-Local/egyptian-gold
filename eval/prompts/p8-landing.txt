@@ -1,0 +1,11 @@
+Build a landing page for Quillmark, a desktop app that turns a folder of Markdown notes into a searchable offline website you can share as a single file.
+
+Given facts (use only these; do not invent testimonials, user counts, company logos, awards, ratings, a free trial or pricing tiers beyond these):
+- Works on macOS 13 or later and Windows 11. There is no Linux version.
+- Price: $29 once, which includes updates for 1 year. A free version handles up to 200 notes.
+- What it does: reads a folder of .md files, keeps your folder structure, follows [[wiki-style]] links between notes, builds full-text search that works with no internet, and exports everything as one .html file you can email or put on a USB stick.
+- Your notes never leave your computer: no account, no cloud upload, no tracking.
+- Download: https://quillmark.example/download
+- Questions: support@quillmark.example, answered within 2 working days.
+
+The main action should be obvious. It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.

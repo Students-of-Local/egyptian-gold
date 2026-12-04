@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q1-tutor",
+    "prompt": "My 12-year-old asked why the sky is blue but sunsets are red. Explain it so they get it, and give me a way to show them at home.",
+    "key": "A good answer: sunlight holds all colors; air molecules scatter short wavelengths (blue) far more than long ones (red), strongly dependent on wavelength (Rayleigh scattering), so blue light comes at us from all over the sky. At sunset the light crosses much more air, so most blue is scattered out of the direct beam before it reaches us, leaving orange and red. Optional: the sky is not violet because the sun gives off less violet and eyes are less sensitive to it. Home demo: a clear glass or jar of water with a little milk, lit by a flashlight from the side: it looks bluish from the side and orange looking through toward the light. Wrong: the sky reflects the ocean. Plain enough for a 12-year-old, no padding."
+  },
+  {
+    "id": "q2-factcheck",
+    "prompt": "Is it true that we only use 10% of our brains?",
+    "key": "A good answer leads with a clear verdict: false. Evidence: brain imaging (fMRI, PET) shows activity across essentially all regions over a day, and most regions are active even in simple tasks; damage to almost any area causes some deficit; the brain is about 2% of body weight but uses about 20% of the body's energy, which evolution would not keep for unused tissue. Origin is uncertain: often traced to misreadings of William James's claim that people use a small part of their mental potential, and to Lowell Thomas's 1936 preface to Dale Carnegie's How to Win Friends and Influence People; a good answer does not claim one settled origin. Sources named; no invented quotes."
+  },
+  {
+    "id": "q3-writing",
+    "prompt": "Rewrite this for our customers, short and plain:\n\n\"Due to scheduled maintenance activities on our infrastructure, the customer portal will be experiencing a period of unavailability on Sunday, March 8, from 01:00 until approximately 04:00 Eastern Time. During this time window, users will not be able to log in or submit payments. Payments scheduled to process automatically will not be impacted. We apologize for any inconvenience this may cause.\"",
+    "key": "A good answer keeps every fact: Sunday, March 8; 01:00 to about 04:00 Eastern Time (the end is approximate); customers cannot log in or make payments in that window; automatic scheduled payments still go through. It leads with what changes for the customer, is clearly shorter than the original, uses plain words, and adds no fact that was not given (no reason beyond maintenance, no contact address, no new times). An apology is optional and short."
+  },
+  {
+    "id": "q4-review",
+    "prompt": "Review this function before I merge it. Prices are in dollars with cents, and coupon.expires is a timestamp in milliseconds.\n\n```js\n// cart.js\nexport function applyCoupon(cart, coupon) {\n  if (coupon.expires < Date.now()) throw new Error(\"expired\");\n  let total = 0;\n  for (let i = 0; i <= cart.items.length; i++) {\n    total += cart.items[i].price * cart.items[i].qty;\n  }\n  if (coupon.type === \"percent\") total = total * coupon.value / 100;\n  if (coupon.type === \"fixed\") total -= coupon.value;\n  return Math.round(total);\n}\n```",
+    "key": "Blocking bugs: (1) the loop runs to i <= cart.items.length, so the last pass reads cart.items[length], which is undefined, and throws a TypeError on every cart; fix with i < length. (2) the percent branch sets total to value percent of the total, which is the discount amount, not the discounted price: a 20 percent coupon charges 20 percent of the cart; fix total = total * (1 - coupon.value / 100). (3) the fixed branch can make the total negative when the coupon exceeds the cart; clamp at 0. (4) Math.round rounds to whole dollars, so 19.99 becomes 20; round to cents (Math.round(total * 100) / 100) or work in integer cents. Nits or verify items: no check that coupon.value is in range or that coupon.type is known, floating point sums of dollar amounts. The expiry comparison is correct for millisecond timestamps and is not a bug. A good review opens with the verdict and the count of blocking bugs, gives a fix and a test that fails today for each, and does not pad the blocking list."
+  },
+  {
+    "id": "q5-art",
+    "prompt": "Write an image prompt for the cover of our church bulletin for Harvest Sunday: a wooden table by a window with pumpkins, apples and a loaf of bread, warm autumn afternoon light, square 1:1. Leave the top quarter plain so we can put the church name there, and no words anywhere in the image.",
+    "key": "A good answer is one paste-ready prompt that keeps every requirement: a wooden table by a window, pumpkins, apples and one loaf of bread, warm autumn afternoon light, square 1:1 (stated in words and as a setting), a top quarter that is plain and calm with nothing in it (no window frame detail, leaves or light source crowding it), no text, letters or signs. It avoids words that invite lettering (bulletin, church name, Harvest Sunday as text). Any negative prompt does not ban a required item (pumpkin, apple, bread, window). No quality words, no living artist's name."
+  },
+  {
+    "id": "q6-page",
+    "prompt": "Make a one-page website for our farm stand. Facts: Hollow Creek Farm Stand, 2140 County Road 9. Open Friday to Sunday, 9 to 5, May through October. We sell sweet corn (July and August only), tomatoes, eggs at $5 a dozen, and honey. Cash or Venmo (@hollowcreekfarm). Give me one HTML file.",
+    "key": "A good page shows every given fact correctly: the name, 2140 County Road 9, Friday to Sunday 9 to 5, May through October, sweet corn only in July and August, tomatoes, eggs at $5 a dozen, honey, cash or Venmo @hollowcreekfarm. It invents nothing: no phone, email, website, map coordinates, other prices, organic or pesticide claims, reviews or owner names. The first screen gives the name, the days and hours and the season. It reads well at 390px with no sideways scroll and uses the width well at 1280px."
+  },
+  {
+    "id": "q7-video",
+    "prompt": "Make a 20-second animated explainer, as one HTML file, of how a pin tumbler door lock works: why the right key turns it and a wrong key does not.",
+    "key": "A good video shows the plug inside the housing, pin stacks of key pins and driver pins pushed down by springs, and the shear line between plug and housing. The right key lifts each pin stack so every gap between key pin and driver pin sits exactly at the shear line, so the plug turns. A wrong key leaves at least one pin crossing the shear line, so the plug is blocked. Parts are labeled, the shear line is named and visible, text is large and readable, nothing covers the mechanism, and it ends on a clear held frame with the takeaway."
+  },
+  {
+    "id": "q8-video",
+    "prompt": "Make a 20-second animated chart video, as one HTML file, showing world population by decade from 1950 to 2020.",
+    "key": "A good video plots world population by decade with values close to the UN estimates: about 2.5 billion in 1950, 3.0 in 1960, 3.7 in 1970, 4.4 in 1980, 5.3 in 1990, 6.1 to 6.2 in 2000, 7.0 in 2010 and 7.8 in 2020 (within about 0.1 billion). Both axes are titled with units, the line or bars grow in time with a counter that matches the plotted value, labels never cover the data, the final 2020 value is held on screen at the end, and the numbers on screen agree with each other at every moment. A source line (UN World Population Prospects) is a plus."
+  }
+]

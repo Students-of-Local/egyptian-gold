@@ -1,0 +1,15 @@
+Review this function before I merge it. Prices are in dollars with cents, and coupon.expires is a timestamp in milliseconds.
+
+```js
+// cart.js
+export function applyCoupon(cart, coupon) {
+  if (coupon.expires < Date.now()) throw new Error("expired");
+  let total = 0;
+  for (let i = 0; i <= cart.items.length; i++) {
+    total += cart.items[i].price * cart.items[i].qty;
+  }
+  if (coupon.type === "percent") total = total * coupon.value / 100;
+  if (coupon.type === "fixed") total -= coupon.value;
+  return Math.round(total);
+}
+```

@@ -1,0 +1,3 @@
+Rewrite this for our customers, short and plain:
+
+"Due to scheduled maintenance activities on our infrastructure, the customer portal will be experiencing a period of unavailability on Sunday, March 8, from 01:00 until approximately 04:00 Eastern Time. During this time window, users will not be able to log in or submit payments. Payments scheduled to process automatically will not be impacted. We apologize for any inconvenience this may cause."

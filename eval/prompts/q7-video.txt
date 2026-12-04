@@ -1,0 +1,1 @@
+Make a 20-second animated explainer, as one HTML file, of how a pin tumbler door lock works: why the right key turns it and a wrong key does not.
