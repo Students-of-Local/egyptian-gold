@@ -32,23 +32,34 @@ size, tool, format) wins over every default here.
 7. **Check** every number on screen against its definition, then the sizes
    and timings above; say which checks you ran and which you only read for.
 
-Neon builds handsome scenes and then fills them with small text nobody can read
-while it moves. A video is read once, at the speed it plays, often on a phone.
-Every rule below serves that reader.
+Neon builds handsome scenes and then fails the viewer in two ways: small text
+nobody can read while it moves, and a clean picture that leaves the
+explanation out (a valve that never visibly opens, a spark that flashes for
+three frames). A video is read once, at the speed it plays, often on a phone,
+and people pause it. Every rule below serves that viewer.
 
 ## 1. Plan before code
 
 When the person asks for something different (a length, a format, a tool), the
 request wins over every default here. For a video built in code, write the plan
-first and show it in your answer:
+first. Show it in your answer in at most one line per beat, above the file;
+when the request asks for the file only, leave it out:
 
 1. **One sentence:** what the viewer knows or feels at the end.
 2. **Beats:** one idea per beat, each at least 3 seconds (a 20-second video
-   has at most 6). Cover every step the topic needs and open with a short title
-   beat. Group steps only when there are more than fit.
-3. **Per beat:** time range, the one headline, at most one supporting line, the
-   visual that carries the idea, and how it enters.
-4. **Real facts, not a poster.** Each beat teaches one specific, true thing:
+   has at most 6). Cover every step the topic needs. Open with a short title
+   beat: the headline, one line that says what the viewer is about to see
+   ("One cylinder, one full cycle, two turns of the crank"), and the step
+   names in order. Group steps only when there are more than fit.
+3. **Per beat:** time range, the one caption sentence, the picture that
+   carries the idea, and what moves.
+4. **End on the payoff and a recap.** The last beat shows the result the
+   topic promises (the later infection beaten in days, the bill signed into
+   law, the boat leaving the lock at the higher level) with the recap on it:
+   every step in order in a word or two each, and the one number worth
+   remembering ("2 turns of the crank, 1 power stroke"). Never a slogan or a
+   logo, and never just the last step left on screen.
+5. **Real facts, not a poster.** Each beat teaches one specific, true thing:
    the name of the step, the count, the deadline (a bill goes in the hopper; a
    committee marks it up; the President has 10 days; an override takes two
    thirds of each chamber). Check each number against its definition before
@@ -62,28 +73,82 @@ when left alone.
 
 | Element | Minimum |
 | --- | --- |
-| Headline | 88px (title beat 120px) |
-| Supporting line, labels, numbers in a diagram | 36px |
-| Anything at all on screen | 28px |
-| Words on screen at one time | 20 |
-| Time a line stays fully visible | words / 3 + 1 seconds |
+| Title beat headline | 120px |
+| Caption: the one sentence that says what this beat shows | 56px |
+| Labels and numbers on things in the scene | 40px |
+| Anything at all on screen | 36px |
+| Words in the caption at one time | 20 (the detail line, labels, state words and the step strip are extra) |
+| Time a line stays fully visible | words / 3 + 1 seconds (the detail line is exempt) |
 
 - Scale the numbers with the canvas: at 1080 by 1920 (vertical) use the same
   pixel sizes; at 1280 by 720 multiply by 0.67.
-- No paragraphs, no card with a title plus a description plus a tag. One line
-  of text beside a picture beats three cards.
-- Text sits on a flat area with 4.5:1 contrast, never on top of moving shapes.
+- **One scene, edge to edge.** The picture fills the whole stage as one
+  continuous world. Do not split the stage into a text column beside a boxed
+  diagram, and do not swap cards in empty space: that reads as a slide deck.
+  The things in the scene stay on screen from beat to beat and do the next
+  thing (the cell from beat 2 is still there in beat 3, and something moves
+  from it to the next actor). At every beat the main subject spans at least
+  half the stage's width or height, and no half of the stage sits empty.
+- **One caption per beat.** A short full sentence in the same band every
+  beat (the bottom 200px works), on a solid or dimmed strip so it holds
+  4.5:1 contrast over the scene. It says what is happening and what that
+  does, in 8 to 16 words ("Both valves close and the rising piston squeezes
+  the mixture, so it will burn harder"), and it changes when the picture
+  changes: never the same caption over two different pictures. The step's
+  number and name sit with it in larger type. Under the caption goes one
+  detail line for the viewer who pauses: the reason or the number behind the
+  step, a full sentence of up to 16 words, 36px or larger and dimmer than
+  the caption ("Only this stroke makes power; the other three are carried by
+  the flywheel"). No fourth line and no legend.
+- **Each step has its own color**, used for its cell in the step strip, its
+  name and its particles. No two steps share a hue.
+- **Labels sit on the thing they name**, two or three words, and stay until
+  the thing leaves. Every part a caption names carries a label. No legend
+  strip in a corner.
+- **Nothing collides.** No text sits on top of other text or on a labeled
+  part at any instant. While the title shows, the scene's labels and readouts
+  are hidden. Check each moving part at both ends of its travel: it stays
+  inside the picture area and never crosses the caption band, the step strip,
+  a readout or a label.
+- **A paused frame explains itself.** People scrub and pause, and a
+  recording is judged by its stills. At any instant the frame shows which
+  step is playing, what each working part is doing and which way things
+  move:
+  - A part whose state matters (a valve, a gate, a switch) moves at least
+    40px and changes color when its state changes, and carries the state as
+    a word beside it: OPEN, CLOSED, ON, OFF. A change the viewer has to
+    infer was not shown.
+  - Draw what the eye cannot see. Gas, heat, current, signal and force get
+    particles or arrows, colored by meaning (fresh mixture blue, burning gas
+    orange) and moving the way the real thing moves.
+  - A part that moves carries an arrow for its direction while it moves.
+  - The instant the topic turns on (the spark, the vote, the handoff) is
+    drawn large and the scene pauses on it for at least 1 second: every
+    moving part holds where it is when the instant happens (the piston
+    stays at the top while the spark fires), then motion resumes. What it
+    caused stays on screen for the rest of its beat (the gas keeps burning,
+    the ballot stays in the box). It is never a flash of a few frames and
+    never falls inside a transition.
+  - A state word says what its part is doing in this frame, never what it
+    did earlier: the plug reads FIRING only while the spark shows and OFF
+    once the piston moves on. It never contradicts the caption or the
+    picture on screen with it.
+  - A step strip names every step, 36px or larger, with the current one
+    lit. When the topic has a running quantity (a crank angle, a vote
+    count, a water level), show it as a number that updates.
+  - The picture agrees with the caption for the whole beat. If the caption
+    says a valve is open, it is drawn open at the start, middle and end of
+    that beat.
+- Draw things so a viewer recognizes them without the label: Y-shaped
+  antibodies, a dome with columns, a lock gate holding back water. Never generic
+  blobs or gray placeholder lines.
+- **Linked parts stay linked.** Drive a mechanism from one variable and
+  compute every joint from it in each frame (the crank angle places the
+  crank pin, the pin and the cylinder axis place the rod, the rod places the
+  piston). No rod floats off its pin, passes through a part or changes
+  length.
 - Keep 96px clear at every edge. Players and phones crop.
-- Fill the stage as one continuous visual world, not a static slide deck. Keep a
-  persistent environment where objects transform, travel, or assemble across
-  beats instead of swapping isolated cards in empty space. The picture that
-  carries each beat spans at least half the stage's width or height, drawn with
-  recognizable, domain-accurate geometry (Y-shaped antibodies, a dome with
-  columns, a document with a seal), never generic blobs or gray placeholder
-  lines.
-- No em or en dashes and no emoji in on-screen text.
-- A progress bar or step tracker is fine if its labels are 28px or larger;
-  otherwise use numbers only, or leave it out.
+- No paragraphs, no em or en dashes and no emoji in on-screen text.
 
 ## 3. Motion rules
 
@@ -92,7 +157,9 @@ when left alone.
 - No empty frames. Overlap each transition: the next beat starts entering
   before the last one has fully left, or the background and frame stay put
   while only the content changes. Sample every 0.25 s across each transition
-  and confirm text or a picture is always on screen.
+  and confirm text or a picture is always on screen. The caption band counts:
+  after the title, some caption is readable in every frame, the next one
+  fading in as the last fades out.
 - Stagger items in a group by 80 to 150 ms. Move text and UI entrances 24 to
   60px, not across the screen (subject objects in the scene may travel across
   the stage when the explanation calls for it).
@@ -126,7 +193,7 @@ q ? render(+q) : requestAnimationFrame(frame);
 - One file, no network: inline SVG for art, system fonts or one embedded font.
 - Remotion: same rules; use `useCurrentFrame()` and `interpolate()` with
   `extrapolateRight: 'clamp'`, `fps` 30, sizes in the table above.
-- FFmpeg captions: `fontsize` 48 or more at 1080p, `borderw=3`, bottom margin 96.
+- FFmpeg captions: `fontsize` 56 or more at 1080p, `borderw=3`, bottom margin 96.
 
 **Pick the route.** Every route follows the same legibility and motion rules.
 
@@ -210,13 +277,26 @@ If you can run code, render frames at the start, middle and end of each beat
 (`?t=` makes this exact) and look at them. If you can't, read your own source
 for these:
 
-1. Search the file for `font-size`: no value under 28px on the 1920 stage.
-2. Count the words visible in each beat: 20 or fewer.
+1. Search the file for `font-size`: no value under 36px on the 1920 stage,
+   and every caption is 56px or larger.
+2. Count the words in each caption: 20 or fewer, with one detail line of
+   up to 16 words under it.
 3. Every line stays fully visible for words / 3 + 1 seconds.
 4. No em dash (U+2014), en dash (U+2013) or emoji in visible text.
 5. The video plays from `t = 0` to the end with no console errors and ends on a
-   held frame.
-6. Every fact on screen is right (dates, counts, names, the order of steps) and
+   held frame that shows the payoff and the recap. The title frame carries
+   the headline, the one-line promise and the step names. No two beats
+   share a caption, and no frame is a card on an empty stage.
+6. Pause test: for the start, middle and end of each beat, work out from
+   your own `render(t)` what the frame shows. Each of those frames names its
+   step, shows every state word, and draws the part the caption talks about
+   in the state the caption says. The key instant is visible for a full
+   second with the moving parts stopped where it happens, and what it
+   caused is still visible at the end of that beat. Every state word matches
+   what its part is doing in that frame. In none of those frames does text
+   overlap other text, a moving part reach the caption band or a rod leave
+   its pin.
+7. Every fact on screen is right (dates, counts, names, the order of steps) and
    avoids sweeping overgeneralizations when a mechanism has variants. Step
    numbers run strictly in sequence (1, 2, 3, ...) with every required step
    appearing exactly once, none repeated or skipped, and every symbol renders as

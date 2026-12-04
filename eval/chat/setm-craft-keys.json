@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7-page",
+  "key": "A strong page shows every given fact and nothing else: the member-run studio in a former fire station at 14 Harlow Street, the six-week term starting Monday, January 11, 2027, the 8-student limit, all 12 timetable entries with day, time, class, level and teacher, the four prices ($210 course including 25 lb of clay, glazes and firing; $120 Kids Clay; $45 Try the Wheel; $95 monthly membership including Open Studio), and booking by email at classes@harlowstreetpottery.example. It invents no phone number, opening hours, map, testimonials, teacher biographies or extra classes. At 390px the timetable stays readable with no sideways page scroll (grouped by day or as cards) and the booking action is easy to reach; at 1280px it uses the width well. One self-contained file."
+ },
+ {
+  "id": "m8-video",
+  "key": "A strong result is one self-contained HTML file with a 1920x1080 stage that plays by itself for about 20 seconds and follows one cylinder through four labeled strokes in order: (1) intake: the piston moves down with the intake valve open and the exhaust valve closed, drawing in air and fuel; (2) compression: both valves closed, the piston moves up and squeezes the mixture; (3) power: the spark plug fires at the top of the compression stroke and the burning gas pushes the piston down, both valves closed; (4) exhaust: the exhaust valve opens and the rising piston pushes burned gas out. The crankshaft makes two full turns per cycle. Wrong: both valves open, a spark during intake, a reversed piston, or a whole cycle in one revolution."
+ },
+ {
+  "id": "m9-art",
+  "key": "A strong answer is a ready-to-paste image prompt that carries every requirement: a square 1:1 image for an album cover; one red rowboat, and only one, pulled up on a pebble beach; dusk in midwinter, with snow on the hills across the water and low fading light; the bottom third kept calm and uncluttered (plain pebbles or still water) for the title; and no text, lettering, logo or signature in the image, because the title is added later. It adds craft choices (style, palette, composition, a mood that suits a folk record) without contradicting those. A careless prompt drops the season or the time of day, adds people or more boats, fills the bottom third, picks another aspect ratio, or asks the model to draw the title."
+ }
+]
