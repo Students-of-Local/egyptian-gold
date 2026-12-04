@@ -294,9 +294,9 @@ Third-party attributions:
   patterns in `skills/neon-engineering` and `skills/neon-research` draw on
   ideas from [mattpocock/skills](https://github.com/mattpocock/skills)
   (`5da0a4333732`, MIT License).
-- Anti-filler editing and code-clarity cues in `skills/neon-engineering` and
-  `skills/neon-writing` draw on ideas from
-  [poteto/pstack](https://github.com/poteto/pstack) (MIT License).
+- Direct runtime verification cues (`principle-prove-it-works`) and anti-filler
+  editing checks in `skills/neon-engineering` and `skills/neon-writing` draw on
+  ideas from [poteto/pstack](https://github.com/poteto/pstack) (MIT License).
 - The Move-37 divergence ablation documented in [EVIDENCE.md](EVIDENCE.md)
   tested ideas from
   [DannyMac180/skills `move-37`](https://github.com/DannyMac180/skills/tree/main/move-37)

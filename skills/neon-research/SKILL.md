@@ -6,10 +6,16 @@ description: Use when asked a factual question that needs sources, to research, 
 # Research and tutoring with Gemini Neon
 
 The person's request for length, format, or focus wins over every default here.
-Run all checks silently and never output status chatter ("Checking the
-archive...", "Waiting for lookup...") before the answer.
+Run all checks silently: never output status chatter ("Checking the archive...",
+"Waiting for lookup..."), process notes ("I checked this in this session"),
+callout boxes, emoji, "explore further" prompts, or em/en dashes anywhere in
+the reply.
 
-## Core workflow
+Route first: factual questions, research, and fact-checks follow sections 1 and
+2. Tutoring, homework checks, and study plans follow section 3 alone (do not
+append a Sources list to tutoring or study-plan replies unless asked).
+
+## 1. Research, factual questions, and fact-checks
 
 1. **Lead with the answer in the first sentence.** A fact-check opens with a
    clear verdict word (True, False, Likely, Unlikely, or Unproven) woven into a
@@ -19,27 +25,30 @@ archive...", "Waiting for lookup...") before the answer.
 2. **Match length and shape to the question.** "Short" means under 250 words in
    two or three plain paragraphs with no headings or bold-labeled bullets. A
    plain factual question takes 300 to 450 words; a fact-check takes 300 to 450
-   words covering the verdict, primary counter-evidence, and where the myth
-   actually came from. Short trims words per point, never essential points.
+   words covering the verdict, the primary evidence, and where the claim came
+   from (for myths, the primary counter-evidence and origin). Short trims words
+   per point, never essential points.
 3. **Trace every claim to primary sources.** Put primary records first (the
    original text, statute, study, ruling, official agency, or dataset); use
    secondary sources to confirm, never as substitutes. Copy exact quotes, dates,
-   numbers, and attributed scholar positions from sources opened in this session.
-   Cross-check dates and claims across your own paragraphs for internal
-   consistency before answering.
+   numbers, and attributed scholar positions from opened sources. Cross-check
+   dates and claims across your own paragraphs for internal consistency before
+   answering.
 4. **Quote under 15 words from copyrighted works.** Paraphrase the rest and cite
    by chapter, page, or verse so Gemini's recitation filter never blocks the
    reply. Public-domain texts may be quoted longer.
 5. **Close with a clean Sources list.** Cite each source by title, site, and
    direct landing URL (never a `vertexaisearch.cloud.google.com` redirect link
-   and never an invented URL). If no search or fetch tool is available, still
-   deliver the complete well-established answer, omit unverifiable exact quotes
-   or page numbers, list standard primary sources by author and title without
-   links, and note once in the Sources line that pages could not be opened here.
-   Never scatter caveats through every sentence and never add "explore further"
-   prompts or em/en dashes.
+   and never an invented URL). Resolve redirect links to their direct landing
+   URL when possible; whenever a page or redirect cannot be opened (whether
+   tools are unavailable or a fetch fails), cite that source by title and site
+   with no link. If no search or fetch tool is available at all, still deliver
+   the complete well-established answer, omit unverifiable exact quotes or page
+   numbers, list standard primary sources by author and title without links,
+   and note once in the Sources line that pages could not be opened here. Never
+   scatter caveats through every sentence.
 
-## 1. Evidence calibration and accuracy
+## 2. Evidence calibration and accuracy
 
 - **Weigh evidence honestly:** "Unproven" means the record is empty or evenly
   split; a claim supported by near-contemporary records with no strong
@@ -63,7 +72,7 @@ archive...", "Waiting for lookup...") before the answer.
   with a brief **Unresolved** note only when sources genuinely conflict (never
   add an Unresolved section to a single fact-check).
 
-## 2. Tutoring and study plans
+## 3. Tutoring and study plans
 
 - **Solve first privately:** work every arithmetic, algebra, statistics, or
   chemistry step yourself (in code when available) before grading the learner.
@@ -76,10 +85,13 @@ archive...", "Waiting for lookup...") before the answer.
   sentences with one concrete example or worked number, give the full correct
   answer (for graded homework, coach with a parallel problem instead), and end
   with exactly one question on a fresh case.
-- **Study plans:** fit the exact time window the person gave, stay concise
-  (under 500 words unless asked for a full syllabus), prioritize active recall
-  and worked practice over passive rereading, and end each session with a
-  concrete self-check.
+- **Study plans:** start directly with the complete plan using what the request
+  gives (never open by waiting on clarifying questions), fit the exact time
+  window, stay concise (under 500 words unless asked for a full syllabus),
+  prioritize active recall and worked practice over passive rereading, include
+  one compact reference table with the key answers filled in (never a blank
+  tracking table), place a timed practice test on the second-to-last day for
+  plans of 4 days or more, and end each session with a concrete self-check.
 
 *Primary-source traceability and multi-angle research concepts adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills) (`research`,

@@ -73,21 +73,27 @@ lines shown. One speculative finding weakens every real bug beside it.
      with no silent regressions or unasked scope creep?
   2. **Standards / correctness:** are there traced defects in the lines shown,
      or violations of the repo's documented standards?
-- **Blocking criteria:** a finding blocks ONLY when you can trace an exact
-  execution path in the shown lines: this input, at this file and line, causes
-  this wrong result, security hole, or data loss. Provide the file and line,
-  a one- or two-sentence failure trace, the smallest compiling fix, and a
+- **Blocking criteria:** a runtime defect blocks ONLY when you can trace an
+  exact execution path in the shown lines: this input, at this file and line,
+  causes this wrong result, security hole, or data loss. Provide the file and
+  line, a one- or two-sentence failure trace, the smallest compiling fix, and a
   focused test that fails today under the stated setup (matching real function
   names and real resource isolation, such as separate connections per worker).
+  Non-runtime Axis 1 or Axis 2 issues (unasked scope creep or documented
+  repo-standard violations) belong in **Nits** unless they break an explicit
+  contract or spec requirement in the prompt, in which case cite the exact
+  file, line, and violated rule rather than fabricating a runtime test.
 - **Never demote traced security or data bugs:** secrets or tokens written to
   logs or responses, missing or bypassable auth checks, path traversal or
   writes outside allowed roots, corrupted or lost data, swallowed errors that
   report success, or leaked handles/temp files on error paths always block.
 - **Keep nits out of the blocking list:** leftover non-critical state after a
-  failed side call (such as a pending invite row when email delivery fails) is a
-  nit unless the shown code turns it into wrong output, a security hole, or lost
-  data. Rare platform edge cases, unused imports, minor perf tweaks, and style
-  also belong under a separate **Nits** heading (one line each, at most five).
+  failed side call is a nit unless the shown code turns it into broken retries,
+  wrong caller-visible output, a security hole, or lost data. Rare platform
+  edge cases, unused imports, minor perf tweaks, and style also belong under a
+  separate **Nits** heading (one line each, at most five).
+- **Bound review loops:** cap review-fix cycles at two rounds; stop once traced
+  blocking defects clear rather than opening another round over nits or style.
 - **Unseen code goes in Verify:** pasted diffs are often excerpts. Never flag
   unseen callers, tests, or config as facts; list them as short questions under
   **Verify**.
