@@ -154,7 +154,7 @@ cargo run --release -- render             # the final video, out.mp4
 
 The first build downloads prebuilt Skia and ffmpeg on macOS and Linux; other
 systems compile them from source, which can take 20 minutes. fframes also
-ships an agent skill: `npx skills add https://fframes.studio`.
+ships an agent skill at fframes.studio; read it before installing, and install it only when the person asks.
 
 ## 5. Generated video (Veo and other models)
 
@@ -263,17 +263,17 @@ ducks, places effects (`adelay` in ms) and normalizes:
 
 ```sh
 ffmpeg -i voice.wav -i music.wav -i whoosh.wav -i click.wav -filter_complex "\
-[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][key];\
+[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=30,asplit=2[vo][key];\
 [1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-18dB[bed];\
 [bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=300[ducked];\
 [2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-8dB,adelay=4200:all=1[sfx1];\
 [3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-10dB,adelay=9000:all=1[sfx2];\
 [vo][ducked][sfx1][sfx2]amix=inputs=4:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[mix]" \
   -map "[mix]" mix.wav
-ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af apad -shortest final.mp4
 ```
 
-Join the per-beat voice clips into `voice.wav` first (each padded to its
+Set `whole_dur=30` to the video's length in seconds, so effects and the last beat's hold after the final line are kept; `apad` in the second command keeps the picture from being trimmed. Join the per-beat voice clips into `voice.wav` first (each padded to its
 beat's start with `adelay`, or with the `concat` demuxer). With no music,
 replace `-i music.wav` with `-f lavfi -t 1 -i anullsrc=r=48000:cl=stereo` and
 keep the rest.

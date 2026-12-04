@@ -15,8 +15,8 @@ motif, name) wins over every default here.
    them; no invented tagline, founding year or slogan, no placeholder text.
 2. **One idea** that only this business has (its craft, its name, its place),
    not the category's clip art. Say it in one sentence.
-3. **Draw it as SVG paths** on a square `viewBox="0 0 64 64"`: 2 to 6 bold
-   shapes, nothing thinner than 6 units, gaps at least twice the stroke, the
+3. **Draw it as SVG paths** on a square `viewBox="0 0 64 64"`: 4 to 14 crisp
+   paths for the primary mark, 2 to 6 bold shapes for `mark.svg`, nothing thinner than 6 units, gaps at least twice the stroke, the
    mark filling about 80 percent of the square. No `<text>`, gradient,
    filter, `<image>` or external link in the mark.
 4. **Colors that work on both grounds:** mid-value brand colors with 3:1
@@ -24,7 +24,8 @@ motif, name) wins over every default here.
 5. **Files**, each in its own code block with its name on the line before:
    `logo.svg` (mark plus name, light ground), `logo-reversed.svg` (light ink
    for dark ground), `logo-mono.svg` (one solid color) and `mark.svg` (the
-   symbol alone, simplified for 16px). The name is drawn as paths or set
+   symbol alone, simplified for 16px), plus the favicon and 180px Apple
+   touch icon from section 3 when the brief asks for an icon set. The name is drawn as paths or set
    with a full font stack and spelled exactly as given.
 6. **Check** each file: valid SVG with a viewBox, the brief line's name and
    colors present, nothing under 2px at 16px, no dashes or placeholders.
