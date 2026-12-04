@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harlow Street Pottery: Classes, Prices and Booking</title>
+  <meta name="description" content="Member-run pottery studio at 14 Harlow Street. Weekly wheel throwing, handbuilding, sculpture and kids classes. Next six-week term starts January 11, 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harlow Street Pottery">
+  <meta property="og:title" content="Harlow Street Pottery: Six-Week Classes and Timetable">
+  <meta property="og:description" content="Member-run pottery studio in a former fire station at 14 Harlow Street. Next six-week term starts Monday, January 11, 2027. Email-only booking.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F2EE">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231B4B7A' d='M4 60V28a28 24 0 0 1 56 0v32H4z'/%3E%3Cpath fill='%23F3F2EE' d='M12 60V30a20 18 0 0 1 40 0v30H12z'/%3E%3Cpath fill='%231B4B7A' d='M25 22h14l-2 6c7 5 8 18 4 28H23c-4-10-3-23 4-28l-2-6z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F3F2EE;
+      --surface: #FFFFFF;
+      --surface-arch: #FAF9F6;
+      --ink: #1B1E21;
+      --muted: #52575D;
+      --rule: #D5D2C8;
+      --rule-soft: #E5E2D9;
+      --accent: #1B4B7A;
+      --accent-hover: #14395D;
+      --accent-ink: #FFFFFF;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 12px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .wrap {
+        padding: 0 32px;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+    }
+
+    .site-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 17px;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: border-color 160ms ease-out, color 160ms ease-out;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Focus rings */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 48px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 48px 0 64px;
+      }
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+      color: var(--ink);
+    }
+
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px 32px;
+      margin-bottom: 32px;
+    }
+
+    .hero-copy {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 54ch;
+      min-width: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      min-width: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 12px 24px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 16px;
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 160ms ease-out, color 160ms ease-out;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      color: var(--accent);
+    }
+
+    .link-quiet {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 160ms ease-out;
+    }
+
+    .link-quiet:hover {
+      color: var(--accent);
+    }
+
+    .hero-frame {
+      background-color: var(--surface-arch);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .hero-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-caption {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 64px 0;
+      }
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 65ch;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin: 0 0 24px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-tabs {
+        gap: 4px 24px;
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    .filter-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 8px 0;
+      min-height: 44px;
+      min-width: 44px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Timetable: compact 2-column grid on phone (<640px), crisp architectural ledger on desktop (>=640px) */
+    .timetable-head {
+      display: none;
+    }
+
+    .timetable-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .session-row {
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .session-row[hidden] {
+      display: none;
+    }
+
+    .session-day {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--accent);
+    }
+
+    .session-time {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .session-name {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .session-level {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .session-teacher {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .timetable-board {
+        background-color: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .timetable-head {
+        display: grid;
+        grid-template-columns: 120px 144px minmax(0, 1.35fr) minmax(0, 1.15fr) 120px;
+        gap: 16px;
+        padding: 12px 24px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .timetable-list {
+        display: block;
+      }
+
+      .session-row {
+        background-color: transparent;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid var(--rule-soft);
+        padding: 16px 24px;
+        display: grid;
+        grid-template-columns: 120px 144px minmax(0, 1.35fr) minmax(0, 1.15fr) 120px;
+        gap: 16px;
+        align-items: baseline;
+      }
+
+      .session-row:last-child {
+        border-bottom: 0;
+      }
+
+      .session-day {
+        font-size: 17px;
+        color: var(--ink);
+      }
+
+      .session-time {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .session-name {
+        margin-top: 0;
+        font-size: 17px;
+      }
+
+      .session-level,
+      .session-teacher {
+        font-size: 14px;
+      }
+    }
+
+    .timetable-note {
+      margin: 16px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 65ch;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Prices: asymmetric editorial pairing */
+    .price-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (min-width: 840px) {
+      .price-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 32px;
+      }
+    }
+
+    .price-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .price-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-unit {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .price-desc {
+      margin: 8px 0 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .materials-diagram {
+      margin: 24px 0 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .materials-caption {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-facts {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--rule-soft);
+      display: grid;
+      gap: 8px;
+    }
+
+    .course-facts li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-stack {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .price-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .price-item:first-child {
+      padding-top: 0;
+    }
+
+    .price-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    /* Booking section */
+    .book-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    @media (min-width: 840px) {
+      .book-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    .book-col {
+      min-width: 0;
+    }
+
+    .book-col h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .book-steps {
+      margin: 0;
+      padding-left: 24px;
+      display: grid;
+      gap: 12px;
+      max-width: 65ch;
+    }
+
+    .book-steps li {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .book-aside {
+      border-top: 1px solid var(--rule-soft);
+      padding-top: 24px;
+    }
+
+    @media (min-width: 840px) {
+      .book-aside {
+        border-top: 0;
+        border-left: 1px solid var(--rule-soft);
+        padding-top: 0;
+        padding-left: 48px;
+      }
+    }
+
+    .email-address {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .copy-status {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      min-height: 24px;
+    }
+
+    .studio-details {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-soft);
+      display: grid;
+      gap: 12px;
+    }
+
+    .studio-details dt {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .studio-details dd {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 0 48px;
+    }
+
+    .footer-line {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    @media (hover: hover) {
+      .filter-tab,
+      .site-nav a {
+        transition-duration: 0ms;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <path fill="#1B4B7A" d="M4 60V28a28 24 0 0 1 56 0v32H4z"/>
+          <path fill="#F3F2EE" d="M12 60V30a20 18 0 0 1 40 0v30H12z"/>
+          <path fill="#1B4B7A" d="M25 22h14l-2 6c7 5 8 18 4 28H23c-4-10-3-23 4-28l-2-6z"/>
+        </svg>
+        <span>Harlow Street Pottery</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#timetable">Timetable</a>
+        <a href="#prices">Prices</a>
+        <a href="#book">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Six-week pottery classes in a former fire station</h1>
+        <div class="hero-bar">
+          <p class="hero-copy">Member-run pottery studio at 14 Harlow Street. Next six-week term starts Monday, January 11, 2027, with at most 8 students per class.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#book">Email to book a place</a>
+            <a class="link-quiet" href="#timetable">See weekly timetable</a>
+          </div>
+        </div>
+
+        <figure class="hero-frame" style="margin:0;">
+          <svg class="hero-svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Architectural illustration of the twin arched fire station engine bays at 14 Harlow Street, showing a potter's wheel in the left bay and shelves of stoneware vessels in the right bay.">
+            <!-- Facade stone background -->
+            <rect width="1120" height="340" fill="#EAE7DF"/>
+
+            <!-- Subtle masonry courses -->
+            <g stroke="#DBD7CD" stroke-width="1">
+              <line x1="0" y1="36" x2="1120" y2="36"/>
+              <line x1="0" y1="72" x2="1120" y2="72"/>
+              <line x1="0" y1="108" x2="1120" y2="108"/>
+              <line x1="0" y1="144" x2="1120" y2="144"/>
+              <line x1="0" y1="180" x2="1120" y2="180"/>
+              <line x1="0" y1="216" x2="1120" y2="216"/>
+              <line x1="0" y1="252" x2="1120" y2="252"/>
+              <line x1="0" y1="288" x2="1120" y2="288"/>
+            </g>
+
+            <!-- Firehouse cornice band -->
+            <rect x="0" y="0" width="1120" height="24" fill="#DFDBD1"/>
+            <line x1="0" y1="24" x2="1120" y2="24" stroke="#1B1E21" stroke-width="2"/>
+            <line x1="0" y1="32" x2="1120" y2="32" stroke="#1B1E21" stroke-width="1"/>
+
+            <!-- Center masonry pier: stone lintel & hanging firehouse bell -->
+            <g>
+              <rect x="520" y="76" width="80" height="10" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+              <path d="M532 86 H588 V152 H532 Z" fill="#FAF9F6" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Cast-iron yoke and station bell silhouette -->
+              <line x1="540" y1="98" x2="580" y2="98" stroke="#1B1E21" stroke-width="2.5"/>
+              <line x1="560" y1="86" x2="560" y2="104" stroke="#1B1E21" stroke-width="2.5"/>
+              <path d="M551 104 H569 C571 118 575 128 578 134 H542 C545 128 549 118 551 104 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <circle cx="560" cy="138" r="4" fill="#1B1E21"/>
+            </g>
+
+            <!-- Left Engine Bay Arch: Wheel Throwing Bay -->
+            <g>
+              <defs>
+                <clipPath id="left-fanlight">
+                  <path d="M74 178 A176 116 0 0 1 426 178 Z"/>
+                </clipPath>
+                <clipPath id="right-fanlight">
+                  <path d="M694 178 A176 116 0 0 1 1046 178 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Brick voussoir ring -->
+              <path d="M56 312 V176 A194 134 0 0 1 444 176 V312 Z" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Bay interior -->
+              <path d="M74 312 V178 A176 116 0 0 1 426 178 V312 Z" fill="#FAF9F6" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Keystone -->
+              <polygon points="236,36 264,36 259,66 241,66" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Open timber firehouse bay doors folded inward -->
+              <rect x="74" y="168" width="38" height="144" fill="#DFDBD1" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="82" y="182" width="22" height="52" fill="#EAE7DF" stroke="#1B1E21" stroke-width="1.5"/>
+              <rect x="82" y="246" width="22" height="52" fill="#EAE7DF" stroke="#1B1E21" stroke-width="1.5"/>
+              <rect x="388" y="168" width="38" height="144" fill="#DFDBD1" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="396" y="182" width="22" height="52" fill="#EAE7DF" stroke="#1B1E21" stroke-width="1.5"/>
+              <rect x="396" y="246" width="22" height="52" fill="#EAE7DF" stroke="#1B1E21" stroke-width="1.5"/>
+              <!-- Fanlight transom mullions clipped cleanly to arch -->
+              <g clip-path="url(#left-fanlight)">
+                <path d="M138 168 A112 76 0 0 1 362 168" fill="none" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="250" y1="50" x2="250" y2="168" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="250" y1="168" x2="114" y2="82" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="250" y1="168" x2="386" y2="82" stroke="#1B1E21" stroke-width="1.5"/>
+              </g>
+              <path d="M74 168 H426" stroke="#1B1E21" stroke-width="2"/>
+
+              <!-- Potter's wheel -->
+              <!-- Splash pan and wheelhead -->
+              <rect x="196" y="242" width="108" height="16" rx="4" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="210" y="234" width="80" height="8" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Freshly thrown clay cylinder on wheel -->
+              <path d="M234 234 L237 194 C237 190 263 190 263 194 L266 234 Z" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+              <ellipse cx="250" cy="194" rx="13" ry="3.5" fill="#7D786D" stroke="#1B1E21" stroke-width="1.5"/>
+              <!-- Wheel body and tripod legs -->
+              <rect x="208" y="258" width="84" height="12" fill="#1B1E21"/>
+              <line x1="216" y1="270" x2="204" y2="312" stroke="#1B1E21" stroke-width="4"/>
+              <line x1="250" y1="270" x2="250" y2="312" stroke="#1B1E21" stroke-width="4"/>
+              <line x1="284" y1="270" x2="296" y2="312" stroke="#1B1E21" stroke-width="4"/>
+              <!-- Foot pedal -->
+              <polygon points="304,312 332,312 326,296 308,296" fill="#52575D" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Potter's stool -->
+              <rect x="134" y="264" width="46" height="8" rx="2" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+              <line x1="142" y1="272" x2="136" y2="312" stroke="#1B1E21" stroke-width="3"/>
+              <line x1="172" y1="272" x2="178" y2="312" stroke="#1B1E21" stroke-width="3"/>
+              <!-- Water bucket with cobalt rim -->
+              <polygon points="342,272 374,272 370,312 346,312" fill="#EAE7DF" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="340" y="268" width="36" height="6" fill="#1B4B7A" stroke="#1B1E21" stroke-width="1.5"/>
+            </g>
+
+            <!-- Right Engine Bay Arch: Drying Shelves and Stoneware Vessels -->
+            <g>
+              <!-- Brick voussoir ring -->
+              <path d="M676 312 V176 A194 134 0 0 1 1064 176 V312 Z" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Bay interior -->
+              <path d="M694 312 V178 A176 116 0 0 1 1046 178 V312 Z" fill="#FAF9F6" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Keystone -->
+              <polygon points="856,36 884,36 879,66 861,66" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Fanlight transom mullions clipped cleanly to arch -->
+              <g clip-path="url(#right-fanlight)">
+                <path d="M758 168 A112 76 0 0 1 982 168" fill="none" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="870" y1="50" x2="870" y2="168" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="870" y1="168" x2="734" y2="82" stroke="#1B1E21" stroke-width="1.5"/>
+                <line x1="870" y1="168" x2="1006" y2="82" stroke="#1B1E21" stroke-width="1.5"/>
+              </g>
+              <path d="M694 168 H1046" stroke="#1B1E21" stroke-width="2"/>
+
+              <!-- Studio timber ware rack -->
+              <line x1="736" y1="184" x2="736" y2="312" stroke="#1B1E21" stroke-width="3"/>
+              <line x1="1004" y1="184" x2="1004" y2="312" stroke="#1B1E21" stroke-width="3"/>
+              <rect x="728" y="236" width="284" height="8" fill="#DFDBD1" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="728" y="294" width="284" height="8" fill="#DFDBD1" stroke="#1B1E21" stroke-width="2"/>
+
+              <!-- Top shelf vessels -->
+              <!-- Tall cobalt pitcher -->
+              <path d="M768 186 H792 L789 198 C800 205 801 222 795 236 H765 C759 222 760 205 771 198 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <path d="M792 194 C806 194 806 218 796 220" fill="none" stroke="#1B1E21" stroke-width="2.5"/>
+              <!-- Wide raw stoneware bowl -->
+              <path d="M824 214 H874 C870 228 862 236 849 236 C836 236 828 228 824 214 Z" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Twin stoneware cylinders -->
+              <rect x="894" y="196" width="26" height="40" rx="2" fill="#EAE7DF" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="894" y="196" width="26" height="12" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="932" y="206" width="22" height="30" rx="2" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Small glaze pot -->
+              <path d="M970 212 H990 L988 218 C994 222 994 230 990 236 H970 C966 230 966 222 972 218 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+
+              <!-- Bottom shelf vessels -->
+              <!-- Round stoneware jar -->
+              <path d="M764 252 H788 L786 260 C798 266 798 284 790 294 H762 C754 284 754 266 766 260 Z" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Stacked bowls -->
+              <path d="M816 276 H864 C860 288 852 294 840 294 C828 294 820 288 816 276 Z" fill="#EAE7DF" stroke="#1B1E21" stroke-width="2"/>
+              <path d="M822 262 H858 C855 272 848 276 840 276 C832 276 825 272 822 262 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <!-- Sculptural coil vessel -->
+              <path d="M886 248 C908 248 914 266 908 294 H882 C876 266 882 248 886 248 Z" fill="#EAE7DF" stroke="#1B1E21" stroke-width="2"/>
+              <line x1="881" y1="264" x2="909" y2="264" stroke="#1B1E21" stroke-width="1.5"/>
+              <line x1="880" y1="278" x2="909" y2="278" stroke="#1B1E21" stroke-width="1.5"/>
+              <!-- Wide planter cylinder -->
+              <rect x="932" y="256" width="52" height="38" rx="2" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+              <rect x="932" y="280" width="52" height="14" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+            </g>
+
+            <!-- Street threshold plinth -->
+            <rect x="0" y="312" width="1120" height="28" fill="#D5D2C8"/>
+            <line x1="0" y1="312" x2="1120" y2="312" stroke="#1B1E21" stroke-width="2"/>
+          </svg>
+        </figure>
+        <p class="hero-caption">14 Harlow Street · Six-week terms · Maximum 8 students per class · Booking by email only</p>
+      </div>
+    </section>
+
+    <section class="section" id="timetable">
+      <div class="wrap">
+        <h2>Find a weekly class that fits your schedule</h2>
+        <p class="section-lead">Twelve weekly sessions run from Monday through Sunday. The next six-week term starts Monday, January 11, 2027, and each class takes at most 8 students.</p>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter weekly classes by level">
+          <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">All sessions (12)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="beginner">Beginner</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="intermediate">Intermediate</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="all-levels">All levels</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="special">Kids and members</button>
+        </div>
+
+        <div class="timetable-board">
+          <div class="timetable-head" aria-hidden="true">
+            <span>Day</span>
+            <span>Time</span>
+            <span>Class</span>
+            <span>Level</span>
+            <span>Teacher</span>
+          </div>
+
+          <ol class="timetable-list" id="timetable-list">
+            <li class="session-row" data-group="beginner">
+              <span class="session-day">Monday</span>
+              <span class="session-time">10:00 to 12:30</span>
+              <span class="session-name">Wheel Throwing 1</span>
+              <span class="session-level">Beginner</span>
+              <span class="session-teacher">With Ana</span>
+            </li>
+            <li class="session-row" data-group="intermediate">
+              <span class="session-day">Monday</span>
+              <span class="session-time">18:30 to 21:00</span>
+              <span class="session-name">Wheel Throwing 2</span>
+              <span class="session-level">Intermediate</span>
+              <span class="session-teacher">With Ana</span>
+            </li>
+            <li class="session-row" data-group="all-levels">
+              <span class="session-day">Tuesday</span>
+              <span class="session-time">10:00 to 12:30</span>
+              <span class="session-name">Handbuilding</span>
+              <span class="session-level">All levels</span>
+              <span class="session-teacher">With Josef</span>
+            </li>
+            <li class="session-row" data-group="beginner">
+              <span class="session-day">Tuesday</span>
+              <span class="session-time">18:30 to 21:00</span>
+              <span class="session-name">Wheel Throwing 1</span>
+              <span class="session-level">Beginner</span>
+              <span class="session-teacher">With Priya</span>
+            </li>
+            <li class="session-row" data-group="special">
+              <span class="session-day">Wednesday</span>
+              <span class="session-time">16:00 to 17:30</span>
+              <span class="session-name">Kids Clay</span>
+              <span class="session-level">Ages 8 to 12</span>
+              <span class="session-teacher">With Josef</span>
+            </li>
+            <li class="session-row" data-group="intermediate">
+              <span class="session-day">Wednesday</span>
+              <span class="session-time">18:30 to 21:00</span>
+              <span class="session-name">Glazing and Surface</span>
+              <span class="session-level">Intermediate</span>
+              <span class="session-teacher">With Ana</span>
+            </li>
+            <li class="session-row" data-group="intermediate">
+              <span class="session-day">Thursday</span>
+              <span class="session-time">10:00 to 12:30</span>
+              <span class="session-name">Wheel Throwing 2</span>
+              <span class="session-level">Intermediate</span>
+              <span class="session-teacher">With Priya</span>
+            </li>
+            <li class="session-row" data-group="all-levels">
+              <span class="session-day">Thursday</span>
+              <span class="session-time">18:30 to 21:00</span>
+              <span class="session-name">Handbuilding</span>
+              <span class="session-level">All levels</span>
+              <span class="session-teacher">With Josef</span>
+            </li>
+            <li class="session-row" data-group="beginner">
+              <span class="session-day">Friday</span>
+              <span class="session-time">18:00 to 20:00</span>
+              <span class="session-name">Try the Wheel</span>
+              <span class="session-level">One-night taster, beginner</span>
+              <span class="session-teacher">With Priya</span>
+            </li>
+            <li class="session-row" data-group="beginner">
+              <span class="session-day">Saturday</span>
+              <span class="session-time">09:30 to 12:00</span>
+              <span class="session-name">Wheel Throwing 1</span>
+              <span class="session-level">Beginner</span>
+              <span class="session-teacher">With Ana</span>
+            </li>
+            <li class="session-row" data-group="all-levels">
+              <span class="session-day">Saturday</span>
+              <span class="session-time">13:00 to 15:30</span>
+              <span class="session-name">Sculpture</span>
+              <span class="session-level">All levels</span>
+              <span class="session-teacher">With Josef</span>
+            </li>
+            <li class="session-row" data-group="special">
+              <span class="session-day">Sunday</span>
+              <span class="session-time">13:00 to 17:00</span>
+              <span class="session-name">Open Studio</span>
+              <span class="session-level">Members only</span>
+              <span class="session-teacher">No teacher</span>
+            </li>
+          </ol>
+        </div>
+
+        <p class="timetable-note" id="timetable-count" aria-live="polite">Showing all 12 weekly sessions.</p>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="wrap">
+        <h2>Clear prices for courses, tasters and membership</h2>
+        <p class="section-lead">Join a six-week course for the term starting Monday, January 11, 2027, try a single Friday evening on the wheel, or become a monthly member.</p>
+
+        <div class="price-grid">
+          <article class="card">
+            <div class="price-top">
+              <h3 class="price-title">Six-week course</h3>
+              <div class="price-amount">$210 <span class="price-unit">per term</span></div>
+            </div>
+            <p class="price-desc">Covers Wheel Throwing 1, Wheel Throwing 2, Handbuilding, Glazing and Surface, and Sculpture.</p>
+
+            <div class="materials-diagram">
+              <svg viewBox="0 0 440 88" width="440" height="88" role="img" aria-label="Illustration of a clay block, a glaze bucket with bowl, and a stacked kiln shelf representing included clay, glazes and firing.">
+                <!-- 25 lb clay block -->
+                <g>
+                  <polygon points="16,32 96,32 112,20 32,20" fill="#DFDBD1" stroke="#1B1E21" stroke-width="2"/>
+                  <rect x="16" y="32" width="80" height="44" fill="#9B968B" stroke="#1B1E21" stroke-width="2"/>
+                  <polygon points="96,32 112,20 112,64 96,76" fill="#7D786D" stroke="#1B1E21" stroke-width="2"/>
+                  <line x1="44" y1="32" x2="44" y2="76" stroke="#1B1E21" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <line x1="72" y1="32" x2="72" y2="76" stroke="#1B1E21" stroke-width="1.5" stroke-dasharray="4 4"/>
+                </g>
+
+                <!-- Glaze bucket and dipped bowl -->
+                <g>
+                  <polygon points="178,30 238,30 232,76 184,76" fill="#FAF9F6" stroke="#1B1E21" stroke-width="2"/>
+                  <rect x="174" y="24" width="68" height="8" fill="#1B4B7A" stroke="#1B1E21" stroke-width="2"/>
+                  <path d="M248 56 H286 C282 70 276 76 267 76 C258 76 252 70 248 56 Z" fill="#EAE7DF" stroke="#1B1E21" stroke-width="2"/>
+                  <path d="M248 56 H286 L284 64 H250 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="1.5"/>
+                </g>
+
+                <!-- Kiln shelf stack with fired ware -->
+                <g>
+                  <rect x="336" y="70" width="88" height="6" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+                  <rect x="336" y="42" width="88" height="6" fill="#D5D2C8" stroke="#1B1E21" stroke-width="2"/>
+                  <rect x="342" y="48" width="8" height="22" fill="#9B968B" stroke="#1B1E21" stroke-width="1.5"/>
+                  <rect x="410" y="48" width="8" height="22" fill="#9B968B" stroke="#1B1E21" stroke-width="1.5"/>
+                  <!-- Fired vessels on lower and upper shelves -->
+                  <path d="M366 50 H384 L382 56 C388 60 388 66 384 70 H366 C362 66 362 60 368 56 Z" fill="#1B4B7A" stroke="#1B1E21" stroke-width="1.5"/>
+                  <rect x="352" y="18" width="20" height="24" rx="2" fill="#EAE7DF" stroke="#1B1E21" stroke-width="1.5"/>
+                  <path d="M384 26 H412 C409 36 404 42 398 42 C392 42 387 36 384 26 Z" fill="#9B968B" stroke="#1B1E21" stroke-width="1.5"/>
+                </g>
+              </svg>
+              <p class="materials-caption">Includes 25 lb of clay, glazes and firing.</p>
+            </div>
+
+            <ul class="course-facts">
+              <li>Six-week terms; next term starts Monday, January 11, 2027.</li>
+              <li>At most 8 students in each class.</li>
+            </ul>
+          </article>
+
+          <div class="card">
+            <ul class="price-stack">
+              <li class="price-item">
+                <div class="price-top">
+                  <h3 class="price-title">Kids Clay six-week course</h3>
+                  <div class="price-amount">$120 <span class="price-unit">per term</span></div>
+                </div>
+                <p class="price-desc">Ages 8 to 12. Meets Wednesdays from 16:00 to 17:30 with Josef, at most 8 students per class.</p>
+              </li>
+
+              <li class="price-item">
+                <div class="price-top">
+                  <h3 class="price-title">Try the Wheel</h3>
+                  <div class="price-amount">$45 <span class="price-unit">per person</span></div>
+                </div>
+                <p class="price-desc">One-night beginner taster on Fridays from 18:00 to 20:00 with Priya, at most 8 students.</p>
+              </li>
+
+              <li class="price-item">
+                <div class="price-top">
+                  <h3 class="price-title">Membership</h3>
+                  <div class="price-amount">$95 <span class="price-unit">a month</span></div>
+                </div>
+                <p class="price-desc">Includes Sunday Open Studio from 13:00 to 17:00 for members, with no teacher.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="wrap">
+        <h2>Book your place by email</h2>
+        <p class="section-lead">All bookings are handled by email. The studio does not have a phone number.</p>
+
+        <div class="card book-grid">
+          <div class="book-col">
+            <h3>What to put in your email</h3>
+            <ol class="book-steps">
+              <li>Name the class, day and time you want from the timetable, or say you are asking about Try the Wheel or monthly membership.</li>
+              <li>Note whether you are booking for the six-week term starting Monday, January 11, 2027.</li>
+              <li>Send your message to classes@harlowstreetpottery.example. Each class takes at most 8 students.</li>
+            </ol>
+          </div>
+
+          <div class="book-col book-aside">
+            <h3>Booking email</h3>
+            <p class="email-address">classes@<wbr>harlowstreetpottery.example</p>
+            <div class="book-actions">
+              <a class="btn-primary" href="mailto:classes@harlowstreetpottery.example?subject=Harlow%20Street%20Pottery%20booking%20inquiry">Open email app</a>
+              <button type="button" class="btn-secondary" id="copy-email">Copy email address</button>
+            </div>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+
+            <dl class="studio-details">
+              <div>
+                <dt>Studio address</dt>
+                <dd>14 Harlow Street (member-run pottery studio in a former fire station)</dd>
+              </div>
+              <div>
+                <dt>Contact</dt>
+                <dd>Email only: classes@harlowstreetpottery.example. There is no phone number.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-line">Harlow Street Pottery · 14 Harlow Street · Booking by email only at classes@harlowstreetpottery.example · No phone number</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var rows = document.querySelectorAll('#timetable-list .session-row');
+      var countEl = document.getElementById('timetable-count');
+
+      function applyFilter(filter, label) {
+        var visible = 0;
+        rows.forEach(function (row) {
+          var match = filter === 'all' || row.getAttribute('data-group') === filter;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        if (countEl) {
+          countEl.textContent = filter === 'all'
+            ? 'Showing all ' + visible + ' weekly sessions.'
+            : 'Showing ' + visible + ' ' + label.toLowerCase() + (visible === 1 ? ' session.' : ' sessions.');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          applyFilter(tab.getAttribute('data-filter'), tab.textContent.trim());
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-email');
+      var copyStatus = document.getElementById('copy-status');
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', function () {
+          var addr = 'classes@harlowstreetpottery.example';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(function () {
+              copyStatus.textContent = 'Copied classes@harlowstreetpottery.example to clipboard.';
+            }, function () {
+              copyStatus.textContent = 'Select and copy: ' + addr;
+            });
+          } else {
+            copyStatus.textContent = 'Select and copy: ' + addr;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

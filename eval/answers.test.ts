@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publishedFiles, readSet } from "./sets.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "answers");
@@ -71,6 +72,7 @@ const onDisk = walk(root).filter((f) => f !== "README.md" && f !== "SHA256SUMS")
 const needed = new Set([
   ...verdicts.flatMap(judgedFiles),
   ...siteVerdicts.items.flatMap(siteJudgedFiles),
+  ...(["setm"] as const).flatMap((set) => publishedFiles(set, readSet(set))),
 ]);
 
 test("every verdict's answers are published", () => {

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four-Stroke Engine</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1524;cursor:none}
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+  svg{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .label{font-size:40px;font-weight:600;fill:#fff;paint-order:stroke;stroke:#0d1524;stroke-width:8px;stroke-linejoin:round}
+  .leader{stroke:#cfd8e8;stroke-width:3;fill:none}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17243b"/><stop offset="1" stop-color="#0d1524"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9aa7ba"/><stop offset=".45" stop-color="#eef2f8"/><stop offset="1" stop-color="#8b98ac"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- engine block, head and crankcase -->
+  <path d="M520 180H1400V380L1170 440V720H750V440L520 380Z" fill="#34445f"/>
+  <g stroke="#4a5d7d" stroke-width="10" stroke-linecap="round">
+    <path d="M765 470H780M765 510H780M765 550H780M765 590H780M1140 470H1155M1140 510H1155M1140 550H1155M1140 590H1155"/>
+  </g>
+  <circle cx="960" cy="720" r="150" fill="#1b273d" stroke="#4a5d7d" stroke-width="14"/>
+
+  <!-- intake and exhaust ports -->
+  <path d="M0 200H780C870 200 925 245 925 320H825C825 290 795 270 740 270H0Z" fill="#14324a" stroke="#6f86aa" stroke-width="6"/>
+  <path d="M1920 200H1140C1050 200 995 245 995 320H1095C1095 290 1125 270 1180 270H1920Z" fill="#2d2a33" stroke="#6f86aa" stroke-width="6"/>
+
+  <!-- cylinder -->
+  <rect x="810" y="320" width="300" height="330" fill="#101a2b"/>
+  <rect id="gas" x="810" y="320" width="300" height="20"/>
+  <g id="cylDots"></g>
+  <g id="flowIn"></g>
+  <g id="flowOut"></g>
+
+  <!-- crankshaft, rod, piston -->
+  <g id="crank">
+    <path d="M-76 0A76 76 0 0 0 76 0Z" fill="#78879f"/>
+    <path d="M-34 0L-26 -90A26 26 0 0 1 26 -90L34 0Z" fill="#8d9bb2"/>
+    <circle r="36" fill="#c8d1df"/><circle r="12" fill="#34445f"/>
+  </g>
+  <line id="rod" stroke="#b7c2d3" stroke-width="34" stroke-linecap="round"/>
+  <circle id="crankPin" r="20" fill="#eef2f8" stroke="#56657f" stroke-width="6"/>
+  <g id="piston">
+    <path d="M813 0H1107V120H1070V90H850V120H813Z" fill="url(#metal)"/>
+    <path d="M813 10H832M813 22H832M1088 10H1107M1088 22H1107" stroke="#39475f" stroke-width="5"/>
+    <text x="960" y="39" text-anchor="middle" font-size="40" font-weight="700" fill="#17243b">Piston</text>
+    <circle cx="960" cy="60" r="14" fill="#56657f"/>
+  </g>
+  <path d="M798 320V640M1122 320V640" stroke="#8fa0bd" stroke-width="24"/>
+  <path d="M786 320H825M925 320H995M1095 320H1134" stroke="#8fa0bd" stroke-width="10"/>
+
+  <!-- valves -->
+  <g id="valveIn">
+    <rect x="869" y="146" width="12" height="164" fill="#dce3ee"/>
+    <path d="M863 306H887L925 316V324H825V316Z" fill="#dce3ee"/>
+    <rect x="850" y="140" width="50" height="12" rx="4" fill="#8fa0bd"/>
+  </g>
+  <g id="valveOut">
+    <rect x="1039" y="146" width="12" height="164" fill="#dce3ee"/>
+    <path d="M1033 306H1057L1095 316V324H995V316Z" fill="#dce3ee"/>
+    <rect x="1020" y="140" width="50" height="12" rx="4" fill="#8fa0bd"/>
+  </g>
+  <path id="springIn" fill="none" stroke="#f0b65a" stroke-width="5"/>
+  <path id="springOut" fill="none" stroke="#f0b65a" stroke-width="5"/>
+
+  <!-- spark plug -->
+  <rect x="949" y="145" width="22" height="45" rx="6" fill="#f5f3ea"/>
+  <rect x="938" y="188" width="44" height="60" rx="5" fill="#a9b4c6"/>
+  <rect x="948" y="248" width="24" height="72" fill="#8793a8"/>
+  <path d="M960 320V330M970 320V337H962" stroke="#e8edf5" stroke-width="4" fill="none"/>
+  <path id="spark" d="M960 296L970 322L1004 312L982 334L1008 354L974 348L964 380L952 349L916 360L940 336L914 314L949 322Z" fill="#fff6a8" stroke="#ffb020" stroke-width="5" opacity="0"/>
+
+  <!-- fuel injector -->
+  <path d="M606 340L626 286L644 270L660 282L652 298L640 350Z" fill="#a9b4c6"/>
+  <g id="spray"></g>
+
+  <!-- labels on parts -->
+  <path class="leader" d="M822 143H848M1098 143H1072M1040 740L1150 790"/>
+  <text class="label" x="815" y="155" text-anchor="end">Intake valve</text>
+  <text class="label" x="1105" y="155">Exhaust valve</text>
+  <text class="label" x="960" y="128" text-anchor="middle">Spark plug</text>
+  <text class="label" x="630" y="392" text-anchor="middle">Injector</text>
+  <text class="label" x="1160" y="810">Crankshaft</text>
+
+  <!-- gas labels -->
+  <g id="mixLabel"><path class="leader" d="M710 456L850 336"/><text class="label" x="720" y="485" text-anchor="end">Air + fuel</text></g>
+  <g id="hotLabel"><path class="leader" d="M710 456L850 340"/><text class="label" x="720" y="485" text-anchor="end">Hot gas</text></g>
+  <g id="burnLabel"><path class="leader" d="M1210 456L1070 336"/><text class="label" x="1200" y="485">Burned gas</text></g>
+
+  <!-- piston direction arrow -->
+  <path id="arrow" d="M-14 -60H14V20H38L0 68L-38 20H-14Z" fill="#ffd166" opacity="0"/>
+
+  <!-- rotation arrows for the payoff -->
+  <g id="torque" opacity="0" fill="none" stroke="#ffd166" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M831 828A168 168 0 0 1 852 591"/><path d="M824 604L854 590L857 623"/>
+    <path d="M1089 612A168 168 0 0 1 1105 804"/><path d="M1131 783L1104 805L1090 774"/>
+  </g>
+
+  <!-- crank angle dial: inner ring is turn one, outer ring is turn two -->
+  <g id="dial">
+    <g fill="none" stroke="#2b3b58" stroke-width="18">
+      <circle cx="1620" cy="600" r="102"/><circle cx="1620" cy="600" r="128"/>
+    </g>
+    <path id="turn1" fill="none" stroke="#7fd4ff" stroke-width="18"/>
+    <path id="turn2" fill="none" stroke="#7fd4ff" stroke-width="18"/>
+    <path id="powerArc" fill="none" stroke="#ff8a2a" stroke-width="18"/>
+    <text id="deg" class="label" x="1620" y="620" text-anchor="middle" style="font-size:56px">0°</text>
+    <text class="label" x="1620" y="790" text-anchor="middle">Crank</text>
+  </g>
+
+  <!-- title -->
+  <g id="title" font-weight="800" fill="#fff">
+    <text x="96" y="560" font-size="120">Four-Stroke</text>
+    <text x="96" y="690" font-size="120" fill="#ffd166">Engine</text>
+  </g>
+
+  <!-- caption band -->
+  <rect y="880" width="1920" height="124" fill="#050a13" opacity=".92"/>
+  <g id="captions"></g>
+</svg>
+</div>
+
+<script>
+const DUR = 20;
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(1, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeIn = p => p * p * p;
+const easeInOut = p => p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+const mix = (a, b, p) => a + (b - a) * p;
+const color = (a, b, p) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], p))).join(",")})`;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e);
+  return e;
+}
+
+const BEATS = [
+  { a: 0,    b: 3,    badge: "",             text: "Follow one cylinder, one cycle." },
+  { a: 3,    b: 6.5,  badge: "1 Intake",     text: "The piston pulls mixture in." },
+  { a: 6.5,  b: 10,   badge: "2 Compression",text: "Rising piston squeezes the mixture." },
+  { a: 10,   b: 13.6, badge: "3 Power",      text: "Spark ignites; hot gas pushes." },
+  { a: 13.6, b: 17,   badge: "4 Exhaust",    text: "Rising piston expels burned gas." },
+  { a: 17,   b: 20,   badge: "Cycle done",   text: "Two turns, one power push." }
+];
+
+const captionEls = BEATS.map(beat => {
+  const g = el("g", {}, $("captions"));
+  if (beat.badge) {
+    el("rect", { x: 96, y: 902, width: 360, height: 80, rx: 14, fill: "#ffd166" }, g);
+    el("text", { x: 276, y: 956, "text-anchor": "middle", "font-size": 42, "font-weight": 800, fill: "#101a2b" }, g).textContent = beat.badge;
+  }
+  el("text", { x: 500, y: 962, "font-size": 56, "font-weight": 600, fill: "#fff" }, g).textContent = beat.text;
+  return g;
+});
+
+// Start and end time of each piston stroke
+const STROKES = [[3.4, 5.3], [6.9, 8.8], [10.6, 12.4], [14.0, 15.9]];
+
+const rand = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const cylDots = Array.from({ length: 46 }, (_, i) => ({
+  e: el("circle", { r: 5 }, $("cylDots")), x: 822 + rand(i) * 276, y: rand(i + 99)
+}));
+const flowIn  = Array.from({ length: 22 }, (_, i) => el("circle", { r: 7, fill: i % 3 ? "#7fd4ff" : "#ffc14d" }, $("flowIn")));
+const flowOut = Array.from({ length: 22 }, () => el("circle", { r: 8, fill: "#b4aeb8" }, $("flowOut")));
+const spray   = Array.from({ length: 12 }, () => el("circle", { r: 5, fill: "#ffc14d" }, $("spray")));
+
+const PATH_IN  = [[40,235],[740,235],[835,255],[870,315],[880,380]];
+const PATH_OUT = [[1040,370],[1048,315],[1085,255],[1180,235],[1880,235]];
+function along(pts, s) {
+  const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  let d = s * lens.reduce((a, b) => a + b, 0);
+  let i = 0;
+  while (i < lens.length - 1 && d > lens[i]) d -= lens[i++];
+  const k = clamp(d / lens[i]);
+  return [mix(pts[i][0], pts[i+1][0], k), mix(pts[i][1], pts[i+1][1], k)];
+}
+
+function flow(dots, pts, p) {
+  const strength = clamp(Math.sin(Math.PI * p) * 2);
+  dots.forEach((d, i) => {
+    const s = (i / dots.length + p * .8) % 1;
+    const [x, y] = along(pts, s);
+    d.setAttribute("cx", x);
+    d.setAttribute("cy", y + (rand(i) - .5) * 30);
+    d.setAttribute("opacity", strength);
+  });
+}
+
+function spring(top) {
+  let d = `M875 ${top}`;
+  for (let i = 1; i <= 6; i++) d += `L${i % 2 ? 853 : 897} ${top + (198 - top) * i / 7}`;
+  return d + "L875 198";
+}
+
+function arc(r, from, to) {
+  if (to - from < .1) return "";
+  to = Math.min(to, from + 359.9);
+  const pt = a => `${1620 + r * Math.sin(a * Math.PI / 180)} ${600 - r * Math.cos(a * Math.PI / 180)}`;
+  return `M${pt(from)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${pt(to)}`;
+}
+
+// Visible from time a until time b, with overlap at the edges
+function windowed(t, a, b) {
+  const enter = a <= 0 ? 1 : easeOut(prog(t, a - .1, a + .3));
+  const exit = b >= DUR ? 0 : easeIn(prog(t, b - .25, b));
+  return { o: enter * (1 - exit), y: (1 - enter) * 24 };
+}
+
+function show(node, w) {
+  node.setAttribute("opacity", w.o);
+  node.setAttribute("transform", `translate(0 ${w.y})`);
+}
+
+function render(t) {
+  const raw = STROKES.map(([a, b]) => prog(t, a, b));
+  const p = raw.map(easeInOut);
+  const angle = 180 * (p[0] + p[1] + p[2] + p[3]);
+  const rad = angle * Math.PI / 180;
+
+  // Slider-crank geometry
+  const R = 90, L = 230;
+  const px = 960 + R * Math.sin(rad), py = 720 - R * Math.cos(rad);
+  const pinY = 720 - (R * Math.cos(rad) + Math.sqrt(L*L - Math.pow(R * Math.sin(rad), 2)));
+  const crown = pinY - 60;
+
+  $("piston").setAttribute("transform", `translate(0 ${crown})`);
+  $("crank").setAttribute("transform", `translate(960 720) rotate(${angle})`);
+  for (const [k, v] of Object.entries({ x1: 960, y1: pinY, x2: px, y2: py })) $("rod").setAttribute(k, v);
+  $("crankPin").setAttribute("cx", px);
+  $("crankPin").setAttribute("cy", py);
+
+  // Valves (simplified timing: each opens for its own stroke only)
+  const liftIn = 34 * Math.pow(Math.sin(Math.PI * p[0]), 2);
+  const liftOut = 34 * Math.pow(Math.sin(Math.PI * p[3]), 2);
+  $("valveIn").setAttribute("transform", `translate(0 ${liftIn})`);
+  $("valveOut").setAttribute("transform", `translate(0 ${liftOut})`);
+  $("springIn").setAttribute("d", spring(152 + liftIn));
+  $("springOut").setAttribute("d", spring(152 + liftOut));
+  $("springOut").setAttribute("transform", "translate(170 0)");
+
+  // Gas in the cylinder
+  const height = crown - 320;
+  const burn = easeOut(prog(t, 10.2, 10.6));
+  let fill, opacity, dot;
+  if (t < 10.2) {
+    fill = color([55,130,180], [70,170,230], p[1]);
+    opacity = t < 3.4 ? .12 : mix(.12, .55, p[0]) + .35 * p[1];
+    dot = "#ffc14d";
+  } else if (t < 13.6) {
+    fill = color(color([70,170,230], [255,176,40], burn).match(/\d+/g).map(Number), [190,80,50], p[2]);
+    opacity = .95 - .2 * p[2];
+    dot = "#fff0a0";
+  } else {
+    fill = color([190,80,50], [125,118,132], prog(t, 13.6, 14.2));
+    opacity = mix(.75, .45, p[3]);
+    dot = "#c9c3cd";
+  }
+  $("gas").setAttribute("height", Math.max(0, height));
+  $("gas").setAttribute("fill", fill);
+  $("gas").setAttribute("opacity", opacity);
+  const dotAlpha = t < 10.2 ? p[0] : 1 - .7 * p[3];
+  cylDots.forEach(d => {
+    d.e.setAttribute("cx", d.x);
+    d.e.setAttribute("cy", 325 + d.y * Math.max(0, height - 10));
+    d.e.setAttribute("fill", dot);
+    d.e.setAttribute("opacity", dotAlpha);
+  });
+
+  flow(flowIn, PATH_IN, raw[0]);
+  flow(flowOut, PATH_OUT, raw[3]);
+
+  const sprayAlpha = clamp(Math.sin(Math.PI * raw[0]) * 2);
+  spray.forEach((d, i) => {
+    const s = (i / spray.length + raw[0] * 2) % 1;
+    d.setAttribute("cx", 650 + s * (50 + rand(i) * 40));
+    d.setAttribute("cy", 270 - s * (20 + rand(i + 7) * 40));
+    d.setAttribute("opacity", sprayAlpha);
+  });
+
+  $("spark").setAttribute("opacity", easeOut(prog(t, 10.05, 10.25)) * (1 - easeIn(prog(t, 10.7, 11.0))));
+
+  // Direction arrow, shown only while the piston travels
+  let arrowAlpha = 0, down = true;
+  STROKES.forEach(([a, b], i) => {
+    if (t >= a && t <= b) {
+      arrowAlpha = Math.min(prog(t, a, a + .3), 1 - prog(t, b - .3, b));
+      down = i === 0 || i === 2;
+    }
+  });
+  $("arrow").setAttribute("opacity", arrowAlpha);
+  $("arrow").setAttribute("transform", `translate(710 590) rotate(${down ? 0 : 180})`);
+
+  show($("mixLabel"), windowed(t, 3, 10));
+  show($("hotLabel"), windowed(t, 10, 13.6));
+  show($("burnLabel"), windowed(t, 13.6, 17));
+
+  const titleExit = easeIn(prog(t, 2.7, 3.05));
+  $("title").setAttribute("opacity", 1 - titleExit);
+  $("title").setAttribute("transform", `translate(${-40 * titleExit} 0)`);
+  $("dial").setAttribute("opacity", easeOut(prog(t, 2.9, 3.4)));
+
+  $("turn1").setAttribute("d", arc(102, 0, Math.min(angle, 360)));
+  $("turn2").setAttribute("d", arc(128, 0, Math.max(0, angle - 360)));
+  $("powerArc").setAttribute("d", arc(128, 0, Math.max(0, Math.min(angle - 360, 180))));
+  $("deg").textContent = Math.round(angle) + "°";
+
+  $("torque").setAttribute("opacity", easeOut(prog(t, 17.2, 17.8)));
+
+  BEATS.forEach((beat, i) => show(captionEls[i], windowed(t, beat.a, beat.b)));
+}
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $("stage").style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener("resize", fit);
+fit();
+
+let t0 = null, raf = 0;
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const t = Math.min((now - t0) / 1000, DUR);
+  render(t);
+  if (t < DUR) raf = requestAnimationFrame(frame);
+}
+function play() { cancelAnimationFrame(raf); t0 = null; raf = requestAnimationFrame(frame); }
+
+window.seek = t => { cancelAnimationFrame(raf); render(t); };
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "r") play(); });
+addEventListener("click", play);
+
+const q = new URLSearchParams(location.search).get("t");
+if (q !== null) render(+q); else { render(0); play(); }
+</script>
+</body>
+</html>
