@@ -1,0 +1,31 @@
+{
+  "name": "egyptian-gold",
+  "version": "1.0.0",
+  "description": "Evidence-backed skills for web design, vector logos, code video, art prompts, writing, research, and engineering.",
+  "author": {
+    "name": "Students of Local",
+    "url": "https://github.com/Students-of-Local"
+  },
+  "homepage": "https://github.com/Students-of-Local/egyptian-gold",
+  "repository": "https://github.com/Students-of-Local/egyptian-gold",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "design",
+    "logo",
+    "video",
+    "art",
+    "writing",
+    "research",
+    "engineering"
+  ],
+  "skills": [
+    "./skills/neon-art",
+    "./skills/neon-design",
+    "./skills/neon-engineering",
+    "./skills/neon-logo",
+    "./skills/neon-research",
+    "./skills/neon-video",
+    "./skills/neon-writing"
+  ]
+}

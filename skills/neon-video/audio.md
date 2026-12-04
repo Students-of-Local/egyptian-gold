@@ -1,6 +1,6 @@
 # Voice and sound recipes for neon-video
 
-Reference for section 7 of `SKILL.md`. Endpoint names and licenses were read
+Reference for section 2 of `SKILL.md`. Endpoint names and licenses were read
 from the live Spaces and model cards on December 3, 2026; Spaces change, so
 run `view_api()` before you rely on one.
 

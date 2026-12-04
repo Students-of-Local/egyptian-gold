@@ -41,17 +41,24 @@ test("site.ts exits 2 on a usage error", () => {
   assert.equal(spawnSync(process.execPath, [site, "sheet", "out.png", "2"]).status, 2);
 });
 
+const noSkip = process.env.CI_NO_SKIP === "1";
+
 // Needs a browser: set CHROME to a Chrome or Chromium binary and install Playwright to run it.
-test("site.ts case table", { skip: !process.env.CHROME && "set CHROME to run", concurrency: 4 }, async (t) => {
-  await Promise.all(
-    cases.map(([mode, name, want]) =>
-      t.test(`${mode} ${name}`, async () => {
-        const out = fs.mkdtempSync(path.join(os.tmpdir(), `site-${mode}-${name}-`));
-        await run(process.execPath, [site, mode, path.join(fixtures, mode, name), out]);
-        const { fails } = JSON.parse(fs.readFileSync(path.join(out, "metrics.json"), "utf8")) as { fails: string[] };
-        assert.deepEqual([...new Set(fails.map((f) => f.split(" ")[0]))], want, fails.join("; "));
-        assert.ok(fs.existsSync(path.join(out, "sheet.png")), "sheet.png rendered");
-      }),
-    ),
-  );
-});
+test(
+  "site.ts case table",
+  { skip: !noSkip && !process.env.CHROME ? "set CHROME to run" : false, concurrency: 4 },
+  async (t) => {
+    assert.ok(process.env.CHROME, "CI_NO_SKIP=1 requires CHROME to point to a Chrome or Chromium binary");
+    await Promise.all(
+      cases.map(([mode, name, want]) =>
+        t.test(`${mode} ${name}`, async () => {
+          const out = fs.mkdtempSync(path.join(os.tmpdir(), `site-${mode}-${name}-`));
+          await run(process.execPath, [site, mode, path.join(fixtures, mode, name), out]);
+          const { fails } = JSON.parse(fs.readFileSync(path.join(out, "metrics.json"), "utf8")) as { fails: string[] };
+          assert.deepEqual([...new Set(fails.map((f) => f.split(" ")[0]))], want, fails.join("; "));
+          assert.ok(fs.existsSync(path.join(out, "sheet.png")), "sheet.png rendered");
+        }),
+      ),
+    );
+  },
+);

@@ -214,11 +214,26 @@ T3 Code runs Antigravity with its own config folder and loads skills from
 `~/.t3/userdata/providers/antigravity/<id>/config/skills`. If the skills
 don't appear there, link that folder to `~/.gemini/config/skills`.
 
-### Other agents
+### Install on any harness (Claude Code, Codex, Cursor, Gemini CLI, skills.sh)
 
-Any agent that reads skill folders (Claude Code, Codex, Local Studio) can load
-`skills/` as written. The rules are model-neutral; the measured failures are
-Neon's.
+The rules are model-neutral; the measured failures are Neon's. Install `skills/`
+directly into any agent harness:
+
+```sh
+# Universal (skills.sh)
+npx skills add Students-of-Local/egyptian-gold
+
+# Claude Code (reads .claude-plugin/plugin.json)
+git clone https://github.com/Students-of-Local/egyptian-gold && claude --plugin-dir ./egyptian-gold
+
+# Cursor (reads .cursor-plugin/plugin.json)
+git clone https://github.com/Students-of-Local/egyptian-gold ~/.cursor/plugins/local/egyptian-gold
+
+# Codex
+git clone https://github.com/Students-of-Local/egyptian-gold && mkdir -p ~/.codex/skills && cp -R egyptian-gold/skills/* ~/.codex/skills/
+```
+
+For Gemini CLI and Antigravity CLI, see the `~/.gemini/config/skills/` steps above.
 
 ## Check the results yourself
 
