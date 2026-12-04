@@ -117,18 +117,21 @@ function checkedVerdict(parsed: Partial<RawVerdict>): RawVerdict | null {
   return null;
 }
 
-function looseVerdict(output: string): RawVerdict | null {
-  const starts = [...output.matchAll(/\{\s*"A"\s*:/g)];
-  const last = starts[starts.length - 1];
-  if (!last) return null;
-  const m = LOOSE_VERDICT.exec(output.slice(last.index));
+function looseVerdict(tail: string): RawVerdict | null {
+  const m = LOOSE_VERDICT.exec(tail);
   if (!m) return null;
-  const why = m[4].trimEnd().replace(/\}$/, "").trimEnd().replace(/"$/, "");
+  // The verdict ends at the last closing brace; a code fence or a note may follow it.
+  const end = m[4].lastIndexOf("}");
+  const why = (end >= 0 ? m[4].slice(0, end) : m[4]).trimEnd().replace(/"$/, "");
   return { A: Number(m[1]), B: Number(m[2]), winner: m[3] as RawVerdict["winner"], why };
 }
 
 export function extractJsonVerdict(output: string): RawVerdict | null {
-  const matches = output.match(/\{[^{}]*"winner"[^{}]*\}/g);
+  // Read from the last verdict the reply opens, so an earlier draft never outranks a final one that broke.
+  const starts = [...output.matchAll(/\{\s*"A"\s*:/g)];
+  const last = starts[starts.length - 1];
+  const tail = last ? output.slice(last.index) : output;
+  const matches = tail.match(/\{[^{}]*"winner"[^{}]*\}/g);
   if (matches && matches.length > 0) {
     try {
       const strict = checkedVerdict(JSON.parse(matches[matches.length - 1]) as Partial<RawVerdict>);
@@ -137,7 +140,7 @@ export function extractJsonVerdict(output: string): RawVerdict | null {
       // Not valid JSON: read it by field order below.
     }
   }
-  return looseVerdict(output);
+  return last ? looseVerdict(tail) : null;
 }
 
 /** Fills every slot in one pass, so text inside an answer ("{b}", "$&") is never read as a slot or a pattern. */

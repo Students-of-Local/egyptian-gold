@@ -84,6 +84,16 @@ test("extractJsonVerdict reads a verdict whose why text broke the JSON", () => {
     extractJsonVerdict('Draft {"A": 9, "B": 2, "winner": "A", "why": "x"} Final {"A": 3, "B": 8, "winner": "B", "why": "B says "no" plainly."}')?.winner,
     "B",
   );
+  // A valid draft must not outrank a final verdict that has a brace in its why text.
+  assert.equal(
+    extractJsonVerdict('Draft {"A": 9, "B": 2, "winner": "A", "why": "x"} Final {"A": 3, "B": 8, "winner": "B", "why": "A leaves {name} unfilled."}')?.winner,
+    "B",
+  );
+  // Text after the closing brace, such as a code fence, is not part of the why.
+  assert.deepEqual(
+    extractJsonVerdict('```json\n{"A": 7, "B": 5, "winner": "A", "why": "A says "x" plainly."}\n```\n'),
+    { A: 7, B: 5, winner: "A", why: 'A says "x" plainly.' },
+  );
 });
 
 test("extractJsonVerdict still rejects a reply with no usable verdict", () => {
