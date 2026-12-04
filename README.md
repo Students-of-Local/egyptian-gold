@@ -285,7 +285,20 @@ Third-party attributions:
   research patterns in `skills/neon-design` and `skills/neon-research` adapt
   ideas from [google-gemini/demolab](https://github.com/google-gemini/demolab)
   (Apache License 2.0).
+- Engineering execution discipline, PR framing, and bounded review-loop habits
+  in `skills/neon-engineering` and `skills/neon-writing` draw on ideas from
+  [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (`680a65b15182`, MIT
+  License).
+- Red-green vertical-slice TDD, deep-module seam design, hypothesis-driven
+  debugging, severity-calibrated code review, and primary-source verification
+  patterns in `skills/neon-engineering` and `skills/neon-research` draw on
+  ideas from [mattpocock/skills](https://github.com/mattpocock/skills)
+  (`5da0a4333732`, MIT License).
+- Anti-filler editing and code-clarity cues in `skills/neon-engineering` and
+  `skills/neon-writing` draw on ideas from
+  [poteto/pstack](https://github.com/poteto/pstack) (MIT License).
 - The Move-37 divergence ablation documented in [EVIDENCE.md](EVIDENCE.md)
   tested ideas from
   [DannyMac180/skills `move-37`](https://github.com/DannyMac180/skills/tree/main/move-37)
   (MIT License, Copyright (c) 2026 Dan McAteer).
+- All skill text in this repository is written independently for Gemini 4 Neon.
