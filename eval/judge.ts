@@ -93,27 +93,51 @@ export function splitCommand(command: string): string[] {
   return args;
 }
 
+/**
+ * A judge reply that is not valid JSON, read by the field order the rubric asks for.
+ * Judges break the JSON when they quote text from an answer inside "why": an unescaped
+ * quote, a brace, or a closing typographic quote in place of the straight one.
+ */
+const LOOSE_VERDICT =
+  /^\{\s*"A"\s*:\s*(\d+(?:\.\d+)?)\s*,\s*"B"\s*:\s*(\d+(?:\.\d+)?)\s*,\s*"winner"\s*:\s*"(A|B|tie)"\s*,\s*"why"\s*:\s*"([\s\S]*)$/;
+
+function checkedVerdict(parsed: Partial<RawVerdict>): RawVerdict | null {
+  if (
+    typeof parsed.A === "number" &&
+    typeof parsed.B === "number" &&
+    (parsed.winner === "A" || parsed.winner === "B" || parsed.winner === "tie")
+  ) {
+    return {
+      A: parsed.A,
+      B: parsed.B,
+      winner: parsed.winner,
+      why: typeof parsed.why === "string" ? parsed.why : "",
+    };
+  }
+  return null;
+}
+
+function looseVerdict(output: string): RawVerdict | null {
+  const starts = [...output.matchAll(/\{\s*"A"\s*:/g)];
+  const last = starts[starts.length - 1];
+  if (!last) return null;
+  const m = LOOSE_VERDICT.exec(output.slice(last.index));
+  if (!m) return null;
+  const why = m[4].trimEnd().replace(/\}$/, "").trimEnd().replace(/"$/, "");
+  return { A: Number(m[1]), B: Number(m[2]), winner: m[3] as RawVerdict["winner"], why };
+}
+
 export function extractJsonVerdict(output: string): RawVerdict | null {
   const matches = output.match(/\{[^{}]*"winner"[^{}]*\}/g);
-  if (!matches || matches.length === 0) return null;
-  try {
-    const parsed = JSON.parse(matches[matches.length - 1]) as Partial<RawVerdict>;
-    if (
-      typeof parsed.A === "number" &&
-      typeof parsed.B === "number" &&
-      (parsed.winner === "A" || parsed.winner === "B" || parsed.winner === "tie")
-    ) {
-      return {
-        A: parsed.A,
-        B: parsed.B,
-        winner: parsed.winner,
-        why: typeof parsed.why === "string" ? parsed.why : "",
-      };
+  if (matches && matches.length > 0) {
+    try {
+      const strict = checkedVerdict(JSON.parse(matches[matches.length - 1]) as Partial<RawVerdict>);
+      if (strict) return strict;
+    } catch {
+      // Not valid JSON: read it by field order below.
     }
-    return null;
-  } catch {
-    return null;
   }
+  return looseVerdict(output);
 }
 
 /** Fills every slot in one pass, so text inside an answer ("{b}", "$&") is never read as a slot or a pattern. */

@@ -62,3 +62,33 @@ test("seededOrder and resolvePairWithCoinFlip are deterministic and record tie b
   assert.equal(split.tieBreak.coinFlipJudge, expectedPicker);
   assert.equal(split.winner, expectedPicker === "neon" ? "after" : "before");
 });
+
+test("extractJsonVerdict reads a verdict whose why text broke the JSON", () => {
+  // A typographic quote where the closing straight quote belongs (Grok on Set N).
+  assert.deepEqual(
+    extractJsonVerdict('{"A": 8, "B": 6, "winner": "A", "why": "A keeps the address whole, while B wraps it as \u201cexam\u201d and \u201cple.\u201d}'),
+    { A: 8, B: 6, winner: "A", why: "A keeps the address whole, while B wraps it as \u201cexam\u201d and \u201cple.\u201d" },
+  );
+  // Straight quotes around quoted page text, not escaped.
+  assert.deepEqual(
+    extractJsonVerdict('Verdict:\n{"A": 7, "B": 9, "winner": "B", "why": "A breaks the address as "exam" and "ple" at 390px. B keeps it whole."}\n'),
+    { A: 7, B: 9, winner: "B", why: 'A breaks the address as "exam" and "ple" at 390px. B keeps it whole.' },
+  );
+  // A brace inside the why text.
+  assert.deepEqual(
+    extractJsonVerdict('{"A": 5, "B": 5, "winner": "tie", "why": "Both leave a {name} slot unfilled."}'),
+    { A: 5, B: 5, winner: "tie", why: "Both leave a {name} slot unfilled." },
+  );
+  // The last verdict in the reply is the one that counts.
+  assert.equal(
+    extractJsonVerdict('Draft {"A": 9, "B": 2, "winner": "A", "why": "x"} Final {"A": 3, "B": 8, "winner": "B", "why": "B says "no" plainly."}')?.winner,
+    "B",
+  );
+});
+
+test("extractJsonVerdict still rejects a reply with no usable verdict", () => {
+  assert.equal(extractJsonVerdict("I could not open the images."), null);
+  assert.equal(extractJsonVerdict('{"A": 8, "B": 6, "winner": "C", "why": "neither "one" wins"}'), null);
+  assert.equal(extractJsonVerdict('{"A": "high", "B": 6, "winner": "A", "why": "A is "better"."}'), null);
+  assert.equal(extractJsonVerdict('{"winner": "A", "why": "A is "better"."}'), null);
+});
