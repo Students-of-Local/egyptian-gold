@@ -14,7 +14,42 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Install librsvg and resolve Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          rsvg-convert --version
+
+          CHROME_BIN=""
+          for candidate in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser; do
+            if [ -x "$candidate" ]; then
+              CHROME_BIN="$candidate"
+              break
+            fi
+          done
+          if [ -z "$CHROME_BIN" ]; then
+            sudo apt-get install -y --no-install-recommends chromium-browser || sudo apt-get install -y --no-install-recommends chromium
+            CHROME_BIN="$(command -v chromium-browser || command -v chromium)"
+          fi
+          test -n "$CHROME_BIN" && test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          echo "CHROME=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Install dependencies and Playwright driver
+        run: |
+          npm ci
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g playwright
       - run: npm run typecheck
-      - run: npm test
+      - name: Run full test suite with zero skips allowed
+        env:
+          CI_NO_SKIP: "1"
+          NO_COLOR: "1"
+        run: |
+          set -o pipefail
+          LOG="$(mktemp)"
+          npm test 2>&1 | tee "$LOG"
+          SKIPPED="$(grep -E '^[[:space:]]*(ℹ|#)[[:space:]]*skipped[[:space:]]+[0-9]+' "$LOG" | tail -n 1 | awk '{print $NF}')"
+          if [ "$SKIPPED" != "0" ]; then
+            echo "CI fail-closed: expected 0 skipped tests, got '${SKIPPED:-unknown}'" >&2
+            exit 1
+          fi
       - run: npm run lint:docs

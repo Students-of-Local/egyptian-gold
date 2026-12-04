@@ -159,10 +159,13 @@ test("evaluateLogoSource distinguishes clean vs dirty fixtures statically", () =
   assert.equal(dirty.checks.monoSingleInk, false);
 });
 
+const noSkip = process.env.CI_NO_SKIP === "1";
+
 test(
   "evaluateLogoFile renders clean and dirty fixtures with rsvg-convert",
-  { skip: !hasRsvgConvert() && "rsvg-convert not installed" },
+  { skip: !noSkip && !hasRsvgConvert() ? "rsvg-convert not installed" : false },
   () => {
+    assert.ok(hasRsvgConvert(), "CI_NO_SKIP=1 requires rsvg-convert (librsvg) to be installed");
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "logo-check-"));
     const clean = evaluateLogoFile(path.join(fixturesDir, "clean-kit.html"), out);
     assert.equal(clean.checks.passedCount, clean.checks.totalChecks);

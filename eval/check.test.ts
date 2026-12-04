@@ -20,12 +20,19 @@ const expected: Record<string, [number, number]> = {
   clean: [0, 0],
 };
 
+const noSkip = process.env.CI_NO_SKIP === "1";
+
 // Needs a browser: set CHROME to a Chrome or Chromium binary and install Playwright to run it.
-test("check.ts counts text cut off by hidden overflow", { skip: !process.env.CHROME && "set CHROME to run" }, () => {
-  for (const [name, [phone, desktop]] of Object.entries(expected)) {
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), "clip-"));
-    execFileSync(process.execPath, [check.pathname, "page", new URL(`${name}.html`, fixtures).pathname, out], { stdio: "ignore" });
-    const m = JSON.parse(fs.readFileSync(path.join(out, "metrics.json"), "utf8"));
-    assert.deepEqual([m["390"].clippedText, m["1280"].clippedText], [phone, desktop], name);
-  }
-});
+test(
+  "check.ts counts text cut off by hidden overflow",
+  { skip: !noSkip && !process.env.CHROME ? "set CHROME to run" : false },
+  () => {
+    assert.ok(process.env.CHROME, "CI_NO_SKIP=1 requires CHROME to point to a Chrome or Chromium binary");
+    for (const [name, [phone, desktop]] of Object.entries(expected)) {
+      const out = fs.mkdtempSync(path.join(os.tmpdir(), "clip-"));
+      execFileSync(process.execPath, [check.pathname, "page", new URL(`${name}.html`, fixtures).pathname, out], { stdio: "ignore" });
+      const m = JSON.parse(fs.readFileSync(path.join(out, "metrics.json"), "utf8"));
+      assert.deepEqual([m["390"].clippedText, m["1280"].clippedText], [phone, desktop], name);
+    }
+  },
+);

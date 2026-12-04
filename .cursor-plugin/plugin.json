@@ -1,0 +1,33 @@
+{
+  "name": "egyptian-gold",
+  "displayName": "Egyptian Gold",
+  "version": "1.0.0",
+  "description": "Evidence-backed skills for web design, vector logos, code video, art prompts, writing, research, and engineering.",
+  "author": {
+    "name": "Students of Local",
+    "url": "https://github.com/Students-of-Local"
+  },
+  "homepage": "https://github.com/Students-of-Local/egyptian-gold",
+  "repository": "https://github.com/Students-of-Local/egyptian-gold",
+  "license": "MIT",
+  "logo": "assets/logo/mark.svg",
+  "keywords": [
+    "skills",
+    "design",
+    "logo",
+    "video",
+    "art",
+    "writing",
+    "research",
+    "engineering"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "skills",
+    "design",
+    "engineering",
+    "writing",
+    "research"
+  ],
+  "skills": "./skills/"
+}
