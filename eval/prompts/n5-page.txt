@@ -1,0 +1,26 @@
+Build a single-page site for Saltmarsh Tacos, a food truck. A visitor should be able to see where the truck is each day this week, read the menu with prices, and find out how to ask about catering.
+
+Given facts (use only these; do not invent a phone number, online ordering, delivery, reviews, an origin story or extra menu items):
+- The truck takes card and cash. There is no phone number, no online ordering and no delivery.
+- Catering: email catering@saltmarshtacos.example at least two weeks ahead. Catering has a 30-person minimum.
+- Dietary marks: V is vegetarian, VG is vegan, GF is gluten free. All tacos come on corn tortillas.
+- Menu:
+  - Beer-battered cod taco, $5.50
+  - Grilled shrimp taco, $6.00, GF
+  - Carnitas taco, $5.00, GF
+  - Charred cauliflower taco, $4.50, VG, GF
+  - Black bean and sweet potato taco, $4.50, VG, GF
+  - Street corn cup, $4.00, V, GF
+  - Chips and salsa verde, $3.50, VG, GF
+  - Hibiscus agua fresca, $3.00, VG, GF
+  - Any three tacos, $14.00
+- This week's stops:
+  - Monday: closed
+  - Tuesday 11:00 to 14:00, Ferry Landing car park
+  - Wednesday 11:00 to 14:00, Ferry Landing car park
+  - Thursday 16:00 to 20:00, Harbor Street Brewing
+  - Friday 16:00 to 21:00, Harbor Street Brewing
+  - Saturday 09:00 to 13:00, Old Quay farmers market
+  - Sunday 12:00 to 16:00, Pike Beach overlook, weather permitting
+
+It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.
