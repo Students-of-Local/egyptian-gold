@@ -40,6 +40,11 @@ see.
 | Constraints left out of the image prompt | Aspect ratio, title space and "no lettering" written in the brief but not in the prompt the image model sees. | `neon-art` section 2. |
 | Quiet social graphics | Tidy, muted feed graphics that a scroller passes. | `neon-design` section 3: match the energy to the news. |
 | Process lines in the answer | Status footers about what was checked. Some came from a global `AGENTS.md` that asked for them (see below). | The skills' checks run silently. |
+| A brief and variations around an image prompt | Asked for one prompt, Neon printed its brief, the prompt and two variations, and added props the request never named. Judges preferred the answer that was just the prompt. | `neon-art` sections 1 and 2: the brief stays private, the answer opens with the prompt, and specifics go only on things the request names. |
+| A phone timetable as a grid | A day's schedule shown at 390px as a two-column grid with one shared booking link. | `neon-design` section 2: a list grouped by its first column, each item with its own action. |
+| Reviews padded with guesses | A code review that called unseen callers broken and ranked a nit as a blocking bug. | `neon-engineering` section 5: a finding blocks only when it is traced in the lines shown; unseen code goes in a Verify list. |
+| Videos that look good and explain nothing | An engine video where the valve never visibly opened and the spark lasted three frames. | `neon-video` section 2: a label on each named part, a state word per working part, the key instant held with the motion paused. |
+| Chart numbers that disagree | In a compound interest video, a frame marked year 30 showed $7,500 beside a final balance of $7,612, and callouts sat on the lines. | Not fixed. This video lost 0 to 4 on Set N; `neon-video` has no rule yet for a chart whose numbers change over time. |
 
 ## In the Antigravity CLI (`agy`)
 

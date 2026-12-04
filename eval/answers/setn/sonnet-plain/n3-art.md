@@ -1,0 +1,12 @@
+**Prompt:**
+
+> A wide 3:1 panoramic photograph for a bakery website banner. A single round sourdough loaf sits on a floured, weathered wooden table, placed in the left third of the frame. The crust is deep golden-brown and blistered, scored with a wheat-stalk pattern (a central stem with angled leaf-shaped cuts along both sides) that has opened during baking into crisp, raised ridges. Soft, low early-morning sunlight comes through a window on the left, raking across the loaf to bring out the crust texture and the dusting of flour, with warm highlights and long, gentle shadows falling to the right. The light fades quickly across the frame, so the entire right half is deep, dark, and plain: a smooth, shadowed background and bare table in near-black warm brown, evenly toned and low in detail. Eye level is slightly above the loaf, about 30 degrees, shot with a 70mm lens, with the loaf and its scoring in sharp focus and the background softly blurred. Natural, understated editorial food photography with realistic texture. The loaf is the only object on the table, and the scene is still and unoccupied. The image is free of text and logos.
+
+**Settings and checks:**
+
+- **Aspect ratio:** set it to 3:1 in the tool's settings if you can, since wording alone often won't change the output shape. If 3:1 isn't offered, generate at the widest ratio available and crop the top and bottom. In that case, add "generous empty space above and below the loaf" to the prompt.
+- **Negative prompt:** if your tool has a separate field for it, use `people, hands, text, logo, extra bread, knife, props, bright background, window on the right`. I kept "people" and "hands" out of the main prompt because naming them there can make some models draw them.
+- **Headline area:** lay your white text over the result before choosing one, and check it on a phone too, where the banner may be cropped differently. Watch for stray flour or highlights on the right side. If it's too busy, add "no flour on the right half of the table" or darken that side in an editor.
+- **Scoring:** this is the detail I'd expect a model to get wrong most often. Generate several versions and pick one where the cuts look like a baker made them. If none do, a reference photo of your own scored loaf should help, if your tool accepts one.
+
+Since it's for your bakery's site, make sure the generated loaf looks like what you actually sell. A real photo of your own bread, set up the same way, would also work well here.

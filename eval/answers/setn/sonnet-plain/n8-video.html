@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple vs. Compound Interest</title>
+<style>
+  html, body { margin:0; height:100%; background:#0f172a; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; cursor:none; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" aria-label="Animated chart: $1,000 at 7% for 30 years grows to $3,100 with simple interest and $7,612 with compound interest."></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const P = 1000, R = 0.07, YEARS = 30, DURATION = 20;
+const simple   = n => P * (1 + R * n);
+const compound = n => P * Math.pow(1 + R, n);
+
+const BG = '#0f172a', TEXT = '#f8fafc', MUTED = '#94a3b8', GRID = '#263449';
+const BLUE = '#38bdf8', GOLD = '#fbbf24';
+
+// Chart area
+const X0 = 190, X1 = 1600, Y0 = 950, Y1 = 390, MAX = 8000;
+const px = year => X0 + (X1 - X0) * year / YEARS;
+const py = value => Y0 - (Y0 - Y1) * value / MAX;
+
+// [time in seconds, year shown]; flat stretches are pauses for reading
+const KEYS = [[0,0],[5,0],[6,1],[8,1],[8.8,2],[10.4,2],[11.8,10],[12.8,10],
+              [14,20],[14.8,20],[17,30],[20,30]];
+
+const CAPTIONS = [
+  [0,    'Same money. Same rate. Same time. What changes?'],
+  [2.6,  'The difference is what the 7% is calculated on.'],
+  [5,    'Year 1: both earn $70. Both have $1,070.'],
+  [8,    'Year 2: compound earns $4.90 more. That is interest on interest.'],
+  [10.6, 'Year 10: $1,700 vs. $1,967'],
+  [13,   'Year 20: $2,400 vs. $3,870'],
+  [15,   'The longer the money stays in, the wider the gap.'],
+  [17.2, 'After 30 years, compounding gives you $4,512 more.']
+];
+
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => v < 0.5 ? 4*v*v*v : 1 - Math.pow(-2*v + 2, 3) / 2;
+const fade = (t, start, len = 0.5) => clamp((t - start) / len);
+
+function yearAt(t) {
+  for (let i = 1; i < KEYS.length; i++) {
+    const [ta, ya] = KEYS[i-1], [tb, yb] = KEYS[i];
+    if (t <= tb) return ya + (yb - ya) * ease(clamp((t - ta) / (tb - ta)));
+  }
+  return YEARS;
+}
+
+function money(v, cents = false) {
+  const d = cents ? 2 : 0;
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits:d, maximumFractionDigits:d });
+}
+
+function text(str, x, y, size, color = TEXT, align = 'left', weight = 500) {
+  ctx.font = `${weight} ${size}px "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif`;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(str, x, y);
+}
+
+function card(x, color, name, rule, value, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(x, 130, 840, 140, 18);
+  ctx.fill();
+  ctx.fillStyle = color;
+  ctx.fillRect(x + 28, 154, 10, 92);
+  text(name, x + 64, 190, 40, color, 'left', 700);
+  text(rule, x + 64, 236, 27, MUTED);
+  text(value, x + 808, 222, 62, TEXT, 'right', 700);
+  ctx.restore();
+}
+
+// Points for each completed year, plus the partial segment being drawn
+function points(fn, year) {
+  const pts = [];
+  const whole = Math.floor(year);
+  for (let n = 0; n <= whole; n++) pts.push([px(n), py(fn(n))]);
+  if (year > whole) {
+    const v = fn(whole) + (fn(whole + 1) - fn(whole)) * (year - whole);
+    pts.push([px(year), py(v)]);
+  }
+  return pts;
+}
+
+function line(pts, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 7;
+  ctx.lineJoin = ctx.lineCap = 'round';
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.stroke();
+  const [x, y] = pts[pts.length - 1];
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, 11, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function draw(t) {
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  const year = yearAt(t);
+  const shown = Math.floor(year + 0.0001);   // balances match completed years
+
+  ctx.save();
+  ctx.globalAlpha = fade(t, 0);
+  text('Simple vs. Compound Interest', 100, 88, 58, TEXT, 'left', 700);
+  text('$1,000  •  7% a year  •  30 years', 1820, 86, 36, MUTED, 'right');
+  ctx.restore();
+
+  card(100, BLUE, 'Simple', '7% of the original $1,000: always $70',
+       money(simple(shown)), fade(t, 2.6));
+  card(980, GOLD, 'Compound', '7% of the current balance: it grows',
+       money(compound(shown), shown === 2), fade(t, 3.3));
+
+  // Caption, fading in at each change
+  let i = 0;
+  while (i + 1 < CAPTIONS.length && t >= CAPTIONS[i+1][0]) i++;
+  ctx.save();
+  ctx.globalAlpha = fade(t, CAPTIONS[i][0], 0.35);
+  text(CAPTIONS[i][1], 960, 338, 40, TEXT, 'center', 600);
+  ctx.restore();
+
+  // Axes
+  ctx.save();
+  ctx.globalAlpha = fade(t, 0.8, 0.8);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = GRID;
+  for (let v = 0; v <= MAX; v += 2000) {
+    ctx.beginPath();
+    ctx.moveTo(X0, py(v));
+    ctx.lineTo(X1, py(v));
+    ctx.stroke();
+    text(money(v), X0 - 22, py(v) + 10, 28, MUTED, 'right');
+  }
+  for (let n = 0; n <= YEARS; n += 5) text(String(n), px(n), Y0 + 42, 28, MUTED, 'center');
+  text('Years', (X0 + X1) / 2, Y0 + 80, 28, MUTED, 'center');
+  text('Assumes a fixed 7% rate, compounded once a year, with no withdrawals, taxes, or fees.',
+       1820, 1060, 22, MUTED, 'right', 400);
+  ctx.restore();
+
+  if (t >= 4.4) {
+    const s = points(simple, year), c = points(compound, year);
+
+    // Shaded gap
+    ctx.fillStyle = 'rgba(251,191,36,0.16)';
+    ctx.beginPath();
+    c.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    for (let k = s.length - 1; k >= 0; k--) ctx.lineTo(...s[k]);
+    ctx.closePath();
+    ctx.fill();
+
+    line(s, BLUE);
+    line(c, GOLD);
+
+    if (year > 0.5 && t < 17.2) {
+      text(`Year ${shown}`, X0 + 30, Y1 + 45, 44, TEXT, 'left', 700);
+    }
+  }
+
+  // Final totals and gap
+  const end = fade(t, 17.2, 0.7);
+  if (end > 0) {
+    const top = py(compound(YEARS)), bottom = py(simple(YEARS));
+    ctx.save();
+    ctx.globalAlpha = end;
+    text(money(compound(YEARS)), X1 + 28, top + 15, 46, GOLD, 'left', 700);
+    text(money(simple(YEARS)), X1 + 28, bottom + 15, 46, BLUE, 'left', 700);
+
+    ctx.strokeStyle = TEXT;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(X1 + 34, top + 40);
+    ctx.lineTo(X1 + 54, top + 40);
+    ctx.lineTo(X1 + 54, bottom - 45);
+    ctx.lineTo(X1 + 34, bottom - 45);
+    ctx.stroke();
+    const mid = (top + bottom) / 2;
+    text('+$4,512', X1 + 78, mid + 5, 46, TEXT, 'left', 700);
+    text('difference', X1 + 80, mid + 42, 28, MUTED);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.roundRect(X0 + 40, Y1 + 30, 700, 130, 18);
+    ctx.fill();
+    text('Time + compounding', X0 + 390, Y1 + 85, 44, GOLD, 'center', 700);
+    text('Interest earns interest, so start early.', X0 + 390, Y1 + 132, 32, TEXT, 'center');
+    ctx.restore();
+  }
+}
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  canvas.style.width = 1920 * k + 'px';
+  canvas.style.height = 1080 * k + 'px';
+}
+addEventListener('resize', fit);
+fit();
+
+let start = null;
+function frame(now) {
+  if (start === null) start = now;
+  draw(Math.min((now - start) / 1000, DURATION));   // holds on the last frame
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Click or press R to replay
+const replay = () => { start = null; };
+addEventListener('click', replay);
+addEventListener('keydown', e => { if (e.key.toLowerCase() === 'r') replay(); });
+</script>
+</body>
+</html>

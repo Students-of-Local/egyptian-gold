@@ -53,3 +53,12 @@ For a page or a video the judges read a set of JPEGs, not the HTML. They are not
 node eval/check.ts page eval/answers/setm/opus/m7-page.html work/
 python3 eval/judge-images.py page work/ out/m7-page
 ```
+
+## Set N: 8 prompts, one run per arm
+
+| File | What it is |
+| --- | --- |
+| `setn/<arm>/<id>.md` | The arm's answer to a text prompt: a fact-check, a code review and two image prompts |
+| `setn/<arm>/<id>.html` | The page (`n5-page`, `n6-page`) or code video (`n7-video`, `n8-video`) the arm built. Open it in a browser. |
+
+`neon-skills`, `sonnet-skills` and `hydrogen-skills` ran this release's skills; `neon-pass1` ran the first pass that Set M tested; the `plain` arms and `opus` ran no skill. [`../results/setn-verdicts.json`](../results/setn-verdicts.json) describes every arm, holds every verdict with the judge's reason, and lists the SHA-256 of each skill file the `skills` arms loaded. The prompts and keys are in [`../chat/setn.json`](../chat/setn.json), [`../eng/setn.json`](../eng/setn.json), [`../chat/setn-craft-keys.json`](../chat/setn-craft-keys.json) and [`../prompts/`](../prompts/). The judge images are rebuilt the same way as for Set M.

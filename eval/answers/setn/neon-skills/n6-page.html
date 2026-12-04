@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernhill Community Observatory: Autumn open evening</title>
+  <meta name="description" content="Autumn open evening on Saturday, October 16, 2027, 18:30 to 22:30 on Fernhill Lane. Free Saturn talk, lawn telescopes and dome tours by email.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fernhill Community Observatory">
+  <meta property="og:title" content="Autumn open evening at Fernhill Community Observatory">
+  <meta property="og:description" content="Saturday, October 16, 2027, 18:30 to 22:30 on Fernhill Lane. Free entry for the Saturn talk and lawn viewing; reserve a free dome tour by email.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B151E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B151E'/%3E%3Cpath d='M4 60 V36 A28 28 0 0 1 60 36 V60 Z' fill='%23F2EFE6'/%3E%3Cpath d='M35 8 L51 20 L41 44 L29 44 Z' fill='%230B151E'/%3E%3Ccircle cx='52' cy='10' r='6' fill='%23E2AC4F'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0B151E;
+      --surface: #12202C;
+      --border: #243849;
+      --ink: #F2EFE6;
+      --muted: #B6C5D1;
+      --accent: #E2AC4F;
+      --accent-hover: #EDBC68;
+      --accent-ink: #0B151E;
+      --tag-neutral-bg: #1B2E3E;
+      --tag-neutral-ink: #E6EDF2;
+      --tag-reserve-bg: #262317;
+      --tag-reserve-ink: #F0C674;
+      --tag-caution-bg: #2B1D1B;
+      --tag-caution-ink: #F5B7A9;
+      --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --radius-sm: 4px;
+      --radius-card: 12px;
+      --radius-pill: 999px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h1, h2, h3, p, ul, ol {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+      transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      padding: 12px 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 24px;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 48px;
+      padding-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-meta {
+      min-width: 0;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      max-width: 65ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-when {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .link-secondary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 17px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .link-secondary:hover {
+      color: var(--accent);
+    }
+
+    .hero-chart {
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background-color: #0E1B27;
+    }
+
+    /* Sections */
+    .section {
+      padding-top: 64px;
+      padding-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Programme section: 12-col split on desktop */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .split-aside {
+      min-width: 0;
+    }
+
+    .split-main {
+      min-width: 0;
+    }
+
+    .weather-note {
+      margin-top: 24px;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink);
+      max-width: 65ch;
+    }
+
+    .weather-note-title {
+      display: block;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr) auto;
+      gap: 8px 24px;
+      align-items: baseline;
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-time {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .schedule-body {
+      min-width: 0;
+    }
+
+    .schedule-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 4px;
+    }
+
+    .schedule-title {
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .schedule-detail {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tag-neutral {
+      background-color: var(--tag-neutral-bg);
+      color: var(--tag-neutral-ink);
+    }
+
+    .tag-reserve {
+      background-color: var(--tag-reserve-bg);
+      color: var(--tag-reserve-ink);
+    }
+
+    .tag-caution {
+      background-color: var(--tag-caution-bg);
+      color: var(--tag-caution-ink);
+    }
+
+    .schedule-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .schedule-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Paired cards band (Tickets + Access) - single card level, grouped by 1px rules */
+    .paired-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel h2 {
+      margin-bottom: 16px;
+    }
+
+    .panel-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .panel-item {
+      padding-top: 16px;
+      padding-bottom: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .panel-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .item-label {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .item-label-caution {
+      color: var(--tag-caution-ink);
+    }
+
+    .item-text {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 4px;
+      font-weight: 600;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .access-diagram {
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Parking & arrival band */
+    .arrival-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .arrival-block {
+      min-width: 0;
+    }
+
+    .arrival-block h3 {
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .arrival-block p {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .address-line {
+      margin-top: 16px;
+      color: var(--ink);
+      font-weight: 600;
+      max-width: 65ch;
+    }
+
+    .num-accent {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      padding-bottom: 32px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-email {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .paired-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .arrival-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 16px;
+      }
+
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header-inner {
+        gap: 4px 16px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .site-nav {
+        gap: 0 16px;
+      }
+
+      .hero {
+        padding-top: 32px;
+        padding-bottom: 16px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+        line-height: 1.12;
+      }
+
+      .btn-primary,
+      .link-secondary {
+        font-size: 16px;
+      }
+
+      .section {
+        padding-top: 48px;
+        padding-bottom: 8px;
+      }
+
+      .section h2 {
+        font-size: 26px;
+      }
+
+      .schedule-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+
+      .schedule-title {
+        font-size: 16px;
+      }
+
+      .schedule-action {
+        justify-self: start;
+        margin-top: 4px;
+      }
+
+      .panel {
+        padding: 24px 16px;
+      }
+
+      .arrival-block h3 {
+        font-size: 16px;
+      }
+
+      .site-footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#programme">Skip to evening programme</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="10" fill="#12202C"/>
+          <path d="M4 60 V36 A28 28 0 0 1 60 36 V60 Z" fill="#F2EFE6"/>
+          <path d="M35 8 L51 20 L41 44 L29 44 Z" fill="#0B151E"/>
+          <circle cx="52" cy="10" r="6" fill="#E2AC4F"/>
+        </svg>
+        <span>Fernhill Community Observatory</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#programme">Programme</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#access">Access</a>
+        <a href="#parking">Parking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <h1>Autumn open evening at Fernhill Observatory</h1>
+          <div class="hero-meta">
+            <p class="hero-lead">
+              <span class="hero-when">Saturday, October 16, 2027 · 18:30 to 22:30</span>
+              Fernhill Lane. Entry and the talk are free with no ticket; reserve a dome tour by email.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#programme">Reserve a dome tour</a>
+              <a class="link-secondary" href="#access">Check building access</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-chart">
+          <svg viewBox="0 0 1120 360" width="1120" height="360" role="img" aria-label="Illustration of Fernhill Community Observatory dome, lecture room and two lawn telescopes on a hilltop looking up at ringed Saturn" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1120" height="360" fill="#0E1B27"/>
+            <g fill="none" stroke="#243A4E" stroke-width="1">
+              <circle cx="808" cy="140" r="172" stroke-dasharray="4 6"/>
+              <circle cx="808" cy="140" r="268" stroke-dasharray="2 8"/>
+              <path d="M 0 226 Q 560 76 1120 202" stroke-dasharray="3 6"/>
+              <line x1="808" y1="0" x2="808" y2="360" stroke-dasharray="3 7"/>
+              <line x1="256" y1="0" x2="256" y2="168" stroke-dasharray="2 8"/>
+            </g>
+            <g fill="#F2EFE6">
+              <circle cx="86" cy="60" r="1.5"/>
+              <circle cx="152" cy="116" r="1.2"/>
+              <circle cx="238" cy="52" r="2"/>
+              <circle cx="318" cy="100" r="1.3"/>
+              <circle cx="408" cy="44" r="1.5"/>
+              <circle cx="496" cy="88" r="1.2"/>
+              <circle cx="566" cy="50" r="2"/>
+              <circle cx="628" cy="114" r="1.4"/>
+              <circle cx="688" cy="56" r="1.2"/>
+              <circle cx="964" cy="52" r="1.6"/>
+              <circle cx="1032" cy="92" r="2"/>
+              <circle cx="1072" cy="150" r="1.4"/>
+              <circle cx="932" cy="224" r="1.3"/>
+              <circle cx="446" cy="166" r="1.2"/>
+              <circle cx="56" cy="176" r="1.4"/>
+              <circle cx="1048" cy="232" r="1.2"/>
+              <circle cx="712" cy="212" r="1.3"/>
+              <path d="M238 44 L240 50 L246 52 L240 54 L238 60 L236 54 L230 52 L236 50 Z"/>
+              <path d="M566 42 L568 48 L574 50 L568 52 L566 58 L564 52 L558 50 L564 48 Z"/>
+              <path d="M1032 84 L1034 90 L1040 92 L1034 94 L1032 100 L1030 94 L1024 92 L1030 90 Z"/>
+            </g>
+            <polygon points="274,182 648,136 662,186 286,204" fill="#E2AC4F" opacity="0.09"/>
+            <line x1="282" y1="190" x2="646" y2="156" stroke="#E2AC4F" stroke-width="1.25" stroke-dasharray="5 5" opacity="0.58"/>
+            <g transform="translate(808 140) rotate(-17)">
+              <path d="M -138 0 A 138 36 0 0 1 138 0" fill="none" stroke="#E2AC4F" stroke-width="11"/>
+              <path d="M -117 0 A 117 30 0 0 1 117 0" fill="none" stroke="#C58E35" stroke-width="6"/>
+              <circle cx="0" cy="0" r="58" fill="#D7B479"/>
+              <path d="M -56 -15 Q 0 -21 56 -15" fill="none" stroke="#A0773B" stroke-width="4"/>
+              <path d="M -58 4 Q 0 -2 58 4" fill="none" stroke="#A0773B" stroke-width="6"/>
+              <path d="M -50 25 Q 0 19 50 25" fill="none" stroke="#A0773B" stroke-width="3.5"/>
+              <path d="M 16 -55 A 58 58 0 0 1 16 55 A 43 58 0 0 0 16 -55 Z" fill="#0E1B27" opacity="0.34"/>
+              <path d="M -138 0 A 138 36 0 0 0 138 0" fill="none" stroke="#E2AC4F" stroke-width="11"/>
+              <path d="M -117 0 A 117 30 0 0 0 117 0" fill="none" stroke="#C58E35" stroke-width="6"/>
+              <path d="M -127 0 A 127 33 0 0 0 127 0" fill="none" stroke="#0E1B27" stroke-width="2"/>
+            </g>
+            <path d="M 0 302 Q 190 264 390 280 T 790 288 T 1120 268 L 1120 360 L 0 360 Z" fill="#142636"/>
+            <path d="M 0 312 Q 230 284 490 294 T 950 304 L 1120 296 L 1120 360 L 0 360 Z" fill="#09121A"/>
+            <g>
+              <rect x="86" y="250" width="122" height="52" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <polygon points="80,250 147,228 214,250" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <rect x="104" y="264" width="18" height="22" fill="#E2AC4F"/>
+              <rect x="134" y="264" width="18" height="22" fill="#E2AC4F"/>
+              <rect x="164" y="264" width="18" height="22" fill="#E2AC4F"/>
+              <rect x="192" y="268" width="12" height="34" fill="#0E1B27" stroke="#4F6E85" stroke-width="1"/>
+              <rect x="208" y="218" width="96" height="84" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <line x1="208" y1="232" x2="304" y2="232" stroke="#4F6E85" stroke-width="1.5"/>
+              <path d="M 208 218 A 48 48 0 0 1 304 218 Z" fill="#223B50" stroke="#4F6E85" stroke-width="1.5"/>
+              <path d="M 258 171 L 288 188 L 274 218 L 246 218 Z" fill="#0E1B27"/>
+              <line x1="260" y1="206" x2="294" y2="188" stroke="#E2AC4F" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="336" cy="292" r="3" fill="#D95B43"/>
+              <circle cx="336" cy="292" r="10" fill="#D95B43" opacity="0.24"/>
+            </g>
+            <g stroke="#4F6E85" stroke-width="2" stroke-linecap="round">
+              <line x1="422" y1="274" x2="408" y2="300"/>
+              <line x1="422" y1="274" x2="422" y2="301"/>
+              <line x1="422" y1="274" x2="436" y2="300"/>
+              <line x1="410" y1="278" x2="446" y2="258" stroke="#E2AC4F" stroke-width="4.5"/>
+              <line x1="518" y1="278" x2="506" y2="302"/>
+              <line x1="518" y1="278" x2="518" y2="303"/>
+              <line x1="518" y1="278" x2="530" y2="302"/>
+              <line x1="508" y1="282" x2="540" y2="264" stroke="#E2AC4F" stroke-width="4"/>
+            </g>
+            <g stroke="#243A4E" stroke-width="1">
+              <line x1="40" y1="338" x2="1080" y2="338"/>
+              <line x1="160" y1="332" x2="160" y2="344"/>
+              <line x1="360" y1="332" x2="360" y2="344"/>
+              <line x1="560" y1="328" x2="560" y2="346"/>
+              <line x1="760" y1="332" x2="760" y2="344"/>
+              <line x1="960" y1="332" x2="960" y2="344"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="programme">
+      <div class="container split-layout">
+        <div class="split-aside">
+          <h2>What happens through the evening</h2>
+          <p class="section-copy">Each dome tour takes at most 12 people; pick a time below to reserve your place by email.</p>
+          <p class="weather-note">
+            <span class="weather-note-title">If the sky is cloudy</span>
+            The talk and the dome tours still run. Lawn viewing happens only if the sky is clear.
+          </p>
+        </div>
+
+        <div class="split-main">
+          <ol class="schedule-list">
+            <li class="schedule-row">
+              <span class="schedule-time">18:30</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Doors open</h3>
+                  <span class="tag tag-neutral">No ticket needed</span>
+                </div>
+                <p class="schedule-detail">Telescopes set up on the lawn.</p>
+              </div>
+            </li>
+
+            <li class="schedule-row">
+              <span class="schedule-time">19:00</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Talk: "Saturn at opposition"</h3>
+                  <span class="tag tag-neutral">No ticket needed</span>
+                </div>
+                <p class="schedule-detail">Lecture room · 40 minutes.</p>
+              </div>
+            </li>
+
+            <li class="schedule-row">
+              <span class="schedule-time">20:00</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Dome tour 1</h3>
+                  <span class="tag tag-reserve">Reserve by email</span>
+                </div>
+                <p class="schedule-detail">Observatory dome, free with a reserved place.</p>
+              </div>
+              <a class="schedule-action" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%201%20(20%3A00)%2C%20October%2016%2C%202027">Reserve tour 1</a>
+            </li>
+
+            <li class="schedule-row">
+              <span class="schedule-time">20:45</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Dome tour 2</h3>
+                  <span class="tag tag-reserve">Reserve by email</span>
+                </div>
+                <p class="schedule-detail">Observatory dome, free with a reserved place.</p>
+              </div>
+              <a class="schedule-action" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%202%20(20%3A45)%2C%20October%2016%2C%202027">Reserve tour 2</a>
+            </li>
+
+            <li class="schedule-row">
+              <span class="schedule-time">21:30</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Dome tour 3</h3>
+                  <span class="tag tag-reserve">Reserve by email</span>
+                </div>
+                <p class="schedule-detail">Observatory dome, free with a reserved place.</p>
+              </div>
+              <a class="schedule-action" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%203%20(21%3A30)%2C%20October%2016%2C%202027">Reserve tour 3</a>
+            </li>
+
+            <li class="schedule-row">
+              <span class="schedule-time">20:00 to 22:30</span>
+              <div class="schedule-body">
+                <div class="schedule-heading">
+                  <h3 class="schedule-title">Open viewing through the lawn telescopes</h3>
+                  <span class="tag tag-caution">Clear sky only</span>
+                </div>
+                <p class="schedule-detail">No booking needed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container paired-grid">
+        <div class="panel" id="tickets">
+          <h2>Do you need a ticket</h2>
+          <p class="section-copy">Everything during the evening is free. Only the dome tours need a place reserved in advance.</p>
+          <ul class="panel-list">
+            <li class="panel-item">
+              <span class="item-label">Entry, talk and lawn viewing</span>
+              <p class="item-text">Entry and the talk are free and need no ticket. Lawn viewing needs no booking.</p>
+            </li>
+            <li class="panel-item">
+              <span class="item-label">Dome tours</span>
+              <p class="item-text">Free, up to <span class="num-accent">12 people</span> per tour. Reserve by email:</p>
+              <a class="email-link" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%20reservation%2C%20October%2016%2C%202027">tours@fernhillobservatory.example</a>
+            </li>
+            <li class="panel-item">
+              <span class="item-label">Visiting with children</span>
+              <p class="item-text">Children are welcome with an adult.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" id="access">
+          <h2>Getting around the building</h2>
+          <p class="section-copy">Ground-level spaces and the lawn are step free; the observatory dome is upstairs only.</p>
+          <div class="access-diagram">
+            <svg viewBox="0 0 460 116" width="460" height="116" role="img" aria-label="Cross-section showing level ground access to the lecture room, toilets and lawn, and 14 steps rising to the observatory dome" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="96" x2="460" y2="96" stroke="#3B556B" stroke-width="2"/>
+              <line x1="16" y1="104" x2="244" y2="104" stroke="#B6C5D1" stroke-width="2"/>
+              <rect x="20" y="58" width="160" height="38" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <polygon points="14,58 100,40 186,58" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <line x1="128" y1="58" x2="128" y2="96" stroke="#3B556B" stroke-width="1.5"/>
+              <rect x="36" y="68" width="14" height="16" fill="#E2AC4F"/>
+              <rect x="64" y="68" width="14" height="16" fill="#E2AC4F"/>
+              <rect x="92" y="68" width="14" height="16" fill="#E2AC4F"/>
+              <g stroke="#4F6E85" stroke-width="2" stroke-linecap="round">
+                <line x1="214" y1="78" x2="206" y2="95"/>
+                <line x1="214" y1="78" x2="222" y2="95"/>
+                <line x1="208" y1="80" x2="230" y2="68" stroke="#E2AC4F" stroke-width="3"/>
+              </g>
+              <path d="M 264 96 L 264 92 L 270 92 L 270 88 L 276 88 L 276 84 L 282 84 L 282 80 L 288 80 L 288 76 L 294 76 L 294 72 L 300 72 L 300 68 L 306 68 L 306 64 L 312 64 L 312 60 L 318 60 L 318 56 L 324 56 L 324 52 L 330 52 L 330 48 L 336 48 L 336 44 L 342 44 L 342 40 L 348 40" fill="none" stroke="#F5B7A9" stroke-width="2"/>
+              <rect x="348" y="40" width="84" height="56" fill="#1B3042" stroke="#4F6E85" stroke-width="1.5"/>
+              <path d="M 348 40 A 42 32 0 0 1 432 40 Z" fill="#223B50" stroke="#4F6E85" stroke-width="1.5"/>
+              <path d="M 390 9 L 414 20 L 404 40 L 382 40 Z" fill="#0B151E"/>
+            </svg>
+          </div>
+          <ul class="panel-list">
+            <li class="panel-item">
+              <span class="item-label">Step-free spaces</span>
+              <p class="item-text">The lecture room, the lawn and the toilets are step free.</p>
+            </li>
+            <li class="panel-item">
+              <span class="item-label item-label-caution">Observatory dome (stairs only)</span>
+              <p class="item-text">The dome is up <span class="num-accent">14 steps</span> and has no lift.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="parking">
+      <div class="container split-layout">
+        <div class="split-aside">
+          <h2>Parking and what to bring</h2>
+          <p class="address-line">Fernhill Lane, at the top of the hill past the reservoir.</p>
+        </div>
+
+        <div class="split-main">
+          <div class="arrival-grid">
+            <div class="arrival-block">
+              <h3>Free parking and overflow</h3>
+              <p><span class="num-accent">30 spaces</span> on site, free. When they are full, park at the reservoir car park, a <span class="num-accent">10 minute walk</span> up an unlit lane.</p>
+            </div>
+            <div class="arrival-block">
+              <h3>Torch and warm clothes</h3>
+              <p>Bring a torch, a red one if you have it, and warm clothes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="10" fill="#12202C"/>
+          <path d="M4 60 V36 A28 28 0 0 1 60 36 V60 Z" fill="#F2EFE6"/>
+          <path d="M35 8 L51 20 L41 44 L29 44 Z" fill="#0B151E"/>
+          <circle cx="52" cy="10" r="6" fill="#E2AC4F"/>
+        </svg>
+        <span>Fernhill Community Observatory</span>
+      </div>
+      <div class="footer-meta">
+        <span>Saturday, October 16, 2027</span>
+        <a class="footer-email" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%20reservation%2C%20October%2016%2C%202027">tours@fernhillobservatory.example</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

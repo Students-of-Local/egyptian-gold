@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>Simple vs Compound Interest</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #060a14;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #060a14;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 72% 28%, #162440 0%, #0d1628 52%, #080e1b 100%);
+    transform-origin: center center;
+    user-select: none;
+  }
+
+  #scene-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Title overlay inside the open upper chart sky */
+  #title-group {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 256px;
+    text-align: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  #title-headline {
+    font-size: 128px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -2.5px;
+    color: #f8fafc;
+    text-shadow: 0 12px 40px rgba(4, 8, 18, 0.7);
+  }
+
+  .title-simple {
+    color: #7dd3fc;
+  }
+
+  .title-vs {
+    color: #94a3b8;
+    font-weight: 600;
+    margin: 0 16px;
+  }
+
+  .title-compound {
+    color: #fcd34d;
+  }
+
+  /* Bottom caption band (bottom 204px: y = 876 to 1080) */
+  #caption-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 204px;
+    background: rgba(7, 11, 20, 0.94);
+    border-top: 2px solid rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+
+  #progress-track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 5px;
+    background: rgba(148, 163, 184, 0.16);
+  }
+
+  #progress-bar {
+    height: 5px;
+    width: 0px;
+    background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 100%);
+  }
+
+  .caption-slot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 10px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .step-badge {
+    flex: 0 0 auto;
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #0b1220;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 60px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+  }
+
+  .step-badge.simple-badge {
+    background: #38bdf8;
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  }
+
+  .caption-text {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #f8fafc;
+    white-space: nowrap;
+  }
+
+  .hl-simple {
+    color: #7dd3fc;
+  }
+
+  .hl-compound {
+    color: #fcd34d;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <svg id="scene-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="compoundAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.44"/>
+          <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.03"/>
+        </linearGradient>
+
+        <linearGradient id="simpleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
+        </linearGradient>
+
+        <linearGradient id="principalGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#1e293b" stop-opacity="0.14"/>
+        </linearGradient>
+
+        <linearGradient id="goldCoinGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#d97706"/>
+          <stop offset="45%" stop-color="#fcd34d"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+
+        <linearGradient id="blueBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#0284c7" stop-opacity="0.24"/>
+        </linearGradient>
+
+        <linearGradient id="goldBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.58"/>
+          <stop offset="100%" stop-color="#d97706" stop-opacity="0.28"/>
+        </linearGradient>
+
+        <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Subtle ambient architectural grid across full stage -->
+      <g id="bg-grid" opacity="0.38">
+        <line x1="240" y1="148" x2="1520" y2="148" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 10"/>
+        <line x1="240" y1="304" x2="1520" y2="304" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 12"/>
+        <line x1="240" y1="460" x2="1520" y2="460" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 10"/>
+        <line x1="240" y1="616" x2="1520" y2="616" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 12"/>
+
+        <!-- Vertical decade guides -->
+        <line x1="666.7" y1="148" x2="666.7" y2="772" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 10"/>
+        <line x1="1093.3" y1="148" x2="1093.3" y2="772" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 10"/>
+        <line x1="1520" y1="148" x2="1520" y2="772" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 10"/>
+      </g>
+
+      <!-- $1,000 Principal floor band across all 30 years (y = 694 to 772) -->
+      <g id="principal-band">
+        <rect x="240" y="694" width="1280" height="78" fill="url(#principalGrad)"/>
+        <line x1="240" y1="694" x2="1520" y2="694" stroke="#64748b" stroke-width="2" stroke-dasharray="10 8" opacity="0.7"/>
+      </g>
+
+      <!-- Main chart axes -->
+      <g id="axes">
+        <line x1="240" y1="138" x2="240" y2="772" stroke="#94a3b8" stroke-width="3"/>
+        <line x1="240" y1="772" x2="1540" y2="772" stroke="#94a3b8" stroke-width="3"/>
+
+        <!-- Y-axis ticks & labels (40px, >= 40px) -->
+        <line x1="226" y1="772" x2="240" y2="772" stroke="#94a3b8" stroke-width="3"/>
+        <text x="212" y="786" text-anchor="end" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">$0</text>
+
+        <line x1="226" y1="460" x2="240" y2="460" stroke="#94a3b8" stroke-width="3"/>
+        <text x="212" y="474" text-anchor="end" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">$4k</text>
+
+        <line x1="226" y1="148" x2="240" y2="148" stroke="#94a3b8" stroke-width="3"/>
+        <text x="212" y="162" text-anchor="end" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">$8k</text>
+
+        <!-- X-axis ticks & labels (40px) -->
+        <line x1="240" y1="772" x2="240" y2="786" stroke="#94a3b8" stroke-width="3"/>
+        <text x="240" y="832" text-anchor="middle" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">0</text>
+
+        <line x1="666.7" y1="772" x2="666.7" y2="786" stroke="#94a3b8" stroke-width="3"/>
+        <text x="666.7" y="832" text-anchor="middle" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">10</text>
+
+        <line x1="1093.3" y1="772" x2="1093.3" y2="786" stroke="#94a3b8" stroke-width="3"/>
+        <text x="1093.3" y="832" text-anchor="middle" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">20</text>
+
+        <line x1="1520" y1="772" x2="1520" y2="786" stroke="#94a3b8" stroke-width="3"/>
+        <text x="1520" y="832" text-anchor="middle" fill="#cbd5e1" font-size="40" font-weight="600" class="tabular">30</text>
+
+        <text x="1592" y="832" text-anchor="start" fill="#94a3b8" font-size="40" font-weight="600">Years</text>
+      </g>
+
+      <!-- Milestone stacked coin/bar columns behind the curves -->
+      <g id="milestone-bars">
+        <!-- Year 10 column -->
+        <g id="bar-y10" opacity="0">
+          <rect x="646.7" y="694" width="40" height="78" rx="4" fill="#334155" opacity="0.72"/>
+          <rect id="bar-y10-simple" x="646.7" y="639.4" width="40" height="54.6" rx="4" fill="url(#blueBarGrad)"/>
+          <rect id="bar-y10-comp" x="646.7" y="618.6" width="40" height="20.8" rx="4" fill="url(#goldBarGrad)"/>
+        </g>
+
+        <!-- Year 20 column -->
+        <g id="bar-y20" opacity="0">
+          <rect x="1073.3" y="694" width="40" height="78" rx="4" fill="#334155" opacity="0.72"/>
+          <rect id="bar-y20-simple" x="1073.3" y="584.8" width="40" height="109.2" rx="4" fill="url(#blueBarGrad)"/>
+          <rect id="bar-y20-comp" x="1073.3" y="470.1" width="40" height="114.7" rx="4" fill="url(#goldBarGrad)"/>
+        </g>
+
+        <!-- Year 30 column (tall glowing payoff bar) -->
+        <g id="bar-y30" opacity="0">
+          <rect x="1496" y="694" width="48" height="78" rx="5" fill="#334155" opacity="0.78"/>
+          <rect id="bar-y30-simple" x="1496" y="530.2" width="48" height="163.8" rx="5" fill="url(#blueBarGrad)"/>
+          <rect id="bar-y30-comp" x="1496" y="178.3" width="48" height="351.9" rx="5" fill="url(#goldBarGrad)"/>
+        </g>
+      </g>
+
+      <!-- Area fills under Simple and between Simple & Compound -->
+      <path id="simple-area" d="" fill="url(#simpleAreaGrad)"/>
+      <path id="compound-wedge" d="" fill="url(#compoundAreaGrad)"/>
+
+      <!-- Yearly +$70 stair-step risers for Beat 2 (Years 0 to 10) -->
+      <g id="simple-stairs" opacity="0"></g>
+
+      <!-- Starting $1,000 stacked gold coin tower at Year 0 -->
+      <g id="coin-stack">
+        <!-- 5 stacked recognizable metallic coins spanning y = 768 down to 694 -->
+        <g transform="translate(240, 0)">
+          <ellipse cx="0" cy="764" rx="28" ry="8" fill="#92400e"/>
+          <rect x="-28" y="752" width="56" height="12" fill="url(#goldCoinGrad)"/>
+          <ellipse cx="0" cy="752" rx="28" ry="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+
+          <rect x="-28" y="738" width="56" height="12" fill="url(#goldCoinGrad)"/>
+          <ellipse cx="0" cy="738" rx="28" ry="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+
+          <rect x="-28" y="724" width="56" height="12" fill="url(#goldCoinGrad)"/>
+          <ellipse cx="0" cy="724" rx="28" ry="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+
+          <rect x="-28" y="710" width="56" height="12" fill="url(#goldCoinGrad)"/>
+          <ellipse cx="0" cy="710" rx="28" ry="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+
+          <rect x="-28" y="696" width="56" height="12" fill="url(#goldCoinGrad)"/>
+          <ellipse cx="0" cy="696" rx="28" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Main curves -->
+      <path id="simple-line" d="" fill="none" stroke="#38bdf8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowBlue)"/>
+      <path id="compound-line" d="" fill="none" stroke="#fbbf24" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowGold)"/>
+
+      <!-- Milestone dots along the paths -->
+      <g id="milestone-dots">
+        <circle id="dot-start" cx="240" cy="694" r="10" fill="#f8fafc" stroke="#0b1220" stroke-width="3"/>
+        <circle id="dot-y10-s" cx="666.7" cy="639.4" r="9" fill="#38bdf8" stroke="#0b1220" stroke-width="3" opacity="0"/>
+        <circle id="dot-y10-c" cx="666.7" cy="618.6" r="9" fill="#fbbf24" stroke="#0b1220" stroke-width="3" opacity="0"/>
+        <circle id="dot-y20-s" cx="1093.3" cy="584.8" r="9" fill="#38bdf8" stroke="#0b1220" stroke-width="3" opacity="0"/>
+        <circle id="dot-y20-c" cx="1093.3" cy="470.1" r="9" fill="#fbbf24" stroke="#0b1220" stroke-width="3" opacity="0"/>
+      </g>
+
+      <!-- Leading active dots -->
+      <g id="tip-simple" opacity="0">
+        <circle cx="0" cy="0" r="20" fill="#38bdf8" opacity="0.28"/>
+        <circle cx="0" cy="0" r="11" fill="#e0f2fe" stroke="#38bdf8" stroke-width="5"/>
+      </g>
+
+      <g id="tip-compound" opacity="0">
+        <circle cx="0" cy="0" r="24" fill="#fbbf24" opacity="0.32"/>
+        <circle cx="0" cy="0" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="5"/>
+      </g>
+
+      <!-- Beat 1 start label ($1,000) -->
+      <g id="label-start" opacity="0">
+        <rect x="284" y="622" width="166" height="58" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="367" y="666" text-anchor="middle" fill="#fde68a" font-size="42" font-weight="800" class="tabular">$1,000</text>
+      </g>
+
+      <!-- Beat 2 slope callout (+$70/yr) -->
+      <g id="label-slope" opacity="0">
+        <rect x="356" y="534" width="198" height="60" rx="12" fill="#0c1c30" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="455" y="579" text-anchor="middle" fill="#7dd3fc" font-size="42" font-weight="800" class="tabular">+$70/yr</text>
+      </g>
+
+      <!-- Live Simple label (travels with Simple line tip, then parks at milestones) -->
+      <g id="label-simple" opacity="0">
+        <text id="lbl-simple-name" x="0" y="-54" fill="#7dd3fc" font-size="40" font-weight="700">Simple</text>
+        <text id="lbl-simple-val" x="0" y="10" fill="#f0f9ff" font-size="50" font-weight="800" class="tabular">$1,000</text>
+      </g>
+
+      <!-- Live Compound label (travels with Compound curve tip, then parks at milestones) -->
+      <g id="label-compound" opacity="0">
+        <text id="lbl-comp-name" x="0" y="-56" fill="#fcd34d" font-size="40" font-weight="700">Compound</text>
+        <text id="lbl-comp-val" x="0" y="10" fill="#fffbeb" font-size="54" font-weight="800" class="tabular">$1,000</text>
+      </g>
+
+      <!-- Year 10 gap callout (+$267) -->
+      <g id="gap-y10" opacity="0">
+        <line x1="690" y1="616" x2="690" y2="642" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="706" y="582" width="160" height="58" rx="12" fill="#f59e0b"/>
+        <text x="786" y="626" text-anchor="middle" fill="#0b1220" font-size="40" font-weight="800" class="tabular">+$267</text>
+      </g>
+
+      <!-- Year 20 gap bracket & callout (+$1,470) -->
+      <g id="gap-y20" opacity="0">
+        <line x1="1116" y1="470.1" x2="1116" y2="584.8" stroke="#fbbf24" stroke-width="4.5"/>
+        <line x1="1104" y1="470.1" x2="1126" y2="470.1" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="1104" y1="584.8" x2="1126" y2="584.8" stroke="#fbbf24" stroke-width="4"/>
+        <rect x="1142" y="498" width="196" height="60" rx="12" fill="#f59e0b"/>
+        <text x="1240" y="543" text-anchor="middle" fill="#0b1220" font-size="42" font-weight="800" class="tabular">+$1,470</text>
+      </g>
+
+      <!-- Year 30 payoff bracket & callout (+$4,512) -->
+      <g id="gap-y30" opacity="0">
+        <line x1="1548" y1="178.3" x2="1548" y2="530.2" stroke="#fbbf24" stroke-width="5.5"/>
+        <line x1="1534" y1="178.3" x2="1562" y2="178.3" stroke="#fbbf24" stroke-width="4.5"/>
+        <line x1="1534" y1="530.2" x2="1562" y2="530.2" stroke="#fbbf24" stroke-width="4.5"/>
+        <!-- Arrowhead up and down inside the gap -->
+        <polygon points="1548,184 1538,204 1558,204" fill="#fbbf24"/>
+        <polygon points="1548,524 1538,504 1558,504" fill="#fbbf24"/>
+        <rect x="1574" y="316" width="234" height="76" rx="16" fill="#f59e0b" filter="url(#glowGold)"/>
+        <text x="1691" y="372" text-anchor="middle" fill="#0b1220" font-size="50" font-weight="900" class="tabular">+$4,512</text>
+      </g>
+    </svg>
+
+    <!-- Title beat headline -->
+    <div id="title-group">
+      <div id="title-headline">
+        <span class="title-simple">Simple</span><span class="title-vs">vs</span><span class="title-compound">Compound</span>
+      </div>
+    </div>
+
+    <!-- Bottom caption band -->
+    <div id="caption-band">
+      <div id="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+
+      <div class="caption-slot" id="cap-1">
+        <div class="caption-text">Both invest $1,000 at 7% annually.</div>
+      </div>
+
+      <div class="caption-slot" id="cap-2">
+        <div class="step-badge simple-badge">1</div>
+        <div class="caption-text"><span class="hl-simple">Simple</span> pays $70 on $1,000 yearly.</div>
+      </div>
+
+      <div class="caption-slot" id="cap-3">
+        <div class="step-badge">2</div>
+        <div class="caption-text"><span class="hl-compound">Compound</span> earns 7% on interest too.</div>
+      </div>
+
+      <div class="caption-slot" id="cap-4">
+        <div class="step-badge">3</div>
+        <div class="caption-text">Year 20 opens a <span class="hl-compound">$1,470</span> gap.</div>
+      </div>
+
+      <div class="caption-slot" id="cap-5">
+        <div class="step-badge">4</div>
+        <div class="caption-text"><span class="hl-compound">Compound</span> beats <span class="hl-simple">simple</span> by <span class="hl-compound">$4,512</span>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DUR = 20;
+  const P = 1000;
+  const RATE = 0.07;
+
+  // Chart geometry (1920 x 1080)
+  const X0 = 240;
+  const X1 = 1520;
+  const Y_BOT = 772;
+  const Y_TOP = 148;
+  const MAX_VAL = 8000;
+
+  const yearToX = (yr) => X0 + (yr / 30) * (X1 - X0);
+  const valToY = (val) => Y_BOT - (val / MAX_VAL) * (Y_BOT - Y_TOP);
+  const simpleVal = (yr) => P * (1 + RATE * yr);
+  const compoundVal = (yr) => P * Math.pow(1 + RATE, yr);
+
+  // Stage responsive scaling (keeps exact 1920x1080 pixel geometry)
+  const stage = document.getElementById('stage');
+  function fitStage() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  fitStage();
+  window.addEventListener('resize', fitStage);
+
+  // Exact cubic-bezier easing helper
+  function makeBezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const slopeX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(u) - t;
+        const d = slopeX(u);
+        if (Math.abs(err) < 1e-6 || Math.abs(d) < 1e-6) break;
+        u -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, u)));
+    };
+  }
+
+  const easeOut = makeBezier(0.2, 0.8, 0.2, 1.0);
+  const easeIn = makeBezier(0.4, 0.0, 1.0, 1.0);
+  const easeInOut = makeBezier(0.4, 0.0, 0.2, 1.0);
+
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const prog = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const fmtMoney = (v) => '$' + Math.round(v).toLocaleString('en-US');
+
+  // Build SVG elements for yearly +$70 stair steps (years 0..10)
+  const stairsGroup = document.getElementById('simple-stairs');
+  const stairElems = [];
+  for (let yr = 1; yr <= 10; yr++) {
+    const xPrev = yearToX(yr - 1);
+    const xCur = yearToX(yr);
+    const yPrev = valToY(simpleVal(yr - 1));
+    const yCur = valToY(simpleVal(yr));
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${xPrev.toFixed(1)} ${yPrev.toFixed(1)} L ${xCur.toFixed(1)} ${yPrev.toFixed(1)} L ${xCur.toFixed(1)} ${yCur.toFixed(1)}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#38bdf8');
+    path.setAttribute('stroke-width', '3');
+    path.setAttribute('opacity', '0');
+    stairsGroup.appendChild(path);
+    stairElems.push(path);
+  }
+
+  // Build smooth polyline paths up to a given fractional year
+  function buildSimpleLine(maxYr) {
+    if (maxYr <= 0.001) return '';
+    const xEnd = yearToX(maxYr);
+    const yEnd = valToY(simpleVal(maxYr));
+    return `M ${X0.toFixed(1)} ${valToY(P).toFixed(1)} L ${xEnd.toFixed(1)} ${yEnd.toFixed(1)}`;
+  }
+
+  function buildSimpleArea(maxYr) {
+    if (maxYr <= 0.001) return '';
+    const xEnd = yearToX(maxYr);
+    const yEnd = valToY(simpleVal(maxYr));
+    const yBase = valToY(P);
+    return `M ${X0.toFixed(1)} ${yBase.toFixed(1)} L ${xEnd.toFixed(1)} ${yEnd.toFixed(1)} L ${xEnd.toFixed(1)} ${yBase.toFixed(1)} Z`;
+  }
+
+  function buildCompoundLine(maxYr) {
+    if (maxYr <= 0.001) return '';
+    const steps = Math.max(8, Math.ceil(maxYr * 4));
+    let d = `M ${X0.toFixed(1)} ${valToY(P).toFixed(1)}`;
+    for (let i = 1; i <= steps; i++) {
+      const yr = (i / steps) * maxYr;
+      d += ` L ${yearToX(yr).toFixed(1)} ${valToY(compoundVal(yr)).toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function buildCompoundWedge(maxYr) {
+    if (maxYr <= 0.001) return '';
+    const steps = Math.max(8, Math.ceil(maxYr * 4));
+    let d = `M ${X0.toFixed(1)} ${valToY(P).toFixed(1)}`;
+    for (let i = 1; i <= steps; i++) {
+      const yr = (i / steps) * maxYr;
+      d += ` L ${yearToX(yr).toFixed(1)} ${valToY(compoundVal(yr)).toFixed(1)}`;
+    }
+    const xEnd = yearToX(maxYr);
+    const ySimpleEnd = valToY(simpleVal(maxYr));
+    d += ` L ${xEnd.toFixed(1)} ${ySimpleEnd.toFixed(1)} L ${X0.toFixed(1)} ${valToY(P).toFixed(1)} Z`;
+    return d;
+  }
+
+  // DOM references
+  const el = {
+    titleGroup: document.getElementById('title-group'),
+    progressBar: document.getElementById('progress-bar'),
+    caps: [
+      document.getElementById('cap-1'),
+      document.getElementById('cap-2'),
+      document.getElementById('cap-3'),
+      document.getElementById('cap-4'),
+      document.getElementById('cap-5'),
+    ],
+    coinStack: document.getElementById('coin-stack'),
+    labelStart: document.getElementById('label-start'),
+    labelSlope: document.getElementById('label-slope'),
+    simpleLine: document.getElementById('simple-line'),
+    simpleArea: document.getElementById('simple-area'),
+    compoundLine: document.getElementById('compound-line'),
+    compoundWedge: document.getElementById('compound-wedge'),
+    tipSimple: document.getElementById('tip-simple'),
+    tipCompound: document.getElementById('tip-compound'),
+    labelSimple: document.getElementById('label-simple'),
+    lblSimpleVal: document.getElementById('lbl-simple-val'),
+    labelCompound: document.getElementById('label-compound'),
+    lblCompVal: document.getElementById('lbl-comp-val'),
+    dotY10S: document.getElementById('dot-y10-s'),
+    dotY10C: document.getElementById('dot-y10-c'),
+    dotY20S: document.getElementById('dot-y20-s'),
+    dotY20C: document.getElementById('dot-y20-c'),
+    barY10: document.getElementById('bar-y10'),
+    barY20: document.getElementById('bar-y20'),
+    barY30: document.getElementById('bar-y30'),
+    gapY10: document.getElementById('gap-y10'),
+    gapY20: document.getElementById('gap-y20'),
+    gapY30: document.getElementById('gap-y30'),
+  };
+
+  // Helper to animate a caption slot with ease-out entrance (450ms) and ease-in exit (300ms)
+  function setCaption(node, t, inStart, inEnd, outStart, outEnd, startVisible) {
+    let opacity = 0;
+    let dy = 0;
+    if (startVisible && t < inEnd) {
+      const u = easeOut(prog(t, inStart, inEnd));
+      opacity = lerp(0.88, 1, u);
+      dy = lerp(8, 0, u);
+    } else if (t >= inStart && t < inEnd) {
+      const u = easeOut(prog(t, inStart, inEnd));
+      opacity = u;
+      dy = lerp(20, 0, u);
+    } else if (t >= inEnd && (outStart === null || t <= outStart)) {
+      opacity = 1;
+      dy = 0;
+    } else if (outStart !== null && t > outStart && t < outEnd) {
+      const u = easeIn(prog(t, outStart, outEnd));
+      opacity = 1 - u;
+      dy = lerp(0, -24, u);
+    } else {
+      opacity = 0;
+      dy = -24;
+    }
+    node.style.opacity = opacity.toFixed(3);
+    node.style.transform = `translateY(${dy.toFixed(1)}px)`;
+  }
+
+  function setReveal(node, t, inStart, inEnd, outStart, outEnd, dyIn = 26) {
+    let opacity = 0;
+    let dy = dyIn;
+    if (t >= inStart && t < inEnd) {
+      const u = easeOut(prog(t, inStart, inEnd));
+      opacity = u;
+      dy = lerp(dyIn, 0, u);
+    } else if (t >= inEnd && (outStart === null || t <= outStart)) {
+      opacity = 1;
+      dy = 0;
+    } else if (outStart !== null && t > outStart && t < outEnd) {
+      const u = easeIn(prog(t, outStart, outEnd));
+      opacity = 1 - u;
+      dy = lerp(0, -20, u);
+    }
+    node.setAttribute('opacity', opacity.toFixed(3));
+    node.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
+  }
+
+  function render(rawT) {
+    const t = Math.max(0, Math.min(DUR, rawT));
+
+    // Linear progress bar across full 20 seconds
+    el.progressBar.style.width = `${(t / DUR) * 1920}px`;
+
+    // ---- CAPTIONS (overlapping transitions, every frame has readable text) ----
+    // Beat 1: 0.00 - 3.60 (6 words -> 3.00s min; fully visible 0.35 - 3.40 = 3.05s)
+    setCaption(el.caps[0], t, 0.00, 0.35, 3.40, 3.70, true);
+    // Beat 2: 3.60 - 7.50 (7 tokens -> 3.33s min; fully visible 3.80 - 7.30 = 3.50s)
+    setCaption(el.caps[1], t, 3.35, 3.80, 7.30, 7.60, false);
+    // Beat 3: 7.50 - 11.50 (7 tokens -> 3.33s min; fully visible 7.80 - 11.30 = 3.50s)
+    setCaption(el.caps[2], t, 7.35, 7.80, 11.30, 11.60, false);
+    // Beat 4: 11.50 - 15.50 (7 tokens -> 3.33s min; fully visible 11.80 - 15.30 = 3.50s)
+    setCaption(el.caps[3], t, 11.35, 11.80, 15.30, 15.60, false);
+    // Beat 5: 15.50 - 20.00 (6 tokens -> 3.00s min; fully visible 15.80 - 20.00 = 4.20s)
+    setCaption(el.caps[4], t, 15.35, 15.80, null, null, false);
+
+    // ---- BEAT 1 TITLE HEADLINE ----
+    if (t < 0.45) {
+      const u = easeOut(prog(t, 0.0, 0.45));
+      el.titleGroup.style.opacity = lerp(0.88, 1, u).toFixed(3);
+      el.titleGroup.style.transform = `translateY(${lerp(24, 0, u).toFixed(1)}px)`;
+    } else if (t <= 3.25) {
+      el.titleGroup.style.opacity = '1';
+      el.titleGroup.style.transform = 'translateY(0px)';
+    } else if (t < 3.60) {
+      const u = easeIn(prog(t, 3.25, 3.60));
+      el.titleGroup.style.opacity = (1 - u).toFixed(3);
+      el.titleGroup.style.transform = `translateY(${lerp(0, -36, u).toFixed(1)}px)`;
+    } else {
+      el.titleGroup.style.opacity = '0';
+      el.titleGroup.style.transform = 'translateY(-36px)';
+    }
+
+    // Coin stack rises cleanly in Beat 1 and stays anchored at Year 0
+    const coinScaleY = t < 0.7 ? lerp(0.35, 1, easeOut(prog(t, 0.0, 0.7))) : 1;
+    el.coinStack.setAttribute('transform', `translate(0, ${(772 * (1 - coinScaleY)).toFixed(1)}) scale(1, ${coinScaleY.toFixed(3)})`);
+
+    // Beat 1 $1,000 start badge (exits cleanly as Beat 2 line launches)
+    setReveal(el.labelStart, t, 0.25, 0.70, 3.30, 3.65, 22);
+
+    // ---- CURVE PROGRESS ACROSS BEATS ----
+    // Simple year:
+    // Beat 2: 0 -> 10 over 3.85..5.65
+    // Beat 4: 10 -> 20 over 11.80..13.55
+    // Beat 5: 20 -> 30 over 15.75..17.35
+    let simpleYr = 0;
+    if (t >= 3.85 && t < 11.80) {
+      simpleYr = 10 * easeInOut(prog(t, 3.85, 5.65));
+    } else if (t >= 11.80 && t < 15.75) {
+      simpleYr = 10 + 10 * easeInOut(prog(t, 11.80, 13.55));
+    } else if (t >= 15.75) {
+      simpleYr = 20 + 10 * easeInOut(prog(t, 15.75, 17.35));
+    }
+
+    // Compound year:
+    // Beat 3: 0 -> 10 over 7.80..9.55
+    // Beat 4: 10 -> 20 over 11.80..13.55
+    // Beat 5: 20 -> 30 over 15.75..17.35
+    let compYr = 0;
+    if (t >= 7.80 && t < 11.80) {
+      compYr = 10 * easeInOut(prog(t, 7.80, 9.55));
+    } else if (t >= 11.80 && t < 15.75) {
+      compYr = 10 + 10 * easeInOut(prog(t, 11.80, 13.55));
+    } else if (t >= 15.75) {
+      compYr = 20 + 10 * easeInOut(prog(t, 15.75, 17.35));
+    }
+
+    // Update SVG curve and area paths
+    el.simpleLine.setAttribute('d', buildSimpleLine(simpleYr));
+    el.simpleArea.setAttribute('d', buildSimpleArea(simpleYr));
+    el.compoundLine.setAttribute('d', buildCompoundLine(compYr));
+    el.compoundWedge.setAttribute('d', buildCompoundWedge(compYr));
+
+    // ---- BEAT 2 YEARLY +$70 STAIRS & SLOPE CALLOUT ----
+    if (t >= 3.85 && t < 7.75) {
+      const groupOp = t < 7.40 ? 1 : 1 - easeIn(prog(t, 7.40, 7.75));
+      stairsGroup.setAttribute('opacity', groupOp.toFixed(3));
+      for (let i = 0; i < 10; i++) {
+        const yr = i + 1;
+        const vis = simpleYr >= yr - 0.15 ? easeOut(clamp01((simpleYr - (yr - 0.15)) / 0.5)) : 0;
+        stairElems[i].setAttribute('opacity', (vis * 0.85).toFixed(3));
+      }
+    } else {
+      stairsGroup.setAttribute('opacity', '0');
+    }
+    setReveal(el.labelSlope, t, 4.90, 5.35, 7.30, 7.65, 24);
+
+    // ---- MILESTONE BARS & DOTS ----
+    const bar10Op = t < 5.45 ? 0 : easeOut(prog(t, 5.45, 5.90));
+    el.barY10.setAttribute('opacity', (bar10Op * 0.85).toFixed(3));
+    document.getElementById('bar-y10-comp').setAttribute('opacity', easeOut(prog(t, 9.35, 9.80)).toFixed(3));
+
+    const bar20Op = t < 13.35 ? 0 : easeOut(prog(t, 13.35, 13.80));
+    el.barY20.setAttribute('opacity', (bar20Op * 0.85).toFixed(3));
+
+    const bar30Op = t < 17.15 ? 0 : easeOut(prog(t, 17.15, 17.60));
+    el.barY30.setAttribute('opacity', (bar30Op * 0.92).toFixed(3));
+
+    el.dotY10S.setAttribute('opacity', simpleYr >= 9.95 ? '1' : '0');
+    el.dotY10C.setAttribute('opacity', compYr >= 9.95 ? '1' : '0');
+    el.dotY20S.setAttribute('opacity', simpleYr >= 19.95 ? '1' : '0');
+    el.dotY20C.setAttribute('opacity', compYr >= 19.95 ? '1' : '0');
+
+    // ---- LEADING DOTS & LIVE LABELS ----
+    if (simpleYr > 0.05) {
+      const sx = yearToX(simpleYr);
+      const sy = valToY(simpleVal(simpleYr));
+      const tipOp = easeOut(prog(t, 3.85, 4.15));
+      el.tipSimple.setAttribute('opacity', tipOp.toFixed(3));
+      el.tipSimple.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      // Place Simple label cleanly with zero collisions across all beats:
+      // Beat 2: beside the line tip
+      // Beat 3 (when compound approaches Yr 10): glide down slightly below blue dot so +$267 fits above
+      // Beat 4: smoothly move to Yr 20 below-right (y = 664)
+      // Beat 5: land cleanly right of Yr 30 dot (x = 1580, y = 574)
+      let lx = sx + 30;
+      let ly = sy + 18;
+
+      if (t >= 7.35 && t < 11.80) {
+        const dropU = easeOut(prog(t, 7.35, 7.85));
+        lx = sx + lerp(30, 38, dropU);
+        ly = sy + lerp(18, 108, dropU);
+      } else if (t >= 11.80 && t < 15.75) {
+        const moveU = easeInOut(prog(t, 11.80, 13.55));
+        lx = sx + lerp(38, 48, moveU);
+        ly = sy + lerp(108, 82, moveU);
+      } else if (t >= 15.75) {
+        const moveU = easeInOut(prog(t, 15.75, 17.35));
+        lx = sx + lerp(48, 56, moveU);
+        ly = sy + lerp(82, 56, moveU);
+      }
+
+      el.labelSimple.setAttribute('opacity', tipOp.toFixed(3));
+      el.labelSimple.setAttribute('transform', `translate(${lx.toFixed(1)}, ${ly.toFixed(1)})`);
+      el.lblSimpleVal.textContent = fmtMoney(simpleVal(simpleYr));
+    } else {
+      el.tipSimple.setAttribute('opacity', '0');
+      el.labelSimple.setAttribute('opacity', '0');
+    }
+
+    if (compYr > 0.05) {
+      const cx = yearToX(compYr);
+      const cy = valToY(compoundVal(compYr));
+      const tipOp = easeOut(prog(t, 7.80, 8.15));
+      el.tipCompound.setAttribute('opacity', tipOp.toFixed(3));
+      el.tipCompound.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+
+      // Place Compound label cleanly above-right of the curve tip
+      let lx = cx + 30;
+      let ly = cy - 78;
+
+      if (t >= 11.80 && t < 15.75) {
+        const moveU = easeInOut(prog(t, 11.80, 13.55));
+        lx = cx + lerp(30, 48, moveU);
+        ly = cy + lerp(-78, -32, moveU);
+      } else if (t >= 15.75) {
+        const moveU = easeInOut(prog(t, 15.75, 17.35));
+        lx = cx + lerp(48, 56, moveU);
+        ly = cy + lerp(-32, 36, moveU);
+      }
+
+      el.labelCompound.setAttribute('opacity', tipOp.toFixed(3));
+      el.labelCompound.setAttribute('transform', `translate(${lx.toFixed(1)}, ${ly.toFixed(1)})`);
+      el.lblCompVal.textContent = fmtMoney(compoundVal(compYr));
+    } else {
+      el.tipCompound.setAttribute('opacity', '0');
+      el.labelCompound.setAttribute('opacity', '0');
+    }
+
+    // ---- GAP BRACKETS & PAYOFF CALLOUTS ----
+    // Beat 3 Year 10 gap (+$267)
+    setReveal(el.gapY10, t, 9.45, 9.85, 11.40, 11.70, 20);
+    // Beat 4 Year 20 gap (+$1,470)
+    setReveal(el.gapY20, t, 13.45, 13.85, 15.40, 15.70, 22);
+    // Beat 5 Year 30 payoff (+$4,512): settles at 17.65s, holds still 2.35s to 20.00s
+    setReveal(el.gapY30, t, 17.25, 17.65, null, null, 26);
+  }
+
+  // Expose seek() for deterministic frame capture
+  window.seek = (t) => { render(t); };
+
+  const q = new URLSearchParams(location.search).get('t');
+  if (q !== null && q !== '') {
+    render(parseFloat(q));
+  } else {
+    let t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      const t = Math.min((now - t0) / 1000, DUR);
+      render(t);
+      if (t < DUR) {
+        requestAnimationFrame(frame);
+      }
+    }
+    render(0);
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

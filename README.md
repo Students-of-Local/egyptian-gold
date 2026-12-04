@@ -20,6 +20,33 @@ both answers it judged are published, losses included.
 Neon with these skills against Opus 5.5 with no instructions. Two blind
 judges, Opus and Grok, graded every pair in both answer orders.
 
+### Any model: 8 new prompts (Set N)
+
+The latest test, on December 3, 2026: three models with this release's skills
+and with no skill, each against Opus 5.5 with no instructions. Counts are
+verdicts won, lost and tied by the first arm, on four text prompts and on two
+pages and two code videos.
+
+| Pair | Text won | Text lost | Text tied | Rendered won | Rendered lost | Rendered tied |
+| --- | --- | --- | --- | --- | --- | --- |
+| Neon with the skills (`neon-skills` vs `opus`) | 10 | 5 | 1 | 12 | 4 | 0 |
+| Neon, no skill (`neon-plain` vs `opus`) | 14 | 2 | 0 | 12 | 3 | 1 |
+| Neon, first pass of the edits (`neon-pass1` vs `opus`) | 3 | 13 | 0 | 8 | 8 | 0 |
+| Sonnet 5.5 with the skills (`sonnet-skills` vs `opus`) | 16 | 0 | 0 | 8 | 8 | 0 |
+| Sonnet 5.5, no skill (`sonnet-plain` vs `opus`) | 14 | 2 | 0 | 11 | 5 | 0 |
+| Hydrogen with the skills (`hydrogen-skills` vs `opus`) | 9 | 6 | 1 | 5 | 10 | 1 |
+| Hydrogen, no skill (`hydrogen-plain` vs `opus`) | 5 | 10 | 1 | 7 | 9 | 0 |
+
+Neon with the skills beat Opus 22 to 9, and Neon with no skill beat it 26 to
+5, so this set does not show the skills adding to Neon. It shows them no
+longer costing it: the first pass of the edits, with the last release's art
+and design skills, lost 11 to 21. Sonnet beat Opus either way. Hydrogen
+gained on the fact-check and the code review and lost on image prompts. One
+run per arm; every prompt is in
+[EVIDENCE.md](EVIDENCE.md#set-n-the-skills-as-shipped-8-new-prompts).
+
+The sections below are earlier sets, which ran Neon with the skills only.
+
 ### The skills as shipped: 9 new prompts
 
 | Task | Neon | Opus | Tie |
@@ -166,7 +193,7 @@ claims that remain unverified: [WHY.md](WHY.md).
 | [`skills/neon-art`](skills/neon-art/SKILL.md) | Image and music prompts: brief, prompt, where image models fail, review |
 | [`skills/neon-writing`](skills/neon-writing/SKILL.md) | Prose, READMEs, pull requests; checking someone's writing without rewriting it |
 | [`skills/neon-research`](skills/neon-research/SKILL.md) | Research, fact-checks, tutoring and study plans; quoting without getting blocked |
-| [`skills/neon-engineering`](skills/neon-engineering/SKILL.md) | Coding, debugging and code review habits. New, and not yet measured in EVIDENCE.md |
+| [`skills/neon-engineering`](skills/neon-engineering/SKILL.md) | Coding, debugging and code review habits. Measured on two code review prompts and two hidden-check code tasks (Sets M and N) |
 | [`saved-info.md`](saved-info.md) | Nine Saved Info entries for the Gemini web app |
 | [`GEMINI.md`](GEMINI.md) | Global rules for the Antigravity CLI and Gemini CLI |
 | [`QUIRKS.md`](QUIRKS.md) | Neon's quirks and the fix for each |
@@ -213,7 +240,9 @@ don't appear there, link that folder to `~/.gemini/config/skills`.
 
 Any agent that reads skill folders (Claude Code, Codex, Local Studio) can load
 `skills/` as written. The rules are model-neutral; the measured failures are
-Neon's.
+Neon's. On Set N, Sonnet 5.5 beat Opus 5.5 with and without the skills, and
+Gemini 4 Hydrogen gained on fact-checks and code review and lost on image
+prompts ([scoreboard](#any-model-8-new-prompts-set-n)).
 
 ## Check the results yourself
 
@@ -254,6 +283,9 @@ Rerun the judge on your own prompts before you rely on a number here.
 4. Froze the skills and tested them on nine new prompts written after the
    freeze. That test found three failures; after fixing them, a second set of
    nine new prompts tested the fixed skills.
+5. Ran the skills on Sonnet 5.5 and Gemini 4 Hydrogen as well as Neon (Set M),
+   fixed what lost, froze the skills again and tested them on eight more new
+   prompts (Set N).
 
 ## Fixing Gemini's quirks with skills
 

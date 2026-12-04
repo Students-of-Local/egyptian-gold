@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>How a Refrigerator Keeps Food Cold</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg-deep: #070d19;
+    --bg-stage: #0b1324;
+    --panel-bg: rgba(15, 23, 42, 0.86);
+    --panel-border: rgba(148, 163, 184, 0.16);
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+    --cold: #38bdf8;
+    --cold-deep: #0284c7;
+    --hot: #ef4444;
+    --warm: #f59e0b;
+    --valve: #818cf8;
+    --ok: #34d399;
+    --font-sans: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  /* Centers and scales the exact 1920x1080 frame cleanly to any viewport */
+  #viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-deep);
+    overflow: hidden;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex: none;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 26% 52%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 60% 52%, rgba(245, 158, 11, 0.07) 0%, transparent 42%),
+      radial-gradient(circle at 50% 0%, #111c33 0%, #09101f 68%, #070d19 100%);
+    transform-origin: center center;
+  }
+
+  /* Subtle technical dot grid */
+  #stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Header Bar */
+  .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 88px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(9, 16, 31, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(239, 68, 68, 0.2));
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .top-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .top-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .top-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #475569;
+  }
+
+  .top-pill.active {
+    color: #f8fafc;
+    background: rgba(30, 41, 59, 0.95);
+    border-color: var(--pill-color, #38bdf8);
+    box-shadow: 0 0 18px -4px var(--pill-color, #38bdf8);
+  }
+
+  .top-pill.active .dot {
+    background: var(--pill-color, #38bdf8);
+    box-shadow: 0 0 8px var(--pill-color, #38bdf8);
+  }
+
+  .top-pill.done {
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.28);
+  }
+
+  .top-pill.done .dot {
+    background: var(--pill-color, #34d399);
+  }
+
+  .clock {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+    min-width: 132px;
+    text-align: center;
+  }
+
+  /* Main Diagram Container (Left 1192px) */
+  .diagram-wrap {
+    position: absolute;
+    left: 44px;
+    top: 102px;
+    width: 1196px;
+    height: 936px;
+    z-index: 10;
+  }
+
+  #sceneSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Right Editorial Panel */
+  .info-panel {
+    position: absolute;
+    left: 1268px;
+    top: 114px;
+    width: 592px;
+    height: 912px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 15;
+  }
+
+  .card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 28px 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Narrative Card */
+  .narrative-card {
+    min-height: 312px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .narrative-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--cold);
+  }
+
+  .stage-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cold);
+    margin-bottom: 14px;
+  }
+
+  .stage-kicker-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+  }
+
+  .stage-headline {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+
+  .stage-body {
+    font-size: 22px;
+    font-weight: 450;
+    line-height: 1.48;
+    color: var(--text-sub);
+  }
+
+  /* Telemetry Card */
+  .telemetry-card {
+    padding: 24px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .telemetry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .telemetry-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: rgba(51, 65, 85, 0.55);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .metric-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .metric-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .metric-val-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
+  }
+
+  .metric-sub {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #94a3b8;
+  }
+
+  .temp-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 26%, #94a3b8 48%, #f59e0b 72%, #ef4444 100%);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  .temp-knob {
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #0f172a;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+    transform: translate(-50%, -50%);
+    left: 10%;
+  }
+
+  .pressure-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+  }
+
+  .pressure-fill {
+    height: 100%;
+    border-radius: 999px;
+    width: 15%;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  }
+
+  .phase-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .phase-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+  }
+
+  /* Cycle Checklist Card */
+  .cycle-card {
+    flex: 1;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: rgba(15, 23, 42, 0.35);
+    opacity: 0.52;
+    transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .step-item.active {
+    opacity: 1;
+    background: rgba(30, 41, 59, 0.9);
+    border-color: var(--step-color, #38bdf8);
+    box-shadow: 0 8px 24px -10px var(--step-color, #38bdf8);
+  }
+
+  .step-item.done {
+    opacity: 0.85;
+    background: rgba(30, 41, 59, 0.52);
+    border-color: rgba(148, 163, 184, 0.18);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    background: rgba(51, 65, 85, 0.7);
+    color: #cbd5e1;
+    flex: none;
+  }
+
+  .step-item.active .step-num,
+  .step-item.done .step-num {
+    background: var(--step-color, #38bdf8);
+    color: #06101f;
+  }
+
+  .step-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .step-item.active .step-desc {
+    color: #cbd5e1;
+  }
+
+  /* Bottom Timeline Progress Bar */
+  .timeline-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    background: rgba(30, 41, 59, 0.85);
+    z-index: 30;
+  }
+
+  .timeline-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8 0%, #ef4444 50%, #f59e0b 78%, #38bdf8 100%);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <!-- TOP HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="4" y="4" width="18" height="18" rx="6" stroke="url(#logoGrad)" stroke-width="2.6"/>
+            <path d="M10 4L13 1.5L13 6.5Z" fill="#38bdf8"/>
+            <path d="M16 22L13 19.5L13 24.5Z" fill="#ef4444"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">HOW A REFRIGERATOR KEEPS FOOD COLD</div>
+          <div class="brand-sub">Vapor-Compression Heat Pump Cycle · One Complete Loop</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="top-pills">
+          <div class="top-pill" id="topPill1" style="--pill-color:#38bdf8"><span class="dot"></span>1 Evaporator</div>
+          <div class="top-pill" id="topPill2" style="--pill-color:#ef4444"><span class="dot"></span>2 Compressor</div>
+          <div class="top-pill" id="topPill3" style="--pill-color:#f59e0b"><span class="dot"></span>3 Condenser</div>
+          <div class="top-pill" id="topPill4" style="--pill-color:#818cf8"><span class="dot"></span>4 Expansion</div>
+        </div>
+        <div class="clock" id="clockDisplay">00.0s / 20.0s</div>
+      </div>
+    </header>
+
+    <!-- LEFT VISUAL SCHEMATIC (1196 x 936 SVG) -->
+    <div class="diagram-wrap">
+      <svg id="sceneSvg" viewBox="0 0 1196 936" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Fridge Interior Gradient -->
+          <radialGradient id="fridgeInteriorGrad" cx="65%" cy="46%" r="68%">
+            <stop offset="0%" stop-color="#0f3554"/>
+            <stop offset="55%" stop-color="#0b243d"/>
+            <stop offset="100%" stop-color="#081a2e"/>
+          </radialGradient>
+
+          <!-- Fridge Shell Metal Gradient -->
+          <linearGradient id="fridgeShellGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="50%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+
+          <!-- Insulation Foam Pattern -->
+          <pattern id="foamPattern" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="12" height="12" fill="#1e293b"/>
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#334155" stroke-width="2.5"/>
+          </pattern>
+
+          <!-- Kitchen Air Glow -->
+          <radialGradient id="kitchenZoneGrad" cx="45%" cy="48%" r="60%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.12"/>
+            <stop offset="55%" stop-color="#ef4444" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#0b1324" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Pipe Thermal Gradients -->
+          <linearGradient id="evapPipeGrad" x1="0" y1="186" x2="0" y2="748" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="35%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#7dd3fc"/>
+          </linearGradient>
+
+          <linearGradient id="compPipeGrad" x1="650" y1="748" x2="880" y2="748" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7dd3fc"/>
+            <stop offset="46%" stop-color="#7dd3fc"/>
+            <stop offset="56%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+
+          <linearGradient id="condPipeGrad" x1="0" y1="748" x2="0" y2="186" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="45%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+
+          <linearGradient id="valvePipeGrad" x1="940" y1="186" x2="540" y2="186" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="38%" stop-color="#f59e0b"/>
+            <stop offset="46%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+
+          <!-- Glow Filters -->
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <filter id="packetGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <!-- Glass Shelf Gradient -->
+          <linearGradient id="shelfGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12"/>
+          </linearGradient>
+
+          <!-- Piston Metal -->
+          <linearGradient id="pistonMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="45%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+
+          <!-- Chamber Glow -->
+          <radialGradient id="chamberHotGrad" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0.1"/>
+          </radialGradient>
+
+          <!-- Expansion Mist Gradient -->
+          <linearGradient id="mistGrad" x1="1" y1="0.5" x2="0" y2="0.5">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- Center Net Heat Arrow Gradient -->
+          <linearGradient id="netHeatArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+
+        <!-- MASTER SCENE GROUP (for gentle intro fade/scale) -->
+        <g id="masterScene">
+
+          <!-- KITCHEN ATMOSPHERE ZONE (RIGHT HALF) -->
+          <g id="kitchenBackdrop">
+            <rect x="646" y="76" width="528" height="796" rx="28" fill="url(#kitchenZoneGrad)" stroke="rgba(245, 158, 11, 0.14)" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <!-- Kitchen Air Badge -->
+            <g transform="translate(954, 96)">
+              <rect width="198" height="36" rx="18" fill="rgba(30, 41, 59, 0.88)" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.4"/>
+              <circle cx="20" cy="18" r="5" fill="#f59e0b"/>
+              <text x="34" y="23" fill="#fde68a" font-size="13" font-weight="800" letter-spacing="0.08em">KITCHEN AIR · 22°C</text>
+            </g>
+          </g>
+
+          <!-- REFRIGERATOR CABINET (LEFT HALF) -->
+          <g id="fridgeCabinet">
+            <!-- Floor shadow -->
+            <ellipse cx="336" cy="848" rx="276" ry="18" fill="#020617" opacity="0.72"/>
+            <!-- Feet -->
+            <rect x="92" y="822" width="44" height="22" rx="6" fill="#334155"/>
+            <rect x="536" y="822" width="44" height="22" rx="6" fill="#334155"/>
+
+            <!-- Outer Metal Shell -->
+            <rect x="46" y="76" width="582" height="752" rx="30" fill="url(#fridgeShellGrad)" stroke="#475569" stroke-width="2.5"/>
+
+            <!-- Cutaway Insulated Foam Layer -->
+            <rect x="60" y="90" width="554" height="724" rx="22" fill="url(#foamPattern)" stroke="#334155" stroke-width="1.5"/>
+
+            <!-- Insulation Wall Micro Label (Vertical along left foam wall) -->
+            <text x="77" y="452" fill="#64748b" font-size="11" font-weight="800" letter-spacing="0.18em" text-anchor="middle" transform="rotate(-90 77 452)">INSULATED FOAM WALL</text>
+
+            <!-- Cold Interior Cavity -->
+            <rect x="96" y="126" width="482" height="652" rx="16" fill="url(#fridgeInteriorGrad)" stroke="#1e4976" stroke-width="2"/>
+
+            <!-- Subtle cold interior ambient pulse -->
+            <rect id="coldInteriorGlow" x="96" y="126" width="482" height="652" rx="16" fill="#38bdf8" opacity="0.04"/>
+
+            <!-- Inside Cabinet Badge -->
+            <g transform="translate(114, 136)">
+              <rect width="234" height="36" rx="18" fill="rgba(7, 26, 46, 0.9)" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.4"/>
+              <circle cx="20" cy="18" r="5" fill="#38bdf8"/>
+              <text x="34" y="23" fill="#bae6fd" font-size="13" font-weight="800" letter-spacing="0.08em">INSIDE CABINET · 4°C</text>
+            </g>
+
+            <!-- SHELF 1 (y = 356) -->
+            <g id="shelf1">
+              <rect x="112" y="356" width="292" height="10" rx="4" fill="url(#shelfGrad)" stroke="rgba(186, 230, 253, 0.35)" stroke-width="1"/>
+              <!-- Milk Carton -->
+              <g transform="translate(134, 244)">
+                <path d="M8 26 L32 6 L56 26 Z" fill="#e2e8f0"/>
+                <rect x="8" y="26" width="48" height="86" rx="3" fill="#f8fafc"/>
+                <rect x="8" y="54" width="48" height="32" fill="#38bdf8"/>
+                <rect x="20" y="0" width="24" height="8" rx="2" fill="#cbd5e1"/>
+                <rect x="36" y="26" width="20" height="86" fill="#0f172a" opacity="0.08"/>
+                <text x="32" y="75" fill="#082f49" font-size="11" font-weight="900" text-anchor="middle" letter-spacing="0.05em">MILK</text>
+              </g>
+              <!-- Water Pitcher -->
+              <g transform="translate(216, 254)">
+                <path d="M52 24 C68 24, 68 74, 52 74" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+                <path d="M8 10 L54 10 L49 102 L13 102 Z" fill="rgba(186, 230, 253, 0.25)" stroke="#bae6fd" stroke-width="2"/>
+                <path d="M11 40 L51 40 L48 99 L14 99 Z" fill="#38bdf8" opacity="0.45"/>
+                <ellipse cx="31" cy="40" rx="20" ry="4" fill="#7dd3fc" opacity="0.75"/>
+                <rect x="16" y="18" width="6" height="72" rx="3" fill="#ffffff" opacity="0.22"/>
+              </g>
+              <!-- Yogurt Cup -->
+              <g transform="translate(306, 304)">
+                <path d="M4 10 L48 10 L42 52 L10 52 Z" fill="#f1f5f9"/>
+                <rect x="0" y="4" width="52" height="8" rx="3" fill="#f43f5e"/>
+                <rect x="8" y="22" width="36" height="14" rx="2" fill="#fda4af"/>
+              </g>
+            </g>
+
+            <!-- SHELF 2 (y = 524) -->
+            <g id="shelf2">
+              <rect x="112" y="524" width="292" height="10" rx="4" fill="url(#shelfGrad)" stroke="rgba(186, 230, 253, 0.35)" stroke-width="1"/>
+              <!-- Salad Bowl -->
+              <g transform="translate(126, 456)">
+                <circle cx="34" cy="24" r="18" fill="#22c55e"/>
+                <circle cx="56" cy="20" r="20" fill="#16a34a"/>
+                <circle cx="76" cy="26" r="16" fill="#4ade80"/>
+                <circle cx="46" cy="28" r="14" fill="#86efac" opacity="0.7"/>
+                <path d="M8 32 L100 32 C96 58, 78 68, 54 68 C30 68, 12 58, 8 32 Z" fill="#e2e8f0"/>
+                <path d="M14 40 L94 40 C90 56, 76 62, 54 62 C32 62, 18 56, 14 40 Z" fill="#cbd5e1" opacity="0.5"/>
+              </g>
+              <!-- Two Crisp Apples -->
+              <g transform="translate(244, 476)">
+                <!-- Back apple -->
+                <circle cx="40" cy="28" r="20" fill="#dc2626"/>
+                <path d="M40 8 Q44 0 50 2" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <ellipse cx="48" cy="8" rx="7" ry="3.5" fill="#22c55e" transform="rotate(-22 48 8)"/>
+                <!-- Front apple -->
+                <circle cx="20" cy="30" r="20" fill="#ef4444"/>
+                <ellipse cx="13" cy="22" rx="4" ry="7" fill="#fca5a5" opacity="0.55" transform="rotate(-20 13 22)"/>
+                <path d="M20 10 Q22 2 27 2" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Cheese Wedge -->
+              <g transform="translate(314, 478)">
+                <polygon points="4,46 66,46 66,22 24,8" fill="#fbbf24"/>
+                <polygon points="4,46 66,46 66,26 4,26" fill="#f59e0b"/>
+                <circle cx="24" cy="36" r="4.5" fill="#d97706"/>
+                <circle cx="44" cy="34" r="6" fill="#d97706"/>
+                <circle cx="56" cy="40" r="3.5" fill="#d97706"/>
+              </g>
+            </g>
+
+            <!-- SHELF 3 / CRISPER DRAWER (y = 602..742) -->
+            <g id="shelf3">
+              <!-- Produce inside drawer -->
+              <g transform="translate(132, 660)">
+                <!-- Oranges -->
+                <circle cx="34" cy="46" r="24" fill="#f97316"/>
+                <circle cx="72" cy="48" r="22" fill="#fb923c"/>
+                <!-- Carrots -->
+                <g transform="translate(124, 34) rotate(-8)">
+                  <path d="M0 16 L76 4 L76 28 Z" fill="#ea580c"/>
+                  <path d="M74 14 L92 6 M74 16 L94 16 M74 18 L92 26" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(148, 52) rotate(5)">
+                  <path d="M0 12 L68 2 L68 22 Z" fill="#f97316"/>
+                  <path d="M66 10 L82 4 M66 12 L84 12 M66 14 L82 20" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </g>
+              <!-- Frosted Drawer Front -->
+              <rect x="114" y="616" width="290" height="126" rx="14" fill="rgba(186, 230, 253, 0.14)" stroke="rgba(186, 230, 253, 0.38)" stroke-width="1.8"/>
+              <rect x="218" y="632" width="82" height="10" rx="5" fill="rgba(224, 242, 254, 0.45)"/>
+            </g>
+
+            <!-- EVAPORATOR BACKING FINS (Inside right inner wall) -->
+            <g id="evapFins">
+              <rect x="448" y="214" width="110" height="466" rx="14" fill="rgba(15, 23, 42, 0.45)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5"/>
+              <!-- Horizontal aluminum cooling fins -->
+              <g stroke="rgba(125, 211, 252, 0.2)" stroke-width="2">
+                <line x1="454" y1="242" x2="552" y2="242"/>
+                <line x1="454" y1="274" x2="552" y2="274"/>
+                <line x1="454" y1="306" x2="552" y2="306"/>
+                <line x1="454" y1="338" x2="552" y2="338"/>
+                <line x1="454" y1="370" x2="552" y2="370"/>
+                <line x1="454" y1="402" x2="552" y2="402"/>
+                <line x1="454" y1="434" x2="552" y2="434"/>
+                <line x1="454" y1="466" x2="552" y2="466"/>
+                <line x1="454" y1="498" x2="552" y2="498"/>
+                <line x1="454" y1="530" x2="552" y2="530"/>
+                <line x1="454" y1="562" x2="552" y2="562"/>
+                <line x1="454" y1="594" x2="552" y2="594"/>
+                <line x1="454" y1="626" x2="552" y2="626"/>
+                <line x1="454" y1="658" x2="552" y2="658"/>
+              </g>
+            </g>
+
+            <!-- Wall Pass-Through Grommets (at x=578..628) -->
+            <rect x="574" y="172" width="58" height="28" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <rect x="574" y="734" width="58" height="28" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          </g>
+
+          <!-- CONDENSER BACKING FINS (Outside right wall) -->
+          <g id="condFins">
+            <rect x="905" y="214" width="110" height="466" rx="14" fill="rgba(30, 41, 59, 0.5)" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1.5"/>
+            <g stroke="rgba(251, 146, 60, 0.24)" stroke-width="2">
+              <line x1="911" y1="242" x2="1009" y2="242"/>
+              <line x1="911" y1="274" x2="1009" y2="274"/>
+              <line x1="911" y1="306" x2="1009" y2="306"/>
+              <line x1="911" y1="338" x2="1009" y2="338"/>
+              <line x1="911" y1="370" x2="1009" y2="370"/>
+              <line x1="911" y1="402" x2="1009" y2="402"/>
+              <line x1="911" y1="434" x2="1009" y2="434"/>
+              <line x1="911" y1="466" x2="1009" y2="466"/>
+              <line x1="911" y1="498" x2="1009" y2="498"/>
+              <line x1="911" y1="530" x2="1009" y2="530"/>
+              <line x1="911" y1="562" x2="1009" y2="562"/>
+              <line x1="911" y1="594" x2="1009" y2="594"/>
+              <line x1="911" y1="626" x2="1009" y2="626"/>
+              <line x1="911" y1="658" x2="1009" y2="658"/>
+            </g>
+          </g>
+
+          <!-- CENTER LOOP DIRECTION & NET HEAT PUMP DIAGRAM -->
+          <g id="centerDiagram" transform="translate(776, 458)" opacity="0.88">
+            <!-- Subtle circular flow orbit ring -->
+            <circle cx="0" cy="0" r="88" fill="rgba(15, 23, 42, 0.42)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <!-- Counter-clockwise curved flow arcs with arrowheads -->
+            <!-- Top arc (right to left) -->
+            <path d="M 46 -74 A 88 88 0 0 0 -46 -74" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+            <polygon points="-50,-72 -38,-79 -40,-67" fill="#818cf8" opacity="0.85"/>
+            <!-- Bottom arc (left to right) -->
+            <path d="M -46 74 A 88 88 0 0 0 46 74" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+            <polygon points="50,72 38,79 40,67" fill="#ef4444" opacity="0.85"/>
+
+            <!-- Central Net Heat Pump Callout -->
+            <text x="0" y="-24" fill="#94a3b8" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.14em">NET HEAT FLOW</text>
+            <!-- Horizontal Heat Transfer Arrow Left -> Right -->
+            <rect x="-54" y="0" width="98" height="4" rx="2" fill="url(#netHeatArrowGrad)"/>
+            <polygon points="58,2 40,-7 40,11" fill="#ef4444"/>
+            <text x="0" y="28" fill="#cbd5e1" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.05em">INSIDE → KITCHEN</text>
+          </g>
+
+          <!-- ACTIVE COMPONENT SPOTLIGHT RINGS (toggled dynamically per stage) -->
+          <rect id="glowEvap" x="436" y="202" width="134" height="490" rx="22" fill="none" stroke="#38bdf8" stroke-width="3.5" opacity="0" filter="url(#softGlow)"/>
+          <rect id="glowComp" x="676" y="676" width="200" height="164" rx="28" fill="none" stroke="#ef4444" stroke-width="3.5" opacity="0" filter="url(#softGlow)"/>
+          <rect id="glowCond" x="893" y="202" width="134" height="490" rx="22" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="0" filter="url(#softGlow)"/>
+          <rect id="glowValve" x="698" y="142" width="156" height="88" rx="22" fill="none" stroke="#818cf8" stroke-width="3.5" opacity="0" filter="url(#softGlow)"/>
+
+          <!-- CLOSED REFRIGERANT LOOP PIPING -->
+          <!-- Reference full loop path (hidden, used for exact getPointAtLength positioning) -->
+          <path id="loopPath" fill="none" stroke="none" d="
+            M 503 186
+            L 503 224
+            Q 503 240 519 240 L 530 240 Q 544 240 544 254 L 544 278 Q 544 292 530 292 L 476 292 Q 462 292 462 306 L 462 330 Q 462 344 476 344 L 530 344 Q 544 344 544 358 L 544 382 Q 544 396 530 396 L 476 396 Q 462 396 462 410 L 462 434 Q 462 448 476 448 L 530 448 Q 544 448 544 462 L 544 486 Q 544 500 530 500 L 476 500 Q 462 500 462 514 L 462 538 Q 462 552 476 552 L 530 552 Q 544 552 544 566 L 544 590 Q 544 604 530 604 L 476 604 Q 462 604 462 618 L 462 642 Q 462 656 476 656 L 489 656 Q 503 656 503 670
+            L 503 732 Q 503 748 519 748
+            L 944 748 Q 960 748 960 732
+            L 960 670 Q 960 656 974 656 L 987 656 Q 1001 656 1001 642 L 1001 618 Q 1001 604 987 604 L 933 604 Q 919 604 919 590 L 919 566 Q 919 552 933 552 L 987 552 Q 1001 552 1001 538 L 1001 514 Q 1001 500 987 500 L 933 500 Q 919 500 919 486 L 919 462 Q 919 448 933 448 L 987 448 Q 1001 448 1001 434 L 1001 410 Q 1001 396 987 396 L 933 396 Q 919 396 919 382 L 919 358 Q 919 344 933 344 L 987 344 Q 1001 344 1001 330 L 1001 306 Q 1001 292 987 292 L 933 292 Q 919 292 919 278 L 919 254 Q 919 240 933 240 L 946 240 Q 960 240 960 226
+            L 960 202 Q 960 186 944 186
+            L 519 186 Q 503 186 503 186
+          "/>
+
+          <!-- Outer Metallic Pipe Casing -->
+          <use href="#loopPath" stroke="#0f172a" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+          <use href="#loopPath" stroke="#334155" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- 4 Thermally Colored Pipe Interior Segments -->
+          <!-- 1. Evaporator + Suction Inlet (Cold Deep Blue -> Cool Cyan) -->
+          <path id="pipeSegEvap" fill="none" stroke="url(#evapPipeGrad)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="
+            M 503 186
+            L 503 224
+            Q 503 240 519 240 L 530 240 Q 544 240 544 254 L 544 278 Q 544 292 530 292 L 476 292 Q 462 292 462 306 L 462 330 Q 462 344 476 344 L 530 344 Q 544 344 544 358 L 544 382 Q 544 396 530 396 L 476 396 Q 462 396 462 410 L 462 434 Q 462 448 476 448 L 530 448 Q 544 448 544 462 L 544 486 Q 544 500 530 500 L 476 500 Q 462 500 462 514 L 462 538 Q 462 552 476 552 L 530 552 Q 544 552 544 566 L 544 590 Q 544 604 530 604 L 476 604 Q 462 604 462 618 L 462 642 Q 462 656 476 656 L 489 656 Q 503 656 503 670
+            L 503 732 Q 503 748 519 748 L 660 748
+          "/>
+
+          <!-- 2. Bottom Compressor Line (Cool Cyan -> Hot Red) -->
+          <path id="pipeSegComp" fill="none" stroke="url(#compPipeGrad)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="
+            M 656 748 L 892 748
+          "/>
+
+          <!-- 3. Condenser (Hot Red -> Warm Amber) -->
+          <path id="pipeSegCond" fill="none" stroke="url(#condPipeGrad)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="
+            M 888 748 L 944 748 Q 960 748 960 732
+            L 960 670 Q 960 656 974 656 L 987 656 Q 1001 656 1001 642 L 1001 618 Q 1001 604 987 604 L 933 604 Q 919 604 919 590 L 919 566 Q 919 552 933 552 L 987 552 Q 1001 552 1001 538 L 1001 514 Q 1001 500 987 500 L 933 500 Q 919 500 919 486 L 919 462 Q 919 448 933 448 L 987 448 Q 1001 448 1001 434 L 1001 410 Q 1001 396 987 396 L 933 396 Q 919 396 919 382 L 919 358 Q 919 344 933 344 L 987 344 Q 1001 344 1001 330 L 1001 306 Q 1001 292 987 292 L 933 292 Q 919 292 919 278 L 919 254 Q 919 240 933 240 L 946 240 Q 960 240 960 226
+            L 960 202 Q 960 186 944 186 L 928 186
+          "/>
+
+          <!-- 4. Top Liquid Line & Expansion Valve (Warm Amber -> Cold Deep Blue) -->
+          <path id="pipeSegValve" fill="none" stroke="url(#valvePipeGrad)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="
+            M 932 186 L 519 186 Q 503 186 503 202
+          "/>
+
+          <!-- Subtle Specular Glass Highlight along Loop -->
+          <use href="#loopPath" stroke="#ffffff" stroke-width="2" stroke-opacity="0.22" stroke-linejoin="round"/>
+
+          <!-- ANIMATED FLOWING REFRIGERANT PARTICLES CONTAINER -->
+          <g id="particlesLayer"></g>
+
+          <!-- COMPRESSOR MECHANICAL CUTAWAY (Bottom Center: x=776, y=758) -->
+          <g id="compressorUnit">
+            <!-- Outer heavy casing -->
+            <rect x="688" y="688" width="176" height="140" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>
+            <rect x="698" y="698" width="156" height="120" rx="16" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+
+            <!-- Intake & Discharge Flanges -->
+            <rect x="676" y="734" width="16" height="28" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+            <rect x="860" y="734" width="16" height="28" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+
+            <!-- Cylinder Bore & Compression Chamber -->
+            <rect x="742" y="706" width="68" height="72" rx="8" fill="#09111f" stroke="#475569" stroke-width="2"/>
+            <!-- Dynamic gas glow inside chamber -->
+            <rect id="compChamberGlow" x="745" y="709" width="62" height="32" rx="5" fill="#ef4444" opacity="0.35"/>
+
+            <!-- Left Suction Port & Right Discharge Port connecting into chamber -->
+            <rect x="694" y="741" width="50" height="14" fill="#38bdf8" opacity="0.45"/>
+            <rect x="808" y="741" width="54" height="14" fill="#ef4444" opacity="0.55"/>
+
+            <!-- Reciprocating Piston & Crankshaft (animated via JS) -->
+            <circle cx="776" cy="792" r="20" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+            <line id="crankRod" x1="776" y1="792" x2="776" y2="752" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+            <circle id="crankPin" cx="776" cy="804" r="5" fill="#f97316"/>
+            <circle cx="776" cy="792" r="4" fill="#cbd5e1"/>
+
+            <!-- Piston Head -->
+            <g id="pistonHead" transform="translate(0, 0)">
+              <rect x="747" y="742" width="58" height="20" rx="4" fill="url(#pistonMetal)" stroke="#e2e8f0" stroke-width="1.2"/>
+              <line x1="749" y1="748" x2="803" y2="748" stroke="#334155" stroke-width="2"/>
+              <line x1="749" y1="755" x2="803" y2="755" stroke="#334155" stroke-width="2"/>
+            </g>
+
+            <!-- Intake / Discharge Check Valve Flaps -->
+            <circle cx="742" cy="748" r="4" fill="#7dd3fc"/>
+            <circle cx="810" cy="748" r="4" fill="#f97316"/>
+          </g>
+
+          <!-- EXPANSION VALVE CUTAWAY (Top Center: x=776, y=186) -->
+          <g id="expansionValveUnit">
+            <!-- Valve Body -->
+            <rect x="716" y="154" width="120" height="64" rx="16" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+            <!-- Hourglass Venturi Constriction -->
+            <path d="M 724 176 L 764 176 L 776 183 L 788 176 L 828 176 L 828 196 L 788 196 L 776 189 L 764 196 L 724 196 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+            <!-- High-pressure warm amber right side -->
+            <path d="M 778 184 L 788 179 L 826 179 L 826 193 L 788 193 L 778 188 Z" fill="#f59e0b" opacity="0.9"/>
+            <!-- Low-pressure icy blue expansion spray left side -->
+            <polygon id="expansionMistCone" points="774,186 722,175 722,197" fill="url(#mistGrad)" opacity="0.9"/>
+            <!-- Needle Pin Control Knob on top -->
+            <line x1="776" y1="154" x2="776" y2="181" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            <rect x="762" y="146" width="28" height="10" rx="4" fill="#818cf8"/>
+            <!-- Bright Orifice Pinch Point -->
+            <circle id="valveOrificeGlow" cx="776" cy="186" r="4.5" fill="#e0e7ff"/>
+            <!-- Animated mist sparkles -->
+            <g id="valveMistDots"></g>
+          </g>
+
+          <!-- HEAT TRANSFER ARROWS: INSIDE FRIDGE (Food -> Evaporator) -->
+          <g id="heatInsideGroup" opacity="0.25">
+            <!-- 3 animated wavy arrows -->
+            <g id="heatInWave1" transform="translate(382, 294)"></g>
+            <g id="heatInWave2" transform="translate(382, 444)"></g>
+            <g id="heatInWave3" transform="translate(382, 594)"></g>
+            <!-- Callout tag -->
+            <g id="heatInsideTag" transform="translate(306, 384)">
+              <rect width="122" height="28" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="#fb923c" stroke-width="1.4"/>
+              <text x="61" y="18" fill="#fed7aa" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.06em">HEAT ABSORBED</text>
+            </g>
+          </g>
+
+          <!-- HEAT DISSIPATION ARROWS: OUTSIDE FRIDGE (Condenser -> Kitchen Air) -->
+          <g id="heatOutsideGroup" opacity="0.25">
+            <g id="heatOutWave1" transform="translate(1034, 290)"></g>
+            <g id="heatOutWave2" transform="translate(1034, 440)"></g>
+            <g id="heatOutWave3" transform="translate(1034, 590)"></g>
+            <g id="heatOutsideTag" transform="translate(1036, 380)">
+              <rect width="128" height="28" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="#ef4444" stroke-width="1.4"/>
+              <text x="64" y="18" fill="#fecaca" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.06em">HEAT RELEASED</text>
+            </g>
+          </g>
+
+          <!-- COMPONENT LABELS (Zero Overlap Positions) -->
+          <!-- 1. Evaporator -->
+          <g id="labelEvap" transform="translate(428, 136)">
+            <rect width="142" height="34" rx="10" fill="rgba(15, 23, 42, 0.92)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="71" y="22" fill="#e0f2fe" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="0.08em">1 · EVAPORATOR</text>
+          </g>
+
+          <!-- 2. Compressor -->
+          <g id="labelComp" transform="translate(702, 848)">
+            <rect width="148" height="34" rx="10" fill="rgba(15, 23, 42, 0.92)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="74" y="22" fill="#fee2e2" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="0.08em">2 · COMPRESSOR</text>
+          </g>
+
+          <!-- 3. Condenser -->
+          <g id="labelCond" transform="translate(890, 136)">
+            <rect width="140" height="34" rx="10" fill="rgba(15, 23, 42, 0.92)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="70" y="22" fill="#fef3c7" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="0.08em">3 · CONDENSER</text>
+          </g>
+
+          <!-- 4. Expansion Valve -->
+          <g id="labelValve" transform="translate(684, 92)">
+            <rect width="184" height="34" rx="10" fill="rgba(15, 23, 42, 0.92)" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="92" y="22" fill="#e0e7ff" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="0.08em">4 · EXPANSION VALVE</text>
+          </g>
+
+          <!-- HERO PACKET TRAIL -->
+          <g id="heroTrailLayer">
+            <circle id="heroTrail1" cx="0" cy="0" r="7.5" fill="#38bdf8" opacity="0"/>
+            <circle id="heroTrail2" cx="0" cy="0" r="5.5" fill="#38bdf8" opacity="0"/>
+            <circle id="heroTrail3" cx="0" cy="0" r="3.8" fill="#38bdf8" opacity="0"/>
+          </g>
+
+          <!-- HERO REFRIGERANT TRACKER PACKET -->
+          <g id="heroPacket" opacity="0" filter="url(#packetGlow)">
+            <circle id="heroOuterRing" cx="0" cy="0" r="22" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.7"/>
+            <circle id="heroHalo" cx="0" cy="0" r="15" fill="#38bdf8" opacity="0.4"/>
+            <circle id="heroCore" cx="0" cy="0" r="9.5" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>
+          </g>
+
+          <!-- COMPLETION LOOP PULSE RING (Outro) -->
+          <circle id="outroBurst" cx="503" cy="186" r="16" fill="none" stroke="#34d399" stroke-width="4" opacity="0"/>
+
+        </g>
+      </svg>
+    </div>
+
+    <!-- RIGHT EDITORIAL PANEL -->
+    <aside class="info-panel">
+      <!-- Narrative Explanation Card -->
+      <section class="card narrative-card" id="narrativeCard">
+        <div class="narrative-accent-bar" id="narrativeBar"></div>
+        <div id="narrativeInner">
+          <div class="stage-kicker" id="stageKicker">
+            <span class="stage-kicker-dot"></span>
+            <span id="stageKickerText">REFRIGERATION CYCLE</span>
+          </div>
+          <h1 class="stage-headline" id="stageHeadline">It Doesn't Make Cold. It Moves Heat.</h1>
+          <p class="stage-body" id="stageBody">One sealed loop of refrigerant absorbs warmth inside the cabinet and releases it into your kitchen.</p>
+        </div>
+      </section>
+
+      <!-- Live Telemetry Card -->
+      <section class="card telemetry-card">
+        <div class="telemetry-header">
+          <span>REFRIGERANT STATE</span>
+          <span class="telemetry-tag" id="telemetryLoc">AT TRACKER MARKER</span>
+        </div>
+
+        <div class="metric-block">
+          <div class="metric-top">
+            <span class="metric-label">Temperature</span>
+            <div class="metric-val-group">
+              <span class="metric-val" id="tempC">-18°C</span>
+              <span class="metric-sub" id="tempF">0°F</span>
+            </div>
+          </div>
+          <div class="temp-track">
+            <div class="temp-knob" id="tempKnob"></div>
+          </div>
+        </div>
+
+        <div class="metric-block">
+          <div class="metric-top">
+            <span class="metric-label">Pressure</span>
+            <div class="metric-val-group">
+              <span class="metric-val" id="pressLabel">LOW</span>
+              <span class="metric-sub" id="pressBar">1.2 bar</span>
+            </div>
+          </div>
+          <div class="pressure-track">
+            <div class="pressure-fill" id="pressureFill"></div>
+          </div>
+        </div>
+
+        <div class="phase-row">
+          <span class="metric-label">Physical Phase</span>
+          <div class="phase-pill" id="phasePill">
+            <span class="phase-dot" id="phaseDot"></span>
+            <span id="phaseText">Cold Liquid</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Step Loop Tracker Card -->
+      <section class="card cycle-card">
+        <div class="step-item" id="stepItem1" style="--step-color:#38bdf8">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <div class="step-title">Evaporator</div>
+            <div class="step-desc">Cold liquid boils and pulls heat from food</div>
+          </div>
+        </div>
+        <div class="step-item" id="stepItem2" style="--step-color:#ef4444">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <div class="step-title">Compressor</div>
+            <div class="step-desc">Piston squeezes cool gas hot at high pressure</div>
+          </div>
+        </div>
+        <div class="step-item" id="stepItem3" style="--step-color:#f59e0b">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <div class="step-title">Condenser</div>
+            <div class="step-desc">Hot gas dumps heat to kitchen and turns liquid</div>
+          </div>
+        </div>
+        <div class="step-item" id="stepItem4" style="--step-color:#818cf8">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <div class="step-title">Expansion Valve</div>
+            <div class="step-desc">Sudden pressure drop chills liquid for next pass</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- BOTTOM PROGRESS BAR -->
+    <div class="timeline-track">
+      <div class="timeline-fill" id="timelineFill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DURATION = 20.0;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  // Responsive exact 1920x1080 scaler
+  const stageEl = document.getElementById("stage");
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stageEl.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener("resize", fitStage);
+  fitStage();
+
+  // DOM References
+  const loopPath = document.getElementById("loopPath");
+  const totalLen = loopPath.getTotalLength();
+
+  // Measure exact normalized positions of the 4 key zones along loopPath
+  // by sampling the path to find exact geometric landmarks:
+  function findNearestU(targetX, targetY, uMin = 0, uMax = 1) {
+    let bestU = uMin;
+    let bestD = Infinity;
+    const steps = 600;
+    for (let i = 0; i <= steps; i++) {
+      const u = uMin + (uMax - uMin) * (i / steps);
+      const pt = loopPath.getPointAtLength(u * totalLen);
+      const d = (pt.x - targetX) ** 2 + (pt.y - targetY) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        bestU = u;
+      }
+    }
+    return bestU;
+  }
+
+  const U_EVAP_START = 0.0;
+  const U_EVAP_END   = findNearestU(503, 738, 0.20, 0.48);
+  const U_COMP_IN    = findNearestU(688, 748, U_EVAP_END, 0.56);
+  const U_COMP_MID   = findNearestU(776, 748, U_COMP_IN, 0.58);
+  const U_COMP_OUT   = findNearestU(864, 748, U_COMP_MID, 0.62);
+  const U_COND_START = findNearestU(960, 732, U_COMP_OUT, 0.68);
+  const U_COND_END   = findNearestU(960, 200, 0.72, 0.96);
+  const U_VALVE_IN   = findNearestU(836, 186, U_COND_END, 0.98);
+  const U_VALVE_MID  = findNearestU(776, 186, U_VALVE_IN, 0.99);
+  const U_VALVE_OUT  = findNearestU(716, 186, U_VALVE_MID, 1.00);
+
+  // Utility math
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const easeInOutCubic = (x) => {
+    const t = clamp(x, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+
+  function mixHex(c1, c2, t) {
+    const f = clamp(t, 0, 1);
+    const a = parseInt(c1.slice(1), 16);
+    const b = parseInt(c2.slice(1), 16);
+    const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * f);
+    const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * f);
+    const bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * f);
+    return `rgb(${r}, ${g}, ${bl})`;
+  }
+
+  // Determine exact thermal color & phase for any normalized loop coordinate u in [0, 1)
+  function stateAtU(u) {
+    const pos = ((u % 1) + 1) % 1;
+    if (pos < U_EVAP_END) {
+      const f = pos / U_EVAP_END;
+      return {
+        color: mixHex("#0ea5e9", "#7dd3fc", f),
+        isGas: f > 0.42,
+        boiling: f > 0.25 && f < 0.78,
+        tempC: lerp(-18, -12, f),
+        pressBar: 1.2
+      };
+    } else if (pos < U_COMP_MID) {
+      const f = (pos - U_EVAP_END) / (U_COMP_MID - U_EVAP_END);
+      return {
+        color: mixHex("#7dd3fc", "#f97316", Math.pow(f, 3.2)),
+        isGas: true,
+        boiling: false,
+        tempC: lerp(-12, 24, Math.pow(f, 2.5)),
+        pressBar: lerp(1.2, 6.0, Math.pow(f, 2.5))
+      };
+    } else if (pos < U_COND_START) {
+      const f = (pos - U_COMP_MID) / (U_COND_START - U_COMP_MID);
+      return {
+        color: mixHex("#f97316", "#ef4444", f),
+        isGas: true,
+        boiling: false,
+        tempC: lerp(24, 65, easeOutCubic(f)),
+        pressBar: lerp(6.0, 10.5, easeOutCubic(f))
+      };
+    } else if (pos < U_COND_END) {
+      const f = (pos - U_COND_START) / (U_COND_END - U_COND_START);
+      return {
+        color: mixHex("#ef4444", "#f59e0b", f),
+        isGas: f < 0.55,
+        boiling: false,
+        tempC: lerp(65, 32, f),
+        pressBar: 10.5
+      };
+    } else if (pos < U_VALVE_MID) {
+      return {
+        color: "#f59e0b",
+        isGas: false,
+        boiling: false,
+        tempC: 32,
+        pressBar: 10.5
+      };
+    } else {
+      const f = (pos - U_VALVE_MID) / (1 - U_VALVE_MID);
+      return {
+        color: mixHex("#38bdf8", "#0ea5e9", f),
+        isGas: false,
+        boiling: false,
+        tempC: lerp(8, -18, easeOutCubic(Math.min(1, f * 2.4))),
+        pressBar: lerp(4.5, 1.2, easeOutCubic(Math.min(1, f * 2.4)))
+      };
+    }
+  }
+
+  // Create flowing refrigerant particles along loopPath
+  const particlesLayer = document.getElementById("particlesLayer");
+  const NUM_PARTICLES = 36;
+  const particleEls = [];
+  for (let i = 0; i < NUM_PARTICLES; i++) {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("r", "4");
+    particlesLayer.appendChild(c);
+    particleEls.push(c);
+  }
+
+  // Create mist droplets emerging from expansion valve
+  const valveMistDots = document.getElementById("valveMistDots");
+  const mistEls = [];
+  for (let i = 0; i < 12; i++) {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("fill", "#e0f2fe");
+    valveMistDots.appendChild(c);
+    mistEls.push({ el: c, seed: i * 1.37 });
+  }
+
+  // Build wavy heat arrow helper
+  function buildHeatWave(container, color, width) {
+    const p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", color);
+    p.setAttribute("stroke-width", "3.4");
+    p.setAttribute("stroke-linecap", "round");
+    const head = document.createElementNS(SVG_NS, "polygon");
+    head.setAttribute("fill", color);
+    container.appendChild(p);
+    container.appendChild(head);
+    return { p, head, width };
+  }
+
+  const heatInWaves = [
+    buildHeatWave(document.getElementById("heatInWave1"), "#fb923c", 68),
+    buildHeatWave(document.getElementById("heatInWave2"), "#fb923c", 68),
+    buildHeatWave(document.getElementById("heatInWave3"), "#fb923c", 68),
+  ];
+
+  const heatOutWaves = [
+    buildHeatWave(document.getElementById("heatOutWave1"), "#f87171", 92),
+    buildHeatWave(document.getElementById("heatOutWave2"), "#f87171", 92),
+    buildHeatWave(document.getElementById("heatOutWave3"), "#f87171", 92),
+  ];
+
+  function updateHeatWave(wave, phase, amp = 7) {
+    const w = wave.width;
+    const pts = [];
+    const segs = 16;
+    for (let i = 0; i <= segs; i++) {
+      const f = i / segs;
+      const x = f * (w - 10);
+      const y = Math.sin(f * Math.PI * 2.5 - phase) * amp * Math.sin(f * Math.PI * 0.85 + 0.15);
+      pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+    wave.p.setAttribute("d", pts.join(" "));
+    const endY = Math.sin(Math.PI * 2.5 - phase) * amp * Math.sin(Math.PI * 0.85 + 0.15);
+    const tipX = w;
+    const baseX = w - 12;
+    wave.head.setAttribute("points", `${tipX},${endY.toFixed(1)} ${baseX},${(endY - 6).toFixed(1)} ${baseX},${(endY + 6).toFixed(1)}`);
+  }
+
+  // Stage Content Definitions
+  const STAGES = [
+    {
+      id: "intro",
+      start: 0.0,
+      end: 2.8,
+      color: "#38bdf8",
+      kicker: "REFRIGERATION CYCLE",
+      headline: "It Doesn't Make Cold. It Moves Heat.",
+      body: "One sealed loop of refrigerant absorbs heat from your food and carries it out into the kitchen.",
+      phaseLabel: "Ready at Evaporator",
+      locLabel: "CYCLE OVERVIEW",
+      activeStep: 0
+    },
+    {
+      id: "evap",
+      start: 2.8,
+      end: 7.3,
+      color: "#38bdf8",
+      kicker: "STEP 1 OF 4 · EVAPORATOR",
+      headline: "Absorbs Heat Inside",
+      body: "Cold liquid refrigerant boils at low pressure inside the cabinet, pulling warmth out of your food.",
+      phaseLabel: "Liquid → Cool Gas",
+      locLabel: "INSIDE CABINET",
+      activeStep: 1
+    },
+    {
+      id: "comp",
+      start: 7.3,
+      end: 11.3,
+      color: "#ef4444",
+      kicker: "STEP 2 OF 4 · COMPRESSOR",
+      headline: "Squeezes Gas Hot",
+      body: "An electric piston compresses the cool gas, driving its pressure and temperature well above room air.",
+      phaseLabel: "Hot High-Pressure Gas",
+      locLabel: "REAR MOTOR BAY",
+      activeStep: 2
+    },
+    {
+      id: "cond",
+      start: 11.3,
+      end: 15.5,
+      color: "#f59e0b",
+      kicker: "STEP 3 OF 4 · CONDENSER",
+      headline: "Releases Heat Outside",
+      body: "Hot gas cools through the rear coils, dumping heat into your kitchen and condensing back into liquid.",
+      phaseLabel: "Hot Gas → Warm Liquid",
+      locLabel: "OUTSIDE REAR COILS",
+      activeStep: 3
+    },
+    {
+      id: "valve",
+      start: 15.5,
+      end: 18.2,
+      color: "#818cf8",
+      kicker: "STEP 4 OF 4 · EXPANSION VALVE",
+      headline: "Drops Pressure & Temp",
+      body: "Squeezing through a tiny opening causes a sudden pressure drop, chilling the liquid for another pass.",
+      phaseLabel: "Cold Low-Pressure Mist",
+      locLabel: "EXPANSION NOZZLE",
+      activeStep: 4
+    },
+    {
+      id: "outro",
+      start: 18.2,
+      end: 20.0,
+      color: "#34d399",
+      kicker: "CYCLE COMPLETE · CONTINUOUS LOOP",
+      headline: "Heat Out. Food Cold.",
+      body: "Evaporate inside. Compress hot. Condense outside. Expand cold. One quiet loop keeps food at 4°C.",
+      phaseLabel: "Continuous Loop · 4°C",
+      locLabel: "STEADY COOLING",
+      activeStep: 5
+    }
+  ];
+
+  // UI Element Refs
+  const clockDisplay = document.getElementById("clockDisplay");
+  const timelineFill = document.getElementById("timelineFill");
+  const narrativeBar = document.getElementById("narrativeBar");
+  const narrativeInner = document.getElementById("narrativeInner");
+  const stageKicker = document.getElementById("stageKicker");
+  const stageKickerText = document.getElementById("stageKickerText");
+  const stageHeadline = document.getElementById("stageHeadline");
+  const stageBody = document.getElementById("stageBody");
+
+  const telemetryLoc = document.getElementById("telemetryLoc");
+  const tempCEl = document.getElementById("tempC");
+  const tempFEl = document.getElementById("tempF");
+  const tempKnob = document.getElementById("tempKnob");
+  const pressLabelEl = document.getElementById("pressLabel");
+  const pressBarEl = document.getElementById("pressBar");
+  const pressureFill = document.getElementById("pressureFill");
+  const phaseDot = document.getElementById("phaseDot");
+  const phaseText = document.getElementById("phaseText");
+
+  const topPills = [
+    document.getElementById("topPill1"),
+    document.getElementById("topPill2"),
+    document.getElementById("topPill3"),
+    document.getElementById("topPill4")
+  ];
+  const stepItems = [
+    document.getElementById("stepItem1"),
+    document.getElementById("stepItem2"),
+    document.getElementById("stepItem3"),
+    document.getElementById("stepItem4")
+  ];
+
+  const glowEvap = document.getElementById("glowEvap");
+  const glowComp = document.getElementById("glowComp");
+  const glowCond = document.getElementById("glowCond");
+  const glowValve = document.getElementById("glowValve");
+
+  const heroPacket = document.getElementById("heroPacket");
+  const heroOuterRing = document.getElementById("heroOuterRing");
+  const heroHalo = document.getElementById("heroHalo");
+  const heroCore = document.getElementById("heroCore");
+  const heroTrails = [
+    document.getElementById("heroTrail1"),
+    document.getElementById("heroTrail2"),
+    document.getElementById("heroTrail3")
+  ];
+  const outroBurst = document.getElementById("outroBurst");
+
+  const heatInsideGroup = document.getElementById("heatInsideGroup");
+  const heatOutsideGroup = document.getElementById("heatOutsideGroup");
+  const heatInsideTag = document.getElementById("heatInsideTag");
+  const heatOutsideTag = document.getElementById("heatOutsideTag");
+  const coldInteriorGlow = document.getElementById("coldInteriorGlow");
+
+  const crankRod = document.getElementById("crankRod");
+  const crankPin = document.getElementById("crankPin");
+  const pistonHead = document.getElementById("pistonHead");
+  const compChamberGlow = document.getElementById("compChamberGlow");
+  const expansionMistCone = document.getElementById("expansionMistCone");
+  const valveOrificeGlow = document.getElementById("valveOrificeGlow");
+  const masterScene = document.getElementById("masterScene");
+
+  let lastStageId = "";
+
+  // Compute exact Hero Packet position u along loopPath for time t
+  function heroUAtTime(t) {
+    if (t < 2.8) return 0.0;
+    if (t < 7.3) {
+      // Evaporator: 0.0 -> U_EVAP_END
+      const f = easeInOutCubic((t - 2.8) / (7.3 - 2.8));
+      return lerp(U_EVAP_START, U_EVAP_END, f);
+    }
+    if (t < 11.3) {
+      // Compressor: U_EVAP_END -> U_COMP_MID (dwell slightly during compression) -> U_COND_START
+      const p = (t - 7.3) / (11.3 - 7.3);
+      if (p < 0.36) {
+        return lerp(U_EVAP_END, U_COMP_MID, easeOutCubic(p / 0.36));
+      } else if (p < 0.72) {
+        return lerp(U_COMP_MID - 0.002, U_COMP_MID + 0.004, (p - 0.36) / 0.36);
+      } else {
+        return lerp(U_COMP_MID + 0.004, U_COND_START, easeInOutCubic((p - 0.72) / 0.28));
+      }
+    }
+    if (t < 15.5) {
+      // Condenser: U_COND_START -> U_COND_END
+      const f = easeInOutCubic((t - 11.3) / (15.5 - 11.3));
+      return lerp(U_COND_START, U_COND_END, f);
+    }
+    if (t < 18.2) {
+      // Expansion valve & return: U_COND_END -> 1.0
+      const f = easeInOutCubic((t - 15.5) / (18.2 - 15.5));
+      return lerp(U_COND_END, 1.0, f);
+    }
+    return 1.0;
+  }
+
+  // Deterministic full-scene renderer for exact time t in [0, 20]
+  function renderFrame(rawT) {
+    const t = clamp(rawT, 0, DURATION);
+
+    // Header clock & bottom bar
+    clockDisplay.textContent = `${t.toFixed(1).padStart(4, "0")}s / 20.0s`;
+    timelineFill.style.width = `${(t / DURATION) * 100}%`;
+
+    // Intro fade-in of master scene
+    const introAlpha = smoothstep(0.0, 0.65, t);
+    masterScene.setAttribute("opacity", introAlpha.toFixed(3));
+
+    // Active stage lookup
+    let stage = STAGES[STAGES.length - 1];
+    for (const s of STAGES) {
+      if (t >= s.start && t < s.end) {
+        stage = s;
+        break;
+      }
+    }
+
+    // Smooth text entrance on stage change
+    const stageElapsed = t - stage.start;
+    if (stage.id !== lastStageId) {
+      lastStageId = stage.id;
+      narrativeBar.style.background = stage.color;
+      stageKicker.style.color = stage.color;
+      stageKickerText.textContent = stage.kicker;
+      stageHeadline.textContent = stage.headline;
+      stageBody.textContent = stage.body;
+      telemetryLoc.textContent = stage.locLabel;
+
+      // Update Top Pills & Checklist
+      for (let i = 0; i < 4; i++) {
+        const num = i + 1;
+        const isActive = stage.activeStep === num;
+        const isDone = stage.activeStep > num || stage.activeStep === 5;
+        topPills[i].classList.toggle("active", isActive);
+        topPills[i].classList.toggle("done", isDone && !isActive);
+        stepItems[i].classList.toggle("active", isActive);
+        stepItems[i].classList.toggle("done", isDone && !isActive);
+      }
+    }
+
+    // Subtle transition lift on narrative text
+    const textEase = easeOutCubic(clamp(stageElapsed / 0.35, 0, 1));
+    narrativeInner.style.opacity = textEase.toFixed(3);
+    narrativeInner.style.transform = `translateY(${((1 - textEase) * 10).toFixed(1)}px)`;
+
+    // Ambient flowing particles around loop
+    const baseFlow = t * 0.068;
+    for (let i = 0; i < NUM_PARTICLES; i++) {
+      const u = (i / NUM_PARTICLES + baseFlow) % 1;
+      const pt = loopPath.getPointAtLength(u * totalLen);
+      const st = stateAtU(u);
+      const el = particleEls[i];
+      el.setAttribute("cx", pt.x.toFixed(1));
+      el.setAttribute("cy", pt.y.toFixed(1));
+      if (st.isGas) {
+        // Vapor bubble look (hollow glowing ring)
+        el.setAttribute("r", "4.3");
+        el.setAttribute("fill", "rgba(255,255,255,0.18)");
+        el.setAttribute("stroke", "#ffffff");
+        el.setAttribute("stroke-width", "1.6");
+        el.setAttribute("opacity", "0.85");
+      } else {
+        // Dense liquid droplet look
+        el.setAttribute("r", "3.8");
+        el.setAttribute("fill", "#ffffff");
+        el.setAttribute("stroke", "none");
+        el.setAttribute("opacity", "0.88");
+      }
+    }
+
+    // Compressor reciprocating piston animation
+    const crankAngle = t * 6.5 + (stage.id === "comp" ? (t - 7.3) * 6.5 : (t >= 11.3 ? 4.0 * 6.5 : 0));
+    const crankR = 13;
+    const pinX = 776 + Math.cos(crankAngle) * crankR;
+    const pinY = 792 + Math.sin(crankAngle) * crankR;
+    const strokeOffset = Math.sin(crankAngle) * 13; // -13 (top dead center, max squeeze) to +13 (bottom)
+    const pistonCenterY = 752 + strokeOffset;
+
+    crankPin.setAttribute("cx", pinX.toFixed(1));
+    crankPin.setAttribute("cy", pinY.toFixed(1));
+    crankRod.setAttribute("x1", pinX.toFixed(1));
+    crankRod.setAttribute("y1", pinY.toFixed(1));
+    crankRod.setAttribute("x2", "776");
+    crankRod.setAttribute("y2", pistonCenterY.toFixed(1));
+    pistonHead.setAttribute("transform", `translate(0, ${strokeOffset.toFixed(1)})`);
+
+    // Compression chamber heat flash peaks when piston pushes UP (strokeOffset < 0)
+    const squeezeFactor = clamp((-strokeOffset + 13) / 26, 0, 1);
+    const chamberHeight = Math.max(8, 33 + strokeOffset);
+    compChamberGlow.setAttribute("height", chamberHeight.toFixed(1));
+    const chamberHotness = stage.id === "comp" ? (0.45 + squeezeFactor * 0.55) : (0.18 + squeezeFactor * 0.3);
+    compChamberGlow.setAttribute("opacity", chamberHotness.toFixed(2));
+    compChamberGlow.setAttribute("fill", mixHex("#7dd3fc", "#ef4444", squeezeFactor));
+
+    // Expansion valve mist sparkles
+    const valveBoost = stage.id === "valve" ? 1.0 : 0.55;
+    expansionMistCone.setAttribute("opacity", (0.55 + 0.45 * valveBoost).toFixed(2));
+    valveOrificeGlow.setAttribute("r", (stage.id === "valve" ? 5.5 + Math.sin(t * 16) * 1.4 : 4.2).toFixed(1));
+    for (const m of mistEls) {
+      const life = ((t * 2.1 + m.seed) % 1);
+      const x = 773 - life * 54;
+      const spread = (Math.sin(m.seed * 7.3) * 0.5) * (4 + life * 18);
+      const y = 186 + spread;
+      m.el.setAttribute("cx", x.toFixed(1));
+      m.el.setAttribute("cy", y.toFixed(1));
+      m.el.setAttribute("r", ((1 - life) * 2.4 + 0.8).toFixed(1));
+      m.el.setAttribute("opacity", ((1 - life) * 0.9 * valveBoost).toFixed(2));
+    }
+
+    // Heat Transfer Waves (Inside Fridge & Outside Kitchen)
+    const wavePhase = t * 5.2;
+    heatInWaves.forEach((w, idx) => updateHeatWave(w, wavePhase + idx * 1.1, 6));
+    heatOutWaves.forEach((w, idx) => updateHeatWave(w, wavePhase + idx * 1.1, 7));
+
+    const heatInAlpha = stage.id === "evap"
+      ? 0.96
+      : stage.id === "outro"
+        ? 0.78
+        : stage.id === "intro"
+          ? 0.25 + 0.25 * smoothstep(1.0, 2.5, t)
+          : 0.24;
+    const heatOutAlpha = stage.id === "cond"
+      ? 0.96
+      : stage.id === "outro"
+        ? 0.78
+        : stage.id === "intro"
+          ? 0.25 + 0.25 * smoothstep(1.0, 2.5, t)
+          : 0.24;
+
+    heatInsideGroup.setAttribute("opacity", heatInAlpha.toFixed(2));
+    heatOutsideGroup.setAttribute("opacity", heatOutAlpha.toFixed(2));
+    heatInsideTag.setAttribute("opacity", (stage.id === "evap" || stage.id === "outro") ? "1" : "0");
+    heatOutsideTag.setAttribute("opacity", (stage.id === "cond" || stage.id === "outro") ? "1" : "0");
+
+    // Interior cold glow pulse during evaporator & outro
+    const coldGlowOp = stage.id === "evap" ? 0.08 + 0.03 * Math.sin(t * 4) : (stage.id === "outro" ? 0.07 : 0.035);
+    coldInteriorGlow.setAttribute("opacity", coldGlowOp.toFixed(3));
+
+    // Component Spotlight Glows
+    const pulse = 0.65 + 0.35 * Math.sin(t * 5.0);
+    glowEvap.setAttribute("opacity", stage.id === "evap" ? pulse.toFixed(2) : (stage.id === "outro" ? "0.35" : "0"));
+    glowComp.setAttribute("opacity", stage.id === "comp" ? pulse.toFixed(2) : (stage.id === "outro" ? "0.35" : "0"));
+    glowCond.setAttribute("opacity", stage.id === "cond" ? pulse.toFixed(2) : (stage.id === "outro" ? "0.35" : "0"));
+    glowValve.setAttribute("opacity", stage.id === "valve" ? pulse.toFixed(2) : (stage.id === "outro" ? "0.35" : "0"));
+
+    // Hero Packet Position & Telemetry
+    const uHero = heroUAtTime(t);
+    const heroPt = loopPath.getPointAtLength((uHero % 1) * totalLen);
+    const heroOpacity = t < 1.2
+      ? 0
+      : t < 2.2
+        ? smoothstep(1.2, 2.2, t)
+        : t > 18.6
+          ? 1 - smoothstep(18.6, 19.3, t)
+          : 1;
+
+    heroPacket.setAttribute("opacity", heroOpacity.toFixed(3));
+    heroPacket.setAttribute("transform", `translate(${heroPt.x.toFixed(1)}, ${heroPt.y.toFixed(1)})`);
+
+    // Outro completion burst right as hero packet returns to start
+    if (t >= 18.15 && t <= 19.6) {
+      const bf = (t - 18.15) / 1.45;
+      outroBurst.setAttribute("r", (14 + easeOutCubic(bf) * 56).toFixed(1));
+      outroBurst.setAttribute("opacity", ((1 - bf) * 0.85).toFixed(3));
+    } else {
+      outroBurst.setAttribute("opacity", "0");
+    }
+
+    // Smoothly interpolated live Telemetry matching the Hero Packet
+    let tempC = -18;
+    let pressBar = 1.2;
+    let phaseStr = stage.phaseLabel;
+    let accentCol = stage.color;
+
+    if (t < 2.8) {
+      tempC = -18;
+      pressBar = 1.2;
+      accentCol = "#38bdf8";
+    } else if (t < 7.3) {
+      const f = easeInOutCubic((t - 2.8) / 4.5);
+      tempC = lerp(-18, -12, f);
+      pressBar = 1.2;
+      phaseStr = f < 0.3 ? "Cold Liquid" : (f < 0.78 ? "Boiling (Liquid → Gas)" : "Cool Low-Pressure Gas");
+      accentCol = mixHex("#0ea5e9", "#7dd3fc", f);
+    } else if (t < 11.3) {
+      const f = easeInOutCubic((t - 7.3) / 4.0);
+      tempC = lerp(-12, 65, f);
+      pressBar = lerp(1.2, 10.5, f);
+      phaseStr = f < 0.35 ? "Compressing Gas" : "Hot High-Pressure Gas";
+      accentCol = mixHex("#7dd3fc", "#ef4444", f);
+    } else if (t < 15.5) {
+      const f = easeInOutCubic((t - 11.3) / 4.2);
+      tempC = lerp(65, 32, f);
+      pressBar = 10.5;
+      phaseStr = f < 0.3 ? "Hot High-Pressure Gas" : (f < 0.78 ? "Condensing (Gas → Liquid)" : "Warm High-Pressure Liquid");
+      accentCol = mixHex("#ef4444", "#f59e0b", f);
+    } else if (t < 18.2) {
+      const f = easeInOutCubic((t - 15.5) / 2.7);
+      tempC = lerp(32, -18, f);
+      pressBar = lerp(10.5, 1.2, f);
+      phaseStr = f < 0.35 ? "Warm High-Pressure Liquid" : (f < 0.7 ? "Flashing Cold Spray" : "Cold Low-Pressure Liquid");
+      accentCol = mixHex("#f59e0b", "#38bdf8", f);
+    } else {
+      tempC = -18;
+      pressBar = 1.2;
+      phaseStr = "Continuous Loop · 4°C Inside";
+      accentCol = "#34d399";
+    }
+
+    // Hero orb styling + directional motion trail
+    const ringPulse = 19 + Math.sin(t * 7) * 3.5;
+    heroOuterRing.setAttribute("r", ringPulse.toFixed(1));
+    heroOuterRing.setAttribute("stroke", accentCol);
+    heroHalo.setAttribute("fill", accentCol);
+    heroCore.setAttribute("stroke", accentCol);
+
+    const trailActive = t > 2.85 && t < 18.25;
+    const trailOffsets = [0.008, 0.016, 0.024];
+    const trailOpacities = [0.55, 0.34, 0.18];
+    for (let i = 0; i < 3; i++) {
+      if (trailActive && uHero > trailOffsets[i]) {
+        const tp = loopPath.getPointAtLength(((uHero - trailOffsets[i]) % 1) * totalLen);
+        heroTrails[i].setAttribute("cx", tp.x.toFixed(1));
+        heroTrails[i].setAttribute("cy", tp.y.toFixed(1));
+        heroTrails[i].setAttribute("fill", accentCol);
+        heroTrails[i].setAttribute("opacity", (trailOpacities[i] * heroOpacity).toFixed(2));
+      } else {
+        heroTrails[i].setAttribute("opacity", "0");
+      }
+    }
+
+    // Update Telemetry DOM
+    const roundedC = Math.round(tempC);
+    const roundedF = Math.round(tempC * 9 / 5 + 32);
+    tempCEl.textContent = `${roundedC > 0 ? "+" : ""}${roundedC}°C`;
+    tempFEl.textContent = `${roundedF}°F`;
+    const tempPct = clamp((tempC - (-25)) / (75 - (-25)), 0.04, 0.96) * 100;
+    tempKnob.style.left = `${tempPct.toFixed(1)}%`;
+
+    pressLabelEl.textContent = pressBar > 5.5 ? "HIGH" : (pressBar > 2.5 ? "RISING" : "LOW");
+    if (stage.id === "valve" && pressBar > 2.0 && pressBar <= 5.5) {
+      pressLabelEl.textContent = "DROPPING";
+    }
+    pressBarEl.textContent = `${pressBar.toFixed(1)} bar`;
+    const pressPct = clamp((pressBar / 11.5) * 100, 12, 94);
+    pressureFill.style.width = `${pressPct.toFixed(1)}%`;
+    pressureFill.style.background = pressBar > 5.5
+      ? "linear-gradient(90deg, #f97316, #ef4444)"
+      : "linear-gradient(90deg, #0284c7, #38bdf8)";
+
+    phaseDot.style.background = accentCol;
+    phaseDot.style.boxShadow = `0 0 10px ${accentCol}`;
+    phaseText.textContent = phaseStr;
+  }
+
+  // Expose deterministic scrubber for automated frame checks / capture
+  window.renderFrame = renderFrame;
+
+  const params = new URLSearchParams(window.location.search);
+  const fixedT = params.get("t");
+
+  if (fixedT !== null && !Number.isNaN(parseFloat(fixedT))) {
+    renderFrame(parseFloat(fixedT));
+  } else {
+    let startTime = null;
+    let rafId = null;
+
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = (now - startTime) / 1000;
+      renderFrame(elapsed);
+      if (elapsed < DURATION) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        renderFrame(DURATION);
+        rafId = null;
+      }
+    }
+
+    function restart() {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      startTime = null;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // Auto-play immediately when opened
+    restart();
+
+    // Optional keyboard replay (invisible UI so screen recordings stay spotless)
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "KeyR" || e.code === "Space") {
+        e.preventDefault();
+        restart();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

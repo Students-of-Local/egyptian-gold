@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autumn Open Evening, Saturday 16 October 2027 | Fernhill Community Observatory</title>
+<meta name="description" content="Fernhill Community Observatory autumn open evening, Saturday 16 October 2027, 18:30 to 22:30. Free entry. Dome tours need a reserved place.">
+<style>
+  :root {
+    --sky: #0d1226;
+    --panel: #171e3a;
+    --line: #333d66;
+    --text: #f1eee6;
+    --muted: #b9bfd6;
+    --gold: #f2c46d;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--sky);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; font-weight: 600; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4.75rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 1.25rem; }
+  h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+  p { margin: 0 0 .75rem; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--gold); text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  section, header { scroll-margin-top: 1rem; }
+
+  .skip { position: absolute; left: 1rem; top: -5rem; background: var(--gold); color: var(--sky); padding: .5rem 1rem; z-index: 2; }
+  .skip:focus { top: 1rem; }
+
+  /* Header */
+  header { padding: 2rem 0 2.5rem; }
+  .org { color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+  .hero { display: grid; gap: 1.5rem; align-items: center; }
+  .saturn { width: min(100%, 15rem); height: auto; justify-self: center; order: -1; }
+  .when { font-size: 1.3rem; margin: 1.25rem 0 .25rem; }
+  .where { color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  nav a {
+    display: inline-block; padding: .55rem 1rem; border: 1px solid var(--line);
+    border-radius: 99px; color: var(--text); text-decoration: none;
+  }
+  nav a:hover { border-color: var(--gold); }
+
+  /* Key answers */
+  .facts { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .facts li { background: var(--panel); border-radius: .75rem; padding: 1.15rem 1.25rem; border-top: 3px solid var(--gold); }
+  .facts h2 { font-size: 1rem; font-family: inherit; color: var(--muted); font-weight: 500; margin: 0 0 .35rem; }
+  .facts strong { display: block; font: 600 1.35rem/1.25 var(--serif); margin-bottom: .4rem; }
+  .facts p { font-size: .95rem; }
+
+  section { padding: 3.5rem 0 0; }
+
+  /* Programme */
+  .programme { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .programme li {
+    display: grid; grid-template-columns: 4.25rem 1fr; gap: .25rem 1rem;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--line);
+  }
+  .programme time { font: 600 1.3rem/1.35 var(--serif); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .programme h3 { margin-bottom: .2rem; }
+  .programme p { color: var(--muted); margin: 0; }
+  .tag {
+    display: inline-block; margin-top: .5rem; padding: .1rem .65rem; border-radius: 99px;
+    font-size: .85rem; border: 1px solid var(--line);
+  }
+  .tag.book { background: var(--gold); border-color: var(--gold); color: var(--sky); font-weight: 600; }
+  .note { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--panel); border-radius: .75rem; }
+
+  /* Booking */
+  .booking { background: var(--text); color: var(--sky); border-radius: 1rem; padding: 1.5rem; }
+  .booking a { color: var(--sky); }
+  .booking a:focus-visible { outline-color: #7a4f00; }
+  .button {
+    display: inline-block; margin: .5rem 0 1rem; padding: .8rem 1.25rem; border-radius: .5rem;
+    background: var(--sky); font-weight: 600; text-decoration: none;
+  }
+  .booking .button { color: var(--text); }
+  .email { font-weight: 600; overflow-wrap: anywhere; }
+
+  .cols { display: grid; gap: 1rem; }
+  .card { background: var(--panel); border-radius: .75rem; padding: 1.25rem 1.5rem; }
+  .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: .35rem; }
+  address { font-style: normal; font-size: 1.2rem; margin-bottom: 1.25rem; }
+
+  footer { margin-top: 4rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+  @media (min-width: 40rem) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .cols { grid-template-columns: 1fr 1fr; }
+    .programme li { grid-template-columns: 6rem 1fr auto; align-items: start; }
+    .programme .tag { margin-top: .15rem; }
+    .booking { padding: 2.25rem; }
+  }
+  @media (min-width: 60rem) {
+    header { padding-top: 2.5rem; }
+    .hero { grid-template-columns: 1.5fr 1fr; gap: 3rem; }
+    .saturn { width: 100%; max-width: 22rem; order: 0; }
+    .facts { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="wrap">
+  <p class="org">Fernhill Community Observatory</p>
+  <div class="hero">
+    <div>
+      <h1>Autumn Open Evening</h1>
+      <p class="when"><strong><time datetime="2027-10-16">Saturday 16 October 2027</time>, 18:30 to 22:30</strong></p>
+      <p class="where">Fernhill Lane, at the top of the hill past the reservoir</p>
+      <nav aria-label="On this page">
+        <a href="#programme">Programme</a>
+        <a href="#tours">Book a dome tour</a>
+        <a href="#access">Access</a>
+        <a href="#travel">Parking and what to bring</a>
+      </nav>
+    </div>
+    <svg class="saturn" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+      <g fill="#f1eee6">
+        <circle cx="30" cy="38" r="2"/><circle cx="280" cy="30" r="1.5"/><circle cx="300" cy="170" r="2"/>
+        <circle cx="52" cy="198" r="1.5"/><circle cx="238" cy="216" r="1"/><circle cx="108" cy="20" r="1"/>
+      </g>
+      <g transform="rotate(-18 160 120)" fill="none">
+        <path d="M20 120 A140 42 0 0 1 300 120" stroke="#b9975c" stroke-width="12"/>
+        <circle cx="160" cy="120" r="68" fill="#f2c46d"/>
+        <path d="M97 95 Q160 118 223 95 M93 138 Q160 164 227 138" stroke="#c99a4b" stroke-width="7"/>
+        <path d="M20 120 A140 42 0 0 0 300 120" stroke="#e6d2a6" stroke-width="12"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <ul class="facts" aria-label="At a glance">
+    <li>
+      <h2>When to arrive</h2>
+      <strong>Doors open 18:30</strong>
+      <p>The talk starts at 19:00. The evening ends at 22:30.</p>
+    </li>
+    <li>
+      <h2>Do I need a ticket?</h2>
+      <strong>Not for entry or the talk</strong>
+      <p>Both are free. Dome tours are free too, but you must <a href="#tours">reserve a place by email</a>.</p>
+    </li>
+    <li>
+      <h2>Can I get around?</h2>
+      <strong>Yes, except steps to the dome</strong>
+      <p>The lecture room, lawn and toilets are step free. The dome is up 14 steps, with <a href="#access">no lift</a>.</p>
+    </li>
+    <li>
+      <h2>What if it’s cloudy?</h2>
+      <strong>Talk and tours still run</strong>
+      <p>Viewing through the lawn telescopes happens only if the sky is clear.</p>
+    </li>
+  </ul>
+
+  <section id="programme" aria-labelledby="programme-h">
+    <h2 id="programme-h">What happens during the evening</h2>
+    <ol class="programme">
+      <li>
+        <time datetime="18:30">18:30</time>
+        <div><h3>Doors open</h3><p>Telescopes are set up on the lawn.</p></div>
+      </li>
+      <li>
+        <time datetime="19:00">19:00</time>
+        <div><h3>Talk: “Saturn at opposition”</h3><p>In the lecture room, 40 minutes.</p></div>
+        <div style="grid-column-end:-1"><span class="tag">No ticket needed</span></div>
+      </li>
+      <li>
+        <time datetime="20:00">20:00</time>
+        <div><h3>Open viewing begins</h3><p>Lawn telescopes, 20:00 to 22:30, if the sky is clear.</p></div>
+        <div style="grid-column-end:-1"><span class="tag">No booking</span></div>
+      </li>
+      <li>
+        <time datetime="20:00">20:00</time>
+        <div><h3>Dome tour 1</h3><p>Up to 12 people. 14 steps to the dome.</p></div>
+        <div style="grid-column-end:-1"><span class="tag book">Reserve a place</span></div>
+      </li>
+      <li>
+        <time datetime="20:45">20:45</time>
+        <div><h3>Dome tour 2</h3><p>Up to 12 people. 14 steps to the dome.</p></div>
+        <div style="grid-column-end:-1"><span class="tag book">Reserve a place</span></div>
+      </li>
+      <li>
+        <time datetime="21:30">21:30</time>
+        <div><h3>Dome tour 3</h3><p>Up to 12 people. 14 steps to the dome.</p></div>
+        <div style="grid-column-end:-1"><span class="tag book">Reserve a place</span></div>
+      </li>
+      <li>
+        <time datetime="22:30">22:30</time>
+        <div><h3>Evening ends</h3></div>
+      </li>
+    </ol>
+    <p class="note"><strong>Cloudy sky:</strong> the talk and dome tours still run. There is lawn viewing only if the sky is clear.</p>
+  </section>
+
+  <section id="tours" aria-labelledby="tours-h">
+    <div class="booking">
+      <h2 id="tours-h">Reserve a dome tour place</h2>
+      <p>Tours are free and start at <strong>20:00, 20:45 and 21:30</strong>. Each takes at most 12 people, and you need a place reserved by email.</p>
+      <a class="button" href="mailto:tours@fernhillobservatory.example?subject=Dome%20tour%20place%2C%2016%20October%202027&amp;body=Preferred%20tour%20time%20(20%3A00%2C%2020%3A45%20or%2021%3A30)%3A%0ANumber%20of%20places%3A%0A">Email to reserve a place</a>
+      <p>Or write to <a class="email" href="mailto:tours@fernhillobservatory.example">tours@fernhillobservatory.example</a>. Say which tour you would like and how many places you need.</p>
+      <p>The dome is up 14 steps and has no lift.</p>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="access-h">
+    <h2 id="access-h">Access and families</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Step free</h3>
+        <ul>
+          <li>Lecture room</li>
+          <li>Lawn</li>
+          <li>Toilets</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not step free</h3>
+        <p>The dome is up <strong>14 steps</strong> and has <strong>no lift</strong>.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Children are welcome with an adult.</strong></p>
+  </section>
+
+  <section id="travel" aria-labelledby="travel-h">
+    <h2 id="travel-h">Getting here and what to bring</h2>
+    <address>Fernhill Community Observatory<br>Fernhill Lane, at the top of the hill past the reservoir</address>
+    <div class="cols">
+      <div class="card">
+        <h3>Parking</h3>
+        <p>There are 30 free spaces on site.</p>
+        <p>When they are full, park at the reservoir car park. From there it is a <strong>10 minute walk up an unlit lane</strong>.</p>
+        <p>If steps, slopes or walking in the dark are difficult for you, bear this walk in mind when planning your arrival.</p>
+      </div>
+      <div class="card">
+        <h3>Bring</h3>
+        <ul>
+          <li>A torch, a red one if you have it</li>
+          <li>Warm clothes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Fernhill Community Observatory · Autumn Open Evening · Saturday 16 October 2027, 18:30 to 22:30</div>
+</footer>
+</body>
+</html>

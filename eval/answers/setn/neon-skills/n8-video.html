@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple vs. Compound Interest: $1,000 at 7% for 30 Years</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050811;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 72% 28%, #13203A 0%, #0B1220 58%, #070C17 100%);
+    transform-origin: center center;
+    user-select: none;
+  }
+  svg#scene {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Title overlay */
+  #title-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 96px 176px 96px;
+    background: rgba(7, 12, 23, 0.88);
+    text-align: center;
+    pointer-events: none;
+  }
+  .title-headline {
+    font-size: 124px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -2px;
+    color: #F8FAFC;
+    margin-bottom: 28px;
+  }
+  .title-headline .c-simple { color: #38BDF8; }
+  .title-headline .c-vs { color: #94A3B8; font-weight: 600; }
+  .title-headline .c-compound { color: #34D399; }
+  .title-promise {
+    font-size: 56px;
+    font-weight: 500;
+    color: #E2E8F0;
+    margin-bottom: 52px;
+    letter-spacing: -0.5px;
+  }
+  .title-steps {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    justify-content: center;
+  }
+  .title-pill {
+    font-size: 40px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 999px;
+    border: 3px solid currentColor;
+    background: rgba(15, 23, 42, 0.9);
+  }
+  .pill-1 { color: #FBBF24; }
+  .pill-2 { color: #34D399; }
+  .pill-3 { color: #C084FC; }
+
+  /* Caption band */
+  #caption-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 760px;
+    height: 224px;
+    background: rgba(11, 18, 32, 0.96);
+    border-top: 4px solid #334155;
+    pointer-events: none;
+  }
+  .cap-slot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .cap-step {
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+  }
+  .cap-main {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #F8FAFC;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+  }
+  .cap-detail {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.18;
+    color: #CBD5E1;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.06"/>
+        </linearGradient>
+        <linearGradient id="gapGradPayoff" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C084FC" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0.14"/>
+        </linearGradient>
+        <linearGradient id="simpleBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7DD3FC"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+        <linearGradient id="compBonusGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6EE7B7"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glowViolet" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Subtle chart gridlines (always visible to ground the continuous world) -->
+      <g id="chart-grid">
+        <line x1="276" y1="204" x2="1824" y2="204" stroke="#1E293B" stroke-width="2"/>
+        <line x1="276" y1="324" x2="1824" y2="324" stroke="#1E293B" stroke-width="2"/>
+        <line x1="276" y1="444" x2="1824" y2="444" stroke="#1E293B" stroke-width="2"/>
+        <line x1="276" y1="564" x2="1824" y2="564" stroke="#1E293B" stroke-width="2"/>
+        <line x1="276" y1="684" x2="1824" y2="684" stroke="#475569" stroke-width="3"/>
+
+        <!-- Vertical minor & major gridlines (Yr 0=276, Yr 10=636, Yr 20=996, Yr 30=1356) -->
+        <line x1="276" y1="204" x2="276" y2="684" stroke="#475569" stroke-width="3"/>
+        <line x1="456" y1="204" x2="456" y2="684" stroke="#162033" stroke-width="2" stroke-dasharray="6 8"/>
+        <line x1="636" y1="204" x2="636" y2="684" stroke="#1E293B" stroke-width="2"/>
+        <line x1="816" y1="204" x2="816" y2="684" stroke="#162033" stroke-width="2" stroke-dasharray="6 8"/>
+        <line x1="996" y1="204" x2="996" y2="684" stroke="#1E293B" stroke-width="2"/>
+        <line x1="1176" y1="204" x2="1176" y2="684" stroke="#162033" stroke-width="2" stroke-dasharray="6 8"/>
+        <line x1="1356" y1="204" x2="1356" y2="684" stroke="#334155" stroke-width="2"/>
+
+        <!-- $1,000 Principal baseline across chart and bars -->
+        <line x1="276" y1="624" x2="1824" y2="624" stroke="#64748B" stroke-width="2" stroke-dasharray="10 8"/>
+      </g>
+
+      <!-- Ghost preview curves behind title only -->
+      <g id="title-ghost-curves" opacity="0.28">
+        <path id="ghost-simple" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+        <path id="ghost-compound" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Main Scene HUD & Labels (hidden while Title is showing) -->
+      <g id="scene-content" opacity="0">
+
+        <!-- Top Step Strip + Running Year Readout (y = 96..164) -->
+        <g id="top-bar">
+          <!-- Step 1 pill -->
+          <rect id="step-pill-1" x="96" y="98" width="228" height="62" rx="31" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <text id="step-txt-1" x="210" y="142" text-anchor="middle" font-size="38" font-weight="800" fill="#94A3B8">1. Split</text>
+
+          <!-- Step 2 pill -->
+          <rect id="step-pill-2" x="342" y="98" width="292" height="62" rx="31" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <text id="step-txt-2" x="488" y="142" text-anchor="middle" font-size="38" font-weight="800" fill="#94A3B8">2. Snowball</text>
+
+          <!-- Step 3 pill -->
+          <rect id="step-pill-3" x="652" y="98" width="256" height="62" rx="31" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <text id="step-txt-3" x="780" y="142" text-anchor="middle" font-size="38" font-weight="800" fill="#94A3B8">3. Payoff</text>
+
+          <!-- Terms + Live Year Counter -->
+          <text x="1450" y="143" text-anchor="end" font-size="38" font-weight="600" fill="#94A3B8">$1,000 at 7%/yr</text>
+          <rect x="1484" y="98" width="340" height="62" rx="14" fill="#131F35" stroke="#334155" stroke-width="3"/>
+          <text id="year-counter" class="tnum" x="1654" y="143" text-anchor="middle" font-size="42" font-weight="800" fill="#F8FAFC">YEAR 0 / 30</text>
+        </g>
+
+        <!-- Y-Axis Labels (40px, right-aligned at x = 256) -->
+        <g id="y-axis-labels" class="tnum" font-size="40" font-weight="700" fill="#CBD5E1" text-anchor="end">
+          <text x="258" y="218">$8,000</text>
+          <text x="258" y="338">$6,000</text>
+          <text x="258" y="458">$4,000</text>
+          <text x="258" y="578">$2,000</text>
+          <text x="258" y="698">$0</text>
+        </g>
+
+        <!-- X-Axis Labels (40px, baseline y = 734) -->
+        <g id="x-axis-labels" class="tnum" font-size="40" font-weight="700" fill="#CBD5E1" text-anchor="middle">
+          <text x="276" y="734">Yr 0</text>
+          <text x="636" y="734">Yr 10</text>
+          <text x="996" y="734">Yr 20</text>
+          <text x="1356" y="734">Yr 30</text>
+        </g>
+
+        <!-- $1,000 Principal Band Label (clear of Year 2 glow ring) -->
+        <text x="404" y="668" font-size="36" font-weight="700" fill="#94A3B8">$1,000 Principal</text>
+
+        <!-- Shaded Area Between Curves -->
+        <path id="gap-area" d="" fill="url(#gapGrad)"/>
+
+        <!-- Animated Particles Layer (interest flow coins/dots) -->
+        <g id="particles-layer"></g>
+
+        <!-- Simple & Compound Curves -->
+        <path id="simple-curve" d="" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="compound-curve" d="" fill="none" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowGreen)"/>
+
+        <!-- Horizontal Dashed Connectors from Curve Tips to Live Side-by-Side Bars -->
+        <line id="conn-simple" x1="276" y1="624" x2="1486" y2="624" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8" opacity="0.55"/>
+        <line id="conn-compound" x1="276" y1="624" x2="1674" y2="624" stroke="#34D399" stroke-width="3" stroke-dasharray="8 8" opacity="0.55"/>
+
+        <!-- Direct On-Curve Labels (appear once curves pass Year 21) -->
+        <g id="curve-labels">
+          <text id="label-curve-compound" x="1014" y="290" font-size="40" font-weight="800" fill="#34D399" opacity="0">Compound</text>
+          <text id="label-curve-simple" x="1064" y="592" font-size="40" font-weight="800" fill="#38BDF8" opacity="0">Simple</text>
+        </g>
+
+        <!-- Moving Curve Heads + Direction Arrows -->
+        <g id="simple-head" transform="translate(276, 624)">
+          <circle r="11" fill="#38BDF8" stroke="#0B1220" stroke-width="4"/>
+          <g id="simple-arrow" opacity="0">
+            <polygon points="18,0 2,-11 6,0 2,11" fill="#7DD3FC"/>
+          </g>
+        </g>
+        <g id="compound-head" transform="translate(276, 624)">
+          <circle r="12" fill="#34D399" stroke="#0B1220" stroke-width="4"/>
+          <g id="compound-arrow" opacity="0">
+            <polygon points="20,0 2,-12 7,0 2,12" fill="#6EE7B7"/>
+          </g>
+        </g>
+
+        <!-- Side-by-Side Live Balance Towers (x = 1486..1778, sharing exact $0..$8,000 scale) -->
+        <g id="balance-towers">
+          <!-- Simple Tower (x = 1486..1590, center 1538) -->
+          <rect id="bar-simple-principal" x="1486" y="624" width="104" height="60" rx="4" fill="#334155" stroke="#64748B" stroke-width="2"/>
+          <rect id="bar-simple-interest" x="1486" y="624" width="104" height="0" rx="4" fill="url(#simpleBarGrad)"/>
+          <!-- Upward motion arrow beside Simple tower -->
+          <g id="bar-simple-arrow" opacity="0">
+            <path d="M 1538 0 L 1524 20 L 1533 20 L 1533 36 L 1543 36 L 1543 20 L 1552 20 Z" fill="#7DD3FC"/>
+          </g>
+          <text id="val-simple" class="tnum" x="1538" y="606" text-anchor="middle" font-size="40" font-weight="800" fill="#7DD3FC">$1,000</text>
+          <text x="1538" y="734" text-anchor="middle" font-size="40" font-weight="800" fill="#38BDF8">Simple</text>
+
+          <!-- Compound Tower (x = 1674..1778, center 1726) -->
+          <rect id="bar-comp-principal" x="1674" y="624" width="104" height="60" rx="4" fill="#334155" stroke="#64748B" stroke-width="2"/>
+          <rect id="bar-comp-baseint" x="1674" y="624" width="104" height="0" rx="2" fill="#0284C7" opacity="0.65"/>
+          <rect id="bar-comp-bonus" x="1674" y="624" width="104" height="0" rx="4" fill="url(#compBonusGrad)"/>
+          <!-- Upward motion arrow beside Compound tower -->
+          <g id="bar-comp-arrow" opacity="0">
+            <path d="M 1726 0 L 1712 20 L 1721 20 L 1721 36 L 1731 36 L 1731 20 L 1740 20 Z" fill="#6EE7B7"/>
+          </g>
+          <text id="val-compound" class="tnum" x="1726" y="606" text-anchor="middle" font-size="40" font-weight="800" fill="#6EE7B7">$1,000</text>
+          <text x="1726" y="734" text-anchor="middle" font-size="40" font-weight="800" fill="#34D399">Compound</text>
+        </g>
+
+        <!-- Upper-Left Mechanism Panel: Reinvest Switches & Live Annual Interest (Beats 1 & 2, x = 304..1004, y = 212..424) -->
+        <g id="mechanism-panel" opacity="0">
+          <rect x="304" y="212" width="700" height="212" rx="20" fill="rgba(15, 23, 42, 0.92)" stroke="#334155" stroke-width="3"/>
+
+          <!-- Row 1: Simple Reinvest Switch (always OFF) -->
+          <text x="332" y="290" font-size="38" font-weight="800" fill="#38BDF8">Simple</text>
+          <rect x="564" y="248" width="120" height="54" rx="27" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <circle cx="592" cy="275" r="21" fill="#64748B"/>
+          <text x="704" y="289" font-size="38" font-weight="800" fill="#94A3B8">OFF</text>
+          <text id="rate-simple" class="tnum" x="978" y="289" text-anchor="end" font-size="40" font-weight="800" fill="#7DD3FC">+$70/yr</text>
+
+          <!-- Divider -->
+          <line x1="332" y1="319" x2="978" y2="319" stroke="#1E293B" stroke-width="2"/>
+
+          <!-- Row 2: Compound Reinvest Switch (slides 64px from OFF to ON after Year 1) -->
+          <text x="332" y="388" font-size="38" font-weight="800" fill="#34D399">Compound</text>
+          <rect id="comp-switch-track" x="564" y="346" width="120" height="54" rx="27" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <circle id="comp-switch-knob" cx="592" cy="373" r="21" fill="#64748B"/>
+          <text id="comp-switch-state" x="704" y="387" font-size="38" font-weight="800" fill="#94A3B8">OFF</text>
+          <text id="rate-compound" class="tnum" x="978" y="387" text-anchor="end" font-size="40" font-weight="800" fill="#6EE7B7">+$70/yr</text>
+        </g>
+
+        <!-- Year 2 Split Callout (Key Instant Marker, persists once triggered!) -->
+        <g id="year2-callout" opacity="0">
+          <!-- Vertical marker stem to Year 2 point (x=348, y=615) -->
+          <line x1="348" y1="534" x2="348" y2="612" stroke="#FBBF24" stroke-width="5"/>
+          <!-- Glowing ring around Year 2 split point -->
+          <circle id="year2-ring" cx="348" cy="615" r="22" fill="none" stroke="#FBBF24" stroke-width="5" filter="url(#glowAmber)"/>
+          <rect x="304" y="454" width="416" height="80" rx="16" fill="rgba(30, 22, 8, 0.96)" stroke="#FBBF24" stroke-width="4"/>
+          <text x="512" y="508" text-anchor="middle" font-size="40" font-weight="800" fill="#FDE68A">Yr 2: +$4.90 extra</text>
+        </g>
+
+        <!-- Year 30 Payoff Gap Bracket & Bonus Callout (Beat 3) -->
+        <g id="payoff-gap-group" opacity="0">
+          <!-- Vertical violet bracket between Simple ($3,100, y=498) and Compound ($7,612, y=227) at x=1406 -->
+          <line id="gap-bracket-glow" x1="1406" y1="498" x2="1406" y2="227" stroke="#C084FC" stroke-width="14" stroke-opacity="0.28" stroke-linecap="round"/>
+          <line id="gap-bracket-line" x1="1406" y1="498" x2="1406" y2="227" stroke="#C084FC" stroke-width="6" stroke-linecap="round"/>
+          <line x1="1388" y1="227" x2="1424" y2="227" stroke="#C084FC" stroke-width="5"/>
+          <line x1="1388" y1="498" x2="1424" y2="498" stroke="#C084FC" stroke-width="5"/>
+          <!-- Arrowheads on bracket -->
+          <polygon id="gap-arrow-top" points="1406,227 1394,250 1418,250" fill="#E9D5FF"/>
+          <polygon points="1406,498 1394,475 1418,475" fill="#E9D5FF"/>
+
+          <!-- Gap Bonus Pill placed cleanly inside the open area between curves (x=1140..1344, y=406..482) -->
+          <rect x="1140" y="406" width="204" height="76" rx="16" fill="rgba(36, 16, 56, 0.96)" stroke="#C084FC" stroke-width="4"/>
+          <text class="tnum" x="1242" y="459" text-anchor="middle" font-size="42" font-weight="800" fill="#F3E8FF">+$4,512</text>
+        </g>
+
+        <!-- Beat 3 Payoff & Recap Panel in upper-left open chart space (x = 304..968, y = 210..428) -->
+        <g id="recap-panel" opacity="0">
+          <rect x="304" y="210" width="664" height="218" rx="20" fill="rgba(26, 15, 44, 0.95)" stroke="#C084FC" stroke-width="4"/>
+          <text class="tnum" x="334" y="274" font-size="48" font-weight="800" fill="#F3E8FF">+$4,512 Compound Bonus</text>
+          <text class="tnum" x="334" y="330" font-size="40" font-weight="700" fill="#CBD5E1">$7,612 vs. $3,100 in 30 yrs</text>
+          <!-- Recap steps in exact order -->
+          <text x="334" y="396" font-size="36" font-weight="800" fill="#FBBF24">1. Split</text>
+          <text x="466" y="396" font-size="36" font-weight="700" fill="#94A3B8">&gt;</text>
+          <text x="502" y="396" font-size="36" font-weight="800" fill="#34D399">2. Snowball</text>
+          <text x="720" y="396" font-size="36" font-weight="700" fill="#94A3B8">&gt;</text>
+          <text x="756" y="396" font-size="36" font-weight="800" fill="#C084FC">3. Payoff</text>
+        </g>
+
+      </g>
+    </svg>
+
+    <!-- Bottom Caption Band (hidden during title, always shows a readable caption afterward) -->
+    <div id="caption-band" style="opacity:0">
+      <div id="cap-1" class="cap-slot" style="opacity:0">
+        <div class="cap-step" style="color:#FBBF24">1. The Split</div>
+        <div class="cap-main">Simple pays $70 yearly; compound reinvests after Year 1.</div>
+        <div class="cap-detail">At Year 2, Year 1's $70 earns $4.90 extra, starting the gap.</div>
+      </div>
+      <div id="cap-2" class="cap-slot" style="opacity:0">
+        <div class="cap-step" style="color:#34D399">2. The Snowball</div>
+        <div class="cap-main">Simple climbs flat while compound snowballs each year.</div>
+        <div class="cap-detail">In Year 30 alone, compound earns $498 versus simple's flat $70.</div>
+      </div>
+      <div id="cap-3" class="cap-slot" style="opacity:0">
+        <div class="cap-step" style="color:#C084FC">3. Year 30 Payoff</div>
+        <div class="cap-main">Compound ends at $7,612, beating simple by $4,512.</div>
+        <div class="cap-detail">Same $1,000 at 7% annually: $2,100 simple gain vs. $6,612 compound gain.</div>
+      </div>
+    </div>
+
+    <!-- Opening Title Beat (0.0s to 3.3s) -->
+    <div id="title-layer">
+      <div class="title-headline">
+        <span class="c-simple">Simple</span> <span class="c-vs">vs.</span><br>
+        <span class="c-compound">Compound</span> Interest
+      </div>
+      <div class="title-promise">$1,000 at 7% for 30 years.</div>
+      <div class="title-steps">
+        <div class="title-pill pill-1">1. Split</div>
+        <div class="title-pill pill-2">2. Snowball</div>
+        <div class="title-pill pill-3">3. Payoff</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DUR = 20;
+  const P = 1000;
+  const RATE = 0.07;
+  const MAX_YRS = 30;
+
+  // Plot geometry (matches SVG)
+  const X0 = 276;
+  const X1 = 1356;
+  const Y0 = 684; // $0
+  const Y1 = 204; // $8,000
+  const MAX_VAL = 8000;
+
+  const xOfYear = (yr) => X0 + (yr / MAX_YRS) * (X1 - X0);
+  const yOfVal = (val) => Y0 - (val / MAX_VAL) * (Y0 - Y1);
+  const simpleVal = (yr) => P * (1 + RATE * yr);
+  const compVal = (yr) => P * Math.pow(1 + RATE, yr);
+  const compAnnualGain = (yr) => {
+    if (yr <= 1) return 70;
+    const prevYr = Math.max(0, Math.floor(yr) - 1);
+    return P * Math.pow(1 + RATE, prevYr) * RATE;
+  };
+
+  // Easing helpers
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const prog = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  // cubic-bezier(.2,.8,.2,1) approximation for smooth ease-out
+  const easeOut = (u) => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
+  const easeIn = (u) => Math.pow(clamp(u, 0, 1), 2.2);
+  const easeInOut = (u) => {
+    const x = clamp(u, 0, 1);
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  };
+  const fmtDollar = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+  // Stage scaling to fit any viewport cleanly
+  const stage = document.getElementById("stage");
+  function fitStage() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  window.addEventListener("resize", fitStage);
+  fitStage();
+
+  // Build static ghost curves for title background
+  function buildPath(fn, maxYr, steps) {
+    let d = "";
+    const n = Math.max(1, steps);
+    for (let i = 0; i <= n; i++) {
+      const yr = (i / n) * maxYr;
+      const x = xOfYear(yr).toFixed(1);
+      const y = yOfVal(fn(yr)).toFixed(1);
+      d += (i === 0 ? "M" : "L") + x + "," + y;
+    }
+    return d;
+  }
+  function buildGapPath(maxYr, steps) {
+    if (maxYr <= 0.05) return "";
+    const n = Math.max(2, steps);
+    let d = "";
+    for (let i = 0; i <= n; i++) {
+      const yr = (i / n) * maxYr;
+      const x = xOfYear(yr).toFixed(1);
+      const y = yOfVal(compVal(yr)).toFixed(1);
+      d += (i === 0 ? "M" : "L") + x + "," + y;
+    }
+    for (let i = n; i >= 0; i--) {
+      const yr = (i / n) * maxYr;
+      const x = xOfYear(yr).toFixed(1);
+      const y = yOfVal(simpleVal(yr)).toFixed(1);
+      d += "L" + x + "," + y;
+    }
+    return d + "Z";
+  }
+
+  document.getElementById("ghost-simple").setAttribute("d", buildPath(simpleVal, 30, 60));
+  document.getElementById("ghost-compound").setAttribute("d", buildPath(compVal, 30, 90));
+
+  // Pre-create particle circles for zero-allocation deterministic rendering
+  const particlesLayer = document.getElementById("particles-layer");
+  const simpleParticles = [];
+  const compParticles = [];
+  const splitParticles = [];
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  for (let i = 0; i < 6; i++) {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("r", "7");
+    c.setAttribute("fill", "#38BDF8");
+    c.setAttribute("opacity", "0");
+    particlesLayer.appendChild(c);
+    simpleParticles.push(c);
+  }
+  for (let i = 0; i < 12; i++) {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("r", i % 2 === 0 ? "9" : "7");
+    c.setAttribute("fill", "#34D399");
+    c.setAttribute("opacity", "0");
+    particlesLayer.appendChild(c);
+    compParticles.push(c);
+  }
+  for (let i = 0; i < 5; i++) {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("r", "8");
+    c.setAttribute("fill", "#FBBF24");
+    c.setAttribute("opacity", "0");
+    particlesLayer.appendChild(c);
+    splitParticles.push(c);
+  }
+
+  // DOM references
+  const titleLayer = document.getElementById("title-layer");
+  const titleGhost = document.getElementById("title-ghost-curves");
+  const sceneContent = document.getElementById("scene-content");
+  const captionBand = document.getElementById("caption-band");
+  const cap1 = document.getElementById("cap-1");
+  const cap2 = document.getElementById("cap-2");
+  const cap3 = document.getElementById("cap-3");
+
+  const stepPills = [
+    { rect: document.getElementById("step-pill-1"), txt: document.getElementById("step-txt-1"), color: "#FBBF24", bg: "rgba(251,191,36,0.18)" },
+    { rect: document.getElementById("step-pill-2"), txt: document.getElementById("step-txt-2"), color: "#34D399", bg: "rgba(52,211,153,0.18)" },
+    { rect: document.getElementById("step-pill-3"), txt: document.getElementById("step-txt-3"), color: "#C084FC", bg: "rgba(192,132,252,0.22)" },
+  ];
+
+  const yearCounter = document.getElementById("year-counter");
+  const simpleCurve = document.getElementById("simple-curve");
+  const compCurve = document.getElementById("compound-curve");
+  const gapArea = document.getElementById("gap-area");
+  const connSimple = document.getElementById("conn-simple");
+  const connComp = document.getElementById("conn-compound");
+  const simpleHead = document.getElementById("simple-head");
+  const compHead = document.getElementById("compound-head");
+  const simpleArrow = document.getElementById("simple-arrow");
+  const compArrow = document.getElementById("compound-arrow");
+
+  const barSimpleInt = document.getElementById("bar-simple-interest");
+  const barCompBase = document.getElementById("bar-comp-baseint");
+  const barCompBonus = document.getElementById("bar-comp-bonus");
+  const barSimpleArrow = document.getElementById("bar-simple-arrow");
+  const barCompArrow = document.getElementById("bar-comp-arrow");
+  const valSimple = document.getElementById("val-simple");
+  const valComp = document.getElementById("val-compound");
+
+  const labelCurveSimple = document.getElementById("label-curve-simple");
+  const labelCurveComp = document.getElementById("label-curve-compound");
+
+  const mechPanel = document.getElementById("mechanism-panel");
+  const compSwitchTrack = document.getElementById("comp-switch-track");
+  const compSwitchKnob = document.getElementById("comp-switch-knob");
+  const compSwitchState = document.getElementById("comp-switch-state");
+  const rateSimple = document.getElementById("rate-simple");
+  const rateComp = document.getElementById("rate-compound");
+
+  const year2Callout = document.getElementById("year2-callout");
+  const year2Ring = document.getElementById("year2-ring");
+  const payoffGapGroup = document.getElementById("payoff-gap-group");
+  const gapBracketGlow = document.getElementById("gap-bracket-glow");
+  const gapBracketLine = document.getElementById("gap-bracket-line");
+  const recapPanel = document.getElementById("recap-panel");
+
+  function setStepHighlight(activeIdx) {
+    stepPills.forEach((p, idx) => {
+      const on = idx === activeIdx;
+      p.rect.setAttribute("fill", on ? p.bg : "#131F35");
+      p.rect.setAttribute("stroke", on ? p.color : "#334155");
+      p.txt.setAttribute("fill", on ? p.color : "#64748B");
+    });
+    const borderColors = ["#FBBF24", "#34D399", "#C084FC"];
+    captionBand.style.borderTopColor = borderColors[activeIdx] || "#334155";
+  }
+
+  function render(rawT) {
+    const t = clamp(rawT, 0, DUR);
+
+    // 1. Title beat (0.00 -> 3.05 full, exits cleanly 3.05 -> 3.30)
+    const titleExit = easeIn(prog(t, 3.05, 3.30));
+    const titleOp = 1 - titleExit;
+    titleLayer.style.opacity = titleOp.toFixed(3);
+    titleLayer.style.transform = `translateY(${(-28 * titleExit).toFixed(1)}px)`;
+    titleGhost.setAttribute("opacity", (0.28 * titleOp).toFixed(3));
+
+    // 2. Scene labels/readouts stay hidden while title shows; enter cleanly 3.30 -> 3.70
+    const sceneOp = easeOut(prog(t, 3.30, 3.70));
+    sceneContent.setAttribute("opacity", sceneOp.toFixed(3));
+    // Caption band enters in bottom strip (below title) 3.15 -> 3.55 so no empty frame occurs
+    captionBand.style.opacity = easeOut(prog(t, 3.15, 3.55)).toFixed(3);
+
+    // 3. Active beat & captions (no empty frames, crisp non-overlapping handoffs)
+    // Beat 1: cap1 in 3.15-3.55, out 8.70-8.95
+    // Beat 2: cap2 in 8.85-9.25, out 14.45-14.70
+    // Beat 3: cap3 in 14.60-15.00, holds to 20.00
+    const c1In = easeOut(prog(t, 3.15, 3.55));
+    const c1Out = easeIn(prog(t, 8.70, 8.95));
+    const c1Op = c1In * (1 - c1Out);
+    const c1Y = (1 - c1In) * 28 - c1Out * 24;
+    cap1.style.opacity = c1Op.toFixed(3);
+    cap1.style.transform = `translateY(${c1Y.toFixed(1)}px)`;
+
+    const c2In = easeOut(prog(t, 8.85, 9.25));
+    const c2Out = easeIn(prog(t, 14.45, 14.70));
+    const c2Op = c2In * (1 - c2Out);
+    const c2Y = (1 - c2In) * 28 - c2Out * 24;
+    cap2.style.opacity = c2Op.toFixed(3);
+    cap2.style.transform = `translateY(${c2Y.toFixed(1)}px)`;
+
+    const c3In = easeOut(prog(t, 14.60, 15.00));
+    const c3Op = c3In;
+    const c3Y = (1 - c3In) * 28;
+    cap3.style.opacity = c3Op.toFixed(3);
+    cap3.style.transform = `translateY(${c3Y.toFixed(1)}px)`;
+
+    const activeStep = t < 8.85 ? 0 : (t < 14.60 ? 1 : 2);
+    setStepHighlight(activeStep);
+
+    // 4. Simulation Year timeline (one single variable drives BOTH curves, bars, and readouts)
+    // Beat 1:
+    //   3.55 -> 4.80: Year 0 -> Year 2
+    //   4.80 -> 6.20: KEY INSTANT PAUSE at Year 2 (1.40s completely held!)
+    //   6.20 -> 7.80: Year 2 -> Year 10
+    //   7.80 -> 9.00: Beat 1 end hold at Year 10 (1.20s held!)
+    // Beat 2:
+    //   9.25 -> 13.30: Year 10 -> Year 30 (side-by-side snowball race!)
+    //   13.30 -> 14.75: Beat 2 end hold at Year 30 (1.45s held!)
+    // Beat 3:
+    //   14.75 -> 20.00: Year 30 (payoff & recap; completely still from 16.80 -> 20.00!)
+    let yr = 0;
+    let isMoving = false;
+    if (t < 3.55) {
+      yr = 0;
+    } else if (t < 4.80) {
+      yr = lerp(0, 2, easeInOut(prog(t, 3.55, 4.80)));
+      isMoving = true;
+    } else if (t < 6.20) {
+      yr = 2; // Key instant hold
+      isMoving = false;
+    } else if (t < 7.80) {
+      yr = lerp(2, 10, easeInOut(prog(t, 6.20, 7.80)));
+      isMoving = true;
+    } else if (t < 9.25) {
+      yr = 10; // Beat 1 end hold & transition
+      isMoving = false;
+    } else if (t < 13.30) {
+      yr = lerp(10, 30, easeInOut(prog(t, 9.25, 13.30)));
+      isMoving = true;
+    } else {
+      yr = 30; // Beat 2 end hold & Beat 3 payoff
+      isMoving = false;
+    }
+
+    const sVal = simpleVal(yr);
+    const cVal = compVal(yr);
+    const xTip = xOfYear(yr);
+    const ySimple = yOfVal(sVal);
+    const yComp = yOfVal(cVal);
+
+    yearCounter.textContent = `YEAR ${Math.round(yr)} / 30`;
+
+    // 5. Draw curves & shaded gap area
+    const segs = Math.max(2, Math.ceil(yr * 4));
+    simpleCurve.setAttribute("d", yr > 0.01 ? buildPath(simpleVal, yr, segs) : `M${X0},${yOfVal(P)} L${X0},${yOfVal(P)}`);
+    compCurve.setAttribute("d", yr > 0.01 ? buildPath(compVal, yr, segs) : `M${X0},${yOfVal(P)} L${X0},${yOfVal(P)}`);
+    gapArea.setAttribute("d", buildGapPath(yr, segs));
+    gapArea.setAttribute("fill", t >= 15.0 ? "url(#gapGradPayoff)" : "url(#gapGrad)");
+
+    // Dashed connectors to side-by-side towers
+    connSimple.setAttribute("x1", xTip.toFixed(1));
+    connSimple.setAttribute("y1", ySimple.toFixed(1));
+    connSimple.setAttribute("x2", "1486");
+    connSimple.setAttribute("y2", ySimple.toFixed(1));
+
+    connComp.setAttribute("x1", xTip.toFixed(1));
+    connComp.setAttribute("y1", yComp.toFixed(1));
+    connComp.setAttribute("x2", "1674");
+    connComp.setAttribute("y2", yComp.toFixed(1));
+
+    // Curve heads + tangent directional arrows (shown ONLY while moving)
+    simpleHead.setAttribute("transform", `translate(${xTip.toFixed(1)}, ${ySimple.toFixed(1)})`);
+    compHead.setAttribute("transform", `translate(${xTip.toFixed(1)}, ${yComp.toFixed(1)})`);
+
+    if (isMoving && yr > 0.1) {
+      const eps = 0.2;
+      const dx = xOfYear(yr + eps) - xOfYear(yr);
+      const dyS = yOfVal(simpleVal(yr + eps)) - ySimple;
+      const dyC = yOfVal(compVal(yr + eps)) - yComp;
+      const angS = Math.atan2(dyS, dx) * 180 / Math.PI;
+      const angC = Math.atan2(dyC, dx) * 180 / Math.PI;
+      simpleArrow.setAttribute("opacity", "1");
+      simpleArrow.setAttribute("transform", `rotate(${angS.toFixed(1)})`);
+      compArrow.setAttribute("opacity", "1");
+      compArrow.setAttribute("transform", `rotate(${angC.toFixed(1)})`);
+    } else {
+      simpleArrow.setAttribute("opacity", "0");
+      compArrow.setAttribute("opacity", "0");
+    }
+
+    // 6. Side-by-side Live Balance Towers
+    const yPrincipal = yOfVal(P); // 624
+    const sIntH = Math.max(0, yPrincipal - ySimple);
+    barSimpleInt.setAttribute("y", ySimple.toFixed(1));
+    barSimpleInt.setAttribute("height", sIntH.toFixed(1));
+
+    const cBaseH = sIntH;
+    const cBonusH = Math.max(0, ySimple - yComp);
+    barCompBase.setAttribute("y", ySimple.toFixed(1));
+    barCompBase.setAttribute("height", cBaseH.toFixed(1));
+    barCompBonus.setAttribute("y", yComp.toFixed(1));
+    barCompBonus.setAttribute("height", cBonusH.toFixed(1));
+
+    // Values riding above towers (clamped cleanly below top bar)
+    const valSimpleY = Math.max(206, ySimple - 18);
+    const valCompY = Math.max(206, yComp - 18);
+    valSimple.setAttribute("y", valSimpleY.toFixed(1));
+    valSimple.textContent = fmtDollar(sVal);
+    valComp.setAttribute("y", valCompY.toFixed(1));
+    valComp.textContent = fmtDollar(cVal);
+
+    // Upward motion arrows on towers ONLY while moving
+    if (isMoving && yr > 0.2) {
+      barSimpleArrow.setAttribute("opacity", "0.95");
+      barSimpleArrow.setAttribute("transform", `translate(0, ${(valSimpleY - 82).toFixed(1)})`);
+      barCompArrow.setAttribute("opacity", "0.95");
+      barCompArrow.setAttribute("transform", `translate(0, ${(valCompY - 82).toFixed(1)})`);
+    } else {
+      barSimpleArrow.setAttribute("opacity", "0");
+      barCompArrow.setAttribute("opacity", "0");
+    }
+
+    // On-curve labels fade in cleanly once curves reach Year 21+
+    const curveLblOp = easeOut(prog(yr, 21, 25));
+    labelCurveComp.setAttribute("opacity", curveLblOp.toFixed(3));
+    labelCurveSimple.setAttribute("opacity", curveLblOp.toFixed(3));
+
+    // 7. Mechanism Panel (Reinvest Switch: moves 64px right and changes color at Year 2)
+    // Visible during Beats 1 & 2 (3.30 -> 14.70), hands off cleanly to Recap Panel in Beat 3
+    const mechIn = easeOut(prog(t, 3.30, 3.70));
+    const mechOut = easeIn(prog(t, 14.55, 14.90));
+    mechPanel.setAttribute("opacity", (mechIn * (1 - mechOut)).toFixed(3));
+
+    // Switch slides from OFF (cx=592) to ON (cx=656, +64px) right at Year 2 arrival (4.70 -> 5.05)
+    const sw = easeOut(prog(t, 4.70, 5.05));
+    const knobX = lerp(592, 656, sw);
+    compSwitchKnob.setAttribute("cx", knobX.toFixed(1));
+
+    const isSwOn = sw > 0.5;
+    const isSnowball = t >= 9.00;
+    if (isSwOn) {
+      const swColor = isSnowball ? "#34D399" : "#FBBF24";
+      const swFill = isSnowball ? "rgba(52,211,153,0.22)" : "rgba(251,191,36,0.22)";
+      compSwitchTrack.setAttribute("fill", swFill);
+      compSwitchTrack.setAttribute("stroke", swColor);
+      compSwitchKnob.setAttribute("fill", swColor);
+      compSwitchState.textContent = "ON";
+      compSwitchState.setAttribute("fill", swColor);
+    } else {
+      compSwitchTrack.setAttribute("fill", "#1E293B");
+      compSwitchTrack.setAttribute("stroke", "#475569");
+      compSwitchKnob.setAttribute("fill", "#64748B");
+      compSwitchState.textContent = "OFF";
+      compSwitchState.setAttribute("fill", "#94A3B8");
+    }
+
+    // Live annual interest readouts
+    rateSimple.textContent = "+$70/yr";
+    if (yr < 1.99) {
+      rateComp.textContent = "+$70/yr";
+      rateComp.setAttribute("fill", "#CBD5E1");
+    } else if (yr <= 2.05) {
+      rateComp.textContent = "+$74.90/yr";
+      rateComp.setAttribute("fill", "#FBBF24");
+    } else {
+      const ann = compAnnualGain(yr);
+      rateComp.textContent = `+$${Math.round(ann)}/yr`;
+      rateComp.setAttribute("fill", isSnowball ? "#6EE7B7" : "#FBBF24");
+    }
+
+    // 8. Year 2 Split Callout (Key Instant at 4.80 -> 6.20, persists for the rest of video!)
+    const y2In = easeOut(prog(t, 4.80, 5.15));
+    year2Callout.setAttribute("opacity", y2In.toFixed(3));
+    // Subtle one-time ring expansion during key instant, then steady
+    const ringR = lerp(14, 24, easeOut(prog(t, 4.80, 5.25)));
+    year2Ring.setAttribute("r", ringR.toFixed(1));
+
+    // 9. Particles (only move when simulation is moving; stop cleanly during pauses!)
+    // Simple blue particles: rise steadily inside/near Simple tower when moving
+    simpleParticles.forEach((c, i) => {
+      if (!isMoving || yr < 0.3) {
+        c.setAttribute("opacity", "0");
+        return;
+      }
+      const phase = ((t * 1.15) + i / simpleParticles.length) % 1;
+      const px = lerp(xTip - 18, xTip, phase);
+      const py = lerp(yPrincipal, ySimple, phase);
+      c.setAttribute("cx", (px - (i % 2) * 8).toFixed(1));
+      c.setAttribute("cy", py.toFixed(1));
+      const fade = Math.sin(phase * Math.PI);
+      c.setAttribute("opacity", (0.85 * fade).toFixed(2));
+    });
+
+    // Split amber particles during Year 2->10 climb (6.20 -> 7.80)
+    splitParticles.forEach((c, i) => {
+      if (t < 6.20 || t >= 7.80) {
+        c.setAttribute("opacity", "0");
+        return;
+      }
+      const phase = ((t * 1.4) + i / splitParticles.length) % 1;
+      const py = lerp(ySimple, yComp - 8, phase);
+      const px = xTip + Math.sin(phase * Math.PI * 2 + i) * 14;
+      c.setAttribute("cx", px.toFixed(1));
+      c.setAttribute("cy", py.toFixed(1));
+      c.setAttribute("opacity", (0.9 * Math.sin(phase * Math.PI)).toFixed(2));
+    });
+
+    // Compound emerald snowball particles during Years 10->30 climb (9.25 -> 13.30)
+    compParticles.forEach((c, i) => {
+      if (t < 9.25 || t >= 13.30) {
+        c.setAttribute("opacity", "0");
+        return;
+      }
+      const speed = 1.1 + (yr / 30) * 0.9;
+      const phase = ((t * speed) + i / compParticles.length) % 1;
+      const px = lerp(1700, 1752, (i * 0.37) % 1);
+      const py = lerp(ySimple, yComp + 10, phase);
+      c.setAttribute("cx", px.toFixed(1));
+      c.setAttribute("cy", py.toFixed(1));
+      c.setAttribute("opacity", (0.9 * Math.sin(phase * Math.PI)).toFixed(2));
+    });
+
+    // 10. Beat 3 Payoff Gap Bracket & Recap Panel (animates 14.95 -> 16.80, held completely still 16.80 -> 20.00!)
+    const recapIn = easeOut(prog(t, 14.95, 15.55));
+    recapPanel.setAttribute("opacity", recapIn.toFixed(3));
+    recapPanel.setAttribute("transform", `translate(0, ${((1 - recapIn) * 24).toFixed(1)})`);
+
+    const gapIn = easeOut(prog(t, 15.20, 16.50));
+    payoffGapGroup.setAttribute("opacity", easeOut(prog(t, 15.20, 15.70)).toFixed(3));
+    const bracketTopY = lerp(498, 227, gapIn);
+    gapBracketGlow.setAttribute("y2", bracketTopY.toFixed(1));
+    gapBracketLine.setAttribute("y2", bracketTopY.toFixed(1));
+  }
+
+  // Expose seek() for deterministic frame capture
+  window.seek = (t) => { render(t); };
+
+  // Auto-play from t=0 unless ?t= query param is given
+  const q = new URLSearchParams(location.search).get("t");
+  if (q !== null) {
+    render(parseFloat(q));
+  } else {
+    let t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      const t = Math.min((now - t0) / 1000, DUR);
+      render(t);
+      if (t < DUR) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

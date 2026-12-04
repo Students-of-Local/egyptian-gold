@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple vs. Compound Interest</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1220; overflow: hidden; }
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: 0 0; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 20%, #16223a 0%, #0b1220 70%);
+    color: #e8eef9;
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  #header { position: absolute; left: 100px; top: 56px; }
+  #title { font-size: 76px; font-weight: 800; letter-spacing: -1px; margin: 0; }
+  #subtitle { font-size: 36px; color: #9fb0cc; margin-top: 10px; }
+  #subtitle b { color: #e8eef9; }
+  #chart { position: absolute; left: 80px; top: 230px; }
+  #panel { position: absolute; left: 1320px; top: 232px; width: 520px; }
+  .card {
+    background: rgba(255,255,255,0.05); border-radius: 18px;
+    padding: 20px 28px 18px; margin-bottom: 18px;
+    border-left: 10px solid; box-sizing: border-box;
+    transition: box-shadow .6s, background .6s;
+  }
+  .card.simple { border-color: #5b8def; }
+  .card.comp   { border-color: #f2a93b; }
+  .card.gap    { border-color: #e8eef9; }
+  .card.glow   { box-shadow: 0 0 0 3px #f2a93b, 0 0 40px rgba(242,169,59,.35); background: rgba(242,169,59,.10); }
+  .name { font-size: 30px; font-weight: 700; }
+  .simple .name { color: #8db0f5; }
+  .comp .name   { color: #f6c46e; }
+  .rule { font-size: 23px; color: #a9b8d1; margin-top: 4px; line-height: 1.3; }
+  .val  { font-size: 64px; font-weight: 800; margin-top: 4px; letter-spacing: -1px; }
+  #captions { position: relative; height: 150px; margin-top: 6px; }
+  .cap {
+    position: absolute; left: 0; top: 0; width: 100%;
+    font-size: 30px; line-height: 1.35; color: #e8eef9; opacity: 0;
+  }
+  .cap b { color: #f6c46e; }
+  svg text { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="header">
+    <h1 id="title">Simple vs. Compound Interest</h1>
+    <div id="subtitle"><b>$1,000</b> at <b>7% a year</b> for <b>30 years</b></div>
+  </div>
+
+  <svg id="chart" width="1200" height="770" viewBox="0 0 1200 770">
+    <g id="grid"></g>
+    <path id="gapFill" fill="#f2a93b" fill-opacity="0.16" />
+    <path id="simpleLine" fill="none" stroke="#5b8def" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path id="compLine"   fill="none" stroke="#f2a93b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle id="simpleDot" r="11" fill="#5b8def" stroke="#0b1220" stroke-width="4"/>
+    <circle id="compDot"   r="11" fill="#f2a93b" stroke="#0b1220" stroke-width="4"/>
+    <text id="yearLabel" x="150" y="118" font-size="56" font-weight="800" fill="#e8eef9">Year 0</text>
+
+    <g id="endLabels" opacity="0">
+      <text id="compEnd" font-size="34" font-weight="800" fill="#f6c46e">$7,612</text>
+      <text id="compEnd2" font-size="22" fill="#f6c46e">compound</text>
+      <text id="simpleEnd" font-size="34" font-weight="800" fill="#8db0f5">$3,100</text>
+      <text id="simpleEnd2" font-size="22" fill="#8db0f5">simple</text>
+    </g>
+    <g id="bracket" opacity="0">
+      <line id="brLine" stroke="#e8eef9" stroke-width="3" stroke-dasharray="8 8"/>
+      <text id="brText" font-size="48" font-weight="800" fill="#e8eef9" text-anchor="end">+$4,512</text>
+      <text id="brText2" font-size="24" fill="#c9d4e6" text-anchor="end">interest earned on interest</text>
+    </g>
+  </svg>
+
+  <div id="panel">
+    <div class="card simple" id="cardS">
+      <div class="name">Simple interest</div>
+      <div class="rule">7% of the original $1,000 = $70 every year</div>
+      <div class="val" id="vS">$1,000</div>
+    </div>
+    <div class="card comp" id="cardC">
+      <div class="name">Compound interest</div>
+      <div class="rule">7% of the whole balance, past interest included</div>
+      <div class="val" id="vC">$1,000</div>
+    </div>
+    <div class="card gap" id="cardG">
+      <div class="name">Compound is ahead by</div>
+      <div class="val" id="vG">$0</div>
+    </div>
+    <div id="captions">
+      <div class="cap" id="cap1">Both start with $1,000 at 7%. The only difference is <b>what the 7% is paid on</b>.</div>
+      <div class="cap" id="cap2">Early on they're close: after 5 years, compound is only <b>$53</b> ahead.</div>
+      <div class="cap" id="cap3">Then interest starts <b>earning its own interest</b>, and the gap widens every year.</div>
+      <div class="cap" id="cap4">Same $1,000. Same 7%. Compound ends <b>$4,512 ahead</b>, almost <b>2.5×</b> as much.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---- Finance model (annual compounding) ----
+  var P = 1000, R = 0.07, N = 30;
+  function simple(y) { return P * (1 + R * y); }
+  function comp(y)   { return P * Math.pow(1 + R, y); }
+  // Fractional years: interpolate between the year-end balances
+  function compAt(y) {
+    var a = Math.floor(y), b = Math.min(N, a + 1), u = y - a;
+    return comp(a) + (comp(b) - comp(a)) * u;
+  }
+  function money(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+
+  // ---- Chart geometry ----
+  var X0 = 120, X1 = 1040, Y0 = 690, Y1 = 50, VMAX = 8000;
+  function xs(y) { return X0 + (y / N) * (X1 - X0); }
+  function ys(v) { return Y0 - (v / VMAX) * (Y0 - Y1); }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Grid and axes
+  var g = "";
+  for (var v = 0; v <= VMAX; v += 2000) {
+    g += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + ys(v) + '" y2="' + ys(v) +
+         '" stroke="' + (v === 0 ? "#6b7a93" : "#24324b") + '" stroke-width="' + (v === 0 ? 3 : 2) + '"/>';
+    g += '<text x="' + (X0 - 16) + '" y="' + (ys(v) + 9) + '" font-size="26" fill="#8c9bb5" text-anchor="end">' + money(v) + '</text>';
+  }
+  for (var y = 0; y <= N; y += 5) {
+    g += '<line x1="' + xs(y) + '" x2="' + xs(y) + '" y1="' + Y0 + '" y2="' + (Y0 + 10) + '" stroke="#6b7a93" stroke-width="3"/>';
+    g += '<text x="' + xs(y) + '" y="' + (Y0 + 42) + '" font-size="26" fill="#8c9bb5" text-anchor="middle">' + y + '</text>';
+  }
+  g += '<text x="' + ((X0 + X1) / 2) + '" y="' + (Y0 + 78) + '" font-size="26" fill="#8c9bb5" text-anchor="middle">Years</text>';
+  $("grid").innerHTML = g;
+
+  // Static end-of-chart label positions
+  $("compEnd").setAttribute("x", xs(N) + 20);   $("compEnd").setAttribute("y", ys(comp(N)) + 4);
+  $("compEnd2").setAttribute("x", xs(N) + 20);  $("compEnd2").setAttribute("y", ys(comp(N)) + 32);
+  $("simpleEnd").setAttribute("x", xs(N) + 20); $("simpleEnd").setAttribute("y", ys(simple(N)) + 4);
+  $("simpleEnd2").setAttribute("x", xs(N) + 20);$("simpleEnd2").setAttribute("y", ys(simple(N)) + 32);
+  $("brLine").setAttribute("x1", xs(N)); $("brLine").setAttribute("x2", xs(N));
+  $("brLine").setAttribute("y1", ys(comp(N)) + 16); $("brLine").setAttribute("y2", ys(simple(N)) - 16);
+  var mid = ys((comp(N) + simple(N)) / 2);
+  $("brText").setAttribute("x", xs(N) - 24);  $("brText").setAttribute("y", mid + 8);
+  $("brText2").setAttribute("x", xs(N) - 24); $("brText2").setAttribute("y", mid + 42);
+
+  // ---- Helpers ----
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(p) { return (1 - Math.cos(Math.PI * clamp(p))) / 2; }
+  function vis(t, a, b, f) { f = f || 0.4; return clamp((t - a) / f) * clamp((b - t) / f); }
+
+  // ---- Timeline (seconds) ----
+  var GROW0 = 6, GROW1 = 16;
+
+  function render(t) {
+    $("header").style.opacity = clamp(t / 0.8);
+    $("chart").style.opacity  = clamp((t - 0.5) / 0.8);
+    $("cardS").style.opacity  = clamp((t - 1.2) / 0.6);
+    $("cardC").style.opacity  = clamp((t - 2.0) / 0.6);
+    $("cardG").style.opacity  = clamp((t - 2.8) / 0.6);
+
+    var yr = N * ease((t - GROW0) / (GROW1 - GROW0));
+
+    // Build line paths up to the current (fractional) year
+    var sPts = [], cPts = [];
+    for (var i = 0; i <= Math.floor(yr); i++) {
+      sPts.push([xs(i), ys(simple(i))]); cPts.push([xs(i), ys(comp(i))]);
+    }
+    if (yr > Math.floor(yr)) {
+      sPts.push([xs(yr), ys(simple(yr))]); cPts.push([xs(yr), ys(compAt(yr))]);
+    }
+    function d(pts) { return pts.map(function (p, k) { return (k ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
+    $("simpleLine").setAttribute("d", d(sPts));
+    $("compLine").setAttribute("d", d(cPts));
+    $("gapFill").setAttribute("d", cPts.length > 1 ? d(cPts.concat(sPts.slice().reverse())) + " Z" : "");
+
+    var sEnd = sPts[sPts.length - 1], cEnd = cPts[cPts.length - 1];
+    $("simpleDot").setAttribute("cx", sEnd[0]); $("simpleDot").setAttribute("cy", sEnd[1]);
+    $("compDot").setAttribute("cx", cEnd[0]);   $("compDot").setAttribute("cy", cEnd[1]);
+
+    // Counters show completed-year balances
+    var yi = Math.floor(yr + 1e-9);
+    $("yearLabel").textContent = "Year " + yi;
+    $("vS").textContent = money(simple(yi));
+    $("vC").textContent = money(comp(yi));
+    $("vG").textContent = money(comp(yi) - simple(yi));
+
+    // Finale
+    $("endLabels").setAttribute("opacity", clamp((t - 16.0) / 0.5));
+    $("bracket").setAttribute("opacity", clamp((t - 16.4) / 0.6));
+    $("cardC").classList.toggle("glow", t > 16.4);
+
+    // Captions
+    $("cap1").style.opacity = vis(t, 0.8, 8.8);
+    $("cap2").style.opacity = vis(t, 8.8, 12.2);
+    $("cap3").style.opacity = vis(t, 12.2, 16.2);
+    $("cap4").style.opacity = vis(t, 16.2, Infinity);
+  }
+
+  // ---- Scale stage to window ----
+  var stage = $("stage");
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (innerHeight - 1080 * s) / 2 + "px) scale(" + s + ")";
+  }
+  addEventListener("resize", fit); fit();
+
+  // ---- Clock: plays once (20 s) and holds the final frame ----
+  var start = null;
+  function frame(now) {
+    if (start === null) start = now;
+    var t = Math.min(20, (now - start) / 1000);
+    render(t);
+    if (t < 20) requestAnimationFrame(frame); else running = false;
+  }
+  var running = true;
+  function restart() { start = null; if (!running) { running = true; requestAnimationFrame(frame); } }
+  addEventListener("click", restart);
+  addEventListener("keydown", function (e) { if (e.key === "r" || e.key === "R" || e.key === " ") restart(); });
+
+  render(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
