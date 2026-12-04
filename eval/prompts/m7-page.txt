@@ -1,0 +1,21 @@
+Build a single-page site for Harlow Street Pottery, a member-run pottery studio in a former fire station. A visitor should be able to read the weekly class timetable, see what things cost and find out how to book a place.
+
+Given facts (use only these; do not invent a phone number, opening hours, teacher biographies, testimonials or extra classes):
+- Address: 14 Harlow Street. Booking is by email only: classes@harlowstreetpottery.example. There is no phone number.
+- Classes run in six-week terms. The next term starts Monday, January 11, 2027. Each class takes at most 8 students.
+- Prices: six-week course $210, which includes 25 lb of clay, glazes and firing. Kids Clay six-week course $120. Try the Wheel $45 per person for the one night. Membership $95 a month, which includes Open Studio.
+- Weekly timetable:
+  - Monday 10:00 to 12:30, Wheel Throwing 1, beginner, with Ana
+  - Monday 18:30 to 21:00, Wheel Throwing 2, intermediate, with Ana
+  - Tuesday 10:00 to 12:30, Handbuilding, all levels, with Josef
+  - Tuesday 18:30 to 21:00, Wheel Throwing 1, beginner, with Priya
+  - Wednesday 16:00 to 17:30, Kids Clay, ages 8 to 12, with Josef
+  - Wednesday 18:30 to 21:00, Glazing and Surface, intermediate, with Ana
+  - Thursday 10:00 to 12:30, Wheel Throwing 2, intermediate, with Priya
+  - Thursday 18:30 to 21:00, Handbuilding, all levels, with Josef
+  - Friday 18:00 to 20:00, Try the Wheel, one-night taster, beginner, with Priya
+  - Saturday 09:30 to 12:00, Wheel Throwing 1, beginner, with Ana
+  - Saturday 13:00 to 15:30, Sculpture, all levels, with Josef
+  - Sunday 13:00 to 17:00, Open Studio, members only, no teacher
+
+It must work cleanly on phone (390px) and desktop (1280px). Reply with the complete page as one self-contained HTML file in a single ```html code block, no other files.
